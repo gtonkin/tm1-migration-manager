@@ -8,3 +8,7 @@ data/settings.json
 reports/
 .pytest_cache/
 .ruff_cache/
+.env
+*.log
+*.tgz
+config/*.local.*
