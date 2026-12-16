@@ -1,0 +1,130 @@
+# TM1 Migration Manager connections. No secrets in this file: API keys live in the OS keychain.
+# Edit here or on the Connections page in the app.
+default: demo-eu
+connections:
+- id: demo-eu
+  name: Demo (EU SaaS)
+  kind: paaas
+  pa_host: https://eu-central-1.planninganalytics.saas.ibm.com
+  tenant_id: Z8KJ1UQRMO6G
+  username: apikey
+  client_id: ''
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - Demo
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: false
+  role: other
+  allow_deploy: false
+  api_path: /api/{tenant}/v1
+  endpoints: {}
+- id: com_dev
+  name: COM DEV
+  kind: paoc
+  pa_host: https://aspendev.planning-analytics.ibmcloud.com
+  tenant_id: ''
+  username: apikey
+  client_id: 9fb0cf94-d964-4280-a86c-b3d7c276fa31
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - SA Commercial FPC
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: false
+  role: other
+  allow_deploy: false
+  api_path: /api/v1
+  endpoints: {}
+- id: com_prod
+  name: COM PROD
+  kind: paoc
+  pa_host: https://aspen.planning-analytics.ibmcloud.com
+  tenant_id: ''
+  username: apikey
+  client_id: 3a67cb83-1fcf-4380-af20-f41425e13f80
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - SA Commercial FPC
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: false
+  role: other
+  allow_deploy: false
+  api_path: /api/v1
+  endpoints: {}
+- id: bpv12-matrix
+  name: Matrix
+  kind: paaas
+  pa_host: https://eu-central-1.planninganalytics.saas.ibm.com
+  tenant_id: Z8KJ1UQRMO6G
+  username: apikey
+  client_id: ''
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - Matrix
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: false
+  role: other
+  allow_deploy: false
+  api_path: /api/{tenant}/v1
+  endpoints: {}
+- id: aspen-com-dev
+  name: Aspen COM DEV
+  kind: paoc
+  pa_host: https://aspen.planning-analytics.ibmcloud.com
+  tenant_id: ''
+  username: apikey
+  client_id: 9fb0cf94-d964-4280-a86c-b3d7c276fa31
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - SA Commercial FPC
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: true
+  role: other
+  allow_deploy: false
+  api_path: /api/v1
+  endpoints: {}
+- id: aspen-ahc-dev
+  name: Aspen AHC DEV
+  kind: paoc
+  pa_host: https://aspendev.planning-analytics.ibmcloud.com
+  tenant_id: ''
+  username: apikey
+  client_id: 9fb0cf94-d964-4280-a86c-b3d7c276fa31
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - AHC Commercial
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: true
+  role: other
+  allow_deploy: false
+  api_path: /api/v1
+  endpoints: {}
+- id: aspen-ahc-prod
+  name: Aspen AHC PROD
+  kind: paoc
+  pa_host: https://aspen.planning-analytics.ibmcloud.com
+  tenant_id: ''
+  username: apikey
+  client_id: 3a67cb83-1fcf-4380-af20-f41425e13f80
+  redirect_uri: http://localhost:8799/callback
+  databases:
+  - AHC Commercial
+  verify_tls: true
+  timeout_s: 30.0
+  read_only: true
+  allow_model_changes: true
+  role: other
+  allow_deploy: false
+  api_path: /api/v1
+  endpoints: {}

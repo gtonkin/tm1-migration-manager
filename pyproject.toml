@@ -1,0 +1,35 @@
+[project]
+name = "tm1-migration-manager"
+version = "0.1.0"
+description = "Compare TM1 objects between two IBM Planning Analytics databases and build deployment packages"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "nicegui>=3.11",
+    "pywebview>=5.0",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "keyring>=25.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tm1_migration"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "tests"]
+addopts = "-p nicegui.testing.user_plugin"
+
+[tool.ruff]
+line-length = 120
+src = ["src"]

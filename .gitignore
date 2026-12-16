@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.nicegui/
+data/cache/
+data/*.log*
+data/settings.json
+reports/
+.pytest_cache/
+.ruff_cache/
