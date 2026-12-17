@@ -1,0 +1,1287 @@
+{
+ "package": "Email Send",
+ "target": "Migration / Migration",
+ "version": "12.6.6",
+ "run_id": "20261216-130551",
+ "source": "Aspen AHC DEV / AHC Commercial",
+ "user": "georg",
+ "started": "2026-12-16T13:05:40Z",
+ "finished": "2026-12-16T13:05:51Z",
+ "cancelled": false,
+ "items": [
+  {
+   "item": "dim:_S-Email-Measures",
+   "label": "_S-Email-Measures",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Email-Process",
+   "label": "_S-Email-Process",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Email-Recipient",
+   "label": "_S-Email-Recipient",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Process Log Measures",
+   "label": "_S-Process Log Measures",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 14,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Process Log Number",
+   "label": "_S-Process Log Number",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 51,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Email-Measures",
+   "label": "}ElementAttributes__S-Email-Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Email-Process",
+   "label": "}ElementAttributes__S-Email-Process",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Email-Recipient",
+   "label": "}ElementAttributes__S-Email-Recipient",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Process Log Measures",
+   "label": "}ElementAttributes__S-Process Log Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Process Log Number",
+   "label": "}ElementAttributes__S-Process Log Number",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes_}Processes",
+   "label": "}ElementAttributes_}Processes",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 2,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "subset:_S-Process Log Measures␟_S-Process Log Measures␟Default",
+   "label": "_S-Process Log Measures / Default",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 19,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "subset:_S-Process Log Number␟_S-Process Log Number␟_S-All N",
+   "label": "_S-Process Log Number / _S-All N",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 6,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "subset:}Processes␟}Processes␟_S-All N",
+   "label": "}Processes / _S-All N",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 6,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-Email",
+   "label": "_S-Email",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-Process Log",
+   "label": "_S-Process Log",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Email-Measures",
+   "label": "}ElementAttributes__S-Email-Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Email-Process",
+   "label": "}ElementAttributes__S-Email-Process",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Email-Recipient",
+   "label": "}ElementAttributes__S-Email-Recipient",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Process Log Measures",
+   "label": "}ElementAttributes__S-Process Log Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Process Log Number",
+   "label": "}ElementAttributes__S-Process Log Number",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes_}Processes",
+   "label": "}ElementAttributes_}Processes",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "view:_S-Email␟Default",
+   "label": "_S-Email / Default",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "view:_S-Process Log␟Default",
+   "label": "_S-Process Log / Default",
+   "action": "Add",
+   "status": "failed",
+   "reason": "HTTP 400 from TM1\nRequest: Cubes('_S-Process Log')/Views\nTM1 message: Selected element was not specified on Title axis subset.\nSent: {\"@odata.type\": \"#ibm.tm1.api.v1.NativeView\", \"Name\": \"Default\", \"Columns\": [{\"Subset@odata.bind\": \"Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Subsets('Default')\"}], \"Rows\": [{\"Subset@odata.bind\": \"Dimensions('}Processes')/Hierarchies('}Processes')/Subsets('_S-All N')\"}], \"Titles\": [{\"Subset@odata.bind\": \"Dimensions('_S-Process Log Number')/Hierarchies('_S-Process Log Number')/Subsets('_S-All N')\"}], \"SuppressEmptyColumns\": false, \"SuppressEmptyRows\": true, \"For",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 32,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:_S-System-Email Send",
+   "label": "_S-System-Email Send",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [
+    "v12: ExecuteCommand is not supported on v12 (2 uses: Prolog line 138, Prolog line 180): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+   ],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": [
+     {
+      "level": "warning",
+      "text": "v12: ExecuteCommand is not supported on v12 (2 uses: Prolog line 138, Prolog line 180): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+     }
+    ]
+   }
+  },
+  {
+   "item": "process:_S-System-Process Log-Finalize",
+   "label": "_S-System-Process Log-Finalize",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 73,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:_S-System-Process Log-Initialize",
+   "label": "_S-System-Process Log-Initialize",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 128,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "rules:_S-Email",
+   "label": "_S-Email",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "rules:_S-Process Log",
+   "label": "_S-Process Log",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 17,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  }
+ ],
+ "steps": [
+  {
+   "item": "dim:_S-Process Log Measures",
+   "what": "Create dimension _S-Process Log Measures",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Process Log Measures",
+    "Hierarchies": [
+     {
+      "Name": "_S-Process Log Measures"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:40Z",
+   "ms": 530,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Process Log Measures",
+   "what": "Add 11 member(s) to _S-Process Log Measures:_S-Process Log Measures: Error (Numeric), Message (String), Parameters (String), Status (String), Time Elapsed (String) and 6 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Process%20Log%20Measures')/Hierarchies('_S-Process%20Log%20Measures')/Elements",
+   "body": [
+    {
+     "Name": "Error",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Message",
+     "Type": "String"
+    },
+    {
+     "Name": "Parameters",
+     "Type": "String"
+    },
+    {
+     "Name": "Status",
+     "Type": "String"
+    },
+    {
+     "Name": "Time Elapsed",
+     "Type": "String"
+    },
+    {
+     "Name": "Time End",
+     "Type": "String"
+    },
+    {
+     "Name": "Time Start",
+     "Type": "String"
+    },
+    {
+     "Name": "Time Val Elapsed",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Time Val End",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Time Val Start",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "User",
+     "Type": "String"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:41Z",
+   "ms": 484,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Process Log Measures",
+   "what": "Add 2 parent link(s) to _S-Process Log Measures:_S-Process Log Measures: Time Val End under Time Val Elapsed, Time Val Start under Time Val Elapsed",
+   "method": "POST",
+   "path": "Dimensions('_S-Process%20Log%20Measures')/Hierarchies('_S-Process%20Log%20Measures')/Edges",
+   "body": [
+    {
+     "ParentName": "Time Val Elapsed",
+     "ComponentName": "Time Val End",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Time Val Elapsed",
+     "ComponentName": "Time Val Start",
+     "Weight": -1
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:41Z",
+   "ms": 469,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Process Log Number",
+   "what": "Create dimension _S-Process Log Number",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Process Log Number",
+    "Hierarchies": [
+     {
+      "Name": "_S-Process Log Number"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:42Z",
+   "ms": 608,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Process Log Number",
+   "what": "Add 50 member(s) to _S-Process Log Number:_S-Process Log Number: 01 (Numeric), 02 (Numeric), 03 (Numeric), 04 (Numeric), 05 (Numeric) and 45 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Process%20Log%20Number')/Hierarchies('_S-Process%20Log%20Number')/Elements",
+   "body": [
+    {
+     "Name": "01",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "02",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "03",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "04",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "05",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "06",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "07",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "08",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "09",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "10",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "11",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "12",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "13",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "14",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "15",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "16",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "17",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "18",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "19",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "20",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "21",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "22",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "23",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "24",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "25",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "26",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "27",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "28",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "29",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "30",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "31",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "32",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "33",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "34",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "35",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "36",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "37",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "38",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "39",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "40",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "41",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "42",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "43",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "44",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "45",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "46",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "47",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "48",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "49",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "50",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:42Z",
+   "ms": 469,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "subset:_S-Process Log Measures␟_S-Process Log Measures␟Default",
+   "what": "Create static subset _S-Process Log Measures:_S-Process Log Measures:Default",
+   "method": "POST",
+   "path": "Dimensions('_S-Process%20Log%20Measures')/Hierarchies('_S-Process%20Log%20Measures')/Subsets",
+   "body": {
+    "Name": "Default",
+    "Elements@odata.bind": [
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('User')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Status')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Message')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Error')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Parameters')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time End')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Start')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Elapsed')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Val Elapsed')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Val End')",
+     "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Val Start')"
+    ]
+   },
+   "needs": [
+    "dim:_S-Process Log Measures"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "DELETE",
+     "path": "Dimensions('_S-Process%20Log%20Measures')/Hierarchies('_S-Process%20Log%20Measures')/Subsets('Default')/Elements/$ref",
+     "body": null,
+     "ok_if_missing": true
+    },
+    {
+     "method": "PATCH",
+     "path": "Dimensions('_S-Process%20Log%20Measures')/Hierarchies('_S-Process%20Log%20Measures')/Subsets('Default')",
+     "body": {
+      "Elements@odata.bind": [
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('User')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Status')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Message')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Error')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Parameters')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time End')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Start')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Elapsed')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Val Elapsed')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Val End')",
+       "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Elements('Time Val Start')"
+      ]
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:43Z",
+   "ms": 452,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "subset:_S-Process Log Number␟_S-Process Log Number␟_S-All N",
+   "what": "Create dynamic subset _S-Process Log Number:_S-Process Log Number:_S-All N",
+   "method": "POST",
+   "path": "Dimensions('_S-Process%20Log%20Number')/Hierarchies('_S-Process%20Log%20Number')/Subsets",
+   "body": {
+    "Name": "_S-All N",
+    "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Process Log Number] )}, 0)}"
+   },
+   "needs": [
+    "dim:_S-Process Log Number"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Dimensions('_S-Process%20Log%20Number')/Hierarchies('_S-Process%20Log%20Number')/Subsets('_S-All%20N')",
+     "body": {
+      "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Process Log Number] )}, 0)}"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:43Z",
+   "ms": 484,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "subset:}Processes␟}Processes␟_S-All N",
+   "what": "Create dynamic subset }Processes:}Processes:_S-All N",
+   "method": "POST",
+   "path": "Dimensions('%7DProcesses')/Hierarchies('%7DProcesses')/Subsets",
+   "body": {
+    "Name": "_S-All N",
+    "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [}Processes] )}, 0)}"
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Dimensions('%7DProcesses')/Hierarchies('%7DProcesses')/Subsets('_S-All%20N')",
+     "body": {
+      "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [}Processes] )}, 0)}"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:44Z",
+   "ms": 812,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "cube:_S-Process Log",
+   "what": "Create cube _S-Process Log (3 dimensions)",
+   "method": "POST",
+   "path": "Cubes",
+   "body": {
+    "Name": "_S-Process Log",
+    "Dimensions@odata.bind": [
+     "Dimensions('}Processes')",
+     "Dimensions('_S-Process Log Number')",
+     "Dimensions('_S-Process Log Measures')"
+    ]
+   },
+   "needs": [
+    "dim:_S-Process Log Number",
+    "dim:_S-Process Log Measures"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "the cube already exists on the Target and is never recreated; left as it is",
+   "split": false,
+   "at": "2026-12-16T13:05:45Z",
+   "ms": 608,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "view:_S-Process Log␟Default",
+   "what": "Create Native view _S-Process Log:Default",
+   "method": "POST",
+   "path": "Cubes('_S-Process%20Log')/Views",
+   "body": {
+    "@odata.type": "#ibm.tm1.api.v1.NativeView",
+    "Name": "Default",
+    "Columns": [
+     {
+      "Subset@odata.bind": "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Subsets('Default')"
+     }
+    ],
+    "Rows": [
+     {
+      "Subset@odata.bind": "Dimensions('}Processes')/Hierarchies('}Processes')/Subsets('_S-All N')"
+     }
+    ],
+    "Titles": [
+     {
+      "Subset@odata.bind": "Dimensions('_S-Process Log Number')/Hierarchies('_S-Process Log Number')/Subsets('_S-All N')"
+     }
+    ],
+    "SuppressEmptyColumns": false,
+    "SuppressEmptyRows": true,
+    "FormatString": "0.#########"
+   },
+   "needs": [
+    "cube:_S-Process Log",
+    "subset:_S-Process Log Measures␟_S-Process Log Measures␟Default",
+    "subset:}Processes␟}Processes␟_S-All N",
+    "subset:_S-Process Log Number␟_S-Process Log Number␟_S-All N"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Cubes('_S-Process%20Log')/Views('Default')",
+     "body": {
+      "Name": "Default",
+      "Columns": [
+       {
+        "Subset@odata.bind": "Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Subsets('Default')"
+       }
+      ],
+      "Rows": [
+       {
+        "Subset@odata.bind": "Dimensions('}Processes')/Hierarchies('}Processes')/Subsets('_S-All N')"
+       }
+      ],
+      "Titles": [
+       {
+        "Subset@odata.bind": "Dimensions('_S-Process Log Number')/Hierarchies('_S-Process Log Number')/Subsets('_S-All N')"
+       }
+      ],
+      "SuppressEmptyColumns": false,
+      "SuppressEmptyRows": true,
+      "FormatString": "0.#########"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:45Z",
+   "ms": 703,
+   "code": 400,
+   "status": "failed",
+   "detail": "HTTP 400 from TM1\nRequest: Cubes('_S-Process Log')/Views\nTM1 message: Selected element was not specified on Title axis subset.\nSent: {\"@odata.type\": \"#ibm.tm1.api.v1.NativeView\", \"Name\": \"Default\", \"Columns\": [{\"Subset@odata.bind\": \"Dimensions('_S-Process Log Measures')/Hierarchies('_S-Process Log Measures')/Subsets('Default')\"}], \"Rows\": [{\"Subset@odata.bind\": \"Dimensions('}Processes')/Hierarchies('}Processes')/Subsets('_S-All N')\"}], \"Titles\": [{\"Subset@odata.bind\": \"Dimensions('_S-Process Log Number')/Hierarchies('_S-Process Log Number')/Subsets('_S-All N')\"}], \"SuppressEmptyColumns\": false, \"SuppressEmptyRows\": true, \"For"
+  },
+  {
+   "item": "process:_S-System-Process Log-Finalize",
+   "what": "Create process _S-System-Process Log-Finalize",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "_S-System-Process Log-Finalize",
+    "PrologProcedure": "\r\n#=====VARIABLES=====\r\nsCube='_S-Process Log';\r\nsDim.LogNo='_S-Process Log Number';\r\n#====================\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('NO', '}CubeProperties', sCube, 'LOGGING');\r\n#====================\r\n\r\n\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "MetadataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "DataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "EpilogProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n\r\n#--Update Log 01--Assuming we are writing to line 1 to complete logging\r\nsLog='01';\r\nCELLPUTS('Completed',sCube,pProcess,sLog,'Status');\r\nCELLPUTN(NOW,sCube,pProcess,sLog,'Time Val End');\r\nCELLPUTN(pError,sCube,pProcess,sLog,'Error');\r\nCELLPUTS(pMessage,sCube,pProcess,sLog,'Message');\r\n\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('YES', '}CubeProperties', sCube, 'LOGGING');\r\n#====================",
+    "DataSource": {
+     "Type": "None"
+    },
+    "Parameters": [
+     {
+      "Name": "pProcess",
+      "Prompt": "",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pMessage",
+      "Prompt": "",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pError",
+      "Prompt": "",
+      "Value": 0,
+      "Type": "Numeric"
+     }
+    ],
+    "Variables": [],
+    "HasSecurityAccess": true
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('_S-System-Process%20Log-Finalize')",
+     "body": {
+      "Name": "_S-System-Process Log-Finalize",
+      "PrologProcedure": "\r\n#=====VARIABLES=====\r\nsCube='_S-Process Log';\r\nsDim.LogNo='_S-Process Log Number';\r\n#====================\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('NO', '}CubeProperties', sCube, 'LOGGING');\r\n#====================\r\n\r\n\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "MetadataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "DataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "EpilogProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n\r\n#--Update Log 01--Assuming we are writing to line 1 to complete logging\r\nsLog='01';\r\nCELLPUTS('Completed',sCube,pProcess,sLog,'Status');\r\nCELLPUTN(NOW,sCube,pProcess,sLog,'Time Val End');\r\nCELLPUTN(pError,sCube,pProcess,sLog,'Error');\r\nCELLPUTS(pMessage,sCube,pProcess,sLog,'Message');\r\n\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('YES', '}CubeProperties', sCube, 'LOGGING');\r\n#====================",
+      "DataSource": {
+       "Type": "None"
+      },
+      "Parameters": [
+       {
+        "Name": "pProcess",
+        "Prompt": "",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pMessage",
+        "Prompt": "",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pError",
+        "Prompt": "",
+        "Value": 0,
+        "Type": "Numeric"
+       }
+      ],
+      "Variables": [],
+      "HasSecurityAccess": true
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:46Z",
+   "ms": 780,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Process Log-Finalize",
+   "what": "Compile process _S-System-Process Log-Finalize (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('_S-System-Process%20Log-Finalize')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:47Z",
+   "ms": 1032,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Process Log-Initialize",
+   "what": "Create process _S-System-Process Log-Initialize",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "_S-System-Process Log-Initialize",
+    "PrologProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====VARIABLES=====\r\nsCube='_S-Process Log';\r\nsDim.LogNo='_S-Process Log Number';\r\n\r\n#--Based on number of log lines kept - 00 for up to 99\r\nsMask='00';\r\n#====================\r\n\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('NO', '}CubeProperties', sCube, 'LOGGING');\r\n#====================\r\n\r\n\r\n#=====OUTPUT TO AUDIT TRAIL=====\r\nsLogsFolder=CellGetS( '_S-Assumption', '# Company Code', 'Logs Folder', 'Value' );\r\nsAuditFile = sLogsFolder | 'Audit.txt';\r\n\r\nIF(FileExists( sAuditFile ) = 1 );\r\n    ASCIIOutputOpen( sAuditFile, FILE_OPEN_APPEND() );\r\nENDIF;\r\n\r\n\r\n#--Convert TM1User to Friendly Name\r\nsTM1User=TM1User();\r\nIF( DIMIX( '}Clients', TM1User()) = 1 );\r\n    sTM1User = Attrs('}Clients', sTM1User, '}TM1_DefaultDisplayValue');\r\nENDIF;\r\n\r\nsTimeNow = TIMST(NOW(), '\\Y\\m\\d \\h\\i\\s');\r\nASCIIOutput( sAuditFile,  sTimeNow, pProcess, sTM1User, pParameters );\r\n#===============================\r\n\r\n\r\n#--Age Logs\r\nnLog = DIMSIZ( sDim.LogNo );\r\nWHILE( nLog > 1 );\r\n    nLogPrior = nLog - 1;\r\n    sLogPrior = NumberToStringEx( nLogPrior, sMask, '', '' );\r\n\r\n    sStatus=CELLGETS(sCube,pProcess,sLogPrior,'Status');\r\n    IF(sStatus@<>'');\r\n        sLog = NumberToStringEx( nLog, sMask, '', '' );\r\n\r\n        nTimeStart=CELLGETN(sCube,pProcess,sLogPrior,'Time Val Start');\r\n        nTimeEnd=CELLGETN(sCube,pProcess,sLogPrior,'Time Val End');\r\n\r\n        sTimeStart=CELLGETS(sCube,pProcess,sLogPrior,'Time Start');\r\n        sTimeEnd=CELLGETS(sCube,pProcess,sLogPrior,'Time End');\r\n        sTimeElapsed=CELLGETS(sCube,pProcess,sLogPrior,'Time Elapsed');\r\n\r\n        nError=CELLGETN(sCube,pProcess,sLogPrior,'Error');\r\n        sParameters=CELLGETS(sCube,pProcess,sLogPrior,'Parameters');\r\n        sMessage=CELLGETS(sCube,pProcess,sLogPrior,'Message');\r\n        sUser=CELLGETS(sCube,pProcess,sLogPrior,'User');\r\n\r\n        CELLPUTN(nTimeStart,sCube,pProcess,sLog,'Time Val Start');\r\n        CELLPUTN(nTimeEnd,sCube,pProcess,sLog,'Time Val End');\r\n\r\n        CELLPUTN(nError,sCube,pProcess,sLog,'Error');\r\n        CELLPUTS(sStatus,sCube,pProcess,sLog,'Status');\r\n        CELLPUTS(sParameters,sCube,pProcess,sLog,'Parameters');\r\n        CELLPUTS(sMessage,sCube,pProcess,sLog,'Message');\r\n        CELLPUTS(sUser,sCube,pProcess,sLog,'User');\r\n\r\n    ENDIF;\r\n\r\n    nLog=nLog-1;\r\nEND;\r\n\r\n#--Update Log 01--\r\nsLog='01';\r\nCELLPUTS('Started',sCube,pProcess,sLog,'Status');\r\nCELLPUTN(NOW,sCube,pProcess,sLog,'Time Val Start');\r\nCELLPUTN(0,sCube,pProcess,sLog,'Time Val End');\r\nCELLPUTN(-1,sCube,pProcess,sLog,'Error');\r\n\r\nCELLPUTS(pParameters,sCube,pProcess,sLog,'Parameters');\r\nCELLPUTS('',sCube,pProcess,sLog,'Message');\r\nCELLPUTS(TM1User,sCube,pProcess,sLog,'User');",
+    "MetadataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "DataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "EpilogProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('YES', '}CubeProperties', sCube, 'LOGGING');\r\n#====================",
+    "DataSource": {
+     "Type": "None"
+    },
+    "Parameters": [
+     {
+      "Name": "pProcess",
+      "Prompt": "",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pParameters",
+      "Prompt": "",
+      "Value": "",
+      "Type": "String"
+     }
+    ],
+    "Variables": [],
+    "HasSecurityAccess": true
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('_S-System-Process%20Log-Initialize')",
+     "body": {
+      "Name": "_S-System-Process Log-Initialize",
+      "PrologProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====VARIABLES=====\r\nsCube='_S-Process Log';\r\nsDim.LogNo='_S-Process Log Number';\r\n\r\n#--Based on number of log lines kept - 00 for up to 99\r\nsMask='00';\r\n#====================\r\n\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('NO', '}CubeProperties', sCube, 'LOGGING');\r\n#====================\r\n\r\n\r\n#=====OUTPUT TO AUDIT TRAIL=====\r\nsLogsFolder=CellGetS( '_S-Assumption', '# Company Code', 'Logs Folder', 'Value' );\r\nsAuditFile = sLogsFolder | 'Audit.txt';\r\n\r\nIF(FileExists( sAuditFile ) = 1 );\r\n    ASCIIOutputOpen( sAuditFile, FILE_OPEN_APPEND() );\r\nENDIF;\r\n\r\n\r\n#--Convert TM1User to Friendly Name\r\nsTM1User=TM1User();\r\nIF( DIMIX( '}Clients', TM1User()) = 1 );\r\n    sTM1User = Attrs('}Clients', sTM1User, '}TM1_DefaultDisplayValue');\r\nENDIF;\r\n\r\nsTimeNow = TIMST(NOW(), '\\Y\\m\\d \\h\\i\\s');\r\nASCIIOutput( sAuditFile,  sTimeNow, pProcess, sTM1User, pParameters );\r\n#===============================\r\n\r\n\r\n#--Age Logs\r\nnLog = DIMSIZ( sDim.LogNo );\r\nWHILE( nLog > 1 );\r\n    nLogPrior = nLog - 1;\r\n    sLogPrior = NumberToStringEx( nLogPrior, sMask, '', '' );\r\n\r\n    sStatus=CELLGETS(sCube,pProcess,sLogPrior,'Status');\r\n    IF(sStatus@<>'');\r\n        sLog = NumberToStringEx( nLog, sMask, '', '' );\r\n\r\n        nTimeStart=CELLGETN(sCube,pProcess,sLogPrior,'Time Val Start');\r\n        nTimeEnd=CELLGETN(sCube,pProcess,sLogPrior,'Time Val End');\r\n\r\n        sTimeStart=CELLGETS(sCube,pProcess,sLogPrior,'Time Start');\r\n        sTimeEnd=CELLGETS(sCube,pProcess,sLogPrior,'Time End');\r\n        sTimeElapsed=CELLGETS(sCube,pProcess,sLogPrior,'Time Elapsed');\r\n\r\n        nError=CELLGETN(sCube,pProcess,sLogPrior,'Error');\r\n        sParameters=CELLGETS(sCube,pProcess,sLogPrior,'Parameters');\r\n        sMessage=CELLGETS(sCube,pProcess,sLogPrior,'Message');\r\n        sUser=CELLGETS(sCube,pProcess,sLogPrior,'User');\r\n\r\n        CELLPUTN(nTimeStart,sCube,pProcess,sLog,'Time Val Start');\r\n        CELLPUTN(nTimeEnd,sCube,pProcess,sLog,'Time Val End');\r\n\r\n        CELLPUTN(nError,sCube,pProcess,sLog,'Error');\r\n        CELLPUTS(sStatus,sCube,pProcess,sLog,'Status');\r\n        CELLPUTS(sParameters,sCube,pProcess,sLog,'Parameters');\r\n        CELLPUTS(sMessage,sCube,pProcess,sLog,'Message');\r\n        CELLPUTS(sUser,sCube,pProcess,sLog,'User');\r\n\r\n    ENDIF;\r\n\r\n    nLog=nLog-1;\r\nEND;\r\n\r\n#--Update Log 01--\r\nsLog='01';\r\nCELLPUTS('Started',sCube,pProcess,sLog,'Status');\r\nCELLPUTN(NOW,sCube,pProcess,sLog,'Time Val Start');\r\nCELLPUTN(0,sCube,pProcess,sLog,'Time Val End');\r\nCELLPUTN(-1,sCube,pProcess,sLog,'Error');\r\n\r\nCELLPUTS(pParameters,sCube,pProcess,sLog,'Parameters');\r\nCELLPUTS('',sCube,pProcess,sLog,'Message');\r\nCELLPUTS(TM1User,sCube,pProcess,sLog,'User');",
+      "MetadataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "DataProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "EpilogProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#===CUBE LOGGING===\r\nCellPutS('YES', '}CubeProperties', sCube, 'LOGGING');\r\n#====================",
+      "DataSource": {
+       "Type": "None"
+      },
+      "Parameters": [
+       {
+        "Name": "pProcess",
+        "Prompt": "",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pParameters",
+        "Prompt": "",
+        "Value": "",
+        "Type": "String"
+       }
+      ],
+      "Variables": [],
+      "HasSecurityAccess": true
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:48Z",
+   "ms": 1092,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Process Log-Initialize",
+   "what": "Compile process _S-System-Process Log-Initialize (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('_S-System-Process%20Log-Initialize')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:49Z",
+   "ms": 907,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "rules:_S-Process Log",
+   "what": "Add rules of _S-Process Log",
+   "method": "PATCH",
+   "path": "Cubes('_S-Process%20Log')",
+   "body": {
+    "Rules": "SKIPCHECK;\r\n\r\n['Time Start']=S:\r\nIF(['Time Val Start']=0,\r\n'',\r\nCONTINUE);\r\n\r\n[{'Time End','Time Elapsed'}]=S:\r\nIF(['Time Val End']=0,\r\n'',\r\nCONTINUE);\r\n\r\n['Time Start']=S:TIMST(['Time Val Start'],'\\Y-\\m-\\d \\h:\\i:\\s');\r\n['Time End']=S:TIMST(['Time Val End'],'\\Y-\\m-\\d \\h:\\i:\\s');\r\n['Time Elapsed']=S:TIMST(['Time Val Elapsed'],'\\h:\\i:\\s');\r\n\r\nFEEDERS;"
+   },
+   "needs": [
+    "cube:_S-Process Log"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:05:50Z",
+   "ms": 1264,
+   "code": 200,
+   "status": "done",
+   "detail": ""
+  }
+ ],
+ "dry_run": false,
+ "at": "2026-12-16T13:05:51Z"
+}

@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Sales Source␟Sales Source␟}Drill_Sales Volume to Sales",
+ "body": {
+  "Dimension": "Sales Source",
+  "Hierarchy": "Sales Source",
+  "Name": "}Drill_Sales Volume to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Sales Sources"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:23Z",
+  "member_limit": 200
+ }
+}

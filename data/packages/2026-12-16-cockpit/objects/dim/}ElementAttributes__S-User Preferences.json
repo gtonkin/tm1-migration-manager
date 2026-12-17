@@ -1,0 +1,20 @@
+{
+ "ref": "dim:}ElementAttributes__S-User Preferences",
+ "body": {
+  "Name": "}ElementAttributes__S-User Preferences",
+  "Hierarchies": {
+   "}ElementAttributes__S-User Preferences": {
+    "Attributes": {},
+    "Elements": {
+     "Picklist": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:26:00Z",
+  "member_limit": 200000
+ }
+}

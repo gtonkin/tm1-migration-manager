@@ -1,0 +1,17 @@
+{
+ "ref": "cube:}CellSecurity_Sales",
+ "body": {
+  "Name": "}CellSecurity_Sales",
+  "Dimensions": [
+   "Scenario",
+   "Plant and Company Code",
+   "Sales Measures",
+   "}Groups"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+  "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+  "retrieved_at": "2026-12-16T07:34:34Z"
+ }
+}

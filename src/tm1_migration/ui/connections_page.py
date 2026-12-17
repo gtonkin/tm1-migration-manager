@@ -34,21 +34,48 @@ def connections_page() -> None:
                       on_click=lambda: import_dialog()).props("flat")
             ui.button("Reload file", icon="refresh", on_click=lambda: (st.reload_config(), cards.refresh())).props("flat")
 
+        ui.label("Drag a card by its title bar to reorder. Cards sit two to a row, so put a Source and its usual "
+                 "Target next to each other. The order is saved in connections.yaml and used in the pickers.") \
+            .classes("text-sm text-gray-600")
+        drag: dict[str, str | None] = {"id": None}
+
         @ui.refreshable
         def cards() -> None:
             if not st.config.connections:
                 ui.label("No connections yet.").classes("text-gray-500")
-            with ui.row().classes("w-full gap-4"):
+            with ui.element("div").classes("grid grid-cols-2 gap-4 w-[74rem] max-w-full").mark("conn-grid"):
                 for c in st.config.connections:
                     card(c)
+
+        def move(conn_id: str, to_id: str) -> None:
+            """Put conn_id where to_id is (the cards in between shift up one) and save."""
+            ids = [c.id for c in st.config.connections]
+            if conn_id == to_id or conn_id not in ids or to_id not in ids:
+                return
+            moved = st.config.connections.pop(ids.index(conn_id))
+            st.config.connections.insert(ids.index(to_id), moved)
+            st.save_config()
+            cards.refresh()
+
+        def step(conn_id: str, by: int) -> None:
+            ids = [c.id for c in st.config.connections]
+            i = ids.index(conn_id) + by
+            if 0 <= i < len(ids):
+                move(conn_id, ids[i])
 
         def card(c: Connection) -> None:
             src = secrets.key_source(c.id)
             text, color = KEY_BADGE[src]
             text = text.format(label=c.secret_label)
             text = text[0].upper() + text[1:]
-            with ui.card().classes("w-[36rem]"):
-                with ui.row().classes("items-center w-full"):
+            box = ui.card().classes("w-full").props("draggable=true").mark(f"conn-{c.id}")
+            box.on("dragstart", lambda c=c: drag.update(id=c.id))
+            box.on("dragend", lambda: drag.update(id=None))
+            box.on("dragover.prevent", lambda: None)
+            box.on("drop.prevent", lambda c=c: (move(drag["id"], c.id) if drag["id"] else None, drag.update(id=None)))
+            with box:
+                with ui.row().classes("items-center w-full cursor-move"):
+                    ui.icon("drag_indicator").classes("text-gray-400").tooltip("Drag to reorder")
                     ui.label(c.name).classes("text-lg font-semibold")
                     if c.id == st.config.default:
                         ui.badge("default", color="primary")
@@ -58,6 +85,9 @@ def connections_page() -> None:
                         ui.badge("target", color="orange")
                     if c.role != "other":
                         ui.badge(c.role, color="red" if c.role == "prod" else "grey")
+                    if c.allow_deploy:
+                        ui.badge("deploy allowed", color="deep-orange").tooltip(
+                            "The Deploy tab may write to this connection's databases")
                     ui.space()
                     ui.badge(text, color=color)
                 with ui.column().classes("gap-0 text-sm"):
@@ -81,13 +111,18 @@ def connections_page() -> None:
                     ui.button("Test login", on_click=lambda c=c, r=result: test(c, r)).props("dense no-caps outline")
                     ui.button("Set client secret" if c.is_oauth else "Set API key",
                               on_click=lambda c=c: key_dialog(c)).props("dense no-caps outline")
-                with ui.row().classes("gap-1"):
+                with ui.row().classes("gap-1 w-full"):
                     ui.button(icon="edit", on_click=lambda c=c: edit_dialog(c)).props("dense flat").tooltip("Edit")
                     ui.button(icon="content_copy", on_click=lambda c=c: edit_dialog(c, clone=True)).props(
                         "dense flat").tooltip("Clone")
                     ui.button(icon="star", on_click=lambda c=c: make_default(c.id)).props("dense flat").tooltip(
                         "Make default")
                     ui.button(icon="delete", on_click=lambda c=c: delete(c)).props("dense flat color=negative")
+                    ui.space()
+                    ui.button(icon="arrow_back", on_click=lambda c=c: step(c.id, -1)).props("dense flat").tooltip(
+                        "Move earlier")
+                    ui.button(icon="arrow_forward", on_click=lambda c=c: step(c.id, 1)).props("dense flat").tooltip(
+                        "Move later")
 
         async def use(conn_id: str, side: str) -> None:
             c = st.conn(conn_id)
@@ -275,8 +310,9 @@ def connections_page() -> None:
                     f_timeout = ui.number("Timeout (s)", value=base["timeout_s"], min=1, max=600).classes("w-28")
                 f_role = ui.select({"dev": "Development", "test": "Test", "prod": "Production", "other": "Other"},
                                    value=base.get("role", "other"), label="Role").classes("w-48")
-                f_deploy = ui.checkbox("Allow deploy (Phase 2): lets the Deploy tab write to this connection's "
-                                       "databases. Phase 1 never writes.", value=base.get("allow_deploy", False))
+                f_deploy = ui.checkbox("Allow deploy: lets the Deploy tab write to this connection's databases "
+                                       "(test or scratch databases; a prod Target also asks you to type the "
+                                       "package name).", value=base.get("allow_deploy", False))
                 err = ui.label().classes("text-sm text-red-700 whitespace-pre-wrap")
                 with ui.row():
                     ui.button("Cancel", on_click=dlg.close).props("flat")

@@ -1,0 +1,13 @@
+{
+ "ref": "rules:}SecurityOverlayGlobal_Sales",
+ "body": {
+  "Cube": "}SecurityOverlayGlobal_Sales",
+  "Rules": "SKIPCHECK;\n\n#=====ONLY OPEN PLANNING SCENARIOS=====\n['OverlayData']=S:\nIF(ELISCOMP('Scenario',!Scenario,'_S-Active Scenario Feeder')=0,\n'1',\nCONTINUE);\n#=======================================\n\n\n#=====ONLY OPEN LIVE SCENARIOS=====\n['OverlayData']=S:\nIF(DB('Scenario Configuration',!Scenario,'Status')@<>'Live',\n'1',\nCONTINUE);\n#==================================\n\n\n#=====ONLY OPEN PLANNING PERIODS FOR INPUT SOURCES=====\n['OverlayData']=S:\nIF(ELISCOMP('_S-Scenario-Period',!Period,!Scenario|'-Planning Periods')<>1,\n'1',\nCONTINUE);\n#======================================================\n\n\n#=====OPEN INPUT MEASURES=====\n['OverlayData']=S:\nIF(DB('}ElementAttributes_Sales Measures',!Sales Measures,'Input Category')@<>'',\n'0',\nCONTINUE);\n#==============================\n\n['OverlayData']=S:'1';\n\nFEEDERS;"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+  "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+  "retrieved_at": "2026-12-16T07:39:08Z"
+ },
+ "text": "SKIPCHECK;\n\n#=====ONLY OPEN PLANNING SCENARIOS=====\n['OverlayData']=S:\nIF(ELISCOMP('Scenario',!Scenario,'_S-Active Scenario Feeder')=0,\n'1',\nCONTINUE);\n#=======================================\n\n\n#=====ONLY OPEN LIVE SCENARIOS=====\n['OverlayData']=S:\nIF(DB('Scenario Configuration',!Scenario,'Status')@<>'Live',\n'1',\nCONTINUE);\n#==================================\n\n\n#=====ONLY OPEN PLANNING PERIODS FOR INPUT SOURCES=====\n['OverlayData']=S:\nIF(ELISCOMP('_S-Scenario-Period',!Period,!Scenario|'-Planning Periods')<>1,\n'1',\nCONTINUE);\n#======================================================\n\n\n#=====OPEN INPUT MEASURES=====\n['OverlayData']=S:\nIF(DB('}ElementAttributes_Sales Measures',!Sales Measures,'Input Category')@<>'',\n'0',\nCONTINUE);\n#==============================\n\n['OverlayData']=S:'1';\n\nFEEDERS;"
+}

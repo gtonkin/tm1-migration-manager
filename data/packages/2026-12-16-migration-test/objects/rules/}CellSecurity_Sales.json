@@ -1,0 +1,13 @@
+{
+ "ref": "rules:}CellSecurity_Sales",
+ "body": {
+  "Cube": "}CellSecurity_Sales",
+  "Rules": "SKIPCHECK;\n\n#=====IGNORE ADMIN GROUPS=====\n[]=S:\nIF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,\n'',\nCONTINUE);\n#==============================\n\n\n#=====ACTUALS AND SNAPSHOTS=====\n[]=S:\n  IF(!Scenario @<> 'Rolling Forecast',\n    'READ',\n    CONTINUE);\n#===============================\n\n\n#=====RUSSIA BONUS=====\n#--20261116-CJC-Russia Bonus can only be captured against plants of Company Code 1600\n['Sales Measures':'Sales Measures':'Russia Bonus'] = S:\n  IF(DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Company Code') @<> '1600',\n    'READ',\n    CONTINUE);\n#======================\n\n\n#=====LOCK/UNLOCK ACCOUNTS=====\n#--Block any measures not flagged for input\n[]=S:\n  IF(DB('}ElementAttributes_Sales Measures', !Sales Measures, 'Allow User Input' ) <> 1,\n    'READ',\n    CONTINUE);\n\n#--Check if Sales Planning is Unlocked\n[]=S:\n  IF(DB('Scenario Locking',\n        !Scenario,\n        !Plant and Company Code,\n        !}Groups,\n        'Sales Revenue Planning') @= 'Unlocked',\n          'WRITE',\n          CONTINUE\n     );\n#==============================\n\n\n#--Set everything else to READ to avoid any writes\n[]=S:'READ';\n\nFEEDERS;"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+  "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+  "retrieved_at": "2026-12-16T07:34:34Z"
+ },
+ "text": "SKIPCHECK;\n\n#=====IGNORE ADMIN GROUPS=====\n[]=S:\nIF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,\n'',\nCONTINUE);\n#==============================\n\n\n#=====ACTUALS AND SNAPSHOTS=====\n[]=S:\n  IF(!Scenario @<> 'Rolling Forecast',\n    'READ',\n    CONTINUE);\n#===============================\n\n\n#=====RUSSIA BONUS=====\n#--20261116-CJC-Russia Bonus can only be captured against plants of Company Code 1600\n['Sales Measures':'Sales Measures':'Russia Bonus'] = S:\n  IF(DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Company Code') @<> '1600',\n    'READ',\n    CONTINUE);\n#======================\n\n\n#=====LOCK/UNLOCK ACCOUNTS=====\n#--Block any measures not flagged for input\n[]=S:\n  IF(DB('}ElementAttributes_Sales Measures', !Sales Measures, 'Allow User Input' ) <> 1,\n    'READ',\n    CONTINUE);\n\n#--Check if Sales Planning is Unlocked\n[]=S:\n  IF(DB('Scenario Locking',\n        !Scenario,\n        !Plant and Company Code,\n        !}Groups,\n        'Sales Revenue Planning') @= 'Unlocked',\n          'WRITE',\n          CONTINUE\n     );\n#==============================\n\n\n#--Set everything else to READ to avoid any writes\n[]=S:'READ';\n\nFEEDERS;"
+}

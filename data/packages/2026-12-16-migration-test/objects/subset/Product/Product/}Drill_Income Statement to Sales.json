@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Product␟Product␟}Drill_Income Statement to Sales",
+ "body": {
+  "Dimension": "Product",
+  "Hierarchy": "Product",
+  "Name": "}Drill_Income Statement to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Products"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:06Z",
+  "member_limit": 200
+ }
+}

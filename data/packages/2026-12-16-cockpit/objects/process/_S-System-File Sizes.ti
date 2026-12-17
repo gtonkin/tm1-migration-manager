@@ -1,0 +1,63 @@
+#SECTION Prolog
+
+nRecordCount = 0;
+sSourceFile = 'files.csv';
+sFileSizeFolder = CellGetS( '_S-User Preferences', TM1User(), 'File Size Folder' );
+
+DimensionDeleteAllElements( '_S-File Size Files' );
+
+IF(FileExists( sSourceFile ) = 1);
+    ASCIIDelete( sSourceFile );
+ENDIF;
+
+ExecuteCommand( 'cmd /c powershell .\GetFileSizes.ps1 -folderPath ''' | sFileSizeFolder | '''', 1 );
+
+#=====CUBE LOGGING=====
+#--Turn Logging off
+CELLPUTS('NO','}CubeProperties', '_S-File Size', 'LOGGING');
+#========================
+
+#SECTION Metadata
+sPreviousParent = '';
+
+#=====UNPACK AND BUILD PATH=====
+nDelimiter = SCAN('\', vFolder);
+WHILE( nDelimiter > 0 );
+
+     sComponent=SUBST(vFolder, 1, nDelimiter);
+     sParent = sPreviousParent | sComponent;
+
+     # IF( vFolder @<> '.\');
+             DimensionElementInsert( '_S-File Size Files', '', sParent, 'C' );
+
+             IF(sPreviousParent @<> '');
+                 DimensionElementComponentAdd( '_S-File Size Files', sPreviousParent, sParent, 1 );
+             ENDIF;
+     # ENDIF;
+
+     vFolder=DELET( vFolder, 1, nDelimiter );
+
+     nDelimiter = SCAN('\', vFolder);
+     sPreviousParent = sParent;
+END;
+
+#--Add Leaf level files and link to folder
+DimensionElementInsert( '_S-File Size Files', '', sParent | vFile, 'N' );
+DimensionElementComponentAdd( '_S-File Size Files', sParent, sParent | vFile, 1 );
+
+nRecordCount = nRecordCount + 1;
+#==========================
+
+#SECTION Data
+
+#=====UPDATE CUBE=====
+#--Write File Size to leaf element
+CellPutN( Numbr(vSize), '_S-File Size', vFolder | vFile, 'Size' );
+#=====================
+
+#SECTION Epilog
+
+#=====CUBE LOGGING=====
+#--Turn Logging off
+CELLPUTS('YES','}CubeProperties', '_S-File Size', 'LOGGING');
+#========================

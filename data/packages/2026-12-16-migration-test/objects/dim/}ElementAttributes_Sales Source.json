@@ -1,0 +1,18 @@
+{
+ "ref": "dim:}ElementAttributes_Sales Source",
+ "body": {
+  "Name": "}ElementAttributes_Sales Source",
+  "Hierarchies": {
+   "}ElementAttributes_Sales Source": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:42:07Z",
+  "member_limit": 200
+ }
+}

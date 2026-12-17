@@ -23,32 +23,46 @@ def write_package_report(pkg: Package, path: str | Path) -> Path:
     ws.append([f"Package: {pkg.name}"])
     ws.append([f"Source: {pkg.source.conn} / {pkg.source.database}   Target: {pkg.target.conn} / {pkg.target.database}"])
     ws.append([])
-    head = ["Depth", "Type", "Name", "Link", "Status", "+ lines", "- lines", "Source updated", "Target updated",
+    head = ["Depth", "Type", "Name", "Link", "Status", "Deploy action", "+ lines", "- lines", "Source updated", "Target updated",
             "Findings", "Note", "Added", "Reason"]
     ws.append(head)
     for c in ws[4]:
         c.font = Font(bold=True)
     for depth, it, link in pkg.dependency_tree():
-        ws.append([depth, it.r.type_label, ("  " * depth) + it.r.label, link, it.status, it.plus, it.minus,
+        ws.append([depth, it.r.type_label, ("  " * depth) + it.r.label, link, it.status, it.action, it.plus,
+                   it.minus,
                    last_updated(it.source_meta), last_updated(it.target_meta), "; ".join(f["text"] for f in it.findings),
                    it.note, it.added, it.reason])
         fill = FILLS.get(it.status)
         if fill:
             ws.cell(ws.max_row, 5).fill = PatternFill("solid", fgColor=fill)
-    widths = [7, 12, 48, 16, 12, 9, 9, 20, 20, 60, 30, 20, 12]
+    widths = [7, 12, 48, 16, 12, 14, 9, 9, 20, 20, 60, 30, 20, 12]
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "A5"
     ws2 = wb.create_sheet("By type")
-    ws2.append(["Type", "Name", "Status", "+ lines", "- lines", "Findings"])
+    ws2.append(["Type", "Name", "Status", "Deploy action", "+ lines", "- lines", "Findings"])
     for c in ws2[1]:
         c.font = Font(bold=True)
     for _typ, items in pkg.by_type().items():
         for it in items:
-            ws2.append([it.r.type_label, it.r.label, it.status, it.plus, it.minus,
+            ws2.append([it.r.type_label, it.r.label, it.status, it.action, it.plus, it.minus,
                         "; ".join(f["text"] for f in it.findings)])
-    for i, w in enumerate([12, 48, 12, 9, 9, 60], 1):
+    for i, w in enumerate([12, 48, 12, 14, 9, 9, 60], 1):
         ws2.column_dimensions[get_column_letter(i)].width = w
+    ws4 = wb.create_sheet("Findings")
+    ws4.append(["Type", "Name", "Status", "Deploy action", "Level", "Area", "Finding"])
+    for c in ws4[1]:
+        c.font = Font(bold=True)
+    for _depth, it, _link in pkg.dependency_tree():
+        for f in it.findings:
+            text = f.get("text", "")
+            area = "v11 to v12" if text.startswith("v12:") else ""
+            ws4.append([it.r.type_label, it.r.label, it.status, it.action, f.get("level", ""), area, text])
+    for i, w in enumerate([12, 48, 12, 14, 10, 12, 100], 1):
+        ws4.column_dimensions[get_column_letter(i)].width = w
+    ws4.auto_filter.ref = f"A1:G{max(ws4.max_row, 1)}"
+    ws4.freeze_panes = "A2"
     ws3 = wb.create_sheet("History")
     ws3.append(["When (UTC)", "Event", "Detail"])
     for h in pkg.history:

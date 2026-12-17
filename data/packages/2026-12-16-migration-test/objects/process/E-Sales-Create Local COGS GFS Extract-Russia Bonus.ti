@@ -1,0 +1,491 @@
+#SECTION Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====NOTES=====
+#Region
+#--Process Description: Creates the Local COGS GFS extract for the Russia Bonus from the Sales cube for a company code,
+#--  scenario and period range, zips it with a password and emails it to the user who ran it. One row per cell of the
+#--  Russia Bonus measure (Total Sales Sources, the company code's plants, Distribution Channel, Material Price Group
+#--  and Transaction Currency at their totals) with the value in Local Currency. The Third Party column is the Cognos
+#--  Division of the company code, country and the plant and product's Profit Centre. If any row can't be mapped the
+#--  extract is not sent. Run by users.
+#--Process Type: data-view-source
+#--Parameters: pCompanyCode (default 1600, Russia), pScenario, pPeriodStart, pPeriodEnd (planning periods of pScenario)
+#--Data Source: Temporary view of Sales (pScenario, the periods, Total Sales Sources, the company code's plants, all
+#--  leaves, the totals above, # Reporting Currency, Russia Bonus)
+#--Change Log:
+#--20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube
+#--20261119-CJC: Need to look up the Profit Centre from the Plant now
+#EndRegion
+#===============
+
+
+#=====CHILD PROCESSES=====
+#Region
+#--_S-System-Process Log-Initialize, _S-View-Data Source, _S-System-Email Send, _S-System-Process Log-Finalize
+#EndRegion
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+sTM1User         = TM1User();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',    sThisProcessName,
+                                'pParameters', Expand( '%pCompanyCode%|%pScenario%|%pPeriodStart%|%pPeriodEnd%' )
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#Region
+#--Constants
+nRollbackOnError     = 0;
+sMeasure             = 'Russia Bonus';
+sSourceTotal         = 'Total Sales Sources';
+sTradeRoute          = 'AGI';
+sSourceProductType   = 'BONUS';
+sZero                = '0';
+nWalkMax             = 600;
+
+#--Timestamps
+sTimeNow             = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+MinorErrorLogMax     = -1;
+
+#--Objects
+sCube                = 'Sales';
+sCube.CognosDivision = 'Cognos Division';
+sCube.Assumption     = '_S-Assumption';
+sDim.Scenario        = 'Scenario';
+sDim.ScenarioPeriod  = '_S-Scenario-Period';
+sDim.Period          = 'Period';
+sDim.Plant           = 'Plant and Company Code';
+sDim.CompanyCode     = 'Company Code';
+sDim.Country         = 'Country';
+sDim.Customer.Shadow = '_S-Customer';
+sDim.Product.Shadow  = '_S-Product';
+sSubsetAllN          = '_S-All N';
+sView                = Expand( '_S-%sThisProcessName%_%sTimeNow%_' | NumberToString( INT( Rand() * 10^9 ) ) );
+sFolder              = CellGetS( sCube.Assumption, '# Company Code', 'Export Folder', 'Value' );
+
+#--Control
+sProcessQuit         = '';
+nProcessQuit         = 0;
+nErrorCount          = 0;
+nRecordCount         = 0;
+#EndRegion
+#===================
+
+
+#=====VALIDATION=====
+#Region
+IF( sFolder @= '' );
+    sProcessQuit = 'No Export Folder in _S-Assumption';
+ELSEIF( DIMIX( sDim.CompanyCode, pCompanyCode ) = 0 );
+    sProcessQuit = Expand( 'Invalid Company Code: %pCompanyCode%' );
+ELSEIF( DIMIX( sDim.Plant, pCompanyCode ) = 0 );
+    sProcessQuit = Expand( 'Company Code %pCompanyCode% has no plants in %sDim.Plant%' );
+ELSEIF( DIMIX( sDim.Scenario, pScenario ) = 0 );
+    sProcessQuit = Expand( 'Invalid Scenario: %pScenario%' );
+ELSEIF( ELLEV( sDim.Scenario, pScenario ) <> 0 );
+    sProcessQuit = Expand( 'Scenario %pScenario% is a consolidated element' );
+ELSEIF( DIMIX( sDim.Period, pPeriodStart ) = 0 );
+    sProcessQuit = Expand( 'Invalid Start Period: %pPeriodStart%' );
+ELSEIF( ELLEV( sDim.Period, pPeriodStart ) <> 0 );
+    sProcessQuit = Expand( 'Start Period %pPeriodStart% is a consolidated element' );
+ELSEIF( DIMIX( sDim.Period, pPeriodEnd ) = 0 );
+    sProcessQuit = Expand( 'Invalid End Period: %pPeriodEnd%' );
+ELSEIF( ELLEV( sDim.Period, pPeriodEnd ) <> 0 );
+    sProcessQuit = Expand( 'End Period %pPeriodEnd% is a consolidated element' );
+ELSEIF( DayNo( ATTRS( sDim.Period, pPeriodStart, 'Month' ) | '-01' ) > DayNo( ATTRS( sDim.Period, pPeriodEnd, 'Month' ) | '-01' ) );
+    sProcessQuit = Expand( 'The Start Period %pPeriodStart% must come before the End Period %pPeriodEnd%' );
+ENDIF;
+IF( sProcessQuit @<> '' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+sCompanyCode = DimensionElementPrincipalName( sDim.CompanyCode, pCompanyCode );
+sFilename    = Expand( '%sFolder%TM1_D_GFS_Local COGS_%sCompanyCode%_%sTimeNow%.txt' );
+#EndRegion
+#====================
+
+
+#=====PERIOD LIST=====
+#Region
+#--Semicolon list from start to end, walking Next Period; only planning periods of the Scenario can be extracted
+sPeriodEnd  = DimensionElementPrincipalName( sDim.Period, pPeriodEnd );
+sPeriod     = DimensionElementPrincipalName( sDim.Period, pPeriodStart );
+sPeriodList = '';
+nWalk       = 0;
+nFound      = 0;
+WHILE( sPeriod @<> '' & nWalk < nWalkMax );
+    IF( ElementIsComponent( sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, pScenario | '-Planning Periods' ) = 0 );
+        sProcessQuit = Expand( 'Period %sPeriod% is not a planning period of %pScenario%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+
+    sPeriodList = sPeriodList | sPeriod | ';';
+    IF( sPeriod @= sPeriodEnd );
+        nFound  = 1;
+        sPeriod = '';
+    ELSE;
+        sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+        IF( DIMIX( sDim.Period, sPeriod ) = 0 );
+            sPeriod = '';
+        ELSE;
+            sPeriod = DimensionElementPrincipalName( sDim.Period, sPeriod );
+        ENDIF;
+    ENDIF;
+    nWalk = nWalk + 1;
+END;
+
+IF( nFound = 0 );
+    sProcessQuit = Expand( 'Could not reach End Period %pPeriodEnd% from %pPeriodStart% on the Next Period attribute' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====DATA SOURCE=====
+#Region
+#--20261119-CJC: the plants of the company code (the Profit Centre is looked up from the plant). Distribution Channel,
+#--Material Price Group and Transaction Currency at their totals; # Reporting Currency only selects the cells, the
+#--value is read in Local Currency in the Data tab
+sMDX.Plant = Expand( '{TM1FILTERBYLEVEL( {DESCENDANTS( [Plant and Company Code].[Plant and Company Code].[%sCompanyCode%] )}, 0 )}' );
+
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube',             sCube,
+                                'pName',             sView,
+                                'pCreateDestroy',    'C',
+                                'pPar1',             pScenario,
+                                'pPar2',             sPeriodList,
+                                'pPar3',             sSourceTotal,
+                                'pPar4',             sMDX.Plant,
+                                'pPar5',             sSubsetAllN,
+                                'pPar6',             sSubsetAllN,
+                                'pPar7',             'Total Distribution Channels',
+                                'pPar8',             sSubsetAllN,
+                                'pPar9',             'Total Material Price Groups',
+                                'pPar10',            'Total Transaction Currencies',
+                                'pPar11',            '# Reporting Currency',
+                                'pPar12',            sMeasure,
+                                'pTemporaryObjects', 1
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Could not create the source view. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+DataSourceType          = 'VIEW';
+DataSourceNameForServer = sCube;
+DatasourceCubeview      = sView;
+
+#--Output file: pipe delimited, no quotes, '.' decimals
+DatasourceASCIIQuoteCharacter   = '';
+DatasourceASCIIDelimiter        = '|';
+DatasourceASCIIDecimalSeparator = Char( 46 );
+#EndRegion
+#=====================
+
+#SECTION Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====VALUE IN LOCAL CURRENCY=====
+#Region
+#--Skip the placeholder products and empty Local Currency values
+IF( SUBST( vProduct, 1, 1 ) @= '#' );
+    ItemSkip;
+ENDIF;
+
+nBaseCOGS = CellGetN( sCube,
+                      vScenario,
+                      vPeriod,
+                      vSource,
+                      vPlant,
+                      vCountry,
+                      vCustomer,
+                      vDistributionChannel,
+                      vProduct,
+                      vMaterialPriceGroup,
+                      vTransactionCurrency,
+                      'Local Currency',
+                      vMeasure
+                    );
+IF( nBaseCOGS = 0 );
+    ItemSkip;
+ENDIF;
+
+sBaseCOGS = NumberToString( ROUNDP( nBaseCOGS, 2 ) );
+#EndRegion
+#=================================
+
+
+#=====COMPANY CODE AND CURRENCY=====
+#Region
+sRowCompanyCode    = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+sCompanyCodeCognos = ATTRS( sDim.CompanyCode, sRowCompanyCode, 'Cognos Code' );
+sCurrency          = ATTRS( sDim.CompanyCode, sRowCompanyCode, 'Currency' );
+IF( sCompanyCodeCognos @= '' );
+    ItemReject( Expand( 'Company Code %sRowCompanyCode% has no Cognos Code' ) );
+ENDIF;
+#EndRegion
+#===================================
+
+
+#=====YEAR AND MONTH=====
+#Region
+#--Year from the Fiscal Period (2027.01 becomes 2027); month from the Long Month Name (2026-July becomes July)
+sYear               = SUBST( ATTRS( sDim.Period, vPeriod, 'Fiscal Period' ), 1, 4 );
+sLongMonthAttribute = ATTRS( sDim.Period, vPeriod, 'Long Month Name' );
+sMonth              = TRIM( DELET( sLongMonthAttribute, 1, LONG( SUBST( sLongMonthAttribute, 1, 4 ) ) + 1 ) );
+#EndRegion
+#========================
+
+
+#=====PRODUCT, COUNTRY AND SOURCE COMPANY CODE=====
+#Region
+sProductDescription = ATTRS( sDim.Product.Shadow, vProduct, 'Caption Without Code' );
+sCountryDescription = UPPER( ATTRS( sDim.Country, vCountry, 'Caption' ) );
+
+#--Trading Partner of the Customer, e.g. S1050 for S1050TR
+sSourceCompanyCode = '';
+IF( DIMIX( sDim.Customer.Shadow, vCustomer ) > 0 );
+    sSourceCompanyCode = ATTRS( sDim.Customer.Shadow, vCustomer, 'Trading Partner' );
+ENDIF;
+IF( sSourceCompanyCode @= '' );
+    LogOutput( 'WARN', Expand( '|%sThisProcessName%|%sTM1User%|Customer %vCustomer% has no Trading Partner, so Source Company Code is blank' ) );
+ENDIF;
+#EndRegion
+#==================================================
+
+
+#=====THIRD PARTY (COGNOS DIVISION)=====
+#Region
+#--Same lookup as D-GFS Review-Populate Sales Values: company code, country and the Profit Centre of the plant and
+#--product (20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube)
+sProfitCentre = CellGetS( 'Product Plant Assumption', vPlant, vProduct, 'Profit Centre Derived' );
+sThirdParty   = CellGetS( sCube.CognosDivision,
+                          sRowCompanyCode,
+                          vCountry,
+                          sProfitCentre,
+                          'Cognos Division'
+                        );
+IF( sThirdParty @= '' );
+    ItemReject( Expand( 'There is no Cognos Division mapped against Company Code %sRowCompanyCode%, Country %vCountry% and Profit Centre %sProfitCentre%' ) );
+ENDIF;
+#EndRegion
+#=======================================
+
+
+#=====WRITE THE ROW=====
+#Region
+IF( nRecordCount = 0 );
+    ASCIIOutput( sFilename,
+                 'Scenario',
+                 'Year',
+                 'Month',
+                 'Company Code',
+                 'Trade Route',
+                 'Local Product Code',
+                 'Product Name / Trade Name',
+                 'End Market Country',
+                 'Plant',
+                 'Source Company Code',
+                 'Source Product Code',
+                 'Source Product Name / Trade Name',
+                 'Source Product Type',
+                 'Third Party',
+                 'Currency',
+                 'Base COGS',
+                 'Localisation Cost',
+                 'Affiliate Profit / Site Margin',
+                 'Total Standard COGS / Gross COGS'
+               );
+ENDIF;
+
+ASCIIOutput( sFilename,
+             pScenario,
+             sYear,
+             sMonth,
+             sCompanyCodeCognos,
+             sTradeRoute,
+             vProduct,
+             sProductDescription,
+             sCountryDescription,
+             '',
+             sSourceCompanyCode,
+             '',
+             '',
+             sSourceProductType,
+             sThirdParty,
+             sCurrency,
+             sBaseCOGS,
+             sZero,
+             sZero,
+             sBaseCOGS
+           );
+#EndRegion
+#=======================
+
+nRecordCount = nRecordCount + 1;
+
+#SECTION Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+#--A row that can't be mapped stops the extract from being sent, so record errors are fatal here
+IF( sProcessQuit @= '' & DataMinorErrorCount > 0 );
+    sProcessQuit = NumberToString( DataMinorErrorCount ) | ' records could not be mapped. The extract was not sent';
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+ENDIF;
+
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;
+
+#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+#--The user expects the extract by email, so no data is a failure
+IF( nRecordCount = 0 & nProcessQuit = 0 );
+    sProcessQuit = Expand( 'No %sMeasure% values found for %pCompanyCode% %pScenario% %pPeriodStart% to %pPeriodEnd%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    nErrorCount  = nErrorCount + 1;
+    nProcessQuit = 1;
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====SEND EXTRACT=====
+#Region
+#--Zip the extract (password protected; -sdel removes the text file) and email it, only when there were no errors
+IF( nErrorCount = 0 );
+    sArchiveFilename = Expand( '%sFolder%TM1_D_GFS_Local COGS_%sCompanyCode%_%sTimeNow%.zip' );
+    ExecuteCommand( Expand( 'cmd /C ..\Backups\7z.exe a -sdel -pTM1 -tzip "%sArchiveFilename%" "%sFilename%"' ), 1 );
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          'GFS Local COGS Extract',
+                                    'pBodyText',         Expand( 'Please find attached the GFS Local COGS (%sMeasure%) extract for %pCompanyCode% %pScenario% %pPeriodStart%-%pPeriodEnd%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sArchiveFilename,
+                                    'pAttachmentDelete', 'N'
+                                  );
+    IF( nReturn_Value <> 0 );
+        sProcessQuit = Expand( 'Failed to send the email with the GFS Local COGS extract. Error %nReturn_Value%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        nErrorCount  = nErrorCount + 1;
+        nProcessQuit = 1;
+    ENDIF;
+ENDIF;
+#EndRegion
+#======================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    IF( sProcessQuit @= '' );
+        sProcessQuit = 'Errors encountered during execution';
+    ENDIF;
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nProcessQuit <> 0 );
+    sStatus = Expand( 'Failed - %sProcessQuit%' );
+ELSEIF( nErrorCount <> 0 );
+    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';
+ELSE;
+    sStatus = 'Completed: ' | NumberToString( nRecordCount );
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError',   nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+#Region
+#--Read-only extract: nothing to roll back
+IF( nProcessQuit <> 0 );
+    IF( nRollbackOnError = 1 );
+        ProcessError();
+    ELSE;
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================================

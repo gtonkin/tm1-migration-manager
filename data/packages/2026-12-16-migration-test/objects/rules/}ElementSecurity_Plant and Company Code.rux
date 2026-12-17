@@ -1,0 +1,58 @@
+SKIPCHECK;
+
+#--ADMIN GROUPS DO NOT NEED ANY ADDITIONAL PRIVILEGES
+['DataAdmin']=S:'ADMIN';
+
+[]=S:
+IF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,
+STET,
+CONTINUE);
+
+#--READ-ONLY
+['Read-Only']=S:'READ';
+
+#--CUSTODIAN ALWAYS HAS WRITE ACCESS
+['Custodian']=S:'WRITE';
+
+[] = S:
+  IF( !Plant and Company Code @= 'Total Company Codes',
+      'WRITE',
+      CONTINUE);
+
+[] = S:
+  IF( !Plant and Company Code @= 'Total Plants',
+      'WRITE',
+      CONTINUE);
+
+
+#--COMPANY
+[] = S:
+  IF( DIMIX('}Groups', 'Company_'|!Plant and Company Code ) > 0,
+    IF(!}Groups @= 'Company_' |!Plant and Company Code,
+      'WRITE',
+      ''),
+  CONTINUE);
+
+#--CJC-20260203-Requested by Kelly/Naeem to have Plant be selected independant of company code
+
+# [] = S:
+#   IF( DIMIX('}Groups', 'Company_'| ATTRS( 'Plant and Company Code', !Plant and Company Code, 'Company Code') ) > 0,
+#     IF(SUBST(!}Groups, 9, LONG( !}Groups )) @= ATTRS( 'Plant and Company Code', !Plant and Company Code, 'Company Code'),
+#       'WRITE',
+#       Continue),
+#   CONTINUE );
+
+
+#--PLANT
+[] = S:
+  IF( DIMIX('}Groups', 'Plant_'|!Plant and Company Code ) = 0,
+    '',
+    CONTINUE);
+
+[] = S:
+  IF(!}Groups @= 'Plant_' |!Plant and Company Code,
+    'WRITE',
+    '');
+
+
+FEEDERS;

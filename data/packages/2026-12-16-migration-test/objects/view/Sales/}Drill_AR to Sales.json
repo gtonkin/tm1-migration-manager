@@ -1,0 +1,92 @@
+{
+ "ref": "view:Sales␟}Drill_AR to Sales",
+ "body": {
+  "Cube": "Sales",
+  "Name": "}Drill_AR to Sales",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "Sales Measures",
+    "Hierarchy": "Sales Measures",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "Customer",
+    "Hierarchy": "Customer",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Customer])"
+   }
+  ],
+  "Titles": [
+   {
+    "Dimension": "Scenario",
+    "Hierarchy": "Scenario",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Scenario])"
+   },
+   {
+    "Dimension": "Period",
+    "Hierarchy": "Period",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Period])"
+   },
+   {
+    "Dimension": "Sales Source",
+    "Hierarchy": "Sales Source",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Plant and Company Code",
+    "Hierarchy": "Plant and Company Code",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Country",
+    "Hierarchy": "Country",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Distribution Channel",
+    "Hierarchy": "Distribution Channel",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Product",
+    "Hierarchy": "Product",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Material Price Group",
+    "Hierarchy": "Material Price Group",
+    "Subset": "}Drill_AR to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Transaction Currency",
+    "Hierarchy": "Transaction Currency",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Transaction Currency])"
+   },
+   {
+    "Dimension": "Reporting Currency",
+    "Hierarchy": "Reporting Currency",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Reporting Currency])"
+   }
+  ],
+  "SuppressEmptyColumns": false,
+  "SuppressEmptyRows": true,
+  "FormatString": "0.00"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

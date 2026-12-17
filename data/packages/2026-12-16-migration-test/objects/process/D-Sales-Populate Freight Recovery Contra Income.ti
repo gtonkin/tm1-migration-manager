@@ -1,0 +1,475 @@
+#SECTION Prolog
+#=====NOTES=====
+#--Used to Contra in Freight Recovery Income against flagged Company Code Plant
+#===============
+
+
+#=====PROCESS LOG=====
+#Region
+sThisProcessName = GetProcessName();
+sTM1User = TM1User();
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess', sThisProcessName,
+                                'pParameters', Expand( '%pCompanyCode%|%pPeriodTargetStart%|%pPeriodTargetEnd%' )
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Could not initialise the _S-Process Log!' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+sCube.Sales = 'Sales';
+sCube.IS = 'Income Statement';
+sCube.Expense = 'Expense';
+sCube.BS = 'Balance Sheet';
+sCube.ScenarioConfiguration = 'Scenario Configuration';
+
+sDim.Scenario = 'Scenario';
+sDim.Period = 'Period';
+sDim.ScenarioPeriod = '_S-Scenario-Period';
+
+sDim.Country = 'Country';
+sDim.Customer = 'Customer';
+sDim.Product = '_S-Product';
+sDim.Measures = 'Sales Measures';
+
+sDim.ProfitCentre = 'Profit Centre';
+sDim.ProfitCentre.Shadow = '_S-Profit Centre';
+sDim.CostCentre = 'Cost Centre';
+sDim.CompanyCode = 'Company Code';
+sDim.Plant = 'Plant and Company Code';
+sDim.Intercompany = 'Intercompany';
+
+sDim.Account.IS = 'Income Statement Account';
+sDim.Account.Expense = 'Expense Account';
+sDim.Account.BalanceSheet = 'Balance Sheet Account';
+sDim.Account.Shadow = '_S-General Ledger Account';
+
+cScenario = 'Rolling Forecast';
+cReportingCurrency = '# Reporting Currency';
+
+sSourceFreightContra = 'Sales Cube-Freight Recovery Contra';
+
+sPeriodSubset = '_S-Period-'|sThisProcessName;
+sView = '_S-'|sThisProcessName;
+
+MinorErrorLogMax = -1;
+nErrorCount = 0;
+#===================
+
+
+#=====VALIDATION=====
+#Region Company Code or Region
+IF( DIMIX( sDim.CompanyCode, pCompanyCode ) = 0 );
+    LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid Company Code: %pCompanyCode%' ) );
+    ProcessQuit;
+ENDIF;
+
+sFreightIncomeCompanyCode = ATTRS( sDim.CompanyCode, pCompanyCode, 'Sales - Freight Recovery Cost Company' );
+
+IF( sFreightIncomeCompanyCode @= '' );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+
+
+#Region Period
+IF( DIMIX( sDim.Period, pPeriodTargetStart ) = 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid Start Period: %pPeriodTargetStart%' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetStart ) <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid Element Level on Start Period: %pPeriodTargetStart% - is a consolidated element' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( DIMIX( sDim.Period, pPeriodTargetEnd ) = 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid End Period: %pPeriodTargetEnd%' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetEnd ) <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid Element Level on End Period: %pPeriodTargetEnd% - is a consolidated element' ) );
+	ProcessQuit;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====CREATE THE PERIOD SUBSET FOR BASE VALUES=====
+#Region
+IF( SubsetExists( sDim.Period, sPeriodSubset ) = 0 );
+    #--Subset needs to be created
+    SubsetCreate( sDim.Period, sPeriodSubset, 0 );
+ELSE;
+    #--Subset exists, remove children
+    SubsetDeleteAllElements( sDim.Period, sPeriodSubset );
+ENDIF;
+#EndRegion
+#==================================================
+
+
+#=====DEFINE BASE PERIODS SUBSET=====
+#Region
+#--Runs from the Start Period to the last period in the dimension; pPeriodTargetEnd is validated but doesn't limit the loop
+sPeriod = pPeriodTargetStart;
+
+WHILE( DimensionElementExists( sDim.Period, sPeriod ) <> 0 );
+    #--Validate that the Period is a Planning Period
+	IF( ElementIsComponent( sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, cScenario|'-Actual Periods' ) <> 0 );
+    	LogOutput( 'ERROR', '|'|sThisProcessName|'|'|sTM1User|'|'|' Period: '|sPeriod|' is part of the Actual Periods in Scenario ' | cScenario );
+        ProcessQuit;
+    ENDIF;
+
+    #--Add Period to our Period Subset
+    SubsetElementInsert( sDim.Period, sPeriodSubset, sPeriod, 1 );
+    #--Get Next Month
+    sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+END;
+#EndRegion
+#====================================
+
+
+#=====SALES - CREATE SOURCE ON BASE SCENARIO AND PERIODS=====
+#Region
+#--20261119-CJC-Need to look up the Profit Centre from the Plant Now
+IF( pCompanyCode @= '' );
+    sDataSourcePlants = '{TM1FilterByLevel({Descendants([Plant and Company Code].[Plant and Company Code].[Total Company Codes])}, 0)}';
+ELSE;
+    sDataSourcePlants = '{TM1FilterByLevel({Descendants([Plant and Company Code].[Plant and Company Code].['|pCompanyCode|'])}, 0)}';
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube', sCube.Sales,
+                                'pName', sView,
+                                'pCreateDestroy', 'C',
+                                'pPar1', cScenario,
+                                'pPar2', sPeriodSubset,
+                                'pPar3', 'Total Sales Sources',
+                                'pPar4', sDataSourcePlants,
+                                'pPar5', '_S-All N',
+                                'pPar6', '_S-All N',
+                                'pPar7', '_S-All N',
+                                'pPar8', '_S-All N',
+                                'pPar9', '_S-All N',
+                                'pPar10', '_S-All N',
+                                'pPar11', cReportingCurrency,
+                                'pPar12', 'Freight Recoveries Paid'
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Data Source Create process failed. Please review.' ) );
+	ProcessQuit;
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+#EndRegion
+#============================================================
+
+
+#=====CUBE LOGGING=====
+CELLPUTS( 'YES', '}CubeProperties', sCube.Sales, 'LOGGING' );
+#======================
+
+#SECTION Metadata
+
+#=====VALIDATE INCOME STATEMENT ACCOUNT=====
+sAccount.IS = ATTRS( sDim.Measures, 'Freight Recoveries Received', 'Income Statement Account' );
+
+IF( DIMIX( sDim.Account.IS, sAccount.IS ) = 0 & sAccount.IS @<> '' );
+    IF( DIMIX( sDim.Account.Shadow, sAccount.IS ) = 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( 'Sales Measure mapped to an invalid IS Account: Freight Recoveries Received - %sAccount.IS%' ) );
+    ELSE;
+        DimensionElementInsert( sDim.Account.IS, '', sAccount.IS, 'N' );
+        DimensionElementComponentAdd( sDim.Account.IS, 'Total Income Statement Accounts', sAccount.IS, 1 );
+    ENDIF;
+ENDIF;
+
+sAccountAdditional.IS = ATTRS( sDim.Measures, 'Freight Recoveries Received', 'Income Statement Account Additional' );
+IF( DIMIX( sDim.Account.IS, sAccountAdditional.IS ) = 0 & sAccountAdditional.IS @<> '' );
+    IF( DIMIX( sDim.Account.Shadow, sAccountAdditional.IS ) = 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( 'Sales Measure mapped to an invalid IS Account Additional: Freight Recoveries Received - %sAccountAdditional.IS%' ) );
+    ELSE;
+        DimensionElementInsert( sDim.Account.IS, '', sAccountAdditional.IS, 'N' );
+        DimensionElementComponentAdd( sDim.Account.IS, 'Total Income Statement Accounts', sAccountAdditional.IS, 1 );
+    ENDIF;
+ENDIF;
+#===========================================
+
+
+#=====VALIDATE BALANCE SHEET ACCOUNT=====
+sAccount.BS = ATTRS( sDim.Measures, 'Freight Recoveries Received', 'Balance Sheet Account' );
+
+IF( DIMIX( sDim.Account.BalanceSheet, sAccount.BS ) = 0 & sAccount.BS @<> '' );
+    IF( DIMIX( sDim.Account.Shadow, sAccount.BS ) = 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( 'Sales Measure mapped to an invalid BS Account: Freight Recoveries Received - %sAccount.BS%' ) );
+    ELSE;
+        DimensionElementInsert( sDim.Account.BalanceSheet, '', sAccount.BS, 'N' );
+        DimensionElementComponentAdd( sDim.Account.BalanceSheet, 'Total Balance Sheet Accounts', sAccount.BS, 1 );
+    ENDIF;
+ENDIF;
+#========================================
+
+
+#=====VALIDATE PROFIT CENTRE FROM PRODUCT=====
+#Region
+#--20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube
+sProfitCentre = CellGetS( 'Product Plant Assumption', vPlant, vProduct, 'Profit Centre Derived' );
+
+IF( sProfitCentre @= '' );
+    ItemReject( Expand( '%sThisProcessName%: No Profit Centre in Product Plant Assumption for Plant %vPlant%, Product %vProduct% (%vMeasure%)' ) );
+ENDIF;
+
+IF( DIMIX( sDim.ProfitCentre, sProfitCentre ) = 0 );
+	IF( DIMIX( sDim.ProfitCentre.Shadow, sProfitCentre ) = 0 );
+        nErrorCount = nErrorCount + 1;
+    	ItemReject( Expand( 'Product %vProduct% on Plant %vPlant% mapped to an invalid Profit Centre: %sProfitCentre%' ) );
+    ELSE;
+    	DimensionElementInsert( sDim.ProfitCentre, '', sProfitCentre, 'N' );
+        DimensionElementComponentAdd( sDim.ProfitCentre, 'Total Profit Centres', sProfitCentre, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====VALIDATE INTERCOMPANY FROM CUSTOMER=====
+#Region
+sIntercompany = ATTRS( sDim.Customer, vCustomer, 'Trading Partner' );
+IF( sIntercompany @= '' );
+    sIntercompany = 'Non-Intercompany';
+ENDIF;
+
+IF( DIMIX( sDim.Intercompany, sIntercompany ) = 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( 'Customer mapped to an invalid Trading Partner/Intercompany: %vCustomer% - %sIntercompany%' ) );
+ENDIF;
+#EndRegion
+#=============================================
+
+#SECTION Data
+
+#=====SKIPS=====
+#--Skip measures with incorrect IS Accounts (rejected in the Metadata tab)
+sAccount.IS = ATTRS( sDim.Measures, 'Freight Recoveries Received', 'Income Statement Account' );
+IF( DIMIX( sDim.Account.IS, sAccount.IS ) = 0 & sAccount.IS @<> '' );
+    ItemSkip;
+ENDIF;
+
+sAccountAdditional.IS = ATTRS( sDim.Measures, 'Freight Recoveries Received', 'Income Statement Account Additional' );
+IF( DIMIX( sDim.Account.IS, sAccountAdditional.IS ) = 0 & sAccountAdditional.IS @<> '' );
+    ItemSkip;
+ENDIF;
+
+#--Skip measures with incorrect BS Accounts (rejected in the Metadata tab)
+sAccount.BS = ATTRS( sDim.Measures, 'Freight Recoveries Received', 'Balance Sheet Account' );
+IF( DIMIX( sDim.Account.BalanceSheet, sAccount.BS ) = 0 & sAccount.BS @<> '' );
+    ItemSkip;
+ENDIF;
+#===============
+
+
+#=====DERIVE PROFIT CENTRE FROM PRODUCT=====
+#Region
+#--20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube
+sProfitCentre = CellGetS( 'Product Plant Assumption', vPlant, vProduct, 'Profit Centre Derived' );
+
+#--Invalid Profit Centres are rejected in the Metadata tab
+IF( DIMIX( sDim.ProfitCentre, sProfitCentre ) = 0 );
+    ItemSkip;
+ENDIF;
+
+#--Invalid Profit Centres are rejected in the Metadata tab
+IF( DIMIX( sDim.ProfitCentre, sProfitCentre ) = 0 );
+	nErrorCount = nErrorCount + 1;
+    ItemSkip;
+ENDIF;
+#EndRegion
+#===========================================
+
+
+#=====DERIVE INTERCOMPANY FROM CUSTOMER=====
+#Region
+sIntercompany = ATTRS( sDim.Customer, vCustomer, 'Trading Partner' );
+IF( sIntercompany @= '' );
+    sIntercompany = 'Non-Intercompany';
+ENDIF;
+
+IF( DIMIX( sDim.Intercompany, sIntercompany ) = 0 );
+    ItemSkip;
+ENDIF;
+#EndRegion
+#===========================================
+
+
+#=====DERIVE PLANT TO ALLOCATE FREIGHT INCOME AGAINST=====
+#Region
+#--CJC-20251120-Will require a review; currently we use the first Plant that is a child of the Company Code member
+sPlant = ELCOMP( sDim.Plant, sFreightIncomeCompanyCode, 1 );
+#EndRegion
+#=========================================================
+
+
+#=====SALES=====
+#Region
+CellIncrementN( NValue,
+                sCube.Sales,
+                vScenario,
+                vPeriod,
+                'Input',
+                sPlant,
+                vCountry,
+                vCustomer,
+                vDistributionChannel,
+                vProduct,
+                vMaterialPriceGroup,
+                vTransactionCurrency,
+                vReportingCurrency,
+                'Freight Recoveries Received'
+              );
+#EndRegion
+#===============
+
+
+#=====INCOME STATEMENT=====
+CellIncrementN( NValue * -1,
+                sCube.IS,
+                vScenario,
+                vPeriod,
+                sSourceFreightContra,
+                sFreightIncomeCompanyCode,
+                vCountry,
+                sProfitCentre,
+                sIntercompany,
+                sAccount.IS,
+                vTransactionCurrency,
+                vReportingCurrency,
+                'Amount'
+              );
+#==========================
+
+
+#=====BALANCE SHEET=====
+CellIncrementN( NValue,
+                sCube.BS,
+                vScenario,
+                vPeriod,
+                sSourceFreightContra,
+                sFreightIncomeCompanyCode,
+                vCountry,
+                sProfitCentre,
+                sIntercompany,
+                sAccount.BS,
+                vTransactionCurrency,
+                vReportingCurrency,
+                'Movement Sales'
+              );
+#=======================
+
+#SECTION Epilog
+
+#=====CUBE LOGGING=====
+CELLPUTS( 'YES', '}CubeProperties', sCube.Sales, 'LOGGING' );
+#======================
+
+
+#=====CLEAN UP DATA SOURCE=====
+#Region
+IF( ViewExists( sCube.Sales, sView ) = 1 );
+    nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                    'pCube', sCube.Sales,
+                                    'pName', sView,
+                                    'pCreateDestroy', 'D'
+                                  );
+    IF( nReturn_Value <> 0 );
+    	LogOutput( 'ERROR', Expand( '%sThisProcessName% Unable to clean up data source.' ) );
+    	ProcessQuit();
+    ENDIF;
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====REMOVE PERIOD SUBSET=====
+#Region
+IF( SubsetExists( sDim.Period, sPeriodSubset ) <> 0 );
+	SubsetDeleteAllElements( sDim.Period, sPeriodSubset );
+    SubsetDestroy( sDim.Period, sPeriodSubset );
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====EMAIL RECIPIENT=====
+#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#=========================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    sProcessQuit = 'Errors encountered during execution';
+
+    #--Send an email notification
+    sSubject = sThisProcessName;
+    sBodyText = 'Process Failed - ' | sProcessQuit;
+    sBodyFile = '';
+    sAttachment = '..\Logs\'|GetProcessErrorFilename();
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo', sEmailTo,
+                                    'pProcess', sThisProcessName,
+                                    'pSubject', sSubject,
+                                    'pBodyText', sBodyText,
+                                    'pBodyFile', sBodyFile,
+                                    'pAttachment', sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', '|'|sThisProcessName|'|'|sTM1User|'|'|'Could not send email notification!' );
+        ProcessQuit();
+    ENDIF;
+
+    LogOutput( 'ERROR', sProcessQuit );
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+nErrorCount = nErrorCount + PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+
+IF( nErrorCount = 0 );
+	sMessage = 'Completed';
+ELSE;
+	sMessage = 'Failed';
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sMessage,
+                                'pError', nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Could not finalise the _S-Process Log!' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================

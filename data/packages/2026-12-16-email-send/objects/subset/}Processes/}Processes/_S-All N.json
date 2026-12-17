@@ -1,0 +1,13 @@
+{
+ "ref": "subset:}Processes␟}Processes␟_S-All N",
+ "body": {
+  "Dimension": "}Processes",
+  "Hierarchy": "}Processes",
+  "Name": "_S-All N",
+  "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [}Processes] )}, 0)}"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:34Z",
+  "member_limit": 200
+ }
+}

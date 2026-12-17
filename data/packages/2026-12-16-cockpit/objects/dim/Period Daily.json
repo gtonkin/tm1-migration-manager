@@ -1,0 +1,62 @@
+{
+ "ref": "dim:Period Daily",
+ "body": {
+  "Name": "Period Daily",
+  "Hierarchies": {
+   "Period Daily": {
+    "Attributes": {
+     "Caption": "Alias"
+    },
+    "Elements": {
+     "2026-12-07": "Numeric",
+     "2026-12-08": "Numeric",
+     "2026-12-09": "Numeric",
+     "2026-12-10": "Numeric",
+     "2026-12-11": "Numeric",
+     "2026-12-12": "Numeric",
+     "2026-12-13": "Numeric",
+     "2026-12-14": "Numeric",
+     "2026-12-15": "Numeric",
+     "2026-12-16": "Numeric"
+    },
+    "AttributeValues": {
+     "2026-12-07": {
+      "Caption": "2026-12-07"
+     },
+     "2026-12-08": {
+      "Caption": "2026-12-08"
+     },
+     "2026-12-09": {
+      "Caption": "2026-12-09"
+     },
+     "2026-12-10": {
+      "Caption": "2026-12-10"
+     },
+     "2026-12-11": {
+      "Caption": "2026-12-11"
+     },
+     "2026-12-12": {
+      "Caption": "2026-12-12"
+     },
+     "2026-12-13": {
+      "Caption": "2026-12-13"
+     },
+     "2026-12-14": {
+      "Caption": "2026-12-14"
+     },
+     "2026-12-15": {
+      "Caption": "2026-12-15"
+     },
+     "2026-12-16": {
+      "Caption": "2026-12-16"
+     }
+    },
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:13:22Z",
+  "member_limit": 200000
+ }
+}

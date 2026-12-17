@@ -1,0 +1,1817 @@
+{
+ "package": "Cockpit",
+ "target": "Migration / Migration",
+ "version": "12.6.6",
+ "run_id": "20261216-131545",
+ "source": "Aspen AHC DEV / AHC Commercial",
+ "user": "georg",
+ "started": "2026-12-16T13:15:36Z",
+ "finished": "2026-12-16T13:15:45Z",
+ "cancelled": false,
+ "items": [
+  {
+   "item": "dim:_S-Cockpit Items",
+   "label": "_S-Cockpit Items",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 131,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Cockpit Measures",
+   "label": "_S-Cockpit Measures",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 4,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:Period Daily",
+   "label": "Period Daily",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 22,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Cockpit Items",
+   "label": "}ElementAttributes__S-Cockpit Items",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 2,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Cockpit Measures",
+   "label": "}ElementAttributes__S-Cockpit Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes_Period Daily",
+   "label": "}ElementAttributes_Period Daily",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 2,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-Cockpit",
+   "label": "_S-Cockpit",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Cockpit Items",
+   "label": "}ElementAttributes__S-Cockpit Items",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Cockpit Measures",
+   "label": "}ElementAttributes__S-Cockpit Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes_Period Daily",
+   "label": "}ElementAttributes_Period Daily",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "view:_S-Cockpit␟Default",
+   "label": "_S-Cockpit / Default",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 6,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data",
+   "label": "D-_S-Cockpit-Populate Daily Data",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 350,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "label": "D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 252,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  }
+ ],
+ "steps": [
+  {
+   "item": "dim:_S-Cockpit Items",
+   "what": "Create dimension _S-Cockpit Items",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Cockpit Items",
+    "Hierarchies": [
+     {
+      "Name": "_S-Cockpit Items"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:36Z",
+   "ms": 1092,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Cockpit Items",
+   "what": "Add 45 member(s) to _S-Cockpit Items:_S-Cockpit Items: Total Cockpit Items (Consolidated), Data Items (Consolidated), D-General Ledger-Import Trial Balance-Caller (Numeric), Inventory (Consolidated), D-Inventory-Populate Actuals-Caller (Numeric) and 40 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Cockpit%20Items')/Hierarchies('_S-Cockpit%20Items')/Elements",
+   "body": [
+    {
+     "Name": "Total Cockpit Items",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Data Items",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "D-General Ledger-Import Trial Balance-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Inventory",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "D-Inventory-Populate Actuals-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Planned Inventory-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Sales Forecast-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Stock Expiry-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Version Inventory-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Standard Cost-Import Standard Cost",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Master Data Items",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Cost Centres",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Cost Centre - Invalid Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Import Cost Centre Groups-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Import Cost Centres-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Customer",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Customer - Invalid Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Customer-Import Customers-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Exchange Rate",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "D-Exchange Rate-Import Exchange Rate-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "General Ledger Account",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "BS Accounts not in FSV",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Expenses not in FSV",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "General Ledger Account - Invalid Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "IS Accounts not in FSV",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import Cost Element Groups-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import GL Accounts-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Material Master",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Material - Invalid Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Profit Centres",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "MD-_S-Profit Centre-Import Profit Centre Groups-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Profit Centre-Import Profit Centres-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Profit Centre - Invalid Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Vendor",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "MD-_S-Vendor-Import Vendors-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Vendor - Invalid Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Resource Management",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Disk Usage",
+     "Type": "Consolidated"
+    },
+    {
+     "Name": "Disk Usage S",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "RAM Usage",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Material-Import Materials-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Standard Cost-Import Standard Cost-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import IFRS FSV-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Period-Update Current Period",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Test",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:37Z",
+   "ms": 625,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Cockpit Items",
+   "what": "Add 39 parent link(s) to _S-Cockpit Items:_S-Cockpit Items: Data Items under Total Cockpit Items, Master Data Items under Total Cockpit Items, Resource Management under Total Cockpit Items, D-General Ledger-Import Trial Balance-Caller under Data Items, Inventory under Data Items and 34 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Cockpit%20Items')/Hierarchies('_S-Cockpit%20Items')/Edges",
+   "body": [
+    {
+     "ParentName": "Total Cockpit Items",
+     "ComponentName": "Data Items",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Total Cockpit Items",
+     "ComponentName": "Master Data Items",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Total Cockpit Items",
+     "ComponentName": "Resource Management",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Data Items",
+     "ComponentName": "D-General Ledger-Import Trial Balance-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Data Items",
+     "ComponentName": "Inventory",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Inventory",
+     "ComponentName": "D-Inventory-Populate Actuals-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Inventory",
+     "ComponentName": "D-Inventory-Populate Planned Inventory-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Inventory",
+     "ComponentName": "D-Inventory-Populate Sales Forecast-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Inventory",
+     "ComponentName": "D-Inventory-Populate Stock Expiry-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Inventory",
+     "ComponentName": "D-Inventory-Populate Version Inventory-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Inventory",
+     "ComponentName": "D-Standard Cost-Import Standard Cost",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "Cost Centres",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "Customer",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "Exchange Rate",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "General Ledger Account",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "Material Master",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "Profit Centres",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Master Data Items",
+     "ComponentName": "Vendor",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Cost Centres",
+     "ComponentName": "Cost Centre - Invalid Attributes",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Cost Centres",
+     "ComponentName": "MD-_S-Cost Centre-Import Cost Centre Groups-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Cost Centres",
+     "ComponentName": "MD-_S-Cost Centre-Import Cost Centres-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Customer",
+     "ComponentName": "Customer - Invalid Attributes",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Customer",
+     "ComponentName": "MD-_S-Customer-Import Customers-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Exchange Rate",
+     "ComponentName": "D-Exchange Rate-Import Exchange Rate-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "General Ledger Account",
+     "ComponentName": "BS Accounts not in FSV",
+     "Weight": 1
+    },
+    {
+     "ParentName": "General Ledger Account",
+     "ComponentName": "Expenses not in FSV",
+     "Weight": 1
+    },
+    {
+     "ParentName": "General Ledger Account",
+     "ComponentName": "General Ledger Account - Invalid Attributes",
+     "Weight": 1
+    },
+    {
+     "ParentName": "General Ledger Account",
+     "ComponentName": "IS Accounts not in FSV",
+     "Weight": 1
+    },
+    {
+     "ParentName": "General Ledger Account",
+     "ComponentName": "MD-_S-General Ledger Account-Import Cost Element Groups-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "General Ledger Account",
+     "ComponentName": "MD-_S-General Ledger Account-Import GL Accounts-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Material Master",
+     "ComponentName": "Material - Invalid Attributes",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Profit Centres",
+     "ComponentName": "MD-_S-Profit Centre-Import Profit Centre Groups-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Profit Centres",
+     "ComponentName": "MD-_S-Profit Centre-Import Profit Centres-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Profit Centres",
+     "ComponentName": "Profit Centre - Invalid Attributes",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Vendor",
+     "ComponentName": "MD-_S-Vendor-Import Vendors-Caller",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Vendor",
+     "ComponentName": "Vendor - Invalid Attributes",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Resource Management",
+     "ComponentName": "Disk Usage",
+     "Weight": 0
+    },
+    {
+     "ParentName": "Resource Management",
+     "ComponentName": "RAM Usage",
+     "Weight": 1
+    },
+    {
+     "ParentName": "Disk Usage",
+     "ComponentName": "Disk Usage S",
+     "Weight": 1
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:38Z",
+   "ms": 703,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Cockpit Items",
+   "what": "Add 1 attribute(s) to _S-Cockpit Items: Description (Alias)",
+   "method": "POST",
+   "path": "Dimensions('_S-Cockpit%20Items')/Hierarchies('_S-Cockpit%20Items')/ElementAttributes",
+   "body": [
+    {
+     "Name": "Description",
+     "Type": "Alias"
+    }
+   ],
+   "needs": [],
+   "group": "dim:_S-Cockpit Items#attrs",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:38Z",
+   "ms": 703,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Cockpit Items",
+   "what": "Write 45 attribute value(s) of _S-Cockpit Items",
+   "method": "POST",
+   "path": "Cubes('%7DElementAttributes__S-Cockpit%20Items')/tm1.Update",
+   "body": [
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Total Cockpit Items')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Total Cockpit Items"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Data Items')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Data Items"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-General Ledger-Import Trial Balance-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Trial Balance"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Inventory')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Inventory"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Inventory-Populate Actuals-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Actuals"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Inventory-Populate Planned Inventory-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Planned Inventory"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Inventory-Populate Sales Forecast-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Sales Forecast"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Inventory-Populate Stock Expiry-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Stock Expiry"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Inventory-Populate Version Inventory-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Inventory Version"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Standard Cost-Import Standard Cost')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Standard Cost"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Master Data Items')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Master Data Items"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Cost Centres')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Cost Centres"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Cost Centre - Invalid Attributes')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Cost Centre - Invalid Attributes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Cost Centre-Import Cost Centre Groups-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Cost Centre Groups"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Cost Centre-Import Cost Centres-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Cost Centres"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Customer')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Customer"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Customer - Invalid Attributes')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Customer - Invalid Attributes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Customer-Import Customers-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Customers"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Exchange Rate')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Exchange Rate"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Exchange Rate-Import Exchange Rate-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Exchange Rate"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('General Ledger Account')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "General Ledger Account"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('BS Accounts not in FSV')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "BS Accounts not in FSV"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Expenses not in FSV')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Expenses not in FSV"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('General Ledger Account - Invalid Attributes')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "General Ledger Account - Invalid Attributes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('IS Accounts not in FSV')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "IS Accounts not in FSV"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-General Ledger Account-Import Cost Element Groups-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Cost Element Groups"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-General Ledger Account-Import GL Accounts-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import GL Accounts"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Material Master')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Material Master"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Material - Invalid Attributes')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Material - Invalid Attributes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Profit Centres')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Profit Centres"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Profit Centre-Import Profit Centre Groups-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Profit Centre Groups"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Profit Centre-Import Profit Centres-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Profit Centres"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Profit Centre - Invalid Attributes')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Profit Centre - Invalid Attributes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Vendor')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Vendor"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Vendor-Import Vendors-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Import Vendors"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Vendor - Invalid Attributes')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Vendor - Invalid Attributes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Resource Management')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Resource Management"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Disk Usage')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Disk Usage"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Disk Usage S')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Disk Usage S"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('RAM Usage')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "RAM Usage"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-Material-Import Materials-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "MD-_S-Material-Import Materials-Caller"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('D-Standard Cost-Import Standard Cost-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "D-Standard Cost-Import Standard Cost-Caller"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-_S-General Ledger Account-Import IFRS FSV-Caller')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "MD-_S-General Ledger Account-Import IFRS FSV-Caller"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('MD-Period-Update Current Period')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "MD-Period-Update Current Period"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-Cockpit Items')/Hierarchies('_S-Cockpit Items')/Elements('Test')",
+        "Dimensions('}ElementAttributes__S-Cockpit Items')/Hierarchies('}ElementAttributes__S-Cockpit Items')/Elements('Description')"
+       ]
+      }
+     ],
+     "Value": "Test"
+    }
+   ],
+   "needs": [
+    "dim:_S-Cockpit Items#attrs"
+   ],
+   "group": "dim:_S-Cockpit Items#values",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": true,
+   "at": "2026-12-16T13:15:39Z",
+   "ms": 437,
+   "code": 204,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Cockpit Measures",
+   "what": "Create dimension _S-Cockpit Measures",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Cockpit Measures",
+    "Hierarchies": [
+     {
+      "Name": "_S-Cockpit Measures"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:40Z",
+   "ms": 594,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Cockpit Measures",
+   "what": "Add 3 member(s) to _S-Cockpit Measures:_S-Cockpit Measures: Error Flag (Numeric), No. of Errors (Numeric), Resource Usage (Numeric)",
+   "method": "POST",
+   "path": "Dimensions('_S-Cockpit%20Measures')/Hierarchies('_S-Cockpit%20Measures')/Elements",
+   "body": [
+    {
+     "Name": "Error Flag",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "No. of Errors",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Resource Usage",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:40Z",
+   "ms": 578,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:Period Daily",
+   "what": "Create dimension Period Daily",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "Period Daily",
+    "Hierarchies": [
+     {
+      "Name": "Period Daily"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:41Z",
+   "ms": 592,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:Period Daily",
+   "what": "Add 10 member(s) to Period Daily:Period Daily: 2026-12-07 (Numeric), 2026-12-08 (Numeric), 2026-12-09 (Numeric), 2026-12-10 (Numeric), 2026-12-11 (Numeric) and 5 more",
+   "method": "POST",
+   "path": "Dimensions('Period%20Daily')/Hierarchies('Period%20Daily')/Elements",
+   "body": [
+    {
+     "Name": "2026-12-07",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-08",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-09",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-10",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-11",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-12",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-13",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-14",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-15",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "2026-12-16",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:41Z",
+   "ms": 500,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:Period Daily",
+   "what": "Add 1 attribute(s) to Period Daily: Caption (Alias)",
+   "method": "POST",
+   "path": "Dimensions('Period%20Daily')/Hierarchies('Period%20Daily')/ElementAttributes",
+   "body": [
+    {
+     "Name": "Caption",
+     "Type": "Alias"
+    }
+   ],
+   "needs": [],
+   "group": "dim:Period Daily#attrs",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:42Z",
+   "ms": 671,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:Period Daily",
+   "what": "Write 10 attribute value(s) of Period Daily",
+   "method": "POST",
+   "path": "Cubes('%7DElementAttributes_Period%20Daily')/tm1.Update",
+   "body": [
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-07')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-07"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-08')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-08"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-09')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-09"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-10')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-10"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-11')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-11"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-12')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-12"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-13')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-13"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-14')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-14"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-15')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-15"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Period Daily')/Hierarchies('Period Daily')/Elements('2026-12-16')",
+        "Dimensions('}ElementAttributes_Period Daily')/Hierarchies('}ElementAttributes_Period Daily')/Elements('Caption')"
+       ]
+      }
+     ],
+     "Value": "2026-12-16"
+    }
+   ],
+   "needs": [
+    "dim:Period Daily#attrs"
+   ],
+   "group": "dim:Period Daily#values",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": true,
+   "at": "2026-12-16T13:15:43Z",
+   "ms": 266,
+   "code": 204,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "cube:_S-Cockpit",
+   "what": "Create cube _S-Cockpit (3 dimensions)",
+   "method": "POST",
+   "path": "Cubes",
+   "body": {
+    "Name": "_S-Cockpit",
+    "Dimensions@odata.bind": [
+     "Dimensions('Period Daily')",
+     "Dimensions('_S-Cockpit Items')",
+     "Dimensions('_S-Cockpit Measures')"
+    ]
+   },
+   "needs": [
+    "dim:Period Daily",
+    "dim:_S-Cockpit Items",
+    "dim:_S-Cockpit Measures"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "the cube already exists on the Target and is never recreated; left as it is",
+   "split": false,
+   "at": "2026-12-16T13:15:43Z",
+   "ms": 516,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "view:_S-Cockpit␟Default",
+   "what": "Create MDX view _S-Cockpit:Default",
+   "method": "POST",
+   "path": "Cubes('_S-Cockpit')/Views",
+   "body": {
+    "@odata.type": "#ibm.tm1.api.v1.MDXView",
+    "Name": "Default",
+    "MDX": "SELECT {TM1SubsetToSet([_S-Cockpit Measures].[_S-Cockpit Measures],\"Default\",\"public\")} ON 0, {TM1SUBSETALL([_S-Cockpit Items])} ON 1 FROM [_S-Cockpit] WHERE ([Period Daily].[Period Daily].[2022-08-16])"
+   },
+   "needs": [
+    "cube:_S-Cockpit"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Cubes('_S-Cockpit')/Views('Default')",
+     "body": {
+      "Name": "Default",
+      "MDX": "SELECT {TM1SubsetToSet([_S-Cockpit Measures].[_S-Cockpit Measures],\"Default\",\"public\")} ON 0, {TM1SUBSETALL([_S-Cockpit Items])} ON 1 FROM [_S-Cockpit] WHERE ([Period Daily].[Period Daily].[2022-08-16])"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:43Z",
+   "ms": 546,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data",
+   "what": "Create process D-_S-Cockpit-Populate Daily Data",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "D-_S-Cockpit-Populate Daily Data",
+    "PrologProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n#=====CREATE CUBE=====\r\n# sProcess='_S-Cube-Create using Parameters';\r\n# sPar1='pCube';\r\n# sVar1='_S-Cockpit';\r\n# sPar2='pDim1';\r\n# sVar2='Period Daily';\r\n# sPar3='pDim2';\r\n# sVar3='_S-Cockpit Items';\r\n# sPar4='pDim3';\r\n# sVar4='_S-Cockpit Measures';\r\n# sResult = ExecuteProcess(sProcess,sPar1,sVar1, sPar2,sVar2,sPar3,sVar3,sPar4,sVar4);\r\n# IF(sResult <> ProcessExitNormal());\r\n# LogOutput('ERROR','Could not create Finance Custodian Cockpit ');\r\n# ENDIF;\r\n\r\n# #DimensionElementInsert('_S-Assumption', '', 'Cockpit Log Retention Days', 'N');\r\n# #  CellPutN( 10, '_S-Assumption', '# Company Code', 'Cockpit Log Retention Days', 'Value');\r\n#  AttrInsert(sVar3,'' , 'Description', 'A');\r\n# ProcessQuit;\r\n\r\n#=======================\r\n\r\n# AttrInsert(sVar3,'' , 'Caption', 'A');\r\n\r\n#=====PROCESS LOG=====\r\nsThisProcessName=GetProcessName();\r\nNumericGlobalVariable('PrologMinorErrorCount');\r\nNumericGlobalVariable('MetaDataMinorErrorCount');\r\nNumericGlobalVariable('DataMinorErrorCount');\r\n\r\nsProcessName='_S-System-Process Log-Initialize';\r\nsPar1='pProcess';\r\nsVal1=GetProcessName();\r\nnReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1);\r\nIF(nReturn_Value<>0);\r\n\tLogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not initialize the _S-Process Log!');\r\n\tProcessQuit();\r\nENDIF;\r\n#========================\r\n\r\n#=====VARIABLES=====\r\nsCube.Cockpit='_S-Cockpit';\r\nsCube.ProcessLog='_S-Process Log';\r\nsCube.Assumptions='_S-Assumption';\r\n\r\nsDim.PeriodDaily='Period Daily';\r\nsDim.CockpitItems='_S-Cockpit Items';\r\nsDim.CockpitMeasures='_S-Cockpit Measures';\r\n\r\nsDim.GLAccount='_S-General Ledger Account';\r\nsDim.Material='_S-Material';\r\nsDim.Customer='_S-Customer';\r\nsDim.Expense='Expense Account';\r\nsDim.Vendor='_S-Vendor';\r\nsDim.ProfitCentre='_S-Profit Centre';\r\nsDim.CostCentre='_S-Cost Centre';\r\nsDim.Processes='}Processes';\r\n\r\nsErrorCount='No. of Errors';\r\nsErrorFlag='Error Flag';\r\nnPeriodDailyMax=NUMBR(CellGetS(sCube.Assumptions, '# Company Code', 'Cockpit Log Retention Days', 'Value'))-1;\r\n\r\n\r\nsCurrentDaySubset='Current Day';\r\n\r\nsDateToday=Today(1);\r\n#===================\r\n\r\n\r\n#=====UPDATE PERIOD DAILY======\r\n#Region --Update Subsets and Clear Older Days\r\n#--Add Current Day\r\nIF(DIMIX( sDim.PeriodDaily, sDateToday)=0);\r\n  DimensionElementInsertDirect( sDim.PeriodDaily, '', sDateToday, 'N');\r\nELSE;\r\n  #--Clear Today's Data if Refreshed\r\n  sProcess.Zero='_S-View-Zero';\r\n  sPar1=sDateToday;\r\n  sPar2='';\r\n  sPar3='';\r\n  nReturnVal=ExecuteProcess(sProcess.Zero,'pCube',sCube.Cockpit,'pPar1',sPar1,'pPar2',sPar2,'pPar3',sPar3);\r\n  IF(nReturn_Value<>0);\r\n      LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not zero out the Cockpit!');\r\n      ProcessQuit();\r\n  ENDIF;\r\nENDIF;\r\n\r\n#--Create Current Day Subset\r\nIF(SubsetExists(sDim.PeriodDaily, sCurrentDaySubset)=0);\r\n  SubsetCreate(sDim.PeriodDaily, sCurrentDaySubset, 0);\r\nENDIF;\r\n\r\nSubsetDeleteAllElements( sDim.PeriodDaily, sCurrentDaySubset);\r\nSubsetElementInsert(sDim.PeriodDaily, sCurrentDaySubset, sDateToday, 1);\r\n\r\n#--Delete Days older than 'Cockpit Log Retention Days'\r\nsSubset='_S-All N';\r\nnSubsetSize=SubsetGetSize(sDim.PeriodDaily,sSubset);\r\nIF(nSubsetSize>nPeriodDailyMax);\r\n\tnSubsetIndex=1;\r\n\tWHILE(nSubsetIndex<nSubsetSize);\r\n      sElement=SubsetGetElementName(sDim.PeriodDaily,sSubset,nSubsetIndex);\r\n\r\n      #--Check if days are greater than 'Cockpit Log Retention Days'\r\n      IF((DAYNO(sDateToday)-DAYNO(sElement)) > nPeriodDailyMax);\r\n          DimensionElementDelete( sDim.PeriodDaily, sElement);\r\n      ENDIF;\r\n\r\n      nSubsetIndex=nSubsetIndex+1;\r\n\tEND;\r\nENDIF;\r\n#EndRegion --End of Update Subsets and Clear Older Days\r\n#==============================\r\n\r\n\r\n#======POPULATE FINANCE CUSTODIAN CUBE=====\r\n#Region --MASTERDATA INVALIDS\r\n#--Material - Masterdata Invalids\r\n# sSubset='_S-Invalid COPA Characteristics';\r\n# sDim=sDim.Material;\r\n# nSubsetSize=SubsetGetSize(sDim,sSubset);\r\n# CellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Material - Invalid Attributes', sErrorCount);\r\n\r\n#--Customer - Masterdata Invalids\r\nsSubset='_S-Invalid COPA Characteristics';\r\nsDim=sDim.Customer;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Customer - Invalid Attributes', sErrorCount);\r\n\r\n#--General Ledger Account - Masterdata Invalids\r\nsSubset='_S-Invalid Accounts';\r\nsDim=sDim.GLAccount;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'General Ledger Account - Invalid Attributes', sErrorCount);\r\n\r\n#--General Ledger Account - IS Accounts not in FSV\r\nsSubset='_S-Income Statement Accounts not in the FSV';\r\nsDim=sDim.GLAccount;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'IS Accounts not in FSV', sErrorCount);\r\n\r\n#--General Ledger Account - BS Accounts not in FSV\r\nsSubset='_S-Balance Sheet Accounts not in the FSV';\r\nsDim=sDim.GLAccount;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'BS Accounts not in FSV', sErrorCount);\r\n\r\n#--Expense Account - Expenses not in FSV\r\nsSubset='_S-Expense Accounts not in the FSV';\r\nsDim=sDim.Expense;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Expenses not in FSV', sErrorCount);\r\n\r\n#--Cost Centre - Masterdata Invalids\r\n#--Cost Centre will be configured later\r\n\r\n#--Profit Centre - Masterdata Invalids\r\nsSubset='_S-Invalid COPA Characteristics';\r\nsDim=sDim.ProfitCentre;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Profit Centre - Invalid Attributes', sErrorCount);\r\n\r\n#--Vendor - Masterdata Invalids\r\n#--Vendor will be be configured later.\r\nsSubset='_S-Invalid COPA Characteristics';\r\nsDim=sDim.Vendor;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Vendor - Invalid Attributes', sErrorCount);\r\n#EndRegion --End of Invalid Master Data\r\n\r\n\r\n#=====DAILY PROCESSES=====\r\n#Region --Loop through Daily Processes\r\nsSubsetMDX=sThisProcessName|sDateToday;\r\nsDim=sDim.Processes;\r\nsMDX='FILTER(TM1SUBSETALL([}Processes].[}Processes]) , [}Processes].[}Processes].[Daily Process] = 1)';\r\nSubsetCreate(sDim,sSubsetMDX, 1 );\r\nSubsetMDXSet(sDim,sSubsetMDX,sMDX);\r\nSubsetMDXSet(sDim,sSubsetMDX,'');\r\nnSubsetIndexMax=SubsetGetSize(sDim,sSubsetMDX);\r\nnSubsetIndex=1;\r\n\r\n#--Find no. of errors in daily processes and add the number to the Finance Custodian Cube.\r\nWHILE(nSubsetIndex<nSubsetIndexMax);\r\n  sElement=SubsetGetElementName(sDim,sSubsetMDX,nSubsetIndex);\r\n  sProcessMessage=CellGetS(sCube.ProcessLog, sElement, '01', 'Message');\r\n\r\n  IF(sProcessMessage @<>'Completed');\r\n    nProcessErrors=CellGetN(sCube.ProcessLog, sElement, '01', 'Error');\r\n\r\n    #--Add New elements (daily processes) to Cockpit Items dimension.\r\n    IF(DIMIX(sDim.CockpitItems, sElement)=0);\r\n      DimensionElementInsert( sDim.CockpitItems, '', sElement, 'N');\r\n      #--Would be better to create a new rollup that contains all new that have been added.\r\n    ENDIF;\r\n\r\n    #--Send Error Flag.\r\n#     IF(nProcessErrors>0);\r\n#       CellPutN(1, sCube.Cockpit, sDateToday, sElement, sErrorFlag);\r\n#     ENDIF;\r\n\r\n    CellPutN(nProcessErrors, sCube.Cockpit, sDateToday, sElement, sErrorCount);\r\n  ENDIF;\r\n\r\n  nSubsetIndex=nSubsetIndex+1;\r\nEND;\r\n#EndRegion --End of Loop through Daily Processes\r\n\r\n\r\n#Region --Update Overall Error Flag\r\nsSubset='_S-All N';\r\n\r\nnSubsetSize=SubsetGetSize(sDim.CockpitItems,sSubset);\r\nnSubsetIndex=1;\r\nWHILE(nSubsetIndex<=nSubsetSize);\r\n  sElement=SubsetGetElementName(sDim.CockpitItems,sSubset,nSubsetIndex);\r\n  nErrorFlag=CellGetN(sCube.Cockpit, sDateToday, sElement, sErrorCount);\r\n  IF(nErrorFlag<>0);\r\n    CellPutN(1, sCube.Cockpit, sDateToday, sElement, sErrorFlag);\r\n  ENDIF;\r\n\r\n  nSubsetIndex=nSubsetIndex+1;\r\nEND;\r\n#EndRegion --End of Update Overall Error Flag\r\n\r\n\r\n#=====LOGS=====\r\n\r\n\r\n#=====SYSTEM RESOURCES=====\r\n#Region --Update Systems Resources\r\n\r\n#--CREATE RAM USAGE FILE\r\nsProcess='_S-System-File Management-Memory Usage';\r\nsResult = ExecuteProcess(sProcess);\r\nIF(sResult <> ProcessExitNormal());\r\n  LogOutput('ERROR',sProcess | ' did not run successfully');\r\nENDIF;\r\n\r\n#--PROCESS RAM USAGE FILE\r\nsProcess='D-_S-Cockpit-Populate Daily Data-Memory Usage';\r\nsResult = ExecuteProcess(sProcess);\r\nIF(sResult <> ProcessExitNormal());\r\n  LogOutput('ERROR',sProcess | ' did not run successfully');\r\nENDIF;\r\n\r\n\r\n#--CREATE DISK SPACE FILE\r\nsProcess='_S-System-File Management-Disk Space';\r\nsResult = ExecuteProcess(sProcess);\r\nIF(sResult <> ProcessExitNormal());\r\n  LogOutput('ERROR',sProcess | ' did not run successfully');\r\nENDIF;\r\nDatasourceNameForServer = '..\\Temp\\DiskSpace.txt';\r\n#EndRegion --End of Update Systems Resources",
+    "MetadataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "DataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n#=====PROCESS DISK SPACE DATA=====\r\n#--Should be in its own process\r\nIF(vDriveLetter @<> 'S');\r\n  ItemSkip;\r\nENDIF;\r\n\r\nnDiskUsagePercentage=(vSize-vSizeRemaining)\\vSize;\r\nCellPutN(nDiskUsagePercentage, sCube.Cockpit, sDateToday, 'Disk Usage S', 'Resource Usage');\r\n#=================================",
+    "EpilogProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n#=====CLEAN UP=====\r\nSubsetDestroy(sDim,sSubsetMDX);\r\n#==================\r\n\r\n\r\n#=====PROCESS LOGGING=====\r\nsProcessName='_S-System-Process Log-Finalize';\r\nsPar1='pProcess';\r\nsVal1=GetProcessName();\r\nsPar3='pError';\r\nnVal3=PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;\r\nsPar2='pMessage';\r\nIF(nVal3=0);\r\nsVal2='Completed';\r\nELSE;\r\nsVal2='Failed';\r\nENDIF;\r\n\r\nnReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2,sPar3,nVal3);\r\nIF(nReturn_Value<>0);\r\n\tLogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not finalize the _S-Process Log!');\r\n\tProcessQuit();\r\nENDIF;\r\n#============================",
+    "DataSource": {
+     "Type": "ASCII",
+     "asciiDecimalSeparator": ".",
+     "asciiDelimiterChar": ",",
+     "asciiDelimiterType": "Character",
+     "asciiHeaderRecords": 2,
+     "asciiQuoteCharacter": "\"",
+     "asciiThousandSeparator": ",",
+     "dataSourceNameForClient": "model_upload\\DiskSpace.txt",
+     "dataSourceNameForServer": "model_upload\\DiskSpace.txt"
+    },
+    "Parameters": [],
+    "Variables": [
+     {
+      "Name": "vDriveLetter",
+      "Type": "String",
+      "Position": 3,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vSize",
+      "Type": "Numeric",
+      "Position": 8,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vSizeRemaining",
+      "Type": "Numeric",
+      "Position": 9,
+      "StartByte": 0,
+      "EndByte": 0
+     }
+    ],
+    "HasSecurityAccess": true
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('D-_S-Cockpit-Populate%20Daily%20Data')",
+     "body": {
+      "Name": "D-_S-Cockpit-Populate Daily Data",
+      "PrologProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n#=====CREATE CUBE=====\r\n# sProcess='_S-Cube-Create using Parameters';\r\n# sPar1='pCube';\r\n# sVar1='_S-Cockpit';\r\n# sPar2='pDim1';\r\n# sVar2='Period Daily';\r\n# sPar3='pDim2';\r\n# sVar3='_S-Cockpit Items';\r\n# sPar4='pDim3';\r\n# sVar4='_S-Cockpit Measures';\r\n# sResult = ExecuteProcess(sProcess,sPar1,sVar1, sPar2,sVar2,sPar3,sVar3,sPar4,sVar4);\r\n# IF(sResult <> ProcessExitNormal());\r\n# LogOutput('ERROR','Could not create Finance Custodian Cockpit ');\r\n# ENDIF;\r\n\r\n# #DimensionElementInsert('_S-Assumption', '', 'Cockpit Log Retention Days', 'N');\r\n# #  CellPutN( 10, '_S-Assumption', '# Company Code', 'Cockpit Log Retention Days', 'Value');\r\n#  AttrInsert(sVar3,'' , 'Description', 'A');\r\n# ProcessQuit;\r\n\r\n#=======================\r\n\r\n# AttrInsert(sVar3,'' , 'Caption', 'A');\r\n\r\n#=====PROCESS LOG=====\r\nsThisProcessName=GetProcessName();\r\nNumericGlobalVariable('PrologMinorErrorCount');\r\nNumericGlobalVariable('MetaDataMinorErrorCount');\r\nNumericGlobalVariable('DataMinorErrorCount');\r\n\r\nsProcessName='_S-System-Process Log-Initialize';\r\nsPar1='pProcess';\r\nsVal1=GetProcessName();\r\nnReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1);\r\nIF(nReturn_Value<>0);\r\n\tLogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not initialize the _S-Process Log!');\r\n\tProcessQuit();\r\nENDIF;\r\n#========================\r\n\r\n#=====VARIABLES=====\r\nsCube.Cockpit='_S-Cockpit';\r\nsCube.ProcessLog='_S-Process Log';\r\nsCube.Assumptions='_S-Assumption';\r\n\r\nsDim.PeriodDaily='Period Daily';\r\nsDim.CockpitItems='_S-Cockpit Items';\r\nsDim.CockpitMeasures='_S-Cockpit Measures';\r\n\r\nsDim.GLAccount='_S-General Ledger Account';\r\nsDim.Material='_S-Material';\r\nsDim.Customer='_S-Customer';\r\nsDim.Expense='Expense Account';\r\nsDim.Vendor='_S-Vendor';\r\nsDim.ProfitCentre='_S-Profit Centre';\r\nsDim.CostCentre='_S-Cost Centre';\r\nsDim.Processes='}Processes';\r\n\r\nsErrorCount='No. of Errors';\r\nsErrorFlag='Error Flag';\r\nnPeriodDailyMax=NUMBR(CellGetS(sCube.Assumptions, '# Company Code', 'Cockpit Log Retention Days', 'Value'))-1;\r\n\r\n\r\nsCurrentDaySubset='Current Day';\r\n\r\nsDateToday=Today(1);\r\n#===================\r\n\r\n\r\n#=====UPDATE PERIOD DAILY======\r\n#Region --Update Subsets and Clear Older Days\r\n#--Add Current Day\r\nIF(DIMIX( sDim.PeriodDaily, sDateToday)=0);\r\n  DimensionElementInsertDirect( sDim.PeriodDaily, '', sDateToday, 'N');\r\nELSE;\r\n  #--Clear Today's Data if Refreshed\r\n  sProcess.Zero='_S-View-Zero';\r\n  sPar1=sDateToday;\r\n  sPar2='';\r\n  sPar3='';\r\n  nReturnVal=ExecuteProcess(sProcess.Zero,'pCube',sCube.Cockpit,'pPar1',sPar1,'pPar2',sPar2,'pPar3',sPar3);\r\n  IF(nReturn_Value<>0);\r\n      LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not zero out the Cockpit!');\r\n      ProcessQuit();\r\n  ENDIF;\r\nENDIF;\r\n\r\n#--Create Current Day Subset\r\nIF(SubsetExists(sDim.PeriodDaily, sCurrentDaySubset)=0);\r\n  SubsetCreate(sDim.PeriodDaily, sCurrentDaySubset, 0);\r\nENDIF;\r\n\r\nSubsetDeleteAllElements( sDim.PeriodDaily, sCurrentDaySubset);\r\nSubsetElementInsert(sDim.PeriodDaily, sCurrentDaySubset, sDateToday, 1);\r\n\r\n#--Delete Days older than 'Cockpit Log Retention Days'\r\nsSubset='_S-All N';\r\nnSubsetSize=SubsetGetSize(sDim.PeriodDaily,sSubset);\r\nIF(nSubsetSize>nPeriodDailyMax);\r\n\tnSubsetIndex=1;\r\n\tWHILE(nSubsetIndex<nSubsetSize);\r\n      sElement=SubsetGetElementName(sDim.PeriodDaily,sSubset,nSubsetIndex);\r\n\r\n      #--Check if days are greater than 'Cockpit Log Retention Days'\r\n      IF((DAYNO(sDateToday)-DAYNO(sElement)) > nPeriodDailyMax);\r\n          DimensionElementDelete( sDim.PeriodDaily, sElement);\r\n      ENDIF;\r\n\r\n      nSubsetIndex=nSubsetIndex+1;\r\n\tEND;\r\nENDIF;\r\n#EndRegion --End of Update Subsets and Clear Older Days\r\n#==============================\r\n\r\n\r\n#======POPULATE FINANCE CUSTODIAN CUBE=====\r\n#Region --MASTERDATA INVALIDS\r\n#--Material - Masterdata Invalids\r\n# sSubset='_S-Invalid COPA Characteristics';\r\n# sDim=sDim.Material;\r\n# nSubsetSize=SubsetGetSize(sDim,sSubset);\r\n# CellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Material - Invalid Attributes', sErrorCount);\r\n\r\n#--Customer - Masterdata Invalids\r\nsSubset='_S-Invalid COPA Characteristics';\r\nsDim=sDim.Customer;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Customer - Invalid Attributes', sErrorCount);\r\n\r\n#--General Ledger Account - Masterdata Invalids\r\nsSubset='_S-Invalid Accounts';\r\nsDim=sDim.GLAccount;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'General Ledger Account - Invalid Attributes', sErrorCount);\r\n\r\n#--General Ledger Account - IS Accounts not in FSV\r\nsSubset='_S-Income Statement Accounts not in the FSV';\r\nsDim=sDim.GLAccount;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'IS Accounts not in FSV', sErrorCount);\r\n\r\n#--General Ledger Account - BS Accounts not in FSV\r\nsSubset='_S-Balance Sheet Accounts not in the FSV';\r\nsDim=sDim.GLAccount;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'BS Accounts not in FSV', sErrorCount);\r\n\r\n#--Expense Account - Expenses not in FSV\r\nsSubset='_S-Expense Accounts not in the FSV';\r\nsDim=sDim.Expense;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Expenses not in FSV', sErrorCount);\r\n\r\n#--Cost Centre - Masterdata Invalids\r\n#--Cost Centre will be configured later\r\n\r\n#--Profit Centre - Masterdata Invalids\r\nsSubset='_S-Invalid COPA Characteristics';\r\nsDim=sDim.ProfitCentre;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Profit Centre - Invalid Attributes', sErrorCount);\r\n\r\n#--Vendor - Masterdata Invalids\r\n#--Vendor will be be configured later.\r\nsSubset='_S-Invalid COPA Characteristics';\r\nsDim=sDim.Vendor;\r\nnSubsetSize=SubsetGetSize(sDim,sSubset);\r\nCellPutN(nSubsetSize, sCube.Cockpit, sDateToday, 'Vendor - Invalid Attributes', sErrorCount);\r\n#EndRegion --End of Invalid Master Data\r\n\r\n\r\n#=====DAILY PROCESSES=====\r\n#Region --Loop through Daily Processes\r\nsSubsetMDX=sThisProcessName|sDateToday;\r\nsDim=sDim.Processes;\r\nsMDX='FILTER(TM1SUBSETALL([}Processes].[}Processes]) , [}Processes].[}Processes].[Daily Process] = 1)';\r\nSubsetCreate(sDim,sSubsetMDX, 1 );\r\nSubsetMDXSet(sDim,sSubsetMDX,sMDX);\r\nSubsetMDXSet(sDim,sSubsetMDX,'');\r\nnSubsetIndexMax=SubsetGetSize(sDim,sSubsetMDX);\r\nnSubsetIndex=1;\r\n\r\n#--Find no. of errors in daily processes and add the number to the Finance Custodian Cube.\r\nWHILE(nSubsetIndex<nSubsetIndexMax);\r\n  sElement=SubsetGetElementName(sDim,sSubsetMDX,nSubsetIndex);\r\n  sProcessMessage=CellGetS(sCube.ProcessLog, sElement, '01', 'Message');\r\n\r\n  IF(sProcessMessage @<>'Completed');\r\n    nProcessErrors=CellGetN(sCube.ProcessLog, sElement, '01', 'Error');\r\n\r\n    #--Add New elements (daily processes) to Cockpit Items dimension.\r\n    IF(DIMIX(sDim.CockpitItems, sElement)=0);\r\n      DimensionElementInsert( sDim.CockpitItems, '', sElement, 'N');\r\n      #--Would be better to create a new rollup that contains all new that have been added.\r\n    ENDIF;\r\n\r\n    #--Send Error Flag.\r\n#     IF(nProcessErrors>0);\r\n#       CellPutN(1, sCube.Cockpit, sDateToday, sElement, sErrorFlag);\r\n#     ENDIF;\r\n\r\n    CellPutN(nProcessErrors, sCube.Cockpit, sDateToday, sElement, sErrorCount);\r\n  ENDIF;\r\n\r\n  nSubsetIndex=nSubsetIndex+1;\r\nEND;\r\n#EndRegion --End of Loop through Daily Processes\r\n\r\n\r\n#Region --Update Overall Error Flag\r\nsSubset='_S-All N';\r\n\r\nnSubsetSize=SubsetGetSize(sDim.CockpitItems,sSubset);\r\nnSubsetIndex=1;\r\nWHILE(nSubsetIndex<=nSubsetSize);\r\n  sElement=SubsetGetElementName(sDim.CockpitItems,sSubset,nSubsetIndex);\r\n  nErrorFlag=CellGetN(sCube.Cockpit, sDateToday, sElement, sErrorCount);\r\n  IF(nErrorFlag<>0);\r\n    CellPutN(1, sCube.Cockpit, sDateToday, sElement, sErrorFlag);\r\n  ENDIF;\r\n\r\n  nSubsetIndex=nSubsetIndex+1;\r\nEND;\r\n#EndRegion --End of Update Overall Error Flag\r\n\r\n\r\n#=====LOGS=====\r\n\r\n\r\n#=====SYSTEM RESOURCES=====\r\n#Region --Update Systems Resources\r\n\r\n#--CREATE RAM USAGE FILE\r\nsProcess='_S-System-File Management-Memory Usage';\r\nsResult = ExecuteProcess(sProcess);\r\nIF(sResult <> ProcessExitNormal());\r\n  LogOutput('ERROR',sProcess | ' did not run successfully');\r\nENDIF;\r\n\r\n#--PROCESS RAM USAGE FILE\r\nsProcess='D-_S-Cockpit-Populate Daily Data-Memory Usage';\r\nsResult = ExecuteProcess(sProcess);\r\nIF(sResult <> ProcessExitNormal());\r\n  LogOutput('ERROR',sProcess | ' did not run successfully');\r\nENDIF;\r\n\r\n\r\n#--CREATE DISK SPACE FILE\r\nsProcess='_S-System-File Management-Disk Space';\r\nsResult = ExecuteProcess(sProcess);\r\nIF(sResult <> ProcessExitNormal());\r\n  LogOutput('ERROR',sProcess | ' did not run successfully');\r\nENDIF;\r\nDatasourceNameForServer = '..\\Temp\\DiskSpace.txt';\r\n#EndRegion --End of Update Systems Resources",
+      "MetadataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "DataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n#=====PROCESS DISK SPACE DATA=====\r\n#--Should be in its own process\r\nIF(vDriveLetter @<> 'S');\r\n  ItemSkip;\r\nENDIF;\r\n\r\nnDiskUsagePercentage=(vSize-vSizeRemaining)\\vSize;\r\nCellPutN(nDiskUsagePercentage, sCube.Cockpit, sDateToday, 'Disk Usage S', 'Resource Usage');\r\n#=================================",
+      "EpilogProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n\r\n#=====CLEAN UP=====\r\nSubsetDestroy(sDim,sSubsetMDX);\r\n#==================\r\n\r\n\r\n#=====PROCESS LOGGING=====\r\nsProcessName='_S-System-Process Log-Finalize';\r\nsPar1='pProcess';\r\nsVal1=GetProcessName();\r\nsPar3='pError';\r\nnVal3=PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;\r\nsPar2='pMessage';\r\nIF(nVal3=0);\r\nsVal2='Completed';\r\nELSE;\r\nsVal2='Failed';\r\nENDIF;\r\n\r\nnReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2,sPar3,nVal3);\r\nIF(nReturn_Value<>0);\r\n\tLogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not finalize the _S-Process Log!');\r\n\tProcessQuit();\r\nENDIF;\r\n#============================",
+      "DataSource": {
+       "Type": "ASCII",
+       "asciiDecimalSeparator": ".",
+       "asciiDelimiterChar": ",",
+       "asciiDelimiterType": "Character",
+       "asciiHeaderRecords": 2,
+       "asciiQuoteCharacter": "\"",
+       "asciiThousandSeparator": ",",
+       "dataSourceNameForClient": "model_upload\\DiskSpace.txt",
+       "dataSourceNameForServer": "model_upload\\DiskSpace.txt"
+      },
+      "Parameters": [],
+      "Variables": [
+       {
+        "Name": "vDriveLetter",
+        "Type": "String",
+        "Position": 3,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vSize",
+        "Type": "Numeric",
+        "Position": 8,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vSizeRemaining",
+        "Type": "Numeric",
+        "Position": 9,
+        "StartByte": 0,
+        "EndByte": 0
+       }
+      ],
+      "HasSecurityAccess": true
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:44Z",
+   "ms": 484,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data",
+   "what": "Compile process D-_S-Cockpit-Populate Daily Data (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('D-_S-Cockpit-Populate%20Daily%20Data')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:44Z",
+   "ms": 234,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "what": "Create process D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "D-_S-Cockpit-Populate Daily Data-Memory Usage",
+    "PrologProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====NOTES=====\r\n#Region\r\n#--Process Description: Builds the memory usage file with _S-System-File Management-Memory Usage and writes today's RAM\r\n#--  usage (total less free, over total, from the first data row) to the _S-Cockpit cube, item RAM Usage, measure\r\n#--  Resource Usage. Child of D-_S-Cockpit-Populate Daily Data (chore).\r\n#--Process Type: data-import-file\r\n#--Parameters: None\r\n#--Data Source: ..\\Temp\\MemoryUsage.txt, written in the Prolog\r\n#--Change Log:\r\n#EndRegion\r\n#===============\r\n\r\n\r\n#=====CHILD PROCESSES=====\r\n#Region\r\n#--_S-System-Process Log-Initialize, _S-System-File Management-Memory Usage, _S-System-Email Send,\r\n#--_S-System-Process Log-Finalize\r\n#EndRegion\r\n#=========================\r\n\r\n\r\n#=====PROCESS LOG=====\r\n#Region\r\nNumericGlobalVariable( 'PrologMinorErrorCount' );\r\nNumericGlobalVariable( 'MetaDataMinorErrorCount' );\r\nNumericGlobalVariable( 'DataMinorErrorCount' );\r\n\r\nsThisProcessName = GetProcessName();\r\nsTM1User         = TM1User();\r\n\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',\r\n                                'pProcess',    sThisProcessName,\r\n                                'pParameters', ''\r\n                              );\r\nIF( nReturn_Value <> 0 );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );\r\n    ProcessQuit();\r\nENDIF;\r\n#EndRegion\r\n#=====================\r\n\r\n\r\n#=====VARIABLES=====\r\n#Region\r\n#--Constants\r\nnRollbackOnError     = 0;\r\nsItemRAMUsage        = 'RAM Usage';\r\nsMeasureResource     = 'Resource Usage';\r\n\r\n#--Timestamps\r\nMinorErrorLogMax     = -1;\r\nsDateToday           = TODAY( 1 );\r\n\r\n#--Objects\r\nsCube                = '_S-Cockpit';\r\nsDim.PeriodDaily     = 'Period Daily';\r\nsFilename            = '..\\Temp\\MemoryUsage.txt';\r\n\r\n#--Control\r\nsProcessQuit         = '';\r\nnProcessQuit         = 0;\r\nnErrorCount          = 0;\r\nnRecordCount         = 0;\r\n#EndRegion\r\n#===================\r\n\r\n\r\n#=====VALIDATION=====\r\n#Region\r\n#--Today must already be in Period Daily (the parent adds it)\r\nIF( DIMIX( sDim.PeriodDaily, sDateToday ) = 0 );\r\n    sProcessQuit = Expand( 'Today (%sDateToday%) is not in %sDim.PeriodDaily%. Run D-_S-Cockpit-Populate Daily Data' );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );\r\n    ProcessBreak;\r\nENDIF;\r\n#EndRegion\r\n#====================\r\n\r\n\r\n#=====MEMORY USAGE FILE=====\r\n#Region\r\nnReturn_Value = ExecuteProcess( '_S-System-File Management-Memory Usage' );\r\nIF( nReturn_Value <> 0 );\r\n    sProcessQuit = Expand( '_S-System-File Management-Memory Usage failed. Error %nReturn_Value%' );\r\nELSEIF( FileExists( sFilename ) = 0 );\r\n    sProcessQuit = Expand( 'Memory usage file %sFilename% not found' );\r\nENDIF;\r\nIF( sProcessQuit @<> '' );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );\r\n    ProcessBreak;\r\nENDIF;\r\n\r\nDatasourceNameForServer = sFilename;\r\n#EndRegion\r\n#===========================",
+    "MetadataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+    "DataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\nnRecordCount = nRecordCount + 1;\r\n\r\n#=====RAM USAGE=====\r\n#Region\r\n#--The first data row holds the totals\r\nIF( nRecordCount = 1 );\r\n    CellPutN( ( NUMBR( vTotal ) - NUMBR( vFree ) ) \\ NUMBR( vTotal ), sCube, sDateToday, sItemRAMUsage, sMeasureResource );\r\nENDIF;\r\n#EndRegion\r\n#===================",
+    "EpilogProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====\r\n#Region\r\nIF( sProcessQuit @<> '' );\r\n    nProcessQuit = 1;\r\nELSE;\r\n    nProcessQuit = 0;\r\nENDIF;\r\n\r\nnErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;\r\n\r\n#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email\r\nIF( SCAN( '@', sTM1User ) > 0 );\r\n    sEmailTo = sTM1User;\r\nELSE;\r\n    sEmailTo = '';\r\nENDIF;\r\n#EndRegion\r\n#=============================================\r\n\r\n\r\n#=====CHECK IF RECORDS WERE PROCESSED=====\r\n#Region\r\nIF( nRecordCount = 0 & nProcessQuit = 0 );\r\n    sProcessQuit = Expand( 'No data records in %sFilename%' );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );\r\n    nErrorCount  = nErrorCount + 1;\r\n    nProcessQuit = 1;\r\nENDIF;\r\n#EndRegion\r\n#=========================================\r\n\r\n\r\n#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====\r\n#Region\r\nIF( nErrorCount <> 0 );\r\n    IF( sProcessQuit @= '' );\r\n        sProcessQuit = 'Errors encountered during execution';\r\n    ENDIF;\r\n\r\n    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;\r\n    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );\r\n        sAttachment = '';\r\n    ENDIF;\r\n\r\n    nReturn_Value = ExecuteProcess( '_S-System-Email Send',\r\n                                    'pTo',               sEmailTo,\r\n                                    'pProcess',          sThisProcessName,\r\n                                    'pSubject',          sThisProcessName,\r\n                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),\r\n                                    'pBodyFile',         '',\r\n                                    'pAttachment',       sAttachment,\r\n                                    'pAttachmentDelete', ''\r\n                                  );\r\n    IF( nReturn_Value <> 0 );\r\n        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the email notification. Error %nReturn_Value%' ) );\r\n    ENDIF;\r\nENDIF;\r\n#EndRegion\r\n#==========================================================\r\n\r\n\r\n#=====PROCESS LOG=====\r\n#Region\r\nIF( nProcessQuit <> 0 );\r\n    sStatus = Expand( 'Failed - %sProcessQuit%' );\r\nELSEIF( nErrorCount <> 0 );\r\n    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';\r\nELSE;\r\n    sStatus = 'Completed: ' | NumberToString( nRecordCount );\r\nENDIF;\r\n\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',\r\n                                'pProcess', sThisProcessName,\r\n                                'pMessage', sStatus,\r\n                                'pError',   nErrorCount\r\n                              );\r\nIF( nReturn_Value <> 0 );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );\r\n    ProcessQuit();\r\nENDIF;\r\n#EndRegion\r\n#=====================\r\n\r\n\r\n#=====FINALIZE EXECUTION AND ROLLBACK=====\r\n#Region\r\nIF( nProcessQuit <> 0 );\r\n    IF( nRollbackOnError = 1 );\r\n        ProcessError();\r\n    ELSE;\r\n        ProcessQuit();\r\n    ENDIF;\r\nENDIF;\r\n#EndRegion\r\n#=========================================",
+    "DataSource": {
+     "Type": "ASCII",
+     "asciiDecimalSeparator": ".",
+     "asciiDelimiterChar": "|",
+     "asciiDelimiterType": "Character",
+     "asciiHeaderRecords": 1,
+     "asciiQuoteCharacter": "\"",
+     "asciiThousandSeparator": ",",
+     "dataSourceNameForClient": "model_upload\\MemoryUsage.txt",
+     "dataSourceNameForServer": "model_upload\\MemoryUsage.txt"
+    },
+    "Parameters": [],
+    "Variables": [
+     {
+      "Name": "vFree",
+      "Type": "String",
+      "Position": 1,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vTotal",
+      "Type": "String",
+      "Position": 2,
+      "StartByte": 0,
+      "EndByte": 0
+     }
+    ],
+    "HasSecurityAccess": true
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('D-_S-Cockpit-Populate%20Daily%20Data-Memory%20Usage')",
+     "body": {
+      "Name": "D-_S-Cockpit-Populate Daily Data-Memory Usage",
+      "PrologProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====NOTES=====\r\n#Region\r\n#--Process Description: Builds the memory usage file with _S-System-File Management-Memory Usage and writes today's RAM\r\n#--  usage (total less free, over total, from the first data row) to the _S-Cockpit cube, item RAM Usage, measure\r\n#--  Resource Usage. Child of D-_S-Cockpit-Populate Daily Data (chore).\r\n#--Process Type: data-import-file\r\n#--Parameters: None\r\n#--Data Source: ..\\Temp\\MemoryUsage.txt, written in the Prolog\r\n#--Change Log:\r\n#EndRegion\r\n#===============\r\n\r\n\r\n#=====CHILD PROCESSES=====\r\n#Region\r\n#--_S-System-Process Log-Initialize, _S-System-File Management-Memory Usage, _S-System-Email Send,\r\n#--_S-System-Process Log-Finalize\r\n#EndRegion\r\n#=========================\r\n\r\n\r\n#=====PROCESS LOG=====\r\n#Region\r\nNumericGlobalVariable( 'PrologMinorErrorCount' );\r\nNumericGlobalVariable( 'MetaDataMinorErrorCount' );\r\nNumericGlobalVariable( 'DataMinorErrorCount' );\r\n\r\nsThisProcessName = GetProcessName();\r\nsTM1User         = TM1User();\r\n\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',\r\n                                'pProcess',    sThisProcessName,\r\n                                'pParameters', ''\r\n                              );\r\nIF( nReturn_Value <> 0 );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );\r\n    ProcessQuit();\r\nENDIF;\r\n#EndRegion\r\n#=====================\r\n\r\n\r\n#=====VARIABLES=====\r\n#Region\r\n#--Constants\r\nnRollbackOnError     = 0;\r\nsItemRAMUsage        = 'RAM Usage';\r\nsMeasureResource     = 'Resource Usage';\r\n\r\n#--Timestamps\r\nMinorErrorLogMax     = -1;\r\nsDateToday           = TODAY( 1 );\r\n\r\n#--Objects\r\nsCube                = '_S-Cockpit';\r\nsDim.PeriodDaily     = 'Period Daily';\r\nsFilename            = '..\\Temp\\MemoryUsage.txt';\r\n\r\n#--Control\r\nsProcessQuit         = '';\r\nnProcessQuit         = 0;\r\nnErrorCount          = 0;\r\nnRecordCount         = 0;\r\n#EndRegion\r\n#===================\r\n\r\n\r\n#=====VALIDATION=====\r\n#Region\r\n#--Today must already be in Period Daily (the parent adds it)\r\nIF( DIMIX( sDim.PeriodDaily, sDateToday ) = 0 );\r\n    sProcessQuit = Expand( 'Today (%sDateToday%) is not in %sDim.PeriodDaily%. Run D-_S-Cockpit-Populate Daily Data' );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );\r\n    ProcessBreak;\r\nENDIF;\r\n#EndRegion\r\n#====================\r\n\r\n\r\n#=====MEMORY USAGE FILE=====\r\n#Region\r\nnReturn_Value = ExecuteProcess( '_S-System-File Management-Memory Usage' );\r\nIF( nReturn_Value <> 0 );\r\n    sProcessQuit = Expand( '_S-System-File Management-Memory Usage failed. Error %nReturn_Value%' );\r\nELSEIF( FileExists( sFilename ) = 0 );\r\n    sProcessQuit = Expand( 'Memory usage file %sFilename% not found' );\r\nENDIF;\r\nIF( sProcessQuit @<> '' );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );\r\n    ProcessBreak;\r\nENDIF;\r\n\r\nDatasourceNameForServer = sFilename;\r\n#EndRegion\r\n#===========================",
+      "MetadataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****",
+      "DataProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\nnRecordCount = nRecordCount + 1;\r\n\r\n#=====RAM USAGE=====\r\n#Region\r\n#--The first data row holds the totals\r\nIF( nRecordCount = 1 );\r\n    CellPutN( ( NUMBR( vTotal ) - NUMBR( vFree ) ) \\ NUMBR( vTotal ), sCube, sDateToday, sItemRAMUsage, sMeasureResource );\r\nENDIF;\r\n#EndRegion\r\n#===================",
+      "EpilogProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====\r\n#Region\r\nIF( sProcessQuit @<> '' );\r\n    nProcessQuit = 1;\r\nELSE;\r\n    nProcessQuit = 0;\r\nENDIF;\r\n\r\nnErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;\r\n\r\n#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email\r\nIF( SCAN( '@', sTM1User ) > 0 );\r\n    sEmailTo = sTM1User;\r\nELSE;\r\n    sEmailTo = '';\r\nENDIF;\r\n#EndRegion\r\n#=============================================\r\n\r\n\r\n#=====CHECK IF RECORDS WERE PROCESSED=====\r\n#Region\r\nIF( nRecordCount = 0 & nProcessQuit = 0 );\r\n    sProcessQuit = Expand( 'No data records in %sFilename%' );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );\r\n    nErrorCount  = nErrorCount + 1;\r\n    nProcessQuit = 1;\r\nENDIF;\r\n#EndRegion\r\n#=========================================\r\n\r\n\r\n#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====\r\n#Region\r\nIF( nErrorCount <> 0 );\r\n    IF( sProcessQuit @= '' );\r\n        sProcessQuit = 'Errors encountered during execution';\r\n    ENDIF;\r\n\r\n    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;\r\n    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );\r\n        sAttachment = '';\r\n    ENDIF;\r\n\r\n    nReturn_Value = ExecuteProcess( '_S-System-Email Send',\r\n                                    'pTo',               sEmailTo,\r\n                                    'pProcess',          sThisProcessName,\r\n                                    'pSubject',          sThisProcessName,\r\n                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),\r\n                                    'pBodyFile',         '',\r\n                                    'pAttachment',       sAttachment,\r\n                                    'pAttachmentDelete', ''\r\n                                  );\r\n    IF( nReturn_Value <> 0 );\r\n        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the email notification. Error %nReturn_Value%' ) );\r\n    ENDIF;\r\nENDIF;\r\n#EndRegion\r\n#==========================================================\r\n\r\n\r\n#=====PROCESS LOG=====\r\n#Region\r\nIF( nProcessQuit <> 0 );\r\n    sStatus = Expand( 'Failed - %sProcessQuit%' );\r\nELSEIF( nErrorCount <> 0 );\r\n    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';\r\nELSE;\r\n    sStatus = 'Completed: ' | NumberToString( nRecordCount );\r\nENDIF;\r\n\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',\r\n                                'pProcess', sThisProcessName,\r\n                                'pMessage', sStatus,\r\n                                'pError',   nErrorCount\r\n                              );\r\nIF( nReturn_Value <> 0 );\r\n    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );\r\n    ProcessQuit();\r\nENDIF;\r\n#EndRegion\r\n#=====================\r\n\r\n\r\n#=====FINALIZE EXECUTION AND ROLLBACK=====\r\n#Region\r\nIF( nProcessQuit <> 0 );\r\n    IF( nRollbackOnError = 1 );\r\n        ProcessError();\r\n    ELSE;\r\n        ProcessQuit();\r\n    ENDIF;\r\nENDIF;\r\n#EndRegion\r\n#=========================================",
+      "DataSource": {
+       "Type": "ASCII",
+       "asciiDecimalSeparator": ".",
+       "asciiDelimiterChar": "|",
+       "asciiDelimiterType": "Character",
+       "asciiHeaderRecords": 1,
+       "asciiQuoteCharacter": "\"",
+       "asciiThousandSeparator": ",",
+       "dataSourceNameForClient": "model_upload\\MemoryUsage.txt",
+       "dataSourceNameForServer": "model_upload\\MemoryUsage.txt"
+      },
+      "Parameters": [],
+      "Variables": [
+       {
+        "Name": "vFree",
+        "Type": "String",
+        "Position": 1,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vTotal",
+        "Type": "String",
+        "Position": 2,
+        "StartByte": 0,
+        "EndByte": 0
+       }
+      ],
+      "HasSecurityAccess": true
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:45Z",
+   "ms": 500,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "what": "Compile process D-_S-Cockpit-Populate Daily Data-Memory Usage (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('D-_S-Cockpit-Populate%20Daily%20Data-Memory%20Usage')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:15:45Z",
+   "ms": 265,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  }
+ ],
+ "dry_run": false,
+ "at": "2026-12-16T13:15:45Z"
+}

@@ -1,0 +1,430 @@
+{
+ "ref": "dim:Scenario",
+ "body": {
+  "Name": "Scenario",
+  "Hierarchies": {
+   "Scenario": {
+    "Attributes": {
+     "Active Scenario Name": "Alias",
+     "Created By": "String",
+     "Created On": "String",
+     "Deletion Flag": "String",
+     "Scenario Source": "String"
+    },
+    "Elements": {
+     "Total Scenarios": "Consolidated",
+     "Actual": "Numeric",
+     "Rolling Forecast": "Numeric",
+     "Budget 2026 20250903_0940": "Numeric",
+     "Budget 2026 CJC 20251021": "Numeric",
+     "Forecast 2 2026 20260129_1315": "Numeric",
+     "Forecast 2 2026 20260209_1041": "Numeric",
+     "FC2_09_02_2026": "Numeric",
+     "FC2 2026_H2 _10_02_2026": "Numeric",
+     "Forecast 2 2026 20260309_1050": "Numeric",
+     "TEST_BU27 20260310": "Numeric",
+     "Forecast 2 2026 13_03_2026_Post Task": "Numeric",
+     "Forecast 2 2026 20260319_08H44": "Numeric",
+     "Budget 2027 20260320_0835_EU Draft1": "Numeric",
+     "Test Scenario 20260331": "Numeric",
+     "Budget 2027incl.F2 20260704": "Numeric",
+     "Budget 2027 20260413_EU Final": "Numeric",
+     "Budget 2027 27_04_2026_FPA First Draft": "Numeric",
+     "Budget 27 05_05_2026 FPA 2nd Draft": "Numeric",
+     "Planning_20260516_2004": "Numeric",
+     "Planning Scenario_July25 to June 27_19052026_16H45": "Numeric",
+     "Budget 2027 20260520_1551_Final_v01": "Numeric",
+     "Planning_20260520_JUL'25_JUN'27": "Numeric",
+     "Budget 2027 03062026_Final V02": "Numeric",
+     "Budget 2027 04062026_Final V03": "Numeric",
+     "Budget 18062026_Final V4": "Numeric",
+     "Budget 2027 19062026_Final V05": "Numeric",
+     "Budget 2027 19062026_Final V06": "Numeric",
+     "Budget 2027 03072026_Final V07": "Numeric",
+     "SCH-Test-Actual Snapshot": "Numeric",
+     "SCH-Test-Snapshot of Snapshot": "Numeric",
+     "Actual Jul'25 - Dec'25": "Numeric",
+     "Actual H1_14102026": "Numeric",
+     "Forecast 2 2026 20261014_TEST": "Numeric",
+     "Actual_20261015_KD": "Numeric",
+     "Actual Budget Opening (jun'26)": "Numeric",
+     "Variance-Actual to Forecast %": "Consolidated",
+     "Variance-Actual to Forecast": "Consolidated",
+     "Forecast": "Consolidated",
+     "Variance-Actual to Rolling Forecast %": "Consolidated",
+     "Variance-Actual to Rolling Forecast": "Consolidated",
+     "_S-System Rollups": "Consolidated",
+     "_S-Cognos Adjustment": "Consolidated",
+     "_S-Reporting Rollups": "Consolidated",
+     "F1": "Consolidated",
+     "F2": "Consolidated",
+     "F3": "Consolidated",
+     "BU": "Consolidated",
+     "_S-Actual and Rolling Forecast Feeder": "Consolidated",
+     "_S-Active Scenario Feeder": "Consolidated",
+     "Active Scenario 1": "Numeric",
+     "Active Scenario 2": "Numeric",
+     "Active Scenario 3": "Numeric",
+     "Active Scenario 4": "Numeric",
+     "Active Scenario 5": "Numeric",
+     "_S-Active Scenarios": "Consolidated"
+    },
+    "AttributeValues": {
+     "Total Scenarios": {
+      "Active Scenario Name": "Total Scenarios",
+      "Deletion Flag": "N"
+     },
+     "Actual": {
+      "Active Scenario Name": "Actual",
+      "Deletion Flag": "N"
+     },
+     "Rolling Forecast": {
+      "Active Scenario Name": "Rolling Forecast",
+      "Deletion Flag": "N"
+     },
+     "Budget 2026 20250903_0940": {
+      "Active Scenario Name": "Budget 2026 20250903_0940",
+      "Created By": "CAMID(\"pans:u:g.tonkin@mci.co.za\")",
+      "Created On": "2025/09/03 07:40",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2026 CJC 20251021": {
+      "Active Scenario Name": "Budget 2026 CJC 20251021",
+      "Created By": "CAMID(\"pans:u:g.coetzee@mci.co.za\")",
+      "Created On": "2025/10/21 08:19",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Forecast 2 2026 20260129_1315": {
+      "Active Scenario Name": "Forecast 2 2026 20260129_1315",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/01/29 11:16",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Forecast 2 2026 20260209_1041": {
+      "Active Scenario Name": "Forecast 2 2026 20260209_1041",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/02/09 08:43",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "FC2_09_02_2026": {
+      "Active Scenario Name": "FC2_09_02_2026",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/02/09 10:22",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "FC2 2026_H2 _10_02_2026": {
+      "Active Scenario Name": "FC2 2026_H2 _10_02_2026",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/02/10 10:56",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Forecast 2 2026 20260309_1050": {
+      "Active Scenario Name": "Forecast 2 2026 20260309_1050",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/03/09 08:50",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "TEST_BU27 20260310": {
+      "Active Scenario Name": "TEST_BU27 20260310",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/03/10 12:06",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Forecast 2 2026 13_03_2026_Post Task": {
+      "Active Scenario Name": "Forecast 2 2026 13_03_2026_Post Task",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/03/13 13:30",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Forecast 2 2026 20260319_08H44": {
+      "Active Scenario Name": "Forecast 2 2026 20260319_08H44",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/03/19 06:45",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 20260320_0835_EU Draft1": {
+      "Active Scenario Name": "Budget 2027 20260320_0835_EU Draft1",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/03/20 06:36",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Test Scenario 20260331": {
+      "Active Scenario Name": "Test Scenario 20260331",
+      "Created By": "CAMID(\"pans:u:g.coetzee@mci.co.za\")",
+      "Created On": "2026/03/31 06:47",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027incl.F2 20260704": {
+      "Active Scenario Name": "Budget 2027incl.F2 20260704",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/04/07 11:04",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 20260413_EU Final": {
+      "Active Scenario Name": "Budget 2027 20260413_EU Final",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/04/13 07:56",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 27_04_2026_FPA First Draft": {
+      "Active Scenario Name": "Budget 2027 27_04_2026_FPA First Draft",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/04/27 06:38",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 27 05_05_2026 FPA 2nd Draft": {
+      "Active Scenario Name": "Budget 27 05_05_2026 FPA 2nd Draft",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/05/05 07:57",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Planning_20260516_2004": {
+      "Active Scenario Name": "Planning_20260516_2004",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/05/16 18:05",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Planning Scenario_July25 to June 27_19052026_16H45": {
+      "Active Scenario Name": "Planning Scenario_July25 to June 27_19052026_16H45",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/05/19 14:46",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 20260520_1551_Final_v01": {
+      "Active Scenario Name": "Budget 2027 20260520_1551_Final_v01",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/05/20 13:53",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Planning_20260520_JUL'25_JUN'27": {
+      "Active Scenario Name": "Planning_20260520_JUL'25_JUN'27",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/05/20 14:24",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 03062026_Final V02": {
+      "Active Scenario Name": "Budget 2027 03062026_Final V02",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/06/03 10:20",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 04062026_Final V03": {
+      "Active Scenario Name": "Budget 2027 04062026_Final V03",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/06/04 12:53",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 18062026_Final V4": {
+      "Active Scenario Name": "Budget 18062026_Final V4",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/06/18 08:18",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 19062026_Final V05": {
+      "Active Scenario Name": "Budget 2027 19062026_Final V05",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/06/19 11:58",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 19062026_Final V06": {
+      "Active Scenario Name": "Budget 2027 19062026_Final V06",
+      "Created By": "CAMID(\"pans:u:amjolo@ae.aspenpharma.com\")",
+      "Created On": "2026/06/19 13:35",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Budget 2027 03072026_Final V07": {
+      "Active Scenario Name": "Budget 2027 03072026_Final V07",
+      "Created By": "CAMID(\"pans:u:VMatsha@aspenpharma.com\")",
+      "Created On": "2026/07/03 11:37",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "SCH-Test-Actual Snapshot": {
+      "Active Scenario Name": "SCH-Test-Actual Snapshot",
+      "Created By": "CAMID(\"pans:u:s.heyl@mci.co.za\")",
+      "Created On": "2026/09/02 10:41",
+      "Scenario Source": "Actual"
+     },
+     "SCH-Test-Snapshot of Snapshot": {
+      "Active Scenario Name": "SCH-Test-Snapshot of Snapshot",
+      "Created By": "CAMID(\"pans:u:s.heyl@mci.co.za\")",
+      "Created On": "2026/09/02 11:51",
+      "Scenario Source": "SCH-Test-Actual Snapshot"
+     },
+     "Actual Jul'25 - Dec'25": {
+      "Active Scenario Name": "Actual Jul'25 - Dec'25",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/10/13 09:13",
+      "Scenario Source": "Actual"
+     },
+     "Actual H1_14102026": {
+      "Active Scenario Name": "Actual H1_14102026",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/10/14 12:11",
+      "Scenario Source": "Actual"
+     },
+     "Forecast 2 2026 20261014_TEST": {
+      "Active Scenario Name": "Forecast 2 2026 20261014_TEST",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/10/14 13:03",
+      "Scenario Source": "Rolling Forecast"
+     },
+     "Actual_20261015_KD": {
+      "Active Scenario Name": "Actual_20261015_KD",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/10/15 07:25",
+      "Scenario Source": "Actual"
+     },
+     "Actual Budget Opening (jun'26)": {
+      "Active Scenario Name": "Actual Budget Opening (jun'26)",
+      "Created By": "CAMID(\"pans:u:kdorothy@aspenpharma.com\")",
+      "Created On": "2026/10/20 13:19",
+      "Scenario Source": "Actual"
+     },
+     "Variance-Actual to Forecast %": {
+      "Active Scenario Name": "Variance-Actual to Forecast %",
+      "Deletion Flag": "N"
+     },
+     "Variance-Actual to Forecast": {
+      "Active Scenario Name": "Variance-Actual to Forecast",
+      "Deletion Flag": "N"
+     },
+     "Forecast": {
+      "Active Scenario Name": "Forecast",
+      "Deletion Flag": "N"
+     },
+     "Variance-Actual to Rolling Forecast %": {
+      "Active Scenario Name": "Variance-Actual to Rolling Forecast %"
+     },
+     "Variance-Actual to Rolling Forecast": {
+      "Active Scenario Name": "Variance-Actual to Rolling Forecast"
+     },
+     "_S-System Rollups": {
+      "Active Scenario Name": "_S-System Rollups",
+      "Deletion Flag": "N"
+     },
+     "_S-Cognos Adjustment": {
+      "Active Scenario Name": "_S-Cognos Adjustment"
+     },
+     "_S-Reporting Rollups": {
+      "Active Scenario Name": "_S-Reporting Rollups"
+     },
+     "F1": {
+      "Active Scenario Name": "F1"
+     },
+     "F2": {
+      "Active Scenario Name": "F2"
+     },
+     "F3": {
+      "Active Scenario Name": "F3"
+     },
+     "BU": {
+      "Active Scenario Name": "BU"
+     },
+     "_S-Actual and Rolling Forecast Feeder": {
+      "Active Scenario Name": "_S-Actual and Rolling Forecast Feeder"
+     },
+     "_S-Active Scenario Feeder": {
+      "Active Scenario Name": "_S-Active Scenario Feeder",
+      "Deletion Flag": "N"
+     },
+     "Active Scenario 1": {
+      "Active Scenario Name": "Active Scenario 1",
+      "Deletion Flag": "N"
+     },
+     "Active Scenario 2": {
+      "Active Scenario Name": "Active Scenario 2",
+      "Deletion Flag": "N"
+     },
+     "Active Scenario 3": {
+      "Active Scenario Name": "Active Scenario 3",
+      "Deletion Flag": "N"
+     },
+     "Active Scenario 4": {
+      "Active Scenario Name": "Active Scenario 4",
+      "Deletion Flag": "N"
+     },
+     "Active Scenario 5": {
+      "Active Scenario Name": "Active Scenario 5",
+      "Deletion Flag": "N"
+     },
+     "_S-Active Scenarios": {
+      "Active Scenario Name": "_S-Active Scenarios",
+      "Deletion Flag": "N"
+     }
+    },
+    "Edges": {
+     "Total Scenarios\tActual": 0,
+     "Total Scenarios\tRolling Forecast": 0,
+     "Total Scenarios\tBudget 2026 20250903_0940": 0,
+     "Total Scenarios\tBudget 2026 CJC 20251021": 0,
+     "Total Scenarios\tForecast 2 2026 20260129_1315": 0,
+     "Total Scenarios\tForecast 2 2026 20260209_1041": 0,
+     "Total Scenarios\tFC2_09_02_2026": 0,
+     "Total Scenarios\tFC2 2026_H2 _10_02_2026": 0,
+     "Total Scenarios\tForecast 2 2026 20260309_1050": 0,
+     "Total Scenarios\tTEST_BU27 20260310": 0,
+     "Total Scenarios\tForecast 2 2026 13_03_2026_Post Task": 0,
+     "Total Scenarios\tForecast 2 2026 20260319_08H44": 0,
+     "Total Scenarios\tBudget 2027 20260320_0835_EU Draft1": 0,
+     "Total Scenarios\tTest Scenario 20260331": 0,
+     "Total Scenarios\tBudget 2027incl.F2 20260704": 0,
+     "Total Scenarios\tBudget 2027 20260413_EU Final": 0,
+     "Total Scenarios\tBudget 2027 27_04_2026_FPA First Draft": 0,
+     "Total Scenarios\tBudget 27 05_05_2026 FPA 2nd Draft": 0,
+     "Total Scenarios\tPlanning_20260516_2004": 0,
+     "Total Scenarios\tPlanning Scenario_July25 to June 27_19052026_16H45": 0,
+     "Total Scenarios\tBudget 2027 20260520_1551_Final_v01": 0,
+     "Total Scenarios\tPlanning_20260520_JUL'25_JUN'27": 0,
+     "Total Scenarios\tBudget 2027 03062026_Final V02": 0,
+     "Total Scenarios\tBudget 2027 04062026_Final V03": 0,
+     "Total Scenarios\tBudget 18062026_Final V4": 0,
+     "Total Scenarios\tBudget 2027 19062026_Final V05": 0,
+     "Total Scenarios\tBudget 2027 19062026_Final V06": 0,
+     "Total Scenarios\tBudget 2027 03072026_Final V07": 0,
+     "Total Scenarios\tSCH-Test-Actual Snapshot": 0,
+     "Total Scenarios\tSCH-Test-Snapshot of Snapshot": 0,
+     "Total Scenarios\tActual Jul'25 - Dec'25": 0,
+     "Total Scenarios\tActual H1_14102026": 0,
+     "Total Scenarios\tForecast 2 2026 20261014_TEST": 0,
+     "Total Scenarios\tActual_20261015_KD": 0,
+     "Total Scenarios\tActual Budget Opening (jun'26)": 0,
+     "Variance-Actual to Forecast %\tVariance-Actual to Forecast": 1,
+     "Variance-Actual to Forecast\tActual": 1,
+     "Variance-Actual to Forecast\tForecast": -1,
+     "Variance-Actual to Rolling Forecast %\tVariance-Actual to Rolling Forecast": 1,
+     "Variance-Actual to Rolling Forecast\tActual": 1,
+     "Variance-Actual to Rolling Forecast\tRolling Forecast": -1,
+     "_S-System Rollups\t_S-Cognos Adjustment": 1,
+     "_S-System Rollups\t_S-Reporting Rollups": 1,
+     "_S-System Rollups\t_S-Actual and Rolling Forecast Feeder": 1,
+     "_S-System Rollups\t_S-Active Scenario Feeder": 1,
+     "_S-System Rollups\t_S-Active Scenarios": 1,
+     "_S-Cognos Adjustment\tActual": -1,
+     "_S-Cognos Adjustment\tRolling Forecast": 1,
+     "_S-Reporting Rollups\tF1": 1,
+     "_S-Reporting Rollups\tF2": 1,
+     "_S-Reporting Rollups\tF3": 1,
+     "_S-Reporting Rollups\tBU": 1,
+     "F3\tRolling Forecast": 1,
+     "_S-Actual and Rolling Forecast Feeder\tActual": 1,
+     "_S-Actual and Rolling Forecast Feeder\tRolling Forecast": 1,
+     "_S-Active Scenario Feeder\tRolling Forecast": 1,
+     "_S-Active Scenario Feeder\tActive Scenario 1": 1,
+     "_S-Active Scenario Feeder\tActive Scenario 2": 1,
+     "_S-Active Scenario Feeder\tActive Scenario 3": 1,
+     "_S-Active Scenario Feeder\tActive Scenario 4": 1,
+     "_S-Active Scenario Feeder\tActive Scenario 5": 1,
+     "_S-Active Scenarios\tActive Scenario 1": 1,
+     "_S-Active Scenarios\tActive Scenario 2": 1,
+     "_S-Active Scenarios\tActive Scenario 3": 1,
+     "_S-Active Scenarios\tActive Scenario 4": 1,
+     "_S-Active Scenarios\tActive Scenario 5": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:35:08Z",
+  "member_limit": 200
+ }
+}

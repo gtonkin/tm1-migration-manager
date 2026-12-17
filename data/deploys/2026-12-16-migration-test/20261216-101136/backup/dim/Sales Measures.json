@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Sales Measures",
+ "body": {
+  "Name": "Sales Measures",
+  "Hierarchies": {
+   "Sales Measures": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T10:07:48Z",
+  "member_limit": 200
+ }
+}

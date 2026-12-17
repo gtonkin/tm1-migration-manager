@@ -1,0 +1,564 @@
+{
+ "ref": "dim:Transaction Currency",
+ "body": {
+  "Name": "Transaction Currency",
+  "Hierarchies": {
+   "Transaction Currency": {
+    "Attributes": {
+     "Deletion Flag": "String",
+     "Description": "Alias"
+    },
+    "Elements": {
+     "Total Transaction Currencies": "Consolidated",
+     "AED": "Numeric",
+     "AFN": "Numeric",
+     "ALL": "Numeric",
+     "AMD": "Numeric",
+     "ARS": "Numeric",
+     "ATS": "Numeric",
+     "AUD": "Numeric",
+     "AZN": "Numeric",
+     "BAM": "Numeric",
+     "BBD": "Numeric",
+     "BGN": "Numeric",
+     "BHD": "Numeric",
+     "BND": "Numeric",
+     "BOB": "Numeric",
+     "BRL": "Numeric",
+     "BSD": "Numeric",
+     "BWP": "Numeric",
+     "BYN": "Numeric",
+     "BYR": "Numeric",
+     "CAD": "Numeric",
+     "CDF": "Numeric",
+     "CHF": "Numeric",
+     "CLP": "Numeric",
+     "CNY": "Numeric",
+     "COP": "Numeric",
+     "CRC": "Numeric",
+     "CZK": "Numeric",
+     "DKK": "Numeric",
+     "DOP": "Numeric",
+     "DZD": "Numeric",
+     "EGP": "Numeric",
+     "ETB": "Numeric",
+     "EUR": "Numeric",
+     "GBP": "Numeric",
+     "GEL": "Numeric",
+     "GHS": "Numeric",
+     "GTQ": "Numeric",
+     "HKD": "Numeric",
+     "HNL": "Numeric",
+     "HRK": "Numeric",
+     "HUF": "Numeric",
+     "IDR": "Numeric",
+     "ILS": "Numeric",
+     "INR": "Numeric",
+     "IQD": "Numeric",
+     "IRR": "Numeric",
+     "ISK": "Numeric",
+     "JMD": "Numeric",
+     "JOD": "Numeric",
+     "JPY": "Numeric",
+     "KES": "Numeric",
+     "KGS": "Numeric",
+     "KRW": "Numeric",
+     "KWD": "Numeric",
+     "KZT": "Numeric",
+     "LBP": "Numeric",
+     "LKR": "Numeric",
+     "MAD": "Numeric",
+     "MDL": "Numeric",
+     "MKD": "Numeric",
+     "MTL": "Numeric",
+     "MUR": "Numeric",
+     "MWK": "Numeric",
+     "MXN": "Numeric",
+     "MYR": "Numeric",
+     "MZN": "Numeric",
+     "NAD": "Numeric",
+     "NGN": "Numeric",
+     "NIO": "Numeric",
+     "NOK": "Numeric",
+     "NZD": "Numeric",
+     "OMR": "Numeric",
+     "PAB": "Numeric",
+     "PEN": "Numeric",
+     "PHP": "Numeric",
+     "PKR": "Numeric",
+     "PLN": "Numeric",
+     "PYG": "Numeric",
+     "QAR": "Numeric",
+     "RON": "Numeric",
+     "RSD": "Numeric",
+     "RUB": "Numeric",
+     "RWF": "Numeric",
+     "SAR": "Numeric",
+     "SDG": "Numeric",
+     "SEK": "Numeric",
+     "SGD": "Numeric",
+     "SVC": "Numeric",
+     "SZL": "Numeric",
+     "THB": "Numeric",
+     "TND": "Numeric",
+     "TRY": "Numeric",
+     "TTD": "Numeric",
+     "TWD": "Numeric",
+     "TZS": "Numeric",
+     "UAH": "Numeric",
+     "UGX": "Numeric",
+     "USD": "Numeric",
+     "UYU": "Numeric",
+     "UZS": "Numeric",
+     "VEF": "Numeric",
+     "VND": "Numeric",
+     "XOF": "Numeric",
+     "YER": "Numeric",
+     "ZAR": "Numeric",
+     "ZMW": "Numeric",
+     "ZWD": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Transaction Currencies": {
+      "Deletion Flag": "N",
+      "Description": "Total Transaction Currencies"
+     },
+     "AED": {
+      "Description": "AED-UAE Dirham"
+     },
+     "AFN": {
+      "Description": "AFN"
+     },
+     "ALL": {
+      "Description": "ALL"
+     },
+     "AMD": {
+      "Description": "AMD"
+     },
+     "ARS": {
+      "Description": "ARS-Argentine Peso"
+     },
+     "ATS": {
+      "Description": "ATS"
+     },
+     "AUD": {
+      "Description": "AUD-Australian Dollar"
+     },
+     "AZN": {
+      "Description": "AZN"
+     },
+     "BAM": {
+      "Description": "BAM"
+     },
+     "BBD": {
+      "Description": "BBD"
+     },
+     "BGN": {
+      "Description": "BGN-Bulgarian Lev"
+     },
+     "BHD": {
+      "Description": "BHD"
+     },
+     "BND": {
+      "Description": "BND"
+     },
+     "BOB": {
+      "Description": "BOB"
+     },
+     "BRL": {
+      "Description": "BRL-Brazilian Real"
+     },
+     "BSD": {
+      "Description": "BSD"
+     },
+     "BWP": {
+      "Description": "BWP-Pula"
+     },
+     "BYN": {
+      "Description": "BYN"
+     },
+     "BYR": {
+      "Description": "BYR"
+     },
+     "CAD": {
+      "Description": "CAD-Canadian Dollar"
+     },
+     "CDF": {
+      "Description": "CDF-Congolese Franc"
+     },
+     "CHF": {
+      "Description": "CHF-Swiss Franc"
+     },
+     "CLP": {
+      "Description": "CLP"
+     },
+     "CNY": {
+      "Description": "CNY-Yuan Renminbi"
+     },
+     "COP": {
+      "Description": "COP-Colombian Peso"
+     },
+     "CRC": {
+      "Description": "CRC-Costa Rican Colon"
+     },
+     "CZK": {
+      "Description": "CZK-Czech Koruna"
+     },
+     "DKK": {
+      "Description": "DKK-Danish Krone"
+     },
+     "DOP": {
+      "Description": "DOP"
+     },
+     "DZD": {
+      "Description": "DZD"
+     },
+     "EGP": {
+      "Description": "EGP"
+     },
+     "ETB": {
+      "Description": "ETB"
+     },
+     "EUR": {
+      "Description": "EUR-Euro"
+     },
+     "GBP": {
+      "Description": "GBP-Pound Sterling"
+     },
+     "GEL": {
+      "Description": "GEL"
+     },
+     "GHS": {
+      "Description": "GHS-Ghana Cedi"
+     },
+     "GTQ": {
+      "Description": "GTQ"
+     },
+     "HKD": {
+      "Description": "HKD-Hong Kong Dollar"
+     },
+     "HNL": {
+      "Description": "HNL"
+     },
+     "HRK": {
+      "Description": "HRK-Kuna"
+     },
+     "HUF": {
+      "Description": "HUF-Forint"
+     },
+     "IDR": {
+      "Description": "IDR"
+     },
+     "ILS": {
+      "Description": "ILS"
+     },
+     "INR": {
+      "Description": "INR-Indian Rupee"
+     },
+     "IQD": {
+      "Description": "IQD"
+     },
+     "IRR": {
+      "Description": "IRR"
+     },
+     "ISK": {
+      "Description": "ISK"
+     },
+     "JMD": {
+      "Description": "JMD"
+     },
+     "JOD": {
+      "Description": "JOD"
+     },
+     "JPY": {
+      "Description": "JPY-Yen"
+     },
+     "KES": {
+      "Description": "KES-Kenyan Shilling"
+     },
+     "KGS": {
+      "Description": "KGS"
+     },
+     "KRW": {
+      "Description": "KRW-Won"
+     },
+     "KWD": {
+      "Description": "KWD-Kuwaiti Dinar"
+     },
+     "KZT": {
+      "Description": "KZT"
+     },
+     "LBP": {
+      "Description": "LBP"
+     },
+     "LKR": {
+      "Description": "LKR"
+     },
+     "MAD": {
+      "Description": "MAD"
+     },
+     "MDL": {
+      "Description": "MDL"
+     },
+     "MKD": {
+      "Description": "MKD"
+     },
+     "MTL": {
+      "Description": "MTL"
+     },
+     "MUR": {
+      "Description": "MUR-Mauritius Rupee"
+     },
+     "MWK": {
+      "Description": "MWK-Kwacha"
+     },
+     "MXN": {
+      "Description": "MXN-Mexican Peso"
+     },
+     "MYR": {
+      "Description": "MYR-Malaysian Ringgit"
+     },
+     "MZN": {
+      "Description": "MZN-Mozambique Metical"
+     },
+     "NAD": {
+      "Description": "NAD-Namibia Dollar"
+     },
+     "NGN": {
+      "Description": "NGN-Naira"
+     },
+     "NIO": {
+      "Description": "NIO"
+     },
+     "NOK": {
+      "Description": "NOK-Norwegian Krone"
+     },
+     "NZD": {
+      "Description": "NZD-New Zealand Dollar"
+     },
+     "OMR": {
+      "Description": "OMR-Rial Omani"
+     },
+     "PAB": {
+      "Description": "PAB"
+     },
+     "PEN": {
+      "Description": "PEN"
+     },
+     "PHP": {
+      "Description": "PHP-Philippine Peso"
+     },
+     "PKR": {
+      "Description": "PKR"
+     },
+     "PLN": {
+      "Description": "PLN-Zloty"
+     },
+     "PYG": {
+      "Description": "PYG"
+     },
+     "QAR": {
+      "Description": "QAR-Qatari Rial"
+     },
+     "RON": {
+      "Description": "RON-Romanian Leu"
+     },
+     "RSD": {
+      "Description": "RSD-Serbian Dinar"
+     },
+     "RUB": {
+      "Description": "RUB-Russian Ruble"
+     },
+     "RWF": {
+      "Description": "RWF-Rwanda Franc"
+     },
+     "SAR": {
+      "Description": "SAR-Saudi Riyal"
+     },
+     "SDG": {
+      "Description": "SDG"
+     },
+     "SEK": {
+      "Description": "SEK-Swedish Krona"
+     },
+     "SGD": {
+      "Description": "SGD-Singapore Dollar"
+     },
+     "SVC": {
+      "Description": "SVC"
+     },
+     "SZL": {
+      "Description": "SZL"
+     },
+     "THB": {
+      "Description": "THB"
+     },
+     "TND": {
+      "Description": "TND"
+     },
+     "TRY": {
+      "Description": "TRY-Turkish Lira"
+     },
+     "TTD": {
+      "Description": "TTD"
+     },
+     "TWD": {
+      "Description": "TWD-New Taiwan Dollar"
+     },
+     "TZS": {
+      "Description": "TZS-Tanzanian Shilling"
+     },
+     "UAH": {
+      "Description": "UAH-Hryvnia"
+     },
+     "UGX": {
+      "Description": "UGX-Uganda Shilling"
+     },
+     "USD": {
+      "Description": "USD-US Dollar"
+     },
+     "UYU": {
+      "Description": "UYU"
+     },
+     "UZS": {
+      "Description": "UZS"
+     },
+     "VEF": {
+      "Description": "VEF-Bolivar"
+     },
+     "VND": {
+      "Description": "VND"
+     },
+     "XOF": {
+      "Description": "XOF-CFA Franc BCEAO"
+     },
+     "YER": {
+      "Description": "YER"
+     },
+     "ZAR": {
+      "Description": "ZAR-Rand"
+     },
+     "ZMW": {
+      "Description": "ZMW-Zambian Kwacha"
+     },
+     "ZWD": {
+      "Description": "ZWD"
+     }
+    },
+    "Edges": {
+     "Total Transaction Currencies\tAED": 1,
+     "Total Transaction Currencies\tAFN": 1,
+     "Total Transaction Currencies\tALL": 1,
+     "Total Transaction Currencies\tAMD": 1,
+     "Total Transaction Currencies\tARS": 1,
+     "Total Transaction Currencies\tATS": 1,
+     "Total Transaction Currencies\tAUD": 1,
+     "Total Transaction Currencies\tAZN": 1,
+     "Total Transaction Currencies\tBAM": 1,
+     "Total Transaction Currencies\tBBD": 1,
+     "Total Transaction Currencies\tBGN": 1,
+     "Total Transaction Currencies\tBHD": 1,
+     "Total Transaction Currencies\tBND": 1,
+     "Total Transaction Currencies\tBOB": 1,
+     "Total Transaction Currencies\tBRL": 1,
+     "Total Transaction Currencies\tBSD": 1,
+     "Total Transaction Currencies\tBWP": 1,
+     "Total Transaction Currencies\tBYN": 1,
+     "Total Transaction Currencies\tBYR": 1,
+     "Total Transaction Currencies\tCAD": 1,
+     "Total Transaction Currencies\tCDF": 1,
+     "Total Transaction Currencies\tCHF": 1,
+     "Total Transaction Currencies\tCLP": 1,
+     "Total Transaction Currencies\tCNY": 1,
+     "Total Transaction Currencies\tCOP": 1,
+     "Total Transaction Currencies\tCRC": 1,
+     "Total Transaction Currencies\tCZK": 1,
+     "Total Transaction Currencies\tDKK": 1,
+     "Total Transaction Currencies\tDOP": 1,
+     "Total Transaction Currencies\tDZD": 1,
+     "Total Transaction Currencies\tEGP": 1,
+     "Total Transaction Currencies\tETB": 1,
+     "Total Transaction Currencies\tEUR": 1,
+     "Total Transaction Currencies\tGBP": 1,
+     "Total Transaction Currencies\tGEL": 1,
+     "Total Transaction Currencies\tGHS": 1,
+     "Total Transaction Currencies\tGTQ": 1,
+     "Total Transaction Currencies\tHKD": 1,
+     "Total Transaction Currencies\tHNL": 1,
+     "Total Transaction Currencies\tHRK": 1,
+     "Total Transaction Currencies\tHUF": 1,
+     "Total Transaction Currencies\tIDR": 1,
+     "Total Transaction Currencies\tILS": 1,
+     "Total Transaction Currencies\tINR": 1,
+     "Total Transaction Currencies\tIQD": 1,
+     "Total Transaction Currencies\tIRR": 1,
+     "Total Transaction Currencies\tISK": 1,
+     "Total Transaction Currencies\tJMD": 1,
+     "Total Transaction Currencies\tJOD": 1,
+     "Total Transaction Currencies\tJPY": 1,
+     "Total Transaction Currencies\tKES": 1,
+     "Total Transaction Currencies\tKGS": 1,
+     "Total Transaction Currencies\tKRW": 1,
+     "Total Transaction Currencies\tKWD": 1,
+     "Total Transaction Currencies\tKZT": 1,
+     "Total Transaction Currencies\tLBP": 1,
+     "Total Transaction Currencies\tLKR": 1,
+     "Total Transaction Currencies\tMAD": 1,
+     "Total Transaction Currencies\tMDL": 1,
+     "Total Transaction Currencies\tMKD": 1,
+     "Total Transaction Currencies\tMTL": 1,
+     "Total Transaction Currencies\tMUR": 1,
+     "Total Transaction Currencies\tMWK": 1,
+     "Total Transaction Currencies\tMXN": 1,
+     "Total Transaction Currencies\tMYR": 1,
+     "Total Transaction Currencies\tMZN": 1,
+     "Total Transaction Currencies\tNAD": 1,
+     "Total Transaction Currencies\tNGN": 1,
+     "Total Transaction Currencies\tNIO": 1,
+     "Total Transaction Currencies\tNOK": 1,
+     "Total Transaction Currencies\tNZD": 1,
+     "Total Transaction Currencies\tOMR": 1,
+     "Total Transaction Currencies\tPAB": 1,
+     "Total Transaction Currencies\tPEN": 1,
+     "Total Transaction Currencies\tPHP": 1,
+     "Total Transaction Currencies\tPKR": 1,
+     "Total Transaction Currencies\tPLN": 1,
+     "Total Transaction Currencies\tPYG": 1,
+     "Total Transaction Currencies\tQAR": 1,
+     "Total Transaction Currencies\tRON": 1,
+     "Total Transaction Currencies\tRSD": 1,
+     "Total Transaction Currencies\tRUB": 1,
+     "Total Transaction Currencies\tRWF": 1,
+     "Total Transaction Currencies\tSAR": 1,
+     "Total Transaction Currencies\tSDG": 1,
+     "Total Transaction Currencies\tSEK": 1,
+     "Total Transaction Currencies\tSGD": 1,
+     "Total Transaction Currencies\tSVC": 1,
+     "Total Transaction Currencies\tSZL": 1,
+     "Total Transaction Currencies\tTHB": 1,
+     "Total Transaction Currencies\tTND": 1,
+     "Total Transaction Currencies\tTRY": 1,
+     "Total Transaction Currencies\tTTD": 1,
+     "Total Transaction Currencies\tTWD": 1,
+     "Total Transaction Currencies\tTZS": 1,
+     "Total Transaction Currencies\tUAH": 1,
+     "Total Transaction Currencies\tUGX": 1,
+     "Total Transaction Currencies\tUSD": 1,
+     "Total Transaction Currencies\tUYU": 1,
+     "Total Transaction Currencies\tUZS": 1,
+     "Total Transaction Currencies\tVEF": 1,
+     "Total Transaction Currencies\tVND": 1,
+     "Total Transaction Currencies\tXOF": 1,
+     "Total Transaction Currencies\tYER": 1,
+     "Total Transaction Currencies\tZAR": 1,
+     "Total Transaction Currencies\tZMW": 1,
+     "Total Transaction Currencies\tZWD": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:35:16Z",
+  "member_limit": 200
+ }
+}

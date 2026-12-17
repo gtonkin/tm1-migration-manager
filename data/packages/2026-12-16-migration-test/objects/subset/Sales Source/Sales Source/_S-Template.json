@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Sales Source␟Sales Source␟_S-Template",
+ "body": {
+  "Dimension": "Sales Source",
+  "Hierarchy": "Sales Source",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "Input"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:33:23Z",
+  "member_limit": 200
+ }
+}

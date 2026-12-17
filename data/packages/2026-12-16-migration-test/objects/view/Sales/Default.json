@@ -1,0 +1,12 @@
+{
+ "ref": "view:Sales␟Default",
+ "body": {
+  "Cube": "Sales",
+  "Name": "Default",
+  "Type": "MDX",
+  "MDX": "SELECT {DRILLDOWNMEMBER({[Sales Measures].[Sales Measures].[Gross Margin]} , {[Sales Measures].[Sales Measures].[Gross Margin]} , RECURSIVE),[Sales Measures].[Sales Measures].[Sales Value Adjustments],[Sales Measures].[Sales Measures].[Total Units]} ON 0, NON EMPTY {TM1SubsetToSet([Plant and Company Code].[Plant and Company Code],\"Default\",\"public\")} ON 1 FROM [Sales] WHERE ([Scenario].[Scenario].[Total Scenarios^Rolling Forecast], [Period].[Period].[2026.FY], [Country].[Country].[Total Countries], [Distribution Channel].[Distribution Channel].[Total Distribution Channels], [Sales Source].[Sales Source].[Total Sales Sources], [Material Price Group].[Material Price Group].[Total Material Price Groups], [Customer].[Customer].[Total Customers], [Product].[Product].[Total Products], [Reporting Currency].[Reporting Currency].[# Reporting Currency], [Transaction Currency].[Transaction Currency].[Total Transaction Currencies]) DIMENSION PROPERTIES [Country].[Country].[Caption], [Material Price Group].[Material Price Group].[Caption], [Customer].[Customer].[Caption], [Product].[Product].[Caption], [Reporting Currency].[Reporting Currency].[Caption]"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

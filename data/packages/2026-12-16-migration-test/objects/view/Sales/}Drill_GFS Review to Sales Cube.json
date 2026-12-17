@@ -1,0 +1,92 @@
+{
+ "ref": "view:Sales␟}Drill_GFS Review to Sales Cube",
+ "body": {
+  "Cube": "Sales",
+  "Name": "}Drill_GFS Review to Sales Cube",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "Period",
+    "Hierarchy": "Period",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "Customer",
+    "Hierarchy": "Customer",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Sales Measures",
+    "Hierarchy": "Sales Measures",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   }
+  ],
+  "Titles": [
+   {
+    "Dimension": "Scenario",
+    "Hierarchy": "Scenario",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Sales Source",
+    "Hierarchy": "Sales Source",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Plant and Company Code",
+    "Hierarchy": "Plant and Company Code",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Country",
+    "Hierarchy": "Country",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Distribution Channel",
+    "Hierarchy": "Distribution Channel",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Product",
+    "Hierarchy": "Product",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Material Price Group",
+    "Hierarchy": "Material Price Group",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Transaction Currency",
+    "Hierarchy": "Transaction Currency",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   },
+   {
+    "Dimension": "Reporting Currency",
+    "Hierarchy": "Reporting Currency",
+    "Subset": "}Drill_GFS Review to Sales Cube",
+    "Expression": null
+   }
+  ],
+  "SuppressEmptyColumns": false,
+  "SuppressEmptyRows": true,
+  "FormatString": "0.00"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

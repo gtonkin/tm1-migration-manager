@@ -1,0 +1,92 @@
+{
+ "ref": "view:Sales␟}Drill_Sales Volume to Sales",
+ "body": {
+  "Cube": "Sales",
+  "Name": "}Drill_Sales Volume to Sales",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "Sales Measures",
+    "Hierarchy": "Sales Measures",
+    "Subset": "}Drill_Sales Volume to Sales",
+    "Expression": null
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "Product",
+    "Hierarchy": "Product",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Product])"
+   }
+  ],
+  "Titles": [
+   {
+    "Dimension": "Scenario",
+    "Hierarchy": "Scenario",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Scenario])"
+   },
+   {
+    "Dimension": "Period",
+    "Hierarchy": "Period",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Period])"
+   },
+   {
+    "Dimension": "Sales Source",
+    "Hierarchy": "Sales Source",
+    "Subset": "}Drill_Sales Volume to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Plant and Company Code",
+    "Hierarchy": "Plant and Company Code",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Plant and Company Code])"
+   },
+   {
+    "Dimension": "Country",
+    "Hierarchy": "Country",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Country])"
+   },
+   {
+    "Dimension": "Customer",
+    "Hierarchy": "Customer",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Customer])"
+   },
+   {
+    "Dimension": "Distribution Channel",
+    "Hierarchy": "Distribution Channel",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Distribution Channel])"
+   },
+   {
+    "Dimension": "Material Price Group",
+    "Hierarchy": "Material Price Group",
+    "Subset": null,
+    "Expression": "TM1SubsetAll([Material Price Group])"
+   },
+   {
+    "Dimension": "Transaction Currency",
+    "Hierarchy": "Transaction Currency",
+    "Subset": "}Drill_Sales Volume to Sales",
+    "Expression": null
+   },
+   {
+    "Dimension": "Reporting Currency",
+    "Hierarchy": "Reporting Currency",
+    "Subset": "}Drill_Sales Volume to Sales",
+    "Expression": null
+   }
+  ],
+  "SuppressEmptyColumns": true,
+  "SuppressEmptyRows": true,
+  "FormatString": "0.00"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

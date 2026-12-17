@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes_Period Daily",
+ "body": {
+  "Name": "}ElementAttributes_Period Daily",
+  "Dimensions": [
+   "Period Daily",
+   "}ElementAttributes_Period Daily"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-16T03:00:24.587Z",
+  "LastDataUpdate": "2026-12-16T03:00:24.587Z",
+  "retrieved_at": "2026-12-16T07:37:03Z"
+ }
+}

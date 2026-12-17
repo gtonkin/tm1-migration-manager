@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Transaction Currency␟Transaction Currency␟_S-Template",
+ "body": {
+  "Dimension": "Transaction Currency",
+  "Hierarchy": "Transaction Currency",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "USD"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:33:47Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "ref": "cube:Sales Cost",
+ "body": {
+  "Name": "Sales Cost",
+  "Dimensions": [
+   "Scenario",
+   "Period",
+   "Sales Cost Source",
+   "Plant and Company Code",
+   "Product",
+   "Sales Cost Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+  "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+  "retrieved_at": "2026-12-15T13:31:30Z"
+ }
+}

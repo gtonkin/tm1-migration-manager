@@ -1,0 +1,3 @@
+['Cost Centre','Value'] = S:'Subset:Cost Centre:_S-All N-Description';
+['Period','Value'] = S:'Subset:Period:_S-All N';
+['Expense Account','Value'] = S:STET;

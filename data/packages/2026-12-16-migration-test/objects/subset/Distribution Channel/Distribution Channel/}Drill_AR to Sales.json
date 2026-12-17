@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Distribution Channel␟Distribution Channel␟}Drill_AR to Sales",
+ "body": {
+  "Dimension": "Distribution Channel",
+  "Hierarchy": "Distribution Channel",
+  "Name": "}Drill_AR to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Distribution Channels"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:43:40Z",
+  "member_limit": 200
+ }
+}

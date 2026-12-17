@@ -1,0 +1,33 @@
+{
+ "ref": "dim:_S-Process Log Measures",
+ "body": {
+  "Name": "_S-Process Log Measures",
+  "Hierarchies": {
+   "_S-Process Log Measures": {
+    "Attributes": {},
+    "Elements": {
+     "Error": "Numeric",
+     "Message": "String",
+     "Parameters": "String",
+     "Status": "String",
+     "Time Elapsed": "String",
+     "Time End": "String",
+     "Time Start": "String",
+     "Time Val Elapsed": "Consolidated",
+     "Time Val End": "Numeric",
+     "Time Val Start": "Numeric",
+     "User": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {
+     "Time Val Elapsed\tTime Val End": 1,
+     "Time Val Elapsed\tTime Val Start": -1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:36Z",
+  "member_limit": 200000
+ }
+}

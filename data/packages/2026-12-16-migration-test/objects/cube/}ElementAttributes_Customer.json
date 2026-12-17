@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes_Customer",
+ "body": {
+  "Name": "}ElementAttributes_Customer",
+  "Dimensions": [
+   "Customer",
+   "}ElementAttributes_Customer"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-10T14:34:41.530Z",
+  "LastDataUpdate": "2026-12-10T14:34:41.530Z",
+  "retrieved_at": "2026-12-16T07:36:39Z"
+ }
+}

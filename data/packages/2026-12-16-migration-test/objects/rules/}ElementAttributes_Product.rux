@@ -1,0 +1,43 @@
+SKIPCHECK;
+
+#--Profit Centre Description
+['Description']=S:
+IF(ISLEAF()=0,
+  IF(DIMIX('_S-Profit Centre',!Product)>0,
+    ATTRS('_S-Profit Centre',!Product,'Description'),
+    CONTINUE),
+CONTINUE);
+
+['Caption']=S:
+IF(ISLEAF()=0,
+  IF(DIMIX('_S-Profit Centre',!Product)>0,
+    ATTRS('_S-Profit Centre',!Product,'Caption'),
+    CONTINUE),
+CONTINUE);
+
+#--Therapeutic Group
+#--Profit Centre is expected to be Parent 5!!
+# ['Therapeutic Group']=S:
+# IF(ELISANC('Product', 'Total Products by Profit Center', !Product)=1,
+#   #--Deal with PROFIT CENTRE level
+#   IF(ELLEV( 'Product', !Product )>0,
+#     ATTRS('Profit Centre', !Product, 'Therapeutic Group'),
+#   #--Deal with PRODUCT level
+#     ATTRS('Product', ELPAR('Product', !Product, 5), 'Therapeutic Group')
+#   ),
+# STET);
+
+
+#--Therapeutic Category
+#--Profit Centre is expected to be Parent 5!!
+['Therapeutic Category']=S:
+IF(ELISANC('Product', 'Total Products by Profit Center', !Product)=1,
+  #--Deal with PROFIT CENTRE level
+  IF(ELLEV( 'Product', !Product )>0,
+    ATTRS('Profit Centre', !Product, 'Therapeutic Category'),
+  #--Deal with PRODUCT level
+    ATTRS('Product', ELPAR('Product', !Product, 5), 'Therapeutic Category')
+  ),
+STET);
+
+FEEDERS;

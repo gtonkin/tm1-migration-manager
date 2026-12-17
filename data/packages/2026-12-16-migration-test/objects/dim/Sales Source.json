@@ -1,0 +1,39 @@
+{
+ "ref": "dim:Sales Source",
+ "body": {
+  "Name": "Sales Source",
+  "Hierarchies": {
+   "Sales Source": {
+    "Attributes": {},
+    "Elements": {
+     "Total Sales Sources": "Consolidated",
+     "Adjustments": "Numeric",
+     "Input": "Numeric",
+     "Just Enough": "Numeric",
+     "Restatement": "Numeric",
+     "Rule-derived": "Numeric",
+     "SAP": "Numeric",
+     "Sales Volume": "Numeric",
+     "Total Sales Sources Incl Hedge": "Consolidated",
+     "Sales Hedge Adjustment": "Numeric"
+    },
+    "AttributeValues": {},
+    "Edges": {
+     "Total Sales Sources\tAdjustments": 1,
+     "Total Sales Sources\tInput": 1,
+     "Total Sales Sources\tJust Enough": 1,
+     "Total Sales Sources\tRestatement": 1,
+     "Total Sales Sources\tRule-derived": 1,
+     "Total Sales Sources\tSAP": 1,
+     "Total Sales Sources\tSales Volume": 1,
+     "Total Sales Sources Incl Hedge\tTotal Sales Sources": 1,
+     "Total Sales Sources Incl Hedge\tSales Hedge Adjustment": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:35:03Z",
+  "member_limit": 200
+ }
+}

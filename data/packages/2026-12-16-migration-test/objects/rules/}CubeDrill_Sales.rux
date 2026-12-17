@@ -1,0 +1,24 @@
+#=====DRILL TO INCOME STATEMENT=====
+#--20261116-CJC-Russia Bonus drills to the Income Statement only, as it has no Sales Cost
+['Sales Measures':'Sales Measures':'Russia Bonus',
+'}CubeDrillString':'}CubeDrillString':'CubeDrillString'] = S: 'Sales to Income Statement';
+
+['Sales Measures':'Sales Measures':{'Sales Revenue',
+                                    'Gross Sales (Internal)',
+                                    'Sales Adjustments',
+                                    'Suspense Sales',
+                                    'Export Sales Revenue',
+                                    'Revenue By Cust/Manu',
+                                    'Cost of Sales',
+                                    'Cost of Sales Adj - IFRS 15 - In',
+                                    'COGS - Adjustments',
+                                    'Cost Of Goods Sold - Other Cost Accrual',
+                                    'Standard Cost'},
+'}CubeDrillString':'}CubeDrillString':'CubeDrillString'] = S: 'Sales to Income Statement, Sales to Sales Cost';
+#================================
+
+
+#=====DRILL TO SALES COST=====
+# ['Sales Measures':'Sales Measures':{'Standard Cost', 'Cost of Sales'},
+#  '}CubeDrillString':'}CubeDrillString':'CubeDrillString'] = S: 'Sales to Sales Cost';
+#=============================

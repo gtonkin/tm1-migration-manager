@@ -1,0 +1,20 @@
+{
+ "ref": "process:_S-System-Find String in DB Files",
+ "body": {
+  "Name": "_S-System-Find String in DB Files",
+  "PrologProcedure": "\n#=====VARIABLES=====\nsFolder = GetProcessErrorFileDirectory();\nsFilename = sFolder | 'findstring.txt';\n#===================\n\n\n#=====SEARCH STRING=====\n#--Retrieve from User Preferences cube\nsSearchString=CellGetS('_S-User Preferences', TM1User(), 'Free text search' );\n#=======================\n\n\n#====BUILD COMMAND=====\n#--Write the first line to ensure we always have a file\nsCMD='CMD /C ECHO Results for: ' | sSearchString | ' >\"' | sFilename | '\" 2>&1 & ';\n\n#--Append the Findstr command\n#-- /I to ignore case\n#-- /P to exclude binary or non-text files\n#-- /S to recurse directories\n#-- /C to search for a phrase i.e. our text string\nsCMD=sCMD | 'FINDSTR /I /P /S /C:\"' | sSearchString | '\" *.* >>\"' | sFilename | '\" 2>&1';\n\n#--Execute the command and wait until it completes\nExecuteCommand( sCMD, 1 );\n#======================",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [],
+  "Variables": [],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:14Z"
+ },
+ "text": "#SECTION Prolog\n\n#=====VARIABLES=====\nsFolder = GetProcessErrorFileDirectory();\nsFilename = sFolder | 'findstring.txt';\n#===================\n\n\n#=====SEARCH STRING=====\n#--Retrieve from User Preferences cube\nsSearchString=CellGetS('_S-User Preferences', TM1User(), 'Free text search' );\n#=======================\n\n\n#====BUILD COMMAND=====\n#--Write the first line to ensure we always have a file\nsCMD='CMD /C ECHO Results for: ' | sSearchString | ' >\"' | sFilename | '\" 2>&1 & ';\n\n#--Append the Findstr command\n#-- /I to ignore case\n#-- /P to exclude binary or non-text files\n#-- /S to recurse directories\n#-- /C to search for a phrase i.e. our text string\nsCMD=sCMD | 'FINDSTR /I /P /S /C:\"' | sSearchString | '\" *.* >>\"' | sFilename | '\" 2>&1';\n\n#--Execute the command and wait until it completes\nExecuteCommand( sCMD, 1 );\n#======================\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n\n"
+}

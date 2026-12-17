@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes__S-Email-Measures",
+ "body": {
+  "Name": "}ElementAttributes__S-Email-Measures",
+  "Dimensions": [
+   "_S-Email-Measures",
+   "}ElementAttributes__S-Email-Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+  "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+  "retrieved_at": "2026-12-16T07:35:48Z"
+ }
+}

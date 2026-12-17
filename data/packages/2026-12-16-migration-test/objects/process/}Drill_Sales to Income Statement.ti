@@ -1,0 +1,164 @@
+#SECTION Prolog
+
+#--NOTES
+#--Retaining Context from source view for Scenario, Period, Country, Transaction Currency, Reporting Currency
+#--Need to convert Plant and Company to Company
+#--Product to PC - Leaf Product to Profit Center, C: Level if PC then same PC, Total or other C level Total Profit Centers
+
+
+#=====VARIABLES=====
+sCube='Income Statement';
+sView=GetProcessName();
+sSubset=sView;
+#====================
+
+
+#=====CREATE VIEW IF IT DOES NOT EXIST=====
+IF(ViewExists( sCube, sView ) = 0);
+    ViewCreate( sCube, sView );
+ENDIF;
+#==========================================
+
+
+#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====
+
+#--Scenario
+#----Inherited from source cube view
+
+#--Period
+#----Inherited from source cube view
+
+
+#--Source
+sDim='Income Statement Source';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+#--20261109-CJC-A drill from the Hedge Adjustment or the total that includes it opens the matching Income Statement source
+sSource = 'Total Income Statement Sources';
+IF( pSalesSource @= 'Sales Hedge Adjustment' );
+    sSource = 'Sales Hedge Adjustment';
+ELSEIF( pSalesSource @= 'Total Sales Sources Incl Hedge' );
+    sSource = 'Total Income Statement Sources Incl Hedge';
+ENDIF;
+
+SubsetElementInsert( sDim, sSubset, sSource, 1 );
+
+
+#--Company Code
+sDim='Company Code';
+sCompanyCode = ATTRS( 'Plant and Company Code', DimensionElementPrincipalName( 'Plant and Company Code', pPlantandCompanyCode), 'Company Code' );
+IF(DIMIX( 'Company Code', sCompanyCode ) = 0);
+    sCompanyCode = 'Total Company Codes';
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, 'Default');
+
+
+#--Country
+#----Inherited from source cube view
+
+
+#--Profit Centre
+sDim='Profit Centre';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+#--Derive Profit Centre from Lookup cube or C Level
+IF( ELLEV( 'Product', pProduct ) = 0);
+    #--20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube
+    sProfitCentre = CellGetS( 'Product Plant Assumption', pPlantandCompanyCode, pProduct, 'Profit Centre Derived' );
+ELSE;
+    IF(DIMIX( 'Profit Centre', pProduct ) = 0);
+        sProfitCentre = 'Total Profit Centres';
+    ENDIF;
+ENDIF;
+SubsetElementInsert( sDim, sSubset, sProfitCentre, 1 );
+
+
+#--Intercompany
+sDim='Intercompany';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+sIntercompany = ATTRS( 'Customer', pCustomer, 'Trading Partner' );
+IF(sIntercompany @= '' % DIMIX( 'Intercompany', sIntercompany ) = 0);
+    sIntercompany = 'Non-Intercompany';
+ENDIF;
+SubsetElementInsert( sDim, sSubset, sIntercompany, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Income Statement Account
+sDim='Income Statement Account';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+sIncomeStatementAccount = ATTRS( 'Sales Measures', pSalesMeasures, 'Income Statement Account' );
+
+SubsetElementInsert( sDim, sSubset, sIncomeStatementAccount, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Transaction Currency
+#----Inherited from source cube view
+
+
+#--Reporting Currency
+#----Inherited from source cube view
+
+
+#--Income Statement Measures
+sDim='Income Statement Measures';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+SubsetElementInsert( sDim, sSubset, 'Amount', 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Period' );
+ViewTitleDimensionSet( sCube, sView, 'Income Statement Source' );
+
+ViewTitleDimensionSet( sCube, sView, 'Company Code' );
+nIndex=SubsetElementGetIndex( 'Company Code', 'Default', sCompanyCode, 1 );
+ViewTitleElementSet( sCube, sView, 'Company Code', nIndex );
+
+
+ViewTitleDimensionSet( sCube, sView, 'Country' );
+ViewTitleDimensionSet( sCube, sView, 'Profit Centre' );
+ViewTitleDimensionSet( sCube, sView, 'Intercompany' );
+ViewTitleDimensionSet( sCube, sView, 'Transaction Currency' );
+ViewTitleDimensionSet( sCube, sView, 'Reporting Currency' );
+
+ViewRowDimensionSet( sCube, sView, 'Income Statement Account', 1 );
+ViewColumnDimensionSet( sCube, sView, 'Income Statement Measures', 1 );
+
+ViewSuppressZeroesSet( sCube, sView, 1 );
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+ReturnViewHandle( sCube, sView );

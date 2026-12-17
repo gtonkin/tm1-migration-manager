@@ -1,0 +1,104 @@
+#SECTION Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====VARIABLES=====
+sCube='_S-Process Log';
+sDim.LogNo='_S-Process Log Number';
+
+#--Based on number of log lines kept - 00 for up to 99
+sMask='00';
+#====================
+
+
+#===CUBE LOGGING===
+CellPutS('NO', '}CubeProperties', sCube, 'LOGGING');
+#====================
+
+
+#=====OUTPUT TO AUDIT TRAIL=====
+sLogsFolder=CellGetS( '_S-Assumption', '# Company Code', 'Logs Folder', 'Value' );
+sAuditFile = sLogsFolder | 'Audit.txt';
+
+IF(FileExists( sAuditFile ) = 1 );
+    ASCIIOutputOpen( sAuditFile, FILE_OPEN_APPEND() );
+ENDIF;
+
+
+#--Convert TM1User to Friendly Name
+sTM1User=TM1User();
+IF( DIMIX( '}Clients', TM1User()) = 1 );
+    sTM1User = Attrs('}Clients', sTM1User, '}TM1_DefaultDisplayValue');
+ENDIF;
+
+sTimeNow = TIMST(NOW(), '\Y\m\d \h\i\s');
+ASCIIOutput( sAuditFile,  sTimeNow, pProcess, sTM1User, pParameters );
+#===============================
+
+
+#--Age Logs
+nLog = DIMSIZ( sDim.LogNo );
+WHILE( nLog > 1 );
+    nLogPrior = nLog - 1;
+    sLogPrior = NumberToStringEx( nLogPrior, sMask, '', '' );
+
+    sStatus=CELLGETS(sCube,pProcess,sLogPrior,'Status');
+    IF(sStatus@<>'');
+        sLog = NumberToStringEx( nLog, sMask, '', '' );
+
+        nTimeStart=CELLGETN(sCube,pProcess,sLogPrior,'Time Val Start');
+        nTimeEnd=CELLGETN(sCube,pProcess,sLogPrior,'Time Val End');
+
+        sTimeStart=CELLGETS(sCube,pProcess,sLogPrior,'Time Start');
+        sTimeEnd=CELLGETS(sCube,pProcess,sLogPrior,'Time End');
+        sTimeElapsed=CELLGETS(sCube,pProcess,sLogPrior,'Time Elapsed');
+
+        nError=CELLGETN(sCube,pProcess,sLogPrior,'Error');
+        sParameters=CELLGETS(sCube,pProcess,sLogPrior,'Parameters');
+        sMessage=CELLGETS(sCube,pProcess,sLogPrior,'Message');
+        sUser=CELLGETS(sCube,pProcess,sLogPrior,'User');
+
+        CELLPUTN(nTimeStart,sCube,pProcess,sLog,'Time Val Start');
+        CELLPUTN(nTimeEnd,sCube,pProcess,sLog,'Time Val End');
+
+        CELLPUTN(nError,sCube,pProcess,sLog,'Error');
+        CELLPUTS(sStatus,sCube,pProcess,sLog,'Status');
+        CELLPUTS(sParameters,sCube,pProcess,sLog,'Parameters');
+        CELLPUTS(sMessage,sCube,pProcess,sLog,'Message');
+        CELLPUTS(sUser,sCube,pProcess,sLog,'User');
+
+    ENDIF;
+
+    nLog=nLog-1;
+END;
+
+#--Update Log 01--
+sLog='01';
+CELLPUTS('Started',sCube,pProcess,sLog,'Status');
+CELLPUTN(NOW,sCube,pProcess,sLog,'Time Val Start');
+CELLPUTN(0,sCube,pProcess,sLog,'Time Val End');
+CELLPUTN(-1,sCube,pProcess,sLog,'Error');
+
+CELLPUTS(pParameters,sCube,pProcess,sLog,'Parameters');
+CELLPUTS('',sCube,pProcess,sLog,'Message');
+CELLPUTS(TM1User,sCube,pProcess,sLog,'User');
+
+#SECTION Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#===CUBE LOGGING===
+CellPutS('YES', '}CubeProperties', sCube, 'LOGGING');
+#====================

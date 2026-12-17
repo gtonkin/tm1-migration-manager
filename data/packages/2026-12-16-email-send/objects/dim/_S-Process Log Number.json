@@ -1,0 +1,69 @@
+{
+ "ref": "dim:_S-Process Log Number",
+ "body": {
+  "Name": "_S-Process Log Number",
+  "Hierarchies": {
+   "_S-Process Log Number": {
+    "Attributes": {},
+    "Elements": {
+     "01": "Numeric",
+     "02": "Numeric",
+     "03": "Numeric",
+     "04": "Numeric",
+     "05": "Numeric",
+     "06": "Numeric",
+     "07": "Numeric",
+     "08": "Numeric",
+     "09": "Numeric",
+     "10": "Numeric",
+     "11": "Numeric",
+     "12": "Numeric",
+     "13": "Numeric",
+     "14": "Numeric",
+     "15": "Numeric",
+     "16": "Numeric",
+     "17": "Numeric",
+     "18": "Numeric",
+     "19": "Numeric",
+     "20": "Numeric",
+     "21": "Numeric",
+     "22": "Numeric",
+     "23": "Numeric",
+     "24": "Numeric",
+     "25": "Numeric",
+     "26": "Numeric",
+     "27": "Numeric",
+     "28": "Numeric",
+     "29": "Numeric",
+     "30": "Numeric",
+     "31": "Numeric",
+     "32": "Numeric",
+     "33": "Numeric",
+     "34": "Numeric",
+     "35": "Numeric",
+     "36": "Numeric",
+     "37": "Numeric",
+     "38": "Numeric",
+     "39": "Numeric",
+     "40": "Numeric",
+     "41": "Numeric",
+     "42": "Numeric",
+     "43": "Numeric",
+     "44": "Numeric",
+     "45": "Numeric",
+     "46": "Numeric",
+     "47": "Numeric",
+     "48": "Numeric",
+     "49": "Numeric",
+     "50": "Numeric"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:36Z",
+  "member_limit": 200000
+ }
+}

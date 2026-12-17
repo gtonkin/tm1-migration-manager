@@ -1,0 +1,87 @@
+{
+ "ref": "process:}Drill_Sales Volume to Sales Cost",
+ "body": {
+  "Name": "}Drill_Sales Volume to Sales Cost",
+  "PrologProcedure": "\n#--NOTES\n#--Retaining Context from source view for Scenario, Period, Plant and Company Code, Product\n\n\n#=====VARIABLES=====\nsCube='Sales Cost';\nsView=GetProcessName();\nsSubset=sView;\n#====================\n\n\n#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====\n\nIF(ViewExists( sCube, sView ) = 0);\n    ViewCreate( sCube, sView );\nENDIF;\n\n#--Scenario\n#----Inherited from source cube view\n\n#--Period\n#----Inherited from source cube view\n\n\n#--Source\nsDim='Sales Cost Source';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nsSourceMDX = '{[Sales Cost Source].[Sales Cost Source].[Final], [Sales Cost Source].[Sales Cost Source].[Base],\n[Sales Cost Source].[Sales Cost Source].[Override],[Sales Cost Source].[Sales Cost Source].[Value]}';\nSubsetMDXSet( sDim, sSubset, sSourceMDX );\nSubsetMDXSet( sDim, sSubset, '' );\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n\n#--Plant and Company Code\n#----Inherited from source cube view\n\n\n#--Product\n#----Inherited from source cube view\n\n\n#--Sales Cost Measures\nsDim='Sales Cost Measures';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\n\nsMeasureMDX = '{Descendants([Sales Cost Measures].[Sales Cost Measures].[Standard Cost]),[Sales Cost Measures].[Vendor]}';\nSubsetMDXSet( sDim, sSubset, sMeasureMDX );\nSubsetMDXSet( sDim, sSubset, '' );\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n\n#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns\nViewTitleDimensionSet( sCube, sView, 'Scenario' );\nViewTitleDimensionSet( sCube, sView, 'Period' );\nViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );\n\nViewRowDimensionSet( sCube, sView, 'Product', 1 );\nViewColumnDimensionSet( sCube, sView, 'Sales Cost Source', 1 );\nViewColumnDimensionSet( sCube, sView, 'Sales Cost Measures', 2 );\n\nViewSuppressZeroesSet( sCube, sView, 1 );",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "\nReturnViewHandle( sCube, sView );",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "cubename",
+    "Prompt": "",
+    "Value": "Sales Volume",
+    "Type": "String"
+   },
+   {
+    "Name": "pScenario",
+    "Prompt": "",
+    "Value": "Total Scenarios",
+    "Type": "String"
+   },
+   {
+    "Name": "pPeriod",
+    "Prompt": "",
+    "Value": "Fiscal Periods",
+    "Type": "String"
+   },
+   {
+    "Name": "pSource",
+    "Prompt": "",
+    "Value": "Total Sales Volume Sources",
+    "Type": "String"
+   },
+   {
+    "Name": "pPlantandCompanyCode",
+    "Prompt": "",
+    "Value": "Total Plants",
+    "Type": "String"
+   },
+   {
+    "Name": "pCountry",
+    "Prompt": "",
+    "Value": "Total Countries",
+    "Type": "String"
+   },
+   {
+    "Name": "pCustomer",
+    "Prompt": "",
+    "Value": "Total Customers",
+    "Type": "String"
+   },
+   {
+    "Name": "pDistributionChannel",
+    "Prompt": "",
+    "Value": "Total Distribution Channels",
+    "Type": "String"
+   },
+   {
+    "Name": "pProduct",
+    "Prompt": "",
+    "Value": "Total Products",
+    "Type": "String"
+   },
+   {
+    "Name": "pMaterialPriceGroup",
+    "Prompt": "",
+    "Value": "Total Material Price Groups",
+    "Type": "String"
+   },
+   {
+    "Name": "pMeasures",
+    "Prompt": "",
+    "Value": "Base Sales Volume",
+    "Type": "String"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n\n#--NOTES\n#--Retaining Context from source view for Scenario, Period, Plant and Company Code, Product\n\n\n#=====VARIABLES=====\nsCube='Sales Cost';\nsView=GetProcessName();\nsSubset=sView;\n#====================\n\n\n#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====\n\nIF(ViewExists( sCube, sView ) = 0);\n    ViewCreate( sCube, sView );\nENDIF;\n\n#--Scenario\n#----Inherited from source cube view\n\n#--Period\n#----Inherited from source cube view\n\n\n#--Source\nsDim='Sales Cost Source';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nsSourceMDX = '{[Sales Cost Source].[Sales Cost Source].[Final], [Sales Cost Source].[Sales Cost Source].[Base],\n[Sales Cost Source].[Sales Cost Source].[Override],[Sales Cost Source].[Sales Cost Source].[Value]}';\nSubsetMDXSet( sDim, sSubset, sSourceMDX );\nSubsetMDXSet( sDim, sSubset, '' );\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n\n#--Plant and Company Code\n#----Inherited from source cube view\n\n\n#--Product\n#----Inherited from source cube view\n\n\n#--Sales Cost Measures\nsDim='Sales Cost Measures';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\n\nsMeasureMDX = '{Descendants([Sales Cost Measures].[Sales Cost Measures].[Standard Cost]),[Sales Cost Measures].[Vendor]}';\nSubsetMDXSet( sDim, sSubset, sMeasureMDX );\nSubsetMDXSet( sDim, sSubset, '' );\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n\n#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns\nViewTitleDimensionSet( sCube, sView, 'Scenario' );\nViewTitleDimensionSet( sCube, sView, 'Period' );\nViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );\n\nViewRowDimensionSet( sCube, sView, 'Product', 1 );\nViewColumnDimensionSet( sCube, sView, 'Sales Cost Source', 1 );\nViewColumnDimensionSet( sCube, sView, 'Sales Cost Measures', 2 );\n\nViewSuppressZeroesSet( sCube, sView, 1 );\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n\nReturnViewHandle( sCube, sView );\n"
+}

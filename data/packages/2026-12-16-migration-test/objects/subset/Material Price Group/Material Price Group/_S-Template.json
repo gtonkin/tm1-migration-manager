@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Material Price Group␟Material Price Group␟_S-Template",
+ "body": {
+  "Dimension": "Material Price Group",
+  "Hierarchy": "Material Price Group",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "Z1"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:32:13Z",
+  "member_limit": 200
+ }
+}

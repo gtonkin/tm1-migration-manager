@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes__S-Audit Log Number",
+ "body": {
+  "Name": "}ElementAttributes__S-Audit Log Number",
+  "Dimensions": [
+   "_S-Audit Log Number",
+   "}ElementAttributes__S-Audit Log Number"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+  "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+  "retrieved_at": "2026-12-16T07:35:00Z"
+ }
+}

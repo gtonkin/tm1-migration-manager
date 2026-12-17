@@ -1,0 +1,34 @@
+{
+ "ref": "dim:}ElementAttributes_Period",
+ "body": {
+  "Name": "}ElementAttributes_Period",
+  "Hierarchies": {
+   "}ElementAttributes_Period": {
+    "Attributes": {},
+    "Elements": {
+     "Alternate Name": "String",
+     "Cognos Period": "String",
+     "Fiscal Period": "String",
+     "Fiscal Year": "String",
+     "Fiscal Year Start": "String",
+     "Long Month Name": "String",
+     "Month": "String",
+     "Next Period": "String",
+     "Non-Cumulative Period": "String",
+     "Period Type": "String",
+     "Prior Period": "String",
+     "Prior Year": "String",
+     "Rolling Forecast Period": "String",
+     "YTD": "String",
+     "YTG": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:25:34Z",
+  "member_limit": 200
+ }
+}

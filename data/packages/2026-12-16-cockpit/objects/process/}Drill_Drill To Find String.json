@@ -1,0 +1,39 @@
+{
+ "ref": "process:}Drill_Drill To Find String",
+ "body": {
+  "Name": "}Drill_Drill To Find String",
+  "PrologProcedure": "\n#=====VARIABLES=====\n#--Set the filename and write to the Logs folder\nsFolder = GetProcessErrorFileDirectory();\nsFilename = sFolder | 'findstring.txt';\n#===================\n\n\n#=====RUN THE SEARCH=====\n#--Run the child process to execute the search and build the file\nExecuteProcess( '_S-System-Find String in DB Files');\n#========================\n\n\n#=====SET DATA SOURCE=====\n#--Configure the data source and use a colon as a separator to keep object/file name in column A and other details in subsequent columns\nDataSourceType = 'CHARACTERDELIMITED';\nDatasourceASCIIDelimiter=':';\nDatasourceNameForServer=sFilename;\n#=========================",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "\n#=====OPEN THE FILE IN THE VIEWER=====\n#--Trigger the viewer in PAW\nReturnCSVTableHandle();\n#=====================================",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "cubename",
+    "Prompt": "",
+    "Value": "_S-User Preferences",
+    "Type": "String"
+   },
+   {
+    "Name": "}Clients",
+    "Prompt": "",
+    "Value": "Admin",
+    "Type": "String"
+   },
+   {
+    "Name": "_S-User Preferences",
+    "Prompt": "",
+    "Value": "Period",
+    "Type": "String"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:14Z"
+ },
+ "text": "#SECTION Prolog\n\n#=====VARIABLES=====\n#--Set the filename and write to the Logs folder\nsFolder = GetProcessErrorFileDirectory();\nsFilename = sFolder | 'findstring.txt';\n#===================\n\n\n#=====RUN THE SEARCH=====\n#--Run the child process to execute the search and build the file\nExecuteProcess( '_S-System-Find String in DB Files');\n#========================\n\n\n#=====SET DATA SOURCE=====\n#--Configure the data source and use a colon as a separator to keep object/file name in column A and other details in subsequent columns\nDataSourceType = 'CHARACTERDELIMITED';\nDatasourceASCIIDelimiter=':';\nDatasourceNameForServer=sFilename;\n#=========================\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n\n#=====OPEN THE FILE IN THE VIEWER=====\n#--Trigger the viewer in PAW\nReturnCSVTableHandle();\n#=====================================\n"
+}

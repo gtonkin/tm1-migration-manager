@@ -1,0 +1,21 @@
+{
+ "ref": "dim:}ElementAttributes_Reporting Currency",
+ "body": {
+  "Name": "}ElementAttributes_Reporting Currency",
+  "Hierarchies": {
+   "}ElementAttributes_Reporting Currency": {
+    "Attributes": {},
+    "Elements": {
+     "Caption": "String",
+     "Description": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:25:36Z",
+  "member_limit": 200
+ }
+}

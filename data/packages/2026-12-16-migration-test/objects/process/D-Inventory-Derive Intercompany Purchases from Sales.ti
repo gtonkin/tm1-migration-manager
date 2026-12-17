@@ -1,0 +1,483 @@
+#SECTION Prolog
+
+#=====PROCESS LOG=====
+#Region
+sThisProcessName = GetProcessName();
+NumericGlobalVariable('PrologMinorErrorCount');
+NumericGlobalVariable('MetaDataMinorErrorCount');
+NumericGlobalVariable('DataMinorErrorCount');
+
+nReturn_Value = ExecuteProcess('_S-System-Process Log-Initialize',
+                               'pProcess',sThisProcessName,
+                               'pParameters',pPlantOrCompanyCode | '|' | pPeriodTargetStart | '|' | pPeriodTargetEnd
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput('ERROR', Expand('%sThisProcessName% Could not initialize the _S-Process Log!' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#========================
+
+
+#=====VARIABLES=====
+sCube.Sales = 'Sales';
+
+sCube.Inventory = 'Inventory';
+
+sDim.Plant = 'Plant and CompanyCode';
+sDim.Period = 'Period';
+sDim.Customer = 'Customer';
+sDim.InterCompany = 'Intercompany';
+sDim.CompanyCode = 'Company Code';
+sDim.Vendor = 'Vendor';
+
+sPeriodSubset = '_S-'|sThisProcessName;
+
+cScenario = 'Rolling Forecast';
+sDim.ScenarioPeriod = '_S-Scenario-Period';
+
+nErrorCount = 0;
+nRecordCount = 0;
+#===================
+
+
+#=====VALIDATION=====
+#Region Period
+IF( DIMIX( sDim.Period, pPeriodTargetStart ) = 0 );
+	LogOutput( 'ERROR', Expand(' %sThisProcessName% Invalid Base Start Period: %pPeriodBaseStart%' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetStart) <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid Element Level on Base Start Period: %pPeriodBaseStart% - is a consolidated element' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( DIMIX( sDim.Period,pPeriodTargetEnd ) = 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Invalid Base End Period: %pPeriodBaseEnd% ' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetEnd ) <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Invalid Element Level on Base End Period: %pPeriodBaseEnd% - is a consolidated element' ) );
+	ProcessQuit;
+ENDIF;
+#EndRegion
+
+#Region Plant
+IF(DimensionElementExists( sDim.Plant, pPlantOrCompanyCode ) = 0 & pPlantOrCompanyCode @<> '');
+    LogOutput( 'ERROR', Expand( '%sThisProcessName% Plant or Company Code: %pPlantOrCompanyCode% does not exist! Please Review.' ) );
+    ProcessQuit;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====CREATE THE PERIOD SUBSET FOR BASE VALUES=====
+#Region
+IF( SubsetExists( sDim.Period, sPeriodSubset ) = 0 );
+#--Subset needs to be created
+SubsetCreate( sDim.Period, sPeriodSubset, 0 );
+ELSE;
+#--Subset exists, remove children
+SubsetDeleteAllElements( sDim.Period, sPeriodSubset );
+ENDIF;
+ #EndRegion
+#==================================================
+
+
+#=====DEFINE BASE PERIODS SUBSET=====
+#Region
+sPeriodBaseEndMonth = ATTRS( sDim.Period, pPeriodTargetEnd, 'Month' );
+nPeriodBaseEnd = DayNo( sPeriodBaseEndMonth|'-01' );
+
+sPeriod = pPeriodTargetStart;
+sPeriodMonth = ATTRS( sDim.Period, sPeriod, 'Month' );
+nPeriodMonth = DayNo( sPeriodMonth|'-01' );
+
+WHILE( nPeriodMonth <= nPeriodBaseEnd );
+
+	#--Validate that the Period is a Planning Period
+	IF( ElementIsComponent( sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, cScenario|'-Actual Periods' ) <> 0 );
+    	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|' Period: '|sPeriod|' is part of the Actual Periods in Scenario ' | cScenario);
+        ProcessQuit;
+    ENDIF;
+
+ 	#--Add Period to our Period Subset
+	SubsetElementInsert( sDim.Period, sPeriodSubset, sPeriod, 1 );
+
+
+    #--Get Next Month
+    sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+    sPeriod = DimensionElementPrincipalName( sDim.Period, sPeriod );
+    sPeriodMonth = ATTRS( sDim.Period, sPeriod, 'Month' );
+    nPeriodMonth = DayNo( sPeriodMonth|'-01' );
+END;
+
+#EndRegion
+#=================================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+#Region
+#--Determine if we are working with a Plant or Company Code
+IF(pPlantOrCompanyCode @= '');
+    sPlant = '_S-All N';
+ELSEIF( ELLEV( sDim.Plant, pPlantOrCompanyCode ) = 0 );
+#--Plant
+    sPlant = pPlantOrCompanyCode;
+ELSE;
+    #--Company Code
+    sPlant = '{DESCENDANTS([Plant and Company Code].[Plant and Company Code].['|pPlantOrCompanyCode|'] , '|NumberToString( ElementLevel( sDim.Plant, sDim.Plant, pPlantOrCompanyCode ) )|')}';
+ENDIF;
+
+
+sView='_S-'|sThisProcessName;
+nReturn_Value=ExecuteProcess('_S-View-Data Source',
+                             'pCube', sCube.Sales,
+                             'pName', sView,
+                             'pCreateDestroy', 'C',
+                             'pPar1', cScenario,
+                             'pPar2', sPeriodSubset,
+                             'pPar3', 'Total Sales Sources',
+                             'pPar4', sPlant,
+                             'pPar5', '_S-All N',
+                             'pPar6', '_S-Incompany Customers',
+                             'pPar7', 'Total Distribution Channels',
+                             'pPar8', '_S-All N',
+                             'pPar9', 'Total Material Price Groups',
+                             'pPar10', '_S-All N',
+                             'pPar11', '# Reporting Currency',
+                             'pPar12', 'Units',
+                             'pTemporaryObjects', 0);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR', Expand('%sThisProcessName%Could not create view %sCube.Sales% - %sView%' ) );
+	ProcessQuit();
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+#EndRegion
+#====================================
+
+
+#=====INVENTORY - VIEW ZERO OUT TARGET AREA=====
+#Region
+IF( sPlant @= pPlantOrCompanyCode);
+    sVendor = ATTRS( 'Company Code', pPlantOrCompanyCode, 'Vendor Code' );
+    sPlant = '_S-All N';
+ELSE;
+    # sVendor = '_S-All N';
+    # sPlant = '_S-All N';
+ENDIF;
+
+
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube',sCube.Inventory,
+                                'pPar1',cScenario,
+                                'pPar2',sPeriodSubset,
+                                'pPar3','Sales Cube',
+                                'pPar4',sPlant,
+                                'pPar5','_S-All N',
+                                'pPar6', sVendor,
+                                'pPar7','_S-All N',
+                                'pPar8','_S-All N',
+                                'pPar9', '# Reporting Currency',
+                                'pPar10', 'Purchase Volume'
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Zero out process failed. Please review.' ) );
+	ProcessQuit;
+ENDIF;
+#EndRegion
+#===============================================
+
+
+#=====CUBE LOGGING=====
+CellPutS('NO', '}CubeProperties', sCube.Sales, 'LOGGING');
+#======================
+
+#SECTION Metadata
+
+
+#=====VALIDATE CUSTOMER INTERCOMPANY=====
+sInterCompany = ATTRS( sDim.Customer, vCustomer, 'Trading Partner' );
+
+IF( DimensionElementExists( sDim.InterCompany, sInterCompany ) = 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%| The customer: %vCustomer% is linked to an invalid Intercompany/Trading Parter: %sInterCompany%'));
+ENDIF;
+
+#========================================
+
+
+#=====VALIDATE COMPANY CODE=====
+sCompanyCode = sInterCompany;
+
+IF( SCAN( 'S', sCompanyCode ) <> 0);
+    sCompanyCode = SUBST( sCompanyCode, SCAN( 'S', sCompanyCode ) + 1, LONG( sCompanyCode ) - 1 );
+ENDIF;
+
+IF( DimensionElementExists( sDim.CompanyCode, sCompanyCode ) = 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%| The customer: %vCustomer%, with the Intercompany/Trading Parter: %sInterCompany%, is linked to an invalid Company Code: %sCompanyCode%.'));
+ENDIF;
+#================================
+
+
+#=====DERIVE THE APPROPRIATE PLANT=====
+#--20251016-CJC-We will always populate purchases against the EL plant.
+#--We will filter over the Plants in the Company Code and select the first one that starts with EL.
+sPlant = '';
+sSubset = sCompanyCode|'- Plants';
+
+nIndex = 1;
+nIndexMax = SubsetGetSize( sDim.Plant, sSubset );
+
+WHILE( nIndex <= nIndexMax );
+    sCurrentPlant = SubsetGetElementName( sDim.Plant, sSubset, nIndex );
+
+    IF( SUBST( sCurrentPlant, 1, 2 ) @= 'EL');
+        sPlant = sCurrentPlant;
+        break;
+    ENDIF;
+
+    nIndex = nIndex + 1;
+END;
+
+IF( sPlant @= '');
+    #nErrorCount = nErrorCount + 1;
+    #ItemReject( Expand( '%sThisProcessName%| The Company Code: %sCompanyCode% does not have a valid EL plant'));
+ENDIF;
+#======================================
+
+
+#=====VALIDATE VENDOR FROM COMPANY CODE=====
+sSalesCompanyCode = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+
+#--CJC-20251110- We will use S1093NTR for now. Will need to clarify how we derive Vendor from Company Code
+sVendor = ATTRS( sDim.CompanyCode, sSalesCompanyCode, 'Vendor Code' );
+IF( sVendor @= '');
+    sVendor = 'S'|sSalesCompanyCode;
+ENDIF;
+
+IF( DimensionElementExists( sDim.Vendor, sVendor ) = 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%| The Company Code: %sSalesCompanyCode% does not correlate to a Vendor: %sVendor%'));
+ENDIF;
+#=========================================
+
+#SECTION Data
+
+
+#=====DERIVE CUSTOMER INTERCOMPANY=====
+sInterCompany = ATTRS( sDim.Customer, vCustomer, 'Trading Partner' );
+
+IF( DimensionElementExists( sDim.InterCompany, sInterCompany ) = 0 );
+    ItemSkip;
+ENDIF;
+#=======================================
+
+
+#=====DERIVE THE APPROPRIATE COMPANY CODE=====
+sCompanyCode = sInterCompany;
+
+IF( SCAN( 'S', sCompanyCode ) <> 0);
+    sCompanyCode = SUBST( sCompanyCode, SCAN( 'S', sCompanyCode ) + 1, LONG( sCompanyCode ) - 1 );
+ENDIF;
+
+IF( DimensionElementExists( sDim.CompanyCode, sCompanyCode ) = 0 );
+    ItemSkip;
+ENDIF;
+#=============================================
+
+
+#=====DERIVE THE APPROPRIATE PLANT=====
+#--20251016-CJC-We will always populate purchases against the EL plant.
+#--We will filter over the Plants in the Company Code and select the first one that starts with EL.
+sPlant = '';
+sSubset = sCompanyCode|'- Plants';
+
+nIndex = 1;
+nIndexMax = SubsetGetSize( sDim.Plant, sSubset );
+
+WHILE(nIndex <= nIndexMax );
+    sCurrentPlant = SubsetGetElementName( sDim.Plant, sSubset, nIndex );
+
+    IF( SUBST( sCurrentPlant, 1, 2 ) @= 'EL');
+        sPlant = sCurrentPlant;
+        break;
+    ENDIF;
+
+
+
+    nIndex = nIndex + 1;
+END;
+
+IF( sPlant @= '');
+    sPlant = SubsetGetElementName( sDim.Plant, sSubset, 1 );
+ENDIF;
+#======================================
+
+
+#=====DERIVE VENDOR FROM COMPANY CODE=====
+sSalesCompanyCode = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+
+#--CJC-20251110- We will use S1093NTR for now. Will need to clarify how we derive Vendor from Company Code
+sVendor = ATTRS( sDim.CompanyCode, sSalesCompanyCode, 'Vendor Code' );
+IF( sVendor @= '');
+    sVendor = 'S'|sSalesCompanyCode;
+ENDIF;
+
+IF( DimensionElementExists( sDim.Vendor, sVendor ) = 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%| The Company Code: %sSalesCompanyCode% does not correlate to a Vendor: %sVendor%'));
+ENDIF;
+#=========================================
+
+
+nRecordCount = nRecordCount + 1;
+
+
+#=====POPULATE INVENTORY=====
+CellPutN( vVolume,
+          sCube.Inventory,
+          vScenario,
+          vPeriod,
+          'Sales Cube',
+          sPlant,
+          vCountry,
+          sVendor,
+          vProduct,
+          vTransactionCurrency,
+          vReportingCurrency,
+          'Purchase Volume'
+        );
+#============================
+
+#SECTION Epilog
+
+
+#=====CUBE LOGGING=====
+CellPutS('YES', '}CubeProperties', sCube.Sales, 'LOGGING');
+#======================
+
+
+#=====CLEAN UP DATA SOURCE=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube', sCube.Sales,
+                                'pName', sView,
+                                'pCreateDestroy', 'D'
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Unable to Clean up Data Source.' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====REMOVE PERIOD SUBSET=====
+#Region
+IF( SubsetExists( sDim.Period, sPeriodSubset ) <> 0);
+	SubsetDeleteAllElements( sDim.Period, sPeriodSubset );
+    SubsetDestroy( sDim.Period, sPeriodSubset );
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0);
+    sProcessQuit = 'Errors Encountered during Execution';
+
+    #--Send an email notification
+    sSubject = sThisProcessName;
+    sBodyText = 'Process Failed -' | sProcessQuit;
+    sBodyFile = '';
+    sAttachment = '..\Logs\'|GetProcessErrorFilename();
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pProcess', sThisProcessName,
+                                	'pSubject', sSubject,
+                                	'pBodyText', sBodyText,
+                                	'pBodyFile', sBodyFile,
+                                	'pAttachment', sAttachment,
+                                	'pAttachmentDelete', '' );
+
+
+
+
+    IF(nReturn_Value<>0);
+            LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not send email notification!');
+            ProcessQuit();
+        ENDIF;
+
+    LogOutput( 'ERROR', sProcessQuit );
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+# #=====EMAIL - CHECK IF RECORDS WERE PROCESSED=====
+# #Region
+# IF(nRecordCount=0);
+#     sProcessQuit = 'NO Data records were not processed';
+#     nErrorCount = nErrorCount + 1;
+
+#     #--Send an email notification
+#     sSubject = sThisProcessName;
+#     sBodyText = 'Process Failed - ' | sProcessQuit;
+#     sBodyFile = '';
+
+#     nReturn_Value = ExecuteProcess('_S-System-Email Send',
+#                                      'pTo', TM1User(),
+#                                      'pSubject', sSubject ,
+#                                      'pBodyText', sBodyText,
+#                                      'pBodyFile', sBodyFile ,
+#                                      'pProcess', sThisProcessName
+#                                     );
+#     IF(nReturn_Value<>0);
+#         LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not send email notification!');
+#         ProcessQuit();
+#     ENDIF;
+
+#     LogOutput( 'ERROR', sProcessQuit );
+# ENDIF;
+# #EndRegion
+# #=============================================
+
+
+#=====PROCESS LOGGING=====
+#Region
+nError = nErrorCount + PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+IF( nError = 0 );
+sResult = 'Completed';
+ELSE;
+sResult = 'Failed';
+ENDIF;
+
+nReturn_Value=ExecuteProcess( '_S-System-Process Log-Finalize',
+                              'pProcess', sThisProcessName,
+                              'pMessage', sResult,
+                              'pError', nError
+                            );
+    IF( nReturn_Value <> 0 );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#============================
+
+
+#=====REFRESH SALES COST FEEDERS=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-Feeders-Single Cube',
+	                            'pCube', 'Sales Cost'
+                              );
+IF( nReturn_Value <> 0);
+LogOutput( 'ERROR', 'Unable to Refeed Sales Cost Cube' );
+ENDIF;
+#EndRegion
+#=====================================

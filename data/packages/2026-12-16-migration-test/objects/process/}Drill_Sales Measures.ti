@@ -1,0 +1,46 @@
+#SECTION Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#======VARIABLES=====
+sCube.Sales='Sales';
+sThisProcessName=GetProcessName();
+#=====================
+
+
+#=====SALES - CREATE SOURCE ON BASE=====
+sProcess='_S-View-Data Source';
+sView='_S-'|sThisProcessName;
+sSubsetAllN='_S-All N';
+
+sVal1=vScenario;
+sVal2=vPeriod;
+sVal3='Total Sales Sources';
+sVal4=vDivision;
+sVal5='Total Country-Regions';
+sVal6='Total Customers';
+sVal7='Total Products';
+sVal8=vTransactionCurrency;
+sVal9=vReportingCurrency;
+sVal10='Total Sales Revenue';
+nReturn_Value=ExecuteProcess(sProcess, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'C', 'pPar1', sVal1, 'pPar2', sVal2, 'pPar3', sVal3, 'pPar4', sVal4, 'pPar5', sVal5, 'pPar6', sVal6, 'pPar7', sVal7, 'pPar8', sVal8, 'pPar9', sVal9, 'pPar10', sVal10);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Data Source Create process failed. Please review.');
+	ProcessQuit;
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+#=======================================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+RETURNVIEWHANDLE(sCube.Sales, sView);

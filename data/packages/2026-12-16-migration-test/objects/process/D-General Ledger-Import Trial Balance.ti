@@ -1,0 +1,1774 @@
+#SECTION Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#=====NOTES=====
+#Region
+#--Process Description: Imports the monthly Trial Balance file into General Ledger, Balance Sheet, Income Statement, Expense, Inventory, AR, AP, Accrual, SLA, Cash Flow, Sales and Sales End Customer
+#--20260226-ZRU1 is skipped in the import process
+#--20261111-CJC-0020000430-Provision for Impairment writes to Movement BS Provision on Inventory
+#--20261201-CJC:Inventory Reporting. Movement BS Provision now comes from the provision P&L accounts 0061395007, 0061485007 and 0061485008
+#--  (sign reversed) at Plant and Product level, instead of 0020000430, which often has no Plant. The Plant check only runs on Inventory records
+#EndRegion
+#===============
+
+
+#=====CHILD PROCESSES=====
+#Region
+#--_S-File-Integrity Checker
+#--D-General Ledger-Import Trial Balance-Build Company Code List and Zero out
+#--_S-System-Email Send
+#EndRegion
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+sThisProcessName = GetProcessName();
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess', sThisProcessName,
+                                'pParameters', pFilename );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not initialise the _S-Process Log!' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#Region
+MinorErrorLogMax = -1;
+sProcessQuit = '';
+nProcessQuit = 0;
+nErrorCount = 0;
+nRecordCount = 0;
+
+#--Cubes
+sCube.GL = 'General Ledger';
+sCube.BS = 'Balance Sheet';
+sCube.Sales = 'Sales';
+sCube.SalesEndCustomer = 'Sales End Customer';
+sCube.Accrual = 'Accrual';
+sCube.AR = 'Accounts Receivable';
+sCube.AP = 'Accounts Payable';
+sCube.CashFlow = 'Cash Flow';
+sCube.SLA.Payable = 'SLA Payable';
+sCube.SLA.Receivable = 'SLA Receivable';
+sCube.Expense = 'Expense';
+sCube.IncomeStatement = 'Income Statement';
+sCube.ExchangeRate = 'Exchange Rate';
+sCube.Inventory = 'Inventory';
+
+#--Accounts per cube
+#--CJC-20241024-Received from Raghu via email.
+sAR.OpeningBalance.String = '0020100460; 0020400710; 0020100550';
+sAP.OpeningBalance.String = '0050000520;0050000460;0050000450';
+sCash.OpeningBalance.String = '0020902820';
+sAccrual.OpeningBalance.String = '0050102360; 0050102370; 0050102460; 0050102530; 0050102540; 0050102470; 0050102380; 0050102480; 0050103110; 0050103660; 0050103650; 0050102520; 0050102521';
+sSLA.Payable.OpeningBalance.String = '0051000180';
+sSLA.Receivable.OpeningBalance.String = '0021100090';
+sAccount.RetainedEarnings = '0030400010';
+#--20261201-CJC-P&L accounts that move 0020000430-Provision for Impairment: Old Stock Provision, Provision revaluation - TP and - Other
+sAccount.ProvisionMovements = '0061395007;0061485007;0061485008;';
+
+#--Dimensions
+sDim.Account.GL = 'General Ledger Account';
+sDim.Account.GL.Shadow = '_S-General Ledger Account';
+sDim.Account.BS = 'Balance Sheet Account';
+sDim.Account.Accrual = 'Accrual Account';
+sDim.Account.Expense = 'Expense Account';
+sDim.Account.IncomeStatement = 'Income Statement Account';
+sDim.Division = 'Division';
+sDim.ProfitCentre = 'Profit Centre';
+sDim.CostCentre = 'Cost Centre';
+sDim.CostCentre.Shadow = '_S-Cost Centre';
+sDim.Intercompany = 'Intercompany';
+sDim.Product = 'Product';
+sDim.Product.Shadow = '_S-Product';
+sDim.Customer = 'Customer';
+sDim.Customer.Shadow = '_S-Customer';
+sDim.EndCustomer = 'End Customer';
+sDim.EndCustomerShadow = '_S-End Customer';
+sDim.Vendor = 'Vendor';
+sDim.Vendor.Shadow = '_S-Vendor';
+sDim.SalesMeasures = 'Sales Measures';
+sDim.SalesEndCustomerMeasures = 'Sales End Customer Measures';
+sDim.Country = 'Country';
+sDim.3PL = '3PL';
+sDim.ReportingCurrency = 'Reporting Currency';
+sDim.Period = 'Period';
+sDim.DistributionChannel = 'Distribution Channel';
+sDim.PlantAndCompanyCode = 'Plant and Company Code';
+sDim.MaterialPriceGroup = 'Material Price Group';
+
+#--Leaf rollups
+sTotalLeavesParent.Account.GL = 'Total ' | sDim.Account.GL | 's';
+sTotalLeavesParent.Account.BS = 'Total ' | sDim.Account.BS | 's';
+sTotalLeavesParent.Accounts.Accrual = 'Total ' | sDim.Account.Accrual | 's';
+sTotalLeavesParent.Account.Expense = 'Total ' | sDim.Account.Expense | 's';
+sTotalLeavesParent.Account.IncomeStatement = 'Total ' | sDim.Account.IncomeStatement | 's';
+sTotalLeavesParent.ProfitCentre = 'Total ' | sDim.ProfitCentre | 's';
+sTotalLeavesParent.CostCentre = 'Total ' | sDim.CostCentre | 's';
+sTotalLeavesParent.Intercompany = 'Total Intercompany';
+sTotalLeavesParent.Product = 'Total Products';
+sTotalLeavesParent.Customer = 'Total Customers';
+sTotalLeavesParent.EndCustomer = ' Total End Customers';
+
+#--Elements
+sScenario = 'Actual';
+sSource = 'SAP';
+sReportingCurrency = '# Reporting Currency';
+#EndRegion
+#===================
+
+
+#=====FILENAME=====
+#Region
+#--Strip the quotes if Copy as Path was used
+IF( SUBST( pFilename, 1, 1 ) @= '"' );
+    pFilename = SUBST( pFilename, 2, LONG( pFilename ) - 2 );
+ENDIF;
+
+#--Validate against the File Mask
+sFileMask = CellGetS( '_S-Process Assumption', sThisProcessName, 'File Mask' );
+IF( SCAN( sFileMask, pFilename ) = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid file: %pFilename%. Expecting %sFileMask%<DateTime>.txt' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ProcessBreak;
+ENDIF;
+
+sFileFolder = CellGetS( '_S-Assumption', '# Company Code', 'Import Folder', 'Value' );
+sManualFileFolder = CellGetS( '_S-Assumption', '# Company Code', 'Import Folder Manual Uploads', 'Value' );
+
+#--Check file integrity
+nReturn_Value = ExecuteProcess( '_S-File-Integrity Checker',
+                                'pProcessName', sThisProcessName,
+                                'pFileName', pFilename );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Could not validate file: %pFilename%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ProcessBreak;
+ENDIF;
+
+#--Find the file: as given, then in the Import Folder, then in the manual uploads folder
+sFilename = pFilename;
+IF( FileExists( sFilename ) = 0 );
+    sFilename = sFileFolder | pFilename;
+    IF( FileExists( sFilename ) = 0 );
+        #--Trim the filename if called from CCC
+        #--e.g. format like 04/20/2021  11:01 PM        457,519 SAP_D_ROE_20210420225103.txt
+        sFilename = sFileFolder | SUBST( pFilename, SCAN( sFileMask, pFilename ), LONG( pFilename ) );
+        IF( FileExists( sFilename ) = 0 );
+            sFilename = sManualFileFolder | pFilename;
+            IF( FileExists( sFilename ) = 0 );
+                sProcessQuit = Expand( '%sThisProcessName%: Cannot find specified file: %pFilename%' );
+                LogOutput( 'ERROR', sProcessQuit );
+                ProcessBreak;
+            ENDIF;
+        ENDIF;
+    ENDIF;
+ENDIF;
+
+#--All good, set the data source
+DataSourceNameForServer = sFilename;
+DatasourceASCIIDelimiter = CellGetS( '_S-Process Assumption', sThisProcessName, 'ASCII Delimiter' );
+DatasourceASCIIQuoteCharacter = CellGetS( '_S-Process Assumption', sThisProcessName, 'Quote Character' );
+DatasourceASCIIDecimalSeparator = CellGetS( '_S-Process Assumption', sThisProcessName, 'Decimal Separator' );
+DatasourceASCIIThousandSeparator = CellGetS( '_S-Process Assumption', sThisProcessName, 'Thousand Separator' );
+#EndRegion
+#==================
+
+
+#=====VALIDATION=====
+#Region
+#--The period (ppp.yyyy) follows the File Mask in the filename and is converted to yyyy.pp
+sPeriod = SUBST( pFilename, SCAN( sFileMask, pFilename ) + LONG( sFileMask ), 9 );
+sPeriod = SUBST( sPeriod, 6, 4 ) | '.' | SUBST( sPeriod, 3, 2 );
+
+IF( DIMIX( sDim.Period, sPeriod ) = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid Period: %sPeriod%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, sPeriod ) <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid element level on Period: %sPeriod% is a consolidated element' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ProcessQuit;
+ENDIF;
+
+sPeriod = DimensionElementPrincipalName( sDim.Period, sPeriod );
+sFiscal_Period = ATTRS( sDim.Period, sPeriod, 'Fiscal Period' );
+LogOutput( 'INFO', Expand( '%sThisProcessName%: Trial Balance import %pFilename%, Period: %sPeriod%' ) );
+#EndRegion
+#====================
+
+
+#=====ZERO OUT=====
+#Region
+nReturn_Value = ExecuteProcess( 'D-General Ledger-Import Trial Balance-Build Company Code List and Zero out',
+                                'pFilename', pFilename );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Zero out process failed. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ProcessQuit;
+ENDIF;
+#EndRegion
+#==================
+
+
+#=====CUBE LOGGING=====
+#Region
+CellPutS( 'NO', '}CubeProperties', sCube.GL, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.BS, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.Expense, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.IncomeStatement, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.Sales, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.SalesEndCustomer, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.AR, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.AP, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.Accrual, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.CashFlow, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.SLA.Payable, 'LOGGING' );
+CellPutS( 'NO', '}CubeProperties', sCube.SLA.Receivable, 'LOGGING' );
+#EndRegion
+#======================
+
+#SECTION Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====SKIPS=====
+#Region
+#--CJC-20260226-Kelly and Amandla requested that Russia be excluded from the TB import for the time being
+IF( vCompany_Code @= 'ZRU1' );
+    ItemSkip;
+ENDIF;
+
+IF( DIMIX( 'Company Code', vCompany_Code ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: Unknown Company Code: %vCompany_Code%' ) );
+ENDIF;
+
+IF( vTransaction_Currency @= '' );
+    ItemReject( Expand( '%sThisProcessName%: No transaction currency specified' ) );
+ENDIF;
+
+#--Only import rows for the period in the filename
+sPeriod_Year = SUBST( vPeriod_Year, 5, 4 ) | '.' | SUBST( vPeriod_Year, 2, 2 );
+IF( sPeriod_Year @<> sFiscal_Period );
+    ItemSkip;
+ENDIF;
+
+IF( vAccount_Number @= '' );
+    ItemReject( Expand( '%sThisProcessName%: Invalid Account Number!' ) );
+ENDIF;
+
+#--Only import the leading ledger
+IF( vLeading_Ledger @<> '0L' );
+    ItemSkip;
+ENDIF;
+#EndRegion
+#===============
+
+
+#=====UPDATE PLANTS=====
+#Region
+IF( vPlant @<> '' );
+    IF( DIMIX( sDim.PlantAndCompanyCode, vPlant ) = 0 );
+        DimensionElementInsert( sDim.PlantAndCompanyCode, '', vPlant, 'N' );
+        DimensionElementComponentAdd( sDim.PlantAndCompanyCode, 'Total Plants', vPlant, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=======================
+
+
+#=====UPDATE PRODUCTS=====
+#Region
+#--Trim leading zeroes
+IF( vProduct @<> '' );
+    WHILE( SUBST( vProduct, 1, 1 ) @= '0' );
+        vProduct = DELET( vProduct, 1, 1 );
+    END;
+
+    #--Only add products that exist in the shadow dimension; the Data tab uses # Product for the rest
+    IF( DIMIX( sDim.Product, vProduct ) = 0 );
+        IF( DIMIX( sDim.Product.Shadow, vProduct ) = 0 );
+            ItemReject( Expand( '%sThisProcessName%: Invalid Product: %vProduct%' ) );
+        ELSE;
+            DimensionElementInsert( sDim.Product, '', vProduct, 'N' );
+            DimensionElementComponentAdd( sDim.Product, sTotalLeavesParent.Product, vProduct, 1 );
+        ENDIF;
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================
+
+
+#=====UPDATE CUSTOMER=====
+#Region
+sCustomer = '# Customer';
+IF( vCustomer @<> '' );
+    sCustomer = vCustomer;
+ENDIF;
+
+#--Only add customers that exist in the shadow dimension
+IF( DIMIX( sDim.Customer, sCustomer ) = 0 );
+    IF( DimensionElementExists( sDim.Customer.Shadow, sCustomer ) <> 0 );
+        DimensionElementInsert( sDim.Customer, '', sCustomer, 'N' );
+        DimensionElementComponentAdd( sDim.Customer, sTotalLeavesParent.Customer, sCustomer, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================
+
+
+#=====UPDATE VENDOR=====
+#Region
+sVendor = '# Vendor';
+IF( vVendor @<> '' );
+    sVendor = vVendor;
+ENDIF;
+
+#--Only add vendors that exist in the shadow dimension
+IF( DIMIX( sDim.Vendor, sVendor ) = 0 );
+    IF( DimensionElementExists( sDim.Vendor.Shadow, sVendor ) <> 0 );
+        DimensionElementInsert( sDim.Vendor, '', sVendor, 'N' );
+        DimensionElementComponentAdd( sDim.Vendor, 'Total Vendors', sVendor, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=======================
+
+
+#=====UPDATE END CUSTOMER=====
+#Region
+IF( vEnd_Customer @<> '' );
+    IF( DIMIX( sDim.EndCustomer, vEnd_Customer ) = 0 );
+        DimensionElementInsert( sDim.EndCustomer, '', vEnd_Customer, 'N' );
+        DimensionElementComponentAdd( sDim.EndCustomer, sTotalLeavesParent.EndCustomer, vEnd_Customer, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=============================
+
+
+#=====UPDATE NEW ACCOUNTS - GL=====
+#Region
+WHILE( LONG( vAccount_Number ) < 10 );
+    vAccount_Number = '0' | vAccount_Number;
+END;
+
+#--Must exist in the shadow dimension
+IF( DIMIX( sDim.Account.GL.Shadow, vAccount_Number ) = 0 );
+    ItemSkip;
+ENDIF;
+
+#--Update the cube GL Account dimension
+IF( DIMIX( sDim.Account.GL, vAccount_Number ) = 0 );
+    DimensionElementInsert( sDim.Account.GL, '', vAccount_Number, 'N' );
+ENDIF;
+IF( ElementParent( sDim.Account.GL, sDim.Account.GL, vAccount_Number, 1 ) @<> sTotalLeavesParent.Account.GL );
+    DimensionElementComponentAdd( sDim.Account.GL, sTotalLeavesParent.Account.GL, vAccount_Number, 1 );
+ENDIF;
+#EndRegion
+#==================================
+
+
+#=====UPDATE NEW ACCOUNTS - BS=====
+#Region
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @= 'B' );
+    IF( DIMIX( sDim.Account.BS, vAccount_Number ) = 0 );
+        DimensionElementInsert( sDim.Account.BS, '', vAccount_Number, 'N' );
+    ENDIF;
+    IF( ElementParent( sDim.Account.BS, sDim.Account.BS, vAccount_Number, 1 ) @<> sTotalLeavesParent.Account.BS );
+        DimensionElementComponentAdd( sDim.Account.BS, sTotalLeavesParent.Account.BS, vAccount_Number, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==================================
+
+
+#=====UPDATE NEW ACCOUNTS - EXPENSES=====
+#Region
+#--Only add income statement accounts that have a Cost Centre
+#--No attribute yet to identify expense accounts, so the Income Statement type is used. The CR/DR Account flag is set to Debit Account for all of them
+IF( vCost_Center @<> '' );
+    IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @<> 'B' );
+        IF( DIMIX( sDim.Account.Expense, vAccount_Number ) = 0 );
+            DimensionElementInsert( sDim.Account.Expense, '', vAccount_Number, 'N' );
+        ENDIF;
+        IF( ElementParent( sDim.Account.Expense, sDim.Account.Expense, vAccount_Number, 1 ) @<> sTotalLeavesParent.Account.Expense );
+            DimensionElementComponentAdd( sDim.Account.Expense, sTotalLeavesParent.Account.Expense, vAccount_Number, 1 );
+        ENDIF;
+    ENDIF;
+ENDIF;
+#EndRegion
+#========================================
+
+
+#=====UPDATE NEW ACCOUNTS - INCOME STATEMENT=====
+#Region
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @<> 'B' );
+    IF( DIMIX( sDim.Account.IncomeStatement, vAccount_Number ) = 0 );
+        DimensionElementInsert( sDim.Account.IncomeStatement, '', vAccount_Number, 'N' );
+    ENDIF;
+    IF( ElementParent( sDim.Account.IncomeStatement, sDim.Account.IncomeStatement, vAccount_Number, 1 ) @<> sTotalLeavesParent.Account.IncomeStatement );
+        DimensionElementComponentAdd( sDim.Account.IncomeStatement, sTotalLeavesParent.Account.IncomeStatement, vAccount_Number, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#================================================
+
+
+#=====UPDATE NEW ACCOUNTS - ACCRUALS=====
+#Region
+IF( SCAN( vAccount_Number, sAccrual.OpeningBalance.String ) <> 0 );
+    IF( DimensionElementExists( sDim.Account.GL.Shadow, vAccount_Number ) = 0 );
+        DimensionElementInsert( sDim.Account.Accrual, '', vAccount_Number, 'N' );
+        DimensionElementComponentAdd( sDim.Account.Accrual, 'Total Accrual Accounts', vAccount_Number, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#========================================
+
+
+#=====UPDATE NEW PROFIT CENTRES=====
+#Region
+IF( vProfit_Center @<> '' );
+    IF( DIMIX( sDim.ProfitCentre, vProfit_Center ) = 0 );
+        DimensionElementInsert( sDim.ProfitCentre, '', vProfit_Center, 'N' );
+    ENDIF;
+    IF( ElementParent( sDim.ProfitCentre, sDim.ProfitCentre, vProfit_Center, 1 ) @<> sTotalLeavesParent.ProfitCentre );
+        DimensionElementComponentAdd( sDim.ProfitCentre, sTotalLeavesParent.ProfitCentre, vProfit_Center, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#===================================
+
+
+#=====UPDATE NEW COST CENTRES=====
+#Region
+IF( vCost_Center @<> '' );
+    IF( DIMIX( sDim.CostCentre, vCost_Center ) = 0 );
+        DimensionElementInsert( sDim.CostCentre, '', vCost_Center, 'N' );
+    ENDIF;
+    IF( ElementParent( sDim.CostCentre, sDim.CostCentre, vCost_Center, 1 ) @<> sTotalLeavesParent.CostCentre );
+        DimensionElementComponentAdd( sDim.CostCentre, sTotalLeavesParent.CostCentre, vCost_Center, 1 );
+    ENDIF;
+ENDIF;
+
+IF( vCost_Center @= '' );
+    #--Try to derive the Cost Centre from the Profit Centre if it has only one child
+    IF( ElementComponentCount( sDim.CostCentre.Shadow, sDim.CostCentre.Shadow, vProfit_Center ) = 1 );
+        sCost_Centre = ElementComponent( sDim.CostCentre.Shadow, sDim.CostCentre.Shadow, vProfit_Center, 1 );
+        IF( DIMIX( sDim.CostCentre.Shadow, sCost_Centre ) > 0 );
+            #--The Cost Centre is in the shadow but not in the cube dimension, so add it
+            IF( DIMIX( sDim.CostCentre, sCost_Centre ) = 0 );
+                DimensionElementInsert( sDim.CostCentre, '', sCost_Centre, 'N' );
+                DimensionElementComponentAdd( sDim.CostCentre, sTotalLeavesParent.CostCentre, sCost_Centre, 1 );
+            ENDIF;
+        ENDIF;
+    ENDIF;
+ENDIF;
+#EndRegion
+#=================================
+
+
+#=====INTERCOMPANY=====
+#Region
+sIntercompany = 'Non-Intercompany';
+
+IF( ATTRN( sDim.Account.GL.Shadow, vAccount_Number, 'Intercompany Required' ) <> 0 );
+    IF( vCustomer @<> '' );
+        sTradingPartner = ATTRS( sDim.Customer.Shadow, vCustomer, 'Trading Partner' );
+        IF( DimensionElementExists( sDim.Intercompany, sTradingPartner ) <> 0 );
+            sIntercompany = sTradingPartner;
+        ENDIF;
+
+        IF( DimensionElementExists( sDim.Vendor.Shadow, vCustomer ) <> 0 );
+            sTradingPartner = ATTRS( sDim.Vendor.Shadow, vCustomer, 'Trading Partner' );
+            IF( DimensionElementExists( sDim.Intercompany, sTradingPartner ) <> 0 );
+                sIntercompany = sTradingPartner;
+            ENDIF;
+        ENDIF;
+    ENDIF;
+ENDIF;
+
+IF( TRIM( sIntercompany ) @<> '' );
+    IF( DIMIX( sDim.Intercompany, sIntercompany ) = 0 );
+        DimensionElementInsert( sDim.Intercompany, '', sIntercompany, 'N' );
+        DimensionElementComponentAdd( sDim.Intercompany, sTotalLeavesParent.Intercompany, sIntercompany, 1 );
+    ENDIF;
+ENDIF;
+#EndRegion
+#======================
+
+#SECTION Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====SKIPS=====
+#Region
+#--Prefix the Company Code with leading zeroes
+sCompanyCode = vCompany_Code;
+WHILE( LONG( sCompanyCode ) < 4 );
+    sCompanyCode = '0' | sCompanyCode;
+END;
+
+IF( DIMIX( 'Company Code', vCompany_Code ) = 0 );
+    ItemSkip;
+ENDIF;
+
+#--CJC-20260226-Kelly and Amandla requested that Russia be excluded from the TB import for the time being
+IF( sCompanyCode @= 'ZRU1' );
+    ItemSkip;
+ENDIF;
+
+#--The GL account was not in the shadow dimension, so it was not added in the Metadata tab
+IF( DIMIX( sDim.Account.GL, vAccount_Number ) = 0 &
+    DIMIX( sDim.Account.BS, vAccount_Number ) = 0 &
+    DIMIX( sDim.Account.IncomeStatement, vAccount_Number ) = 0 &
+    DIMIX( sDim.Account.Expense, vAccount_Number ) = 0 );
+    ItemSkip;
+ENDIF;
+
+#--A transaction currency is required; it cannot be assumed from the Company Code
+IF( vTransaction_Currency @= '' );
+    ItemReject( Expand( '%sThisProcessName%: No transaction currency' ) );
+ENDIF;
+
+#--Convert the period from ppp.yyyy to yyyy.pp and reject rows that are not for the period in the filename
+sPeriod_Year = SUBST( vPeriod_Year, 5, 4 ) | '.' | SUBST( vPeriod_Year, 2, 2 );
+IF( sPeriod_Year @<> sFiscal_Period );
+    ItemReject( Expand( '%sThisProcessName%: Invalid Period: %sPeriod_Year%' ) );
+ENDIF;
+
+#--Only import the leading ledger
+IF( vLeading_Ledger @<> '0L' );
+    ItemSkip;
+ENDIF;
+#EndRegion
+#===============
+
+nRecordCount = nRecordCount + 1;
+
+
+#=====CORRECT ACCOUNT NUMBER FORMAT=====
+#Region
+WHILE( LONG( vAccount_Number ) < 10 );
+    vAccount_Number = '0' | vAccount_Number;
+END;
+#EndRegion
+#=======================================
+
+
+#=====PRODUCTS=====
+#Region
+#--Trim leading zeroes; products not in the dimension go to # Product
+sProduct = '# Product';
+IF( vProduct @<> '' );
+    WHILE( SUBST( vProduct, 1, 1 ) @= '0' );
+        vProduct = DELET( vProduct, 1, 1 );
+    END;
+
+    IF( DimensionElementExists( sDim.Product, vProduct ) <> 0 );
+        sProduct = vProduct;
+    ENDIF;
+ENDIF;
+
+#--20240912-CJC-Assign Profit Centre to Products
+IF( sProduct @<> '# Product' & vPlant @<> '' );
+    #--20261118-SCH: As per URS Ref 11, write to mapping cube. Do not use attributes
+    #AttrPutS( vProfit_Center, sDim.Product, sProduct, 'Profit Center', '' );
+    CellPutS( Trim(vProfit_Center), 'Product Plant Assumption', vPlant, vProduct, 'Profit Centre' );
+ENDIF;
+#EndRegion
+#==================
+
+
+#=====CUSTOMERS=====
+#Region
+sCustomer = '# Customer';
+IF( vCustomer @<> '' );
+    IF( DimensionElementExists( sDim.Customer, vCustomer ) <> 0 );
+        sCustomer = vCustomer;
+    ENDIF;
+ENDIF;
+#EndRegion
+#===================
+
+
+#=====VENDOR=====
+#Region
+sVendor = '# Vendor';
+IF( vVendor @<> '' );
+    IF( DimensionElementExists( sDim.Vendor, vVendor ) <> 0 );
+        sVendor = vVendor;
+    ENDIF;
+ENDIF;
+#EndRegion
+#================
+
+
+#=====INTERCOMPANY=====
+#Region
+sIntercompany = 'Non-Intercompany';
+
+IF( ATTRN( sDim.Account.GL.Shadow, vAccount_Number, 'Intercompany Required' ) <> 0 );
+    sTradingPartner = ATTRS( sDim.Customer.Shadow, sCustomer, 'Trading Partner' );
+    IF( DimensionElementExists( sDim.Intercompany, sTradingPartner ) <> 0 );
+        sIntercompany = sTradingPartner;
+    ENDIF;
+
+    sTradingPartner = ATTRS( sDim.Vendor.Shadow, sVendor, 'Trading Partner' );
+    IF( DimensionElementExists( sDim.Intercompany, sTradingPartner ) <> 0 );
+        sIntercompany = sTradingPartner;
+    ENDIF;
+ENDIF;
+#EndRegion
+#======================
+
+
+#=====COUNTRY FROM CUSTOMER=====
+#Region
+sCountry = vCountry;
+
+#--Invalid or blank Country: try the Customer, then the Company Code
+IF( sCountry @= '' % DIMIX( sDim.Country, sCountry ) = 0 );
+    sCountry = ATTRS( sDim.Customer, sCustomer, 'Country' );
+    IF( sCountry @= '' );
+        sCountry = ATTRS( 'Company Code', sCompanyCode, 'Country' );
+        IF( sCountry @= '' % DIMIX( sDim.Country, sCountry ) = 0 );
+            sCountry = '# Country';
+        ENDIF;
+    ENDIF;
+ENDIF;
+#EndRegion
+#===============================
+
+
+#=====DISTRIBUTION CHANNEL=====
+#Region
+sDistribution_Channel = DimensionElementPrincipalName( sDim.DistributionChannel, vDistribution_Channel );
+#EndRegion
+#==============================
+
+
+#=====WRITE DATA=====
+#Region
+#--Balance sheet accounts post to Movement BS, the rest to Movement IS
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @= 'B' );
+    sMeasure = 'Movement BS';
+ELSE;
+    sMeasure = 'Movement IS';
+ENDIF;
+
+#--Transaction currency, # Reporting Currency and Local Currency
+nValue_in_Transaction_Currency = NUMBR( vAmount_in_Transaction_Currency );
+nValue_in_Local_Currency = NUMBR( vAmount_in_Company_Code_Currency );
+nValue_in_Global_Currency = NUMBR( vAmount_in_Global_Currency );
+
+#--CAPEX WILL BE UPLOADED MANUALLY AHEAD OF EACH PLANNING CYCLE
+
+#--GENERAL LEDGER
+#--The Balance Sheet data received is the monthly movement, not the as-at, LTD or YTD balance
+CellIncrementN( nValue_in_Transaction_Currency,
+                sCube.GL,
+                sScenario,
+                sPeriod,
+                sSource,
+                sCompanyCode,
+                sCountry,
+                vProfit_Center,
+                sIntercompany,
+                vAccount_Number,
+                vTransaction_Currency,
+                sReportingCurrency,
+                sMeasure );
+
+CellPutN( 1,
+          sCube.GL,
+          sScenario,
+          sPeriod,
+          sSource,
+          sCompanyCode,
+          sCountry,
+          vProfit_Center,
+          sIntercompany,
+          vAccount_Number,
+          vTransaction_Currency,
+          sReportingCurrency,
+          'Populated Flag' );
+
+CellIncrementN( nValue_in_Local_Currency,
+                sCube.GL,
+                sScenario,
+                sPeriod,
+                sSource,
+                sCompanyCode,
+                sCountry,
+                vProfit_Center,
+                sIntercompany,
+                vAccount_Number,
+                vTransaction_Currency,
+                'Local Currency',
+                sMeasure );
+
+CellPutN( 1,
+          sCube.GL,
+          sScenario,
+          sPeriod,
+          sSource,
+          sCompanyCode,
+          sCountry,
+          vProfit_Center,
+          sIntercompany,
+          vAccount_Number,
+          vTransaction_Currency,
+          'Local Currency',
+          'Populated Flag' );
+
+#--BALANCE SHEET
+#--The Balance Sheet data received is the monthly movement, not the as-at, LTD or YTD balance
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @= 'B' );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.BS,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    sMeasure );
+
+    CellPutN( 1,
+              sCube.BS,
+              sScenario,
+              sPeriod,
+              sSource,
+              sCompanyCode,
+              sCountry,
+              vProfit_Center,
+              sIntercompany,
+              vAccount_Number,
+              vTransaction_Currency,
+              sReportingCurrency,
+              'Populated Flag' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.BS,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    sMeasure );
+
+    CellPutN( 1,
+              sCube.BS,
+              sScenario,
+              sPeriod,
+              sSource,
+              sCompanyCode,
+              sCountry,
+              vProfit_Center,
+              sIntercompany,
+              vAccount_Number,
+              vTransaction_Currency,
+              'Local Currency',
+              'Populated Flag' );
+ENDIF;
+
+#--INCOME STATEMENT
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @<> 'B' );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.IncomeStatement,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Amount' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.IncomeStatement,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Amount' );
+
+    #--CJC-20260331-Increment Retained Earnings in Balance Sheet as requested by Kelly and Amandla
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.BS,
+                    sScenario,
+                    sPeriod,
+                    'SAP-Retained Earnings',
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    sAccount.RetainedEarnings,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movement BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.BS,
+                    sScenario,
+                    sPeriod,
+                    'SAP-Retained Earnings',
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    sAccount.RetainedEarnings,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movement BS' );
+ENDIF;
+
+#--ACCOUNTS RECEIVABLE
+IF( SCAN( vAccount_Number, sAR.OpeningBalance.String ) <> 0 );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.AR,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCustomer,
+                    sIntercompany,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movements BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.AR,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCustomer,
+                    sIntercompany,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movements BS' );
+ENDIF;
+
+#--ACCOUNTS PAYABLE
+IF( SCAN( vAccount_Number, sAP.OpeningBalance.String ) <> 0 );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.AP,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sIntercompany,
+                    sVendor,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movements BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.AP,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sIntercompany,
+                    sVendor,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movements BS' );
+ENDIF;
+
+#--ACCRUAL
+IF( SCAN( vAccount_Number, sAccrual.OpeningBalance.String ) <> 0 );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.Accrual,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movements BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.Accrual,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movements BS' );
+ENDIF;
+
+#--SLA PAYABLE
+IF( SCAN( vAccount_Number, sSLA.Payable.OpeningBalance.String ) <> 0 );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.SLA.Payable,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    vProfit_Center,
+                    sIntercompany,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movements BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.SLA.Payable,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    vProfit_Center,
+                    sIntercompany,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movements BS' );
+ENDIF;
+
+#--SLA RECEIVABLE
+IF( SCAN( vAccount_Number, sSLA.Receivable.OpeningBalance.String ) <> 0 );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.SLA.Receivable,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    vProfit_Center,
+                    sIntercompany,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movements BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.SLA.Receivable,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    vProfit_Center,
+                    sIntercompany,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movements BS' );
+ENDIF;
+
+#--CASH FLOW
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'Group Account Number' ) @= 'CA1000' );
+    CellIncrementN( nValue_in_Transaction_Currency,
+                    sCube.CashFlow,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    'Movements BS' );
+
+    CellIncrementN( nValue_in_Local_Currency,
+                    sCube.CashFlow,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    'Movements BS' );
+ENDIF;
+
+#--EXPENSE
+#--Only where a Cost Centre is given, and only for income statement accounts
+IF( vCost_Center @<> '' );
+    IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @<> 'B' );
+        CellIncrementN( nValue_in_Transaction_Currency,
+                        sCube.Expense,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        sCountry,
+                        vCost_Center,
+                        sIntercompany,
+                        vAccount_Number,
+                        vTransaction_Currency,
+                        sReportingCurrency,
+                        'Amount' );
+
+        CellIncrementN( nValue_in_Local_Currency,
+                        sCube.Expense,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        sCountry,
+                        vCost_Center,
+                        sIntercompany,
+                        vAccount_Number,
+                        vTransaction_Currency,
+                        'Local Currency',
+                        'Amount' );
+    ENDIF;
+ENDIF;
+
+#--INVENTORY
+#--Write 0020000190-Stock Of Finished Goods to Movement BS on Inventory
+#--20261201-CJC:Write the provision P&L accounts to Movement BS Provision on Inventory. They carry the Plant and Material; 0020000430 often has no Plant,
+#--so it no longer writes to Inventory. The P&L sign is reversed to the balance sheet sign of 0020000430: a charge (debit) increases the negative provision
+nInventory = 0;
+nInventorySign = 1;
+IF( vAccount_Number @= '0020000190' );
+    nInventory = 1;
+    sInventory.Quantity = 'Movement BS';
+    sInventory.Value = 'Movement BS-Value';
+ELSEIF( SCAN( vAccount_Number | ';', sAccount.ProvisionMovements ) > 0 );
+    nInventory = 1;
+    nInventorySign = -1;
+    sInventory.Quantity = 'Movement BS Provision';
+    sInventory.Value = 'Movement BS Provision-Value';
+ENDIF;
+
+#=====PLANT=====
+#Region
+sPlant = vPlant;
+IF( sPlant @= '' );
+    sPlant = '# Plant';
+
+ENDIF;
+#EndRegion
+#===============
+
+
+IF( nInventory = 1 );
+    nQuantity = StringToNumber( vQuantity ) * nInventorySign;
+
+    CellIncrementN( nQuantity,
+                    sCube.Inventory,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sVendor,
+                    sProduct,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    sInventory.Quantity );
+
+    CellIncrementN( nQuantity,
+                    sCube.Inventory,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sVendor,
+                    sProduct,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    sInventory.Quantity );
+
+    CellIncrementN( nValue_in_Transaction_Currency * nInventorySign,
+                    sCube.Inventory,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sVendor,
+                    sProduct,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    sInventory.Value );
+
+    CellIncrementN( nValue_in_Local_Currency * nInventorySign,
+                    sCube.Inventory,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sVendor,
+                    sProduct,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    sInventory.Value );
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====CONVERTED CURRENCIES=====
+#Region
+nValue_in_Company_Code_Currency = NUMBR( vAmount_in_Company_Code_Currency );
+
+nIndex = 1;
+nIndexMax = ElementComponentCount( sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies' );
+WHILE( nIndex <= nIndexMax );
+
+    sCurrency = ElementComponent( sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies', nIndex );
+
+    #--Use the amount received in the transaction, company code or group currency where it matches, otherwise translate at the exchange rate
+    IF( sCurrency @= 'EUR' );
+        nValue_in_Reporting_Currency = nValue_in_Global_Currency;
+    ELSEIF( vTransaction_Currency @= sCurrency );
+        nValue_in_Reporting_Currency = nValue_in_Transaction_Currency;
+    ELSEIF( vCompany_Code_Currency @= sCurrency );
+        nValue_in_Reporting_Currency = nValue_in_Company_Code_Currency;
+    ELSEIF( vGlobal_Currency @= sCurrency );
+        nValue_in_Reporting_Currency = nValue_in_Global_Currency;
+    ELSE;
+        #--Translate at the Spot Rate (balance sheet) or Average Rate (income statement), through EUR if there is no direct rate
+        IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @= 'B' );
+            nValue_in_Reporting_Currency = CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, vTransaction_Currency, sCurrency, 'Spot Rate' ) * nValue_in_Transaction_Currency;
+            IF( nValue_in_Reporting_Currency = 0 );
+                nValue_in_Reporting_Currency = CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, vTransaction_Currency, 'EUR', 'Spot Rate' ) *
+                                               nValue_in_Transaction_Currency *
+                                               CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, 'EUR', sCurrency, 'Spot Rate' );
+            ENDIF;
+        ELSE;
+            nValue_in_Reporting_Currency = CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, vTransaction_Currency, sCurrency, 'Average Rate' ) * nValue_in_Transaction_Currency;
+            IF( nValue_in_Reporting_Currency = 0 );
+                nValue_in_Reporting_Currency = CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, vTransaction_Currency, 'EUR', 'Average Rate' ) *
+                                               nValue_in_Transaction_Currency *
+                                               CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, 'EUR', sCurrency, 'Average Rate' );
+            ENDIF;
+        ENDIF;
+    ENDIF;
+
+    #--General Ledger
+    CellIncrementN( nValue_in_Reporting_Currency,
+                    sCube.GL,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sCompanyCode,
+                    sCountry,
+                    vProfit_Center,
+                    sIntercompany,
+                    vAccount_Number,
+                    vTransaction_Currency,
+                    sCurrency,
+                    sMeasure );
+
+    CellPutN( 1,
+              sCube.GL,
+              sScenario,
+              sPeriod,
+              sSource,
+              sCompanyCode,
+              sCountry,
+              vProfit_Center,
+              sIntercompany,
+              vAccount_Number,
+              vTransaction_Currency,
+              sCurrency,
+              'Populated Flag' );
+
+    #--Balance Sheet
+    IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @= 'B' );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.BS,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        sCountry,
+                        vProfit_Center,
+                        sIntercompany,
+                        vAccount_Number,
+                        vTransaction_Currency,
+                        sCurrency,
+                        sMeasure );
+
+        CellPutN( 1,
+                  sCube.BS,
+                  sScenario,
+                  sPeriod,
+                  sSource,
+                  sCompanyCode,
+                  sCountry,
+                  vProfit_Center,
+                  sIntercompany,
+                  vAccount_Number,
+                  vTransaction_Currency,
+                  sCurrency,
+                  'Populated Flag' );
+    ENDIF;
+
+    #--Income Statement, with the Retained Earnings movement in Balance Sheet
+    IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @<> 'B' );
+        IF( DIMIX( sDim.Account.IncomeStatement, vAccount_Number ) > 0 );
+            CellIncrementN( nValue_in_Reporting_Currency,
+                            sCube.IncomeStatement,
+                            sScenario,
+                            sPeriod,
+                            sSource,
+                            sCompanyCode,
+                            sCountry,
+                            vProfit_Center,
+                            sIntercompany,
+                            vAccount_Number,
+                            vTransaction_Currency,
+                            sCurrency,
+                            'Amount' );
+
+            CellIncrementN( nValue_in_Reporting_Currency,
+                            sCube.BS,
+                            sScenario,
+                            sPeriod,
+                            'SAP-Retained Earnings',
+                            sCompanyCode,
+                            sCountry,
+                            vProfit_Center,
+                            sIntercompany,
+                            sAccount.RetainedEarnings,
+                            vTransaction_Currency,
+                            sCurrency,
+                            'Movement BS' );
+        ENDIF;
+    ENDIF;
+
+    #--Expense
+    #--Only where a Cost Centre is given and the account exists in the Expense Account dimension
+    IF( vCost_Center @<> '' );
+        IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @<> 'B' );
+            IF( DIMIX( sDim.Account.Expense, vAccount_Number ) > 0 );
+                CellIncrementN( nValue_in_Reporting_Currency,
+                                sCube.Expense,
+                                sScenario,
+                                sPeriod,
+                                sSource,
+                                sCompanyCode,
+                                sCountry,
+                                vCost_Center,
+                                sIntercompany,
+                                vAccount_Number,
+                                vTransaction_Currency,
+                                sCurrency,
+                                'Amount' );
+            ENDIF;
+        ENDIF;
+    ENDIF;
+
+    #--Inventory
+    #--20261111-CJC-Inventory Reporting. Stock or Provision, using the measures set above
+    #--20261201-CJC-Inventory Reporting. Provision P&L accounts are sign reversed; nQuantity already carries the sign
+    IF( nInventory = 1 );
+        CellIncrementN( nValue_in_Reporting_Currency * nInventorySign,
+                        sCube.Inventory,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sPlant,
+                        sCountry,
+                        sVendor,
+                        sProduct,
+                        vTransaction_Currency,
+                        sCurrency,
+                        sInventory.Value );
+
+        CellIncrementN( nQuantity,
+                        sCube.Inventory,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sPlant,
+                        sCountry,
+                        sVendor,
+                        sProduct,
+                        vTransaction_Currency,
+                        sCurrency,
+                        sInventory.Quantity );
+    ENDIF;
+
+    #--Accounts Receivable
+    IF( SCAN( vAccount_Number, sAR.OpeningBalance.String ) <> 0 );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.AR,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        sCustomer,
+                        sIntercompany,
+                        vTransaction_Currency,
+                        sCurrency,
+                        'Movements BS' );
+    ENDIF;
+
+    #--Accounts Payable
+    IF( SCAN( vAccount_Number, sAP.OpeningBalance.String ) <> 0 );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.AP,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        sIntercompany,
+                        sVendor,
+                        vTransaction_Currency,
+                        sCurrency,
+                        'Movements BS' );
+    ENDIF;
+
+    #--Accrual
+    IF( SCAN( vAccount_Number, sAccrual.OpeningBalance.String ) <> 0 );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.Accrual,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        sIntercompany,
+                        vAccount_Number,
+                        vTransaction_Currency,
+                        sCurrency,
+                        'Movements BS' );
+    ENDIF;
+
+    #--SLA Payable
+    IF( SCAN( vAccount_Number, sSLA.Payable.OpeningBalance.String ) <> 0 );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.SLA.Payable,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        vProfit_Center,
+                        sIntercompany,
+                        vTransaction_Currency,
+                        sCurrency,
+                        'Movements BS' );
+    ENDIF;
+
+    #--SLA Receivable
+    IF( SCAN( vAccount_Number, sSLA.Receivable.OpeningBalance.String ) <> 0 );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.SLA.Receivable,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        vProfit_Center,
+                        sIntercompany,
+                        vTransaction_Currency,
+                        sCurrency,
+                        'Movements BS' );
+    ENDIF;
+
+    #--Cash Flow
+    IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'Group Account Number' ) @= 'CA1000' );
+        CellIncrementN( nValue_in_Reporting_Currency,
+                        sCube.CashFlow,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sCompanyCode,
+                        vTransaction_Currency,
+                        sCurrency,
+                        'Movements BS' );
+    ENDIF;
+
+    nIndex = nIndex + 1;
+END;
+#EndRegion
+#==============================
+
+
+#=====SALES - SKIPS=====
+#Region
+IF( pSkipSales @= 'Y' );
+    ItemSkip;
+ENDIF;
+
+#--Only income statement accounts relate to Sales
+IF( ATTRS( sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type' ) @= 'B' );
+    ItemSkip;
+ENDIF;
+#EndRegion
+#=======================
+
+
+#=====DERIVE SALES MEASURE=====
+#Region
+#--Only income statement accounts that map to a Sales Measure
+sSalesMeasure = ATTRS( sDim.Account.IncomeStatement, vAccount_Number, 'Sales-Sales Measure Import' );
+IF( sSalesMeasure @= '' );
+    ItemSkip;
+ENDIF;
+
+IF( DimensionElementExists( sDim.SalesEndCustomerMeasures, sSalesMeasure ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: Account %vAccount_Number% mapped to an invalid Sales End Customer Measure: %sSalesMeasure%' ) );
+ENDIF;
+
+IF( DimensionElementExists( sDim.SalesMeasures, sSalesMeasure ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: Account %vAccount_Number% mapped to an invalid Sales Measure: %sSalesMeasure%' ) );
+ENDIF;
+
+#--The signage flag flips values where required
+nSignageFlag = ATTRN( sDim.Account.IncomeStatement, vAccount_Number, 'Sales-Signage Flag' );
+#EndRegion
+#==============================
+
+
+#=====DISTRIBUTION CHANNEL, END CUSTOMER AND MATERIAL PRICE GROUP=====
+#Region
+IF( DIMIX( sDim.DistributionChannel, sDistribution_Channel ) = 0 );
+    #--CJC-20240801_13:30-Venkat: Set everything to Hospital that is not in Distribution Channel
+    sDistribution_Channel = '# LSP';
+ENDIF;
+
+IF( DIMIX( sDim.EndCustomer, vEnd_Customer ) = 0 );
+    #--CJC-20240808-Temporarily set it to # End Customer
+    vEnd_Customer = '# End Customer';
+ENDIF;
+
+IF( DimensionElementExists( sDim.MaterialPriceGroup, vMaterial_Price_Group ) = 0 );
+    #--CJC-20240903-If we don't have a MPG that is Z1 or Z2, then default to Z2 (Non-Tender)
+    vMaterial_Price_Group = 'Z2';
+ENDIF;
+#EndRegion
+#=====================================================================
+
+
+#=====SIGNAGE AND UNITS=====
+#Region
+nAmount_in_Transaction_Currency = NUMBR( vAmount_in_Transaction_Currency ) * nSignageFlag;
+nValue_in_Local_Currency = NUMBR( vAmount_in_Company_Code_Currency ) * nSignageFlag;
+
+#--Units are only written for measures with a Units Measure (Sales Revenue)
+#--20240906-CJC-Sales Revenue amounts are captured as -, but units are +. Don't apply signage flag.
+nQuantity = 0;
+sUnitsMeasure = ATTRS( sDim.SalesEndCustomerMeasures, sSalesMeasure, 'Units Measure' );
+IF( sUnitsMeasure @<> '' );
+    nQuantity = NUMBR( vQuantity );
+ENDIF;
+#EndRegion
+#===========================
+
+
+#=====SALES - TRANSACTION AND LOCAL CURRENCY=====
+#Region
+CellIncrementN( nAmount_in_Transaction_Currency,
+                sCube.Sales,
+                sScenario,
+                sPeriod,
+                sSource,
+                sPlant,
+                sCountry,
+                sCustomer,
+                sDistribution_Channel,
+                sProduct,
+                vMaterial_Price_Group,
+                vTransaction_Currency,
+                sReportingCurrency,
+                sSalesMeasure );
+
+CellIncrementN( nValue_in_Local_Currency,
+                sCube.Sales,
+                sScenario,
+                sPeriod,
+                sSource,
+                sPlant,
+                sCountry,
+                sCustomer,
+                sDistribution_Channel,
+                sProduct,
+                vMaterial_Price_Group,
+                vTransaction_Currency,
+                'Local Currency',
+                sSalesMeasure );
+
+IF( sUnitsMeasure @<> '' );
+    CellIncrementN( nQuantity,
+                    sCube.Sales,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sCustomer,
+                    sDistribution_Channel,
+                    sProduct,
+                    vMaterial_Price_Group,
+                    vTransaction_Currency,
+                    sReportingCurrency,
+                    sUnitsMeasure );
+
+    CellIncrementN( nQuantity,
+                    sCube.Sales,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sCustomer,
+                    sDistribution_Channel,
+                    sProduct,
+                    vMaterial_Price_Group,
+                    vTransaction_Currency,
+                    'Local Currency',
+                    sUnitsMeasure );
+ENDIF;
+#EndRegion
+#================================================
+
+
+#=====SALES - CONVERTED CURRENCIES=====
+#Region
+nIndex = 1;
+nIndexMax = ElementComponentCount( sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies' );
+WHILE( nIndex <= nIndexMax );
+
+    sCurrency = ElementComponent( sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies', nIndex );
+
+    #--Use the amount received in the transaction, company code or group currency where it matches, otherwise translate at the Average Rate
+    IF( sCurrency @= 'EUR' );
+        nValue_in_Reporting_Currency = nValue_in_Global_Currency;
+    ELSEIF( vTransaction_Currency @= sCurrency );
+        nValue_in_Reporting_Currency = nValue_in_Transaction_Currency;
+    ELSEIF( vCompany_Code_Currency @= sCurrency );
+        nValue_in_Reporting_Currency = nValue_in_Company_Code_Currency;
+    ELSEIF( vGlobal_Currency @= sCurrency );
+        nValue_in_Reporting_Currency = nValue_in_Global_Currency;
+    ELSE;
+        nValue_in_Reporting_Currency = CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, vTransaction_Currency, sCurrency, 'Average Rate' ) * nValue_in_Transaction_Currency;
+        IF( nValue_in_Reporting_Currency = 0 );
+            nValue_in_Reporting_Currency = CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, vTransaction_Currency, 'EUR', 'Average Rate' ) *
+                                           nValue_in_Transaction_Currency *
+                                           CellGetN( sCube.ExchangeRate, 'Actual', sPeriod, 'EUR', sCurrency, 'Average Rate' );
+        ENDIF;
+    ENDIF;
+
+    nValue_in_Reporting_Currency = nValue_in_Reporting_Currency * nSignageFlag;
+
+    #--Sales End Customer
+    CellIncrementN( nValue_in_Reporting_Currency,
+                    sCube.SalesEndCustomer,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sDistribution_Channel,
+                    vEnd_Customer,
+                    sProduct,
+                    vMaterial_Price_Group,
+                    vTransaction_Currency,
+                    sCurrency,
+                    sSalesMeasure );
+
+    IF( sUnitsMeasure @<> '' );
+        CellIncrementN( nQuantity,
+                        sCube.SalesEndCustomer,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sPlant,
+                        sDistribution_Channel,
+                        vEnd_Customer,
+                        sProduct,
+                        vMaterial_Price_Group,
+                        vTransaction_Currency,
+                        sCurrency,
+                        sUnitsMeasure );
+    ENDIF;
+
+    #--Sales
+    CellIncrementN( nValue_in_Reporting_Currency,
+                    sCube.Sales,
+                    sScenario,
+                    sPeriod,
+                    sSource,
+                    sPlant,
+                    sCountry,
+                    sCustomer,
+                    sDistribution_Channel,
+                    sProduct,
+                    vMaterial_Price_Group,
+                    vTransaction_Currency,
+                    sCurrency,
+                    sSalesMeasure );
+
+    IF( sUnitsMeasure @<> '' );
+        CellIncrementN( nQuantity,
+                        sCube.Sales,
+                        sScenario,
+                        sPeriod,
+                        sSource,
+                        sPlant,
+                        sCountry,
+                        sCustomer,
+                        sDistribution_Channel,
+                        sProduct,
+                        vMaterial_Price_Group,
+                        vTransaction_Currency,
+                        sCurrency,
+                        sUnitsMeasure );
+    ENDIF;
+
+    nIndex = nIndex + 1;
+END;
+#EndRegion
+#======================================
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====CUBE LOGGING=====
+#Region
+CellPutS( 'YES', '}CubeProperties', sCube.GL, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.BS, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.Expense, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.IncomeStatement, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.Sales, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.SalesEndCustomer, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.AR, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.AP, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.Accrual, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.CashFlow, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.SLA.Payable, 'LOGGING' );
+CellPutS( 'YES', '}CubeProperties', sCube.SLA.Receivable, 'LOGGING' );
+#EndRegion
+#======================
+
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF ERRORS WERE ENCOUNTERED=====
+#Region
+nErrorCount = nErrorCount + PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+
+IF( nErrorCount > 0 );
+    nProcessQuit = 1;
+    IF( sProcessQuit @= '' );
+        sProcessQuit = Expand( '%sThisProcessName%: Errors encountered during execution' );
+    ENDIF;
+
+    #--Email the process error file
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 1 % FileExists( sAttachment | '$' ) = 1 );
+        nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                        'pSubject', sThisProcessName,
+                                        'pBodyText', Expand( 'Process Failed - %sProcessQuit%' ),
+                                        'pBodyFile', '',
+                                        'pAttachment', sAttachment,
+                                        'pProcess', sThisProcessName );
+        IF( nReturn_Value <> 0 );
+            LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not send email notification. Error %nReturn_Value%' ) );
+        ENDIF;
+    ENDIF;
+ENDIF;
+#EndRegion
+#==========================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+IF( nRecordCount = 0 );
+    nProcessQuit = 1;
+    nErrorCount = nErrorCount + 1;
+    sProcessQuit = Expand( '%sThisProcessName%: No data records were processed' );
+
+    #--Send an email notification
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pSubject', sThisProcessName,
+                                    'pBodyText', Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile', '',
+                                    'pProcess', sThisProcessName );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not send email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+
+    LogOutput( 'ERROR', sProcessQuit );
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====MOVE FILE TO PROCESSED=====
+#Region
+#--Only when there were no errors
+IF( nErrorCount = 0 & nProcessQuit = 0 );
+    sImportProcessedFolder = CellGetS( '_S-Assumption', '# Company Code', 'Import Processed Folder', 'Value' );
+    sDestination = sImportProcessedFolder | SUBST( sFilename, SCAN( sFileMask, sFilename ), LONG( sFilename ) );
+    ExecuteCommand( Expand( 'CMD /C PING -n 2 localhost & MOVE /Y "%sFilename%" "%sDestination%"' ), 0 );
+ENDIF;
+#EndRegion
+#================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nErrorCount = 0 & nProcessQuit = 0 );
+    sStatus = 'Completed';
+ELSE;
+    sStatus = 'Failed - ' | sProcessQuit;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError', nErrorCount + nProcessQuit );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not finalise the _S-Process Log!' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALISE EXECUTION AND ROLLBACK=====
+#Region
+#--ProcessQuit after the process log is updated, leaving the other changes in place
+IF( nProcessQuit <> 0 );
+    ProcessQuit;
+ENDIF;
+#EndRegion
+#=========================================

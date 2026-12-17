@@ -1,0 +1,21 @@
+{
+ "ref": "dim:}ElementAttributes_Transaction Currency",
+ "body": {
+  "Name": "}ElementAttributes_Transaction Currency",
+  "Hierarchies": {
+   "}ElementAttributes_Transaction Currency": {
+    "Attributes": {},
+    "Elements": {
+     "Deletion Flag": "String",
+     "Description": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:25:36Z",
+  "member_limit": 200
+ }
+}

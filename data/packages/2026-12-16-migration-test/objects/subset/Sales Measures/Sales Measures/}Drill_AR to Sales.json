@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Sales Measures␟Sales Measures␟}Drill_AR to Sales",
+ "body": {
+  "Dimension": "Sales Measures",
+  "Hierarchy": "Sales Measures",
+  "Name": "}Drill_AR to Sales",
+  "Expression": null,
+  "Elements": [
+   "Sales Revenue"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:17Z",
+  "member_limit": 200
+ }
+}

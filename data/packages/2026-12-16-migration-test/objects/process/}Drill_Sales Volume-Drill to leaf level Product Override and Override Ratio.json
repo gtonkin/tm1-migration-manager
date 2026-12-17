@@ -1,0 +1,168 @@
+{
+ "ref": "process:}Drill_Sales Volume-Drill to leaf level Product Override and Override Ratio",
+ "body": {
+  "Name": "}Drill_Sales Volume-Drill to leaf level Product Override and Override Ratio",
+  "PrologProcedure": "#=====VARIABLES=====\nsCube = 'Sales Volume';\nsThisProcessName = GetProcessName();\nsView = sThisProcessName;\nsSubsetAllN = '_S-All N';\n#===================\n\n\n#=====CREATE DRILL VIEW=====\nIF(ViewExists( sCube,sView ) = 1 );\n    ViewDestroy( sCube, sView );\nENDIF;\nViewCreate( sCube, sView );\nViewRowSuppressZeroesSet( sCube, sView, 1 );\n\nDataSourceNameForServer = sCube;\nDataSourceCubeView = sView;\n#===========================\n\n\n#=====CONFIGURE VIEW=====\n\n#--Scenario\nIF(SubsetExists('Scenario', sView ) = 0 );\n\tSubsetCreate('Scenario', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Scenario', sView);\nENDIF;\nSubsetElementInsert( 'Scenario', sView, pScenario, 1);\nViewSubsetAssign(sCube, sView, 'Scenario', sView);\n\n#--Period\nIF(SubsetExists('Period', sView ) = 0 );\n\tSubsetCreate('Period', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Period', sView);\nENDIF;\n#--Insert the Children of the _S-Sales Volume Feeder Parent\nsMDX = '{DESCENDANTS([Period].[Period].[_S-Sales Volume Base Period Parent] , 1)}';\nSubsetMDXSet( 'Period',sView, sMDX );\nSubsetMDXSet( 'Period',sView, '');\nViewSubsetAssign(sCube, sView, 'Period', sView);\n\n#--Sales Volume Source\nIF(SubsetExists('Sales Volume Source', sView) = 0 );\n\tSubsetCreate('Sales Volume Source', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Sales Volume Source', sView);\nENDIF;\nSubsetElementInsert( 'Sales Volume Source', sView, 'Sales Ratio', 1);\nViewSubsetAssign( sCube, sView, 'Sales Volume Source', sView );\n\n#--Plant\nIF( SubsetExists( 'Plant and Company Code', sView ) = 0 );\n\tSubsetCreate( 'Plant and Company Code', sView );\nELSE;\n\tSubsetDeleteAllElements( 'Plant and Company Code', sView );\nENDIF;\nsMDX = '{DESCENDANTS([Plant and Company Code].[Plant and Company Code].['|pPlant|'] , '|NumberToString( ElementLevel( 'Plant and Company Code', 'Plant and Company Code', pPlant ) )|')}';\nSubsetMDXSet( 'Plant and Company Code',sView, sMDX );\nSubsetMDXSet( 'Plant and Company Code',sView, '');\nViewSubsetAssign(sCube, sView, 'Plant and Company Code', sView);\n\n#--Country\nIF(SubsetExists( 'Country', sView ) = 0 );\n\tSubsetCreate('Country', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Country', sView);\nENDIF;\nsMDX = '{DESCENDANTS([Country].[Country].['|pCountry|'] , '|NumberToString( ElementLevel( 'Country', 'Country', pCountry ) )|')}';\nSubsetMDXSet( 'Country',sView, sMDX );\nSubsetMDXSet( 'Country',sView, '');\nViewSubsetAssign(sCube, sView, 'Country', sView);\n\n#--Customer\nIF(SubsetExists('Customer', sView) = 0 );\n\tSubsetCreate('Customer', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Customer', sView);\nENDIF;\nsMDX = '{DESCENDANTS([Customer].[Customer].['|pCustomer|'] , '|NumberToString( ElementLevel( 'Customer', 'Customer', pCustomer ) )|')}';\nSubsetMDXSet( 'Customer',sView, sMDX );\nSubsetMDXSet( 'Customer',sView, '');\nViewSubsetAssign(sCube, sView, 'Customer', sView);\n\n#--Distribution Channel\nIF(SubsetExists('Distribution Channel', sView) = 0 );\n\tSubsetCreate('Distribution Channel', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Distribution Channel', sView);\nENDIF;\n sMDX = '{\n          EXCEPT(\n                 DRILLDOWNMEMBER(\n                                 {[Distribution Channel].[Distribution Channel].[LSP]} ,\n                                 {[Distribution Channel].[Distribution Channel].[LSP]} , RECURSIVE\n                                 ),\n                  {[Distribution Channel].[Distribution Channel].[LSP],\n                   [Distribution Channel].[Distribution Channel].[# LSP]\n                  } , ALL)\n         }';\nSubsetMDXSet( 'Distribution Channel',sView, sMDX );\nSubsetMDXSet( 'Distribution Channel',sView, '');\nViewSubsetAssign(sCube, sView, 'Distribution Channel', sView);\n\n#--Product\nIF(SubsetExists('Product', sView) = 0 );\n\tSubsetCreate('Product', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Product', sView);\nENDIF;\nsMDX = '{DESCENDANTS([Product].[Product].['|pProduct|'] , '|NumberToString( ElementLevel( 'Product', 'Product', pProduct ) )|')}';\n\nSubsetMDXSet( 'Product',sView, sMDX );\nSubsetMDXSet( 'Product',sView, '');\nViewSubsetAssign(sCube, sView, 'Product', sView);\n\n#--Material Price Group\nIF(SubsetExists('Material Price Group', sView) = 0 );\n\tSubsetCreate('Material Price Group', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Material Price Group', sView);\nENDIF;\nSubsetElementInsert( 'Material Price Group', sView, pMaterialPriceGroup, 1 );\nViewSubsetAssign( sCube, sView,'Material Price Group', sView );\n\n#--Sales Volume Measures\nIf(SubsetExists('Sales Volume Measures', sView ) = 0);\n\tSubsetCreate('Sales Volume Measures', sView );\nElse;\n\tSubsetDeleteAllElements( 'Sales Volume Measures', sView );\nEndIf;\nsMDX = '{\n         [Sales Volume Measures].[Sales Volume Measures].[Override],\n         [Sales Volume Measures].[Sales Volume Measures].[Override Ratio],\n         [Sales Volume Measures].[Sales Volume Measures].[No Override Ratio Flag]\n        }';\n\nSubsetMDXSet( 'Sales Volume Measures',sView, sMDX );\nSubsetMDXSet( 'Sales Volume Measures',sView, '');\nViewSubsetAssign(sCube, sView, 'Sales Volume Measures', sView);\n#=====================\n\n\n#=====FORMAT VIEW=====\nViewTitleDimensionSet( sCube, sView, 'Scenario');\nViewTitleDimensionSet( sCube, sView, 'Period');\nViewTitleDimensionSet( sCube, sView, 'Sales Volume Source');\nViewTitleDimensionSet( sCube, sView, 'Material price Group');\n\n# IF(ElementLevel( 'Product', 'Product', pProduct ) = 0);\n#     ViewTitleDimensionSet( sCube, sView, 'Product');\n# ELSE;\n    ViewRowDimensionSet( sCube, sView, 'Product', 1);\n# ENDIF;\nViewRowDimensionSet( sCube, sView, 'Plant and Company Code', 2);\nViewRowDimensionSet( sCube, sView, 'Country', 3);\nViewRowDimensionSet( sCube, sView, 'Customer', 4);\n\nViewColumnDimensionSet( sCube, sView, 'Sales Volume Measures', 1);\nViewColumnDimensionSet( sCube, sView, 'Distribution Channel', 2);\n#=====================\n\n\n# ViewMDXSet( sCube, sView, '{SELECT\n#    {\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[No Override Ratio Flag]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[# LSP]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override Ratio]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       }\n#    } ON 0, NON EMPTY\n#    {\n#       [Plant and Company Code].[Plant and Company Code].['|pPlant|']\n#    }*{\n#       TM1SubsetToSet([Country].[Country],'|sView|',\"public\")\n#    }*{\n#       TM1SubsetToSet([Customer].[Customer],'|sView|',\"public\")\n#    }*{\n#       TM1SubsetToSet([Product].[Product],'|sView|',\"public\")\n#    } ON 1\n# FROM\n#    [Sales Volume]\n# WHERE (\n#    [Scenario].[Scenario].[Rolling Forecast],\n#    [Sales Volume Source].[Sales Volume Source].[Sales Ratio],\n#    [Period].[Period].['|pPeriod|'],\n#    [Material Price Group].[Material Price Group].['|pMaterialPriceGroup|'])}' );\n# IF(ViewExists( sCube, sView ) = 0);\n#     ViewCreate( sCube, sView, 0 );\n# ENDIF;\n\n# ViewMDXSet( sCube, sView, 'SELECT\n#    {\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[No Override Ratio Flag]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[# LSP]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override Ratio]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       }\n#    } ON 0, NON EMPTY\n#    {\n#       [Plant and Company Code].[Plant and Company Code].[Total Plants^ELBE]\n#    }*{\n#       TM1SubsetToSet([Country].[Country],\"_S-All N\",\"public\")\n#    }*{\n#       TM1SubsetToSet([Customer].[Customer],\"_S-All N\",\"public\")\n#    }*{\n#       TM1SubsetToSet([Product].[Product],\"_S-All N\",\"public\")\n#    } ON 1\n# FROM\n#    [Sales Volume]\n# WHERE (\n#    [Scenario].[Scenario].[Total Scenarios^Rolling Forecast],\n#    [Sales Volume Source].[Sales Volume Source].[Sales Ratio],\n#    [Period].[Period].[_S-Sales Volume Base Period Parent^2024-SEP],\n#    [Material Price Group].[Material Price Group].[Z2])' );",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "\nRETURNVIEWHANDLE( sCube, sView );\n\n# ViewDestroy( sCube, sView );\n\n# SubsetDestroy( 'Scenario', sView );\n# SubsetDestroy( 'Period', sView );\n# SubsetDestroy( 'Sales Volume Source', sView );\n# SubsetDestroy( 'Plant and Company Code', sView );\n# SubsetDestroy( 'Country', sView );\n# SubsetDestroy( 'Customer', sView );\n# SubsetDestroy( 'Distribution Channel', sView );\n# SubsetDestroy( 'Product', sView );\n# SubsetDestroy( 'Material Price Group', sView );\n# SubsetDestroy( 'Sales Volume Measures', sView );",
+  "DataSource": {
+   "Type": "TM1CubeView",
+   "dataSourceNameForClient": "Sales Volume",
+   "dataSourceNameForServer": "Sales Volume",
+   "view": "_S-Template-Ratio Review"
+  },
+  "Parameters": [
+   {
+    "Name": "cubename",
+    "Prompt": "",
+    "Value": "Sales Volume",
+    "Type": "String"
+   },
+   {
+    "Name": "pScenario",
+    "Prompt": "",
+    "Value": "Total Scenarios",
+    "Type": "String"
+   },
+   {
+    "Name": "pPeriod",
+    "Prompt": "",
+    "Value": "Fiscal Periods",
+    "Type": "String"
+   },
+   {
+    "Name": "pSource",
+    "Prompt": "",
+    "Value": "Total Sales Volume Sources",
+    "Type": "String"
+   },
+   {
+    "Name": "pPlant",
+    "Prompt": "",
+    "Value": "Total Plants",
+    "Type": "String"
+   },
+   {
+    "Name": "pCountry",
+    "Prompt": "",
+    "Value": "Total Countries",
+    "Type": "String"
+   },
+   {
+    "Name": "pCustomer",
+    "Prompt": "",
+    "Value": "Total Customers",
+    "Type": "String"
+   },
+   {
+    "Name": "pDistributionChannel",
+    "Prompt": "",
+    "Value": "Total Distribution Channels",
+    "Type": "String"
+   },
+   {
+    "Name": "pProduct",
+    "Prompt": "",
+    "Value": "Total Products",
+    "Type": "String"
+   },
+   {
+    "Name": "pMaterialPriceGroup",
+    "Prompt": "",
+    "Value": "Total Material Price Groups",
+    "Type": "String"
+   },
+   {
+    "Name": "pSalesVolumeMeasures",
+    "Prompt": "",
+    "Value": "Base Sales Volume",
+    "Type": "String"
+   }
+  ],
+  "Variables": [
+   {
+    "Name": "vPeriod",
+    "Type": "String",
+    "Position": 1,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vSource",
+    "Type": "String",
+    "Position": 2,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vMeasure",
+    "Type": "String",
+    "Position": 3,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vDistributionChannel",
+    "Type": "String",
+    "Position": 4,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vProduct",
+    "Type": "String",
+    "Position": 5,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vScenario",
+    "Type": "String",
+    "Position": 6,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vPlant",
+    "Type": "String",
+    "Position": 7,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vCountry",
+    "Type": "String",
+    "Position": 8,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vCustomer",
+    "Type": "String",
+    "Position": 9,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vMaterialPriceGroup",
+    "Type": "String",
+    "Position": 10,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vValue",
+    "Type": "Numeric",
+    "Position": 11,
+    "StartByte": 0,
+    "EndByte": 0
+   }
+  ],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n#=====VARIABLES=====\nsCube = 'Sales Volume';\nsThisProcessName = GetProcessName();\nsView = sThisProcessName;\nsSubsetAllN = '_S-All N';\n#===================\n\n\n#=====CREATE DRILL VIEW=====\nIF(ViewExists( sCube,sView ) = 1 );\n    ViewDestroy( sCube, sView );\nENDIF;\nViewCreate( sCube, sView );\nViewRowSuppressZeroesSet( sCube, sView, 1 );\n\nDataSourceNameForServer = sCube;\nDataSourceCubeView = sView;\n#===========================\n\n\n#=====CONFIGURE VIEW=====\n\n#--Scenario\nIF(SubsetExists('Scenario', sView ) = 0 );\n\tSubsetCreate('Scenario', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Scenario', sView);\nENDIF;\nSubsetElementInsert( 'Scenario', sView, pScenario, 1);\nViewSubsetAssign(sCube, sView, 'Scenario', sView);\n\n#--Period\nIF(SubsetExists('Period', sView ) = 0 );\n\tSubsetCreate('Period', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Period', sView);\nENDIF;\n#--Insert the Children of the _S-Sales Volume Feeder Parent\nsMDX = '{DESCENDANTS([Period].[Period].[_S-Sales Volume Base Period Parent] , 1)}';\nSubsetMDXSet( 'Period',sView, sMDX );\nSubsetMDXSet( 'Period',sView, '');\nViewSubsetAssign(sCube, sView, 'Period', sView);\n\n#--Sales Volume Source\nIF(SubsetExists('Sales Volume Source', sView) = 0 );\n\tSubsetCreate('Sales Volume Source', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Sales Volume Source', sView);\nENDIF;\nSubsetElementInsert( 'Sales Volume Source', sView, 'Sales Ratio', 1);\nViewSubsetAssign( sCube, sView, 'Sales Volume Source', sView );\n\n#--Plant\nIF( SubsetExists( 'Plant and Company Code', sView ) = 0 );\n\tSubsetCreate( 'Plant and Company Code', sView );\nELSE;\n\tSubsetDeleteAllElements( 'Plant and Company Code', sView );\nENDIF;\nsMDX = '{DESCENDANTS([Plant and Company Code].[Plant and Company Code].['|pPlant|'] , '|NumberToString( ElementLevel( 'Plant and Company Code', 'Plant and Company Code', pPlant ) )|')}';\nSubsetMDXSet( 'Plant and Company Code',sView, sMDX );\nSubsetMDXSet( 'Plant and Company Code',sView, '');\nViewSubsetAssign(sCube, sView, 'Plant and Company Code', sView);\n\n#--Country\nIF(SubsetExists( 'Country', sView ) = 0 );\n\tSubsetCreate('Country', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Country', sView);\nENDIF;\nsMDX = '{DESCENDANTS([Country].[Country].['|pCountry|'] , '|NumberToString( ElementLevel( 'Country', 'Country', pCountry ) )|')}';\nSubsetMDXSet( 'Country',sView, sMDX );\nSubsetMDXSet( 'Country',sView, '');\nViewSubsetAssign(sCube, sView, 'Country', sView);\n\n#--Customer\nIF(SubsetExists('Customer', sView) = 0 );\n\tSubsetCreate('Customer', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Customer', sView);\nENDIF;\nsMDX = '{DESCENDANTS([Customer].[Customer].['|pCustomer|'] , '|NumberToString( ElementLevel( 'Customer', 'Customer', pCustomer ) )|')}';\nSubsetMDXSet( 'Customer',sView, sMDX );\nSubsetMDXSet( 'Customer',sView, '');\nViewSubsetAssign(sCube, sView, 'Customer', sView);\n\n#--Distribution Channel\nIF(SubsetExists('Distribution Channel', sView) = 0 );\n\tSubsetCreate('Distribution Channel', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Distribution Channel', sView);\nENDIF;\n sMDX = '{\n          EXCEPT(\n                 DRILLDOWNMEMBER(\n                                 {[Distribution Channel].[Distribution Channel].[LSP]} ,\n                                 {[Distribution Channel].[Distribution Channel].[LSP]} , RECURSIVE\n                                 ),\n                  {[Distribution Channel].[Distribution Channel].[LSP],\n                   [Distribution Channel].[Distribution Channel].[# LSP]\n                  } , ALL)\n         }';\nSubsetMDXSet( 'Distribution Channel',sView, sMDX );\nSubsetMDXSet( 'Distribution Channel',sView, '');\nViewSubsetAssign(sCube, sView, 'Distribution Channel', sView);\n\n#--Product\nIF(SubsetExists('Product', sView) = 0 );\n\tSubsetCreate('Product', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Product', sView);\nENDIF;\nsMDX = '{DESCENDANTS([Product].[Product].['|pProduct|'] , '|NumberToString( ElementLevel( 'Product', 'Product', pProduct ) )|')}';\n\nSubsetMDXSet( 'Product',sView, sMDX );\nSubsetMDXSet( 'Product',sView, '');\nViewSubsetAssign(sCube, sView, 'Product', sView);\n\n#--Material Price Group\nIF(SubsetExists('Material Price Group', sView) = 0 );\n\tSubsetCreate('Material Price Group', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Material Price Group', sView);\nENDIF;\nSubsetElementInsert( 'Material Price Group', sView, pMaterialPriceGroup, 1 );\nViewSubsetAssign( sCube, sView,'Material Price Group', sView );\n\n#--Sales Volume Measures\nIf(SubsetExists('Sales Volume Measures', sView ) = 0);\n\tSubsetCreate('Sales Volume Measures', sView );\nElse;\n\tSubsetDeleteAllElements( 'Sales Volume Measures', sView );\nEndIf;\nsMDX = '{\n         [Sales Volume Measures].[Sales Volume Measures].[Override],\n         [Sales Volume Measures].[Sales Volume Measures].[Override Ratio],\n         [Sales Volume Measures].[Sales Volume Measures].[No Override Ratio Flag]\n        }';\n\nSubsetMDXSet( 'Sales Volume Measures',sView, sMDX );\nSubsetMDXSet( 'Sales Volume Measures',sView, '');\nViewSubsetAssign(sCube, sView, 'Sales Volume Measures', sView);\n#=====================\n\n\n#=====FORMAT VIEW=====\nViewTitleDimensionSet( sCube, sView, 'Scenario');\nViewTitleDimensionSet( sCube, sView, 'Period');\nViewTitleDimensionSet( sCube, sView, 'Sales Volume Source');\nViewTitleDimensionSet( sCube, sView, 'Material price Group');\n\n# IF(ElementLevel( 'Product', 'Product', pProduct ) = 0);\n#     ViewTitleDimensionSet( sCube, sView, 'Product');\n# ELSE;\n    ViewRowDimensionSet( sCube, sView, 'Product', 1);\n# ENDIF;\nViewRowDimensionSet( sCube, sView, 'Plant and Company Code', 2);\nViewRowDimensionSet( sCube, sView, 'Country', 3);\nViewRowDimensionSet( sCube, sView, 'Customer', 4);\n\nViewColumnDimensionSet( sCube, sView, 'Sales Volume Measures', 1);\nViewColumnDimensionSet( sCube, sView, 'Distribution Channel', 2);\n#=====================\n\n\n# ViewMDXSet( sCube, sView, '{SELECT\n#    {\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[No Override Ratio Flag]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[# LSP]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override Ratio]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       }\n#    } ON 0, NON EMPTY\n#    {\n#       [Plant and Company Code].[Plant and Company Code].['|pPlant|']\n#    }*{\n#       TM1SubsetToSet([Country].[Country],'|sView|',\"public\")\n#    }*{\n#       TM1SubsetToSet([Customer].[Customer],'|sView|',\"public\")\n#    }*{\n#       TM1SubsetToSet([Product].[Product],'|sView|',\"public\")\n#    } ON 1\n# FROM\n#    [Sales Volume]\n# WHERE (\n#    [Scenario].[Scenario].[Rolling Forecast],\n#    [Sales Volume Source].[Sales Volume Source].[Sales Ratio],\n#    [Period].[Period].['|pPeriod|'],\n#    [Material Price Group].[Material Price Group].['|pMaterialPriceGroup|'])}' );\n# IF(ViewExists( sCube, sView ) = 0);\n#     ViewCreate( sCube, sView, 0 );\n# ENDIF;\n\n# ViewMDXSet( sCube, sView, 'SELECT\n#    {\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[No Override Ratio Flag]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[# LSP]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       },\n#       {\n#          [Sales Volume Measures].[Sales Volume Measures].[Override Ratio]\n#       }*{\n#          [Distribution Channel].[Distribution Channel].[LSP],\n#          [Distribution Channel].[Distribution Channel].[EXPO],\n#          [Distribution Channel].[Distribution Channel].[HOSP],\n#          [Distribution Channel].[Distribution Channel].[PHAR],\n#          [Distribution Channel].[Distribution Channel].[WHOL]\n#       }\n#    } ON 0, NON EMPTY\n#    {\n#       [Plant and Company Code].[Plant and Company Code].[Total Plants^ELBE]\n#    }*{\n#       TM1SubsetToSet([Country].[Country],\"_S-All N\",\"public\")\n#    }*{\n#       TM1SubsetToSet([Customer].[Customer],\"_S-All N\",\"public\")\n#    }*{\n#       TM1SubsetToSet([Product].[Product],\"_S-All N\",\"public\")\n#    } ON 1\n# FROM\n#    [Sales Volume]\n# WHERE (\n#    [Scenario].[Scenario].[Total Scenarios^Rolling Forecast],\n#    [Sales Volume Source].[Sales Volume Source].[Sales Ratio],\n#    [Period].[Period].[_S-Sales Volume Base Period Parent^2024-SEP],\n#    [Material Price Group].[Material Price Group].[Z2])' );\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n\nRETURNVIEWHANDLE( sCube, sView );\n\n# ViewDestroy( sCube, sView );\n\n# SubsetDestroy( 'Scenario', sView );\n# SubsetDestroy( 'Period', sView );\n# SubsetDestroy( 'Sales Volume Source', sView );\n# SubsetDestroy( 'Plant and Company Code', sView );\n# SubsetDestroy( 'Country', sView );\n# SubsetDestroy( 'Customer', sView );\n# SubsetDestroy( 'Distribution Channel', sView );\n# SubsetDestroy( 'Product', sView );\n# SubsetDestroy( 'Material Price Group', sView );\n# SubsetDestroy( 'Sales Volume Measures', sView );\n"
+}

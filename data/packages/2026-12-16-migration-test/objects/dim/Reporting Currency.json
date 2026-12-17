@@ -1,0 +1,85 @@
+{
+ "ref": "dim:Reporting Currency",
+ "body": {
+  "Name": "Reporting Currency",
+  "Hierarchies": {
+   "Reporting Currency": {
+    "Attributes": {
+     "Caption": "Alias",
+     "Description": "Alias"
+    },
+    "Elements": {
+     "Total Reporting Currencies": "Consolidated",
+     "Converted Currencies": "Consolidated",
+     "EUR": "Numeric",
+     "GBP": "Numeric",
+     "USD": "Numeric",
+     "ZAR": "Numeric",
+     "_S-System Rollups": "Consolidated",
+     "_S-Balance Sheet Driver": "Consolidated",
+     "# Reporting Currency": "Numeric",
+     "Local Currency": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Reporting Currencies": {
+      "Caption": "Total Reporting Currencies",
+      "Description": "Total Reporting Currencies"
+     },
+     "Converted Currencies": {
+      "Caption": "Converted Currencies",
+      "Description": "Converted Currencies"
+     },
+     "EUR": {
+      "Caption": "EUR-Euro (LC2)",
+      "Description": "EUR-Euro (LC2)"
+     },
+     "GBP": {
+      "Caption": "GBP-Pound Sterling",
+      "Description": "GBP-Pound Sterling"
+     },
+     "USD": {
+      "Caption": "USD-United States Dollar",
+      "Description": "USD-United States Dollar"
+     },
+     "ZAR": {
+      "Caption": "ZAR-South African Rand",
+      "Description": "ZAR-South African Rand"
+     },
+     "_S-System Rollups": {
+      "Caption": "_S-System Rollups",
+      "Description": "_S-System Rollups"
+     },
+     "_S-Balance Sheet Driver": {
+      "Caption": "_S-Balance Sheet Driver",
+      "Description": "_S-Balance Sheet Driver"
+     },
+     "# Reporting Currency": {
+      "Caption": "Transaction Currency",
+      "Description": "Transaction Currency"
+     },
+     "Local Currency": {
+      "Caption": "Local Currency",
+      "Description": "Local Currency"
+     }
+    },
+    "Edges": {
+     "Total Reporting Currencies\tConverted Currencies": 0,
+     "Converted Currencies\tEUR": 0,
+     "Converted Currencies\tGBP": 0,
+     "Converted Currencies\tUSD": 0,
+     "Converted Currencies\tZAR": 0,
+     "_S-System Rollups\t_S-Balance Sheet Driver": 1,
+     "_S-Balance Sheet Driver\t# Reporting Currency": 1,
+     "_S-Balance Sheet Driver\tEUR": 1,
+     "_S-Balance Sheet Driver\tLocal Currency": 1,
+     "_S-Balance Sheet Driver\tUSD": 1,
+     "_S-Balance Sheet Driver\tZAR": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:34:53Z",
+  "member_limit": 200
+ }
+}

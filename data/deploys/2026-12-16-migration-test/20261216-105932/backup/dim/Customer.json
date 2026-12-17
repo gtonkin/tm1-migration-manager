@@ -1,0 +1,350 @@
+{
+ "ref": "dim:Customer",
+ "body": {
+  "Name": "Customer",
+  "Hierarchies": {
+   "Customer": {
+    "Attributes": {
+     "Trading Partner Description": "String",
+     "Trading Partner": "String",
+     "Deletion Flag": "String",
+     "Description": "Alias",
+     "Root": "String",
+     "BAAN Customer Number": "Alias",
+     "Country": "String",
+     "Caption": "Alias",
+     "Customer Type": "String",
+     "Payment Period": "Numeric",
+     "Distribution Channel": "String",
+     "Terms Of Payment": "String",
+     "Terms Of Payment Description": "String",
+     "Company Code": "String",
+     "Associated Company Codes": "String"
+    },
+    "Truncated": 1637
+   },
+   "Company Code": {
+    "Attributes": {
+     "Trading Partner Description": "String",
+     "Trading Partner": "String",
+     "Deletion Flag": "String",
+     "Description": "Alias",
+     "Root": "String",
+     "BAAN Customer Number": "Alias",
+     "Country": "String",
+     "Caption": "Alias",
+     "Customer Type": "String",
+     "Payment Period": "Numeric",
+     "Distribution Channel": "String",
+     "Terms Of Payment": "String",
+     "Terms Of Payment Description": "String",
+     "Company Code": "String",
+     "Associated Company Codes": "String"
+    },
+    "Truncated": 714
+   },
+   "Country": {
+    "Attributes": {
+     "Trading Partner Description": "String",
+     "Trading Partner": "String",
+     "Deletion Flag": "String",
+     "Description": "Alias",
+     "Root": "String",
+     "BAAN Customer Number": "Alias",
+     "Country": "String",
+     "Caption": "Alias",
+     "Customer Type": "String",
+     "Payment Period": "Numeric",
+     "Distribution Channel": "String",
+     "Terms Of Payment": "String",
+     "Terms Of Payment Description": "String",
+     "Company Code": "String",
+     "Associated Company Codes": "String"
+    },
+    "Elements": {
+     "Total Countries": "Consolidated",
+     "AE": "Consolidated",
+     "S1080NTR": "Numeric",
+     "AU": "Consolidated",
+     "S0060NTR": "Numeric",
+     "EG": "Consolidated",
+     "S6210NTR": "Numeric",
+     "IE": "Consolidated",
+     "S1095NTR": "Numeric",
+     "MU": "Consolidated",
+     "S1050NTR": "Numeric",
+     "MY": "Consolidated",
+     "S1065NTR": "Numeric",
+     "NG": "Consolidated",
+     "S1075NTR": "Numeric",
+     "UG": "Consolidated",
+     "S6220NTR": "Numeric",
+     "Unspecified Country": "Consolidated",
+     "# Customer": "Numeric",
+     "ZA": "Consolidated",
+     "S0010NTR": "Numeric",
+     "S0090NTR": "Numeric",
+     "S2110NTR": "Numeric",
+     "S2140NTR": "Numeric",
+     "S3000NTR": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Countries": {
+      "Caption": "Total Countries",
+      "Description": "Total Countries",
+      "BAAN Customer Number": "Total Countries"
+     },
+     "AE": {
+      "Caption": "AE",
+      "Description": "AE",
+      "BAAN Customer Number": "AE"
+     },
+     "S1080NTR": {
+      "Caption": "S1080NTR-ASPEN HEALTHCARE FZ LLC",
+      "Trading Partner": "S1080",
+      "Deletion Flag": "Y",
+      "Description": "S1080NTR-ASPEN HEALTHCARE FZ LLC",
+      "BAAN Customer Number": "S1080NTR",
+      "Country": "ZA",
+      "Payment Period": 60,
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z026",
+      "Terms Of Payment Description": "30",
+      "Company Code": "BHUN"
+     },
+     "AU": {
+      "Caption": "AU",
+      "Description": "AU",
+      "BAAN Customer Number": "AU"
+     },
+     "S0060NTR": {
+      "Caption": "S0060NTR-ASPEN PHARMACARE AUSTRALIA PTY LTD",
+      "Trading Partner": "S0060",
+      "Deletion Flag": "Y",
+      "Description": "S0060NTR-ASPEN PHARMACARE AUSTRALIA PTY",
+      "BAAN Customer Number": "S0060NTR",
+      "Country": "ZA",
+      "Payment Period": 60,
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z026",
+      "Terms Of Payment Description": "30",
+      "Company Code": "1093"
+     },
+     "EG": {
+      "Caption": "EG",
+      "Description": "EG",
+      "BAAN Customer Number": "EG"
+     },
+     "S6210NTR": {
+      "Caption": "S6210NTR-BETA HEALTHCARE INTERNATIONAL LIMIT",
+      "Trading Partner": "S6210",
+      "Deletion Flag": "Y",
+      "Description": "S6210NTR-BETA HEALTHCARE INTERNATIONAL LIMIT",
+      "BAAN Customer Number": "S6210NTR",
+      "Country": "ZA",
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Y009",
+      "Terms Of Payment Description": "30",
+      "Company Code": "1080"
+     },
+     "IE": {
+      "Caption": "IE",
+      "Description": "IE",
+      "BAAN Customer Number": "IE"
+     },
+     "S1095NTR": {
+      "Caption": "S1095NTR-ASPEN PHARMA TRADING LIMITED",
+      "Trading Partner": "S1095",
+      "Deletion Flag": "Y",
+      "Description": "S1095NTR-ASPEN PHARMA TRADING LTD.",
+      "BAAN Customer Number": "S1095NTR",
+      "Country": "ZA",
+      "Payment Period": 60,
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z026",
+      "Terms Of Payment Description": "30",
+      "Company Code": "BGBR"
+     },
+     "MU": {
+      "Caption": "MU",
+      "Description": "MU",
+      "BAAN Customer Number": "MU"
+     },
+     "S1050NTR": {
+      "Caption": "S1050NTR-ASPEN GLOBAL INCORPORATED",
+      "Trading Partner": "S1050",
+      "Description": "S1050NTR-ASPEN GLOBAL INC.",
+      "BAAN Customer Number": "S1050NTR",
+      "Country": "ZA",
+      "Payment Period": 60,
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z026",
+      "Terms Of Payment Description": "30",
+      "Company Code": "0085"
+     },
+     "MY": {
+      "Caption": "MY",
+      "Description": "MY",
+      "BAAN Customer Number": "MY"
+     },
+     "S1065NTR": {
+      "Caption": "S1065NTR-ASPEN MEDICAL PRODUCTS MALAYSIA",
+      "Trading Partner": "S1065",
+      "Deletion Flag": "Y",
+      "Description": "S1065NTR-ASPEN MEDICAL PRODUCTS MALAYSIA",
+      "BAAN Customer Number": "S1065NTR",
+      "Country": "ZA",
+      "Payment Period": 60,
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Y009",
+      "Terms Of Payment Description": "30",
+      "Company Code": "1080"
+     },
+     "NG": {
+      "Caption": "NG",
+      "Description": "NG",
+      "BAAN Customer Number": "NG"
+     },
+     "S1075NTR": {
+      "Caption": "S1075NTR-NIGERIA SHAREHOLDERS LOAN ZAR",
+      "Trading Partner": "S1075",
+      "Deletion Flag": "Y",
+      "Description": "S1075NTR-NIGERIA SHAREHOLDERS LOAN ZAR",
+      "BAAN Customer Number": "S1075NTR",
+      "Country": "ZA",
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z126",
+      "Terms Of Payment Description": "30",
+      "Company Code": "2222"
+     },
+     "UG": {
+      "Caption": "UG",
+      "Description": "UG",
+      "BAAN Customer Number": "UG"
+     },
+     "S6220NTR": {
+      "Caption": "S6220NTR-BETA HEALTHCARE UGANDA LIMITED",
+      "Trading Partner": "S6220",
+      "Deletion Flag": "Y",
+      "Description": "S6220NTR-BETA HEALTHCARE UGANDA LIMITED",
+      "BAAN Customer Number": "S6220NTR",
+      "Country": "ZA",
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z126",
+      "Terms Of Payment Description": "30",
+      "Company Code": "2222"
+     },
+     "Unspecified Country": {
+      "Caption": "Unspecified Country",
+      "Description": "Unspecified Country",
+      "BAAN Customer Number": "Unspecified Country"
+     },
+     "# Customer": {
+      "Caption": "# Customer",
+      "Deletion Flag": "N",
+      "Description": "# Customer",
+      "BAAN Customer Number": "# Customer",
+      "Payment Period": 60,
+      "Terms Of Payment": "Z058",
+      "Terms Of Payment Description": "60 days end of month"
+     },
+     "ZA": {
+      "Caption": "ZA",
+      "Description": "ZA",
+      "BAAN Customer Number": "ZA"
+     },
+     "S0010NTR": {
+      "Caption": "S0010NTR-FINE CHEMICALS CORPORATION",
+      "Trading Partner": "S0010",
+      "Deletion Flag": "Y",
+      "Description": "S0010NTR-FINE CHEMICALS CORPORATION",
+      "BAAN Customer Number": "S0010NTR",
+      "Country": "ZA",
+      "Payment Period": 60,
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Y009",
+      "Terms Of Payment Description": "30",
+      "Company Code": "0090"
+     },
+     "S0090NTR": {
+      "Caption": "S0090NTR-ASPEN FINANCE (PTY) LTD",
+      "Trading Partner": "S0090",
+      "Deletion Flag": "Y",
+      "Description": "S0090NTR-ASPEN FINANCE (PTY) LTD",
+      "BAAN Customer Number": "S0090NTR",
+      "Country": "ZA",
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z026",
+      "Terms Of Payment Description": "30",
+      "Company Code": "1080"
+     },
+     "S2110NTR": {
+      "Caption": "S2110NTR-ASPEN SA OPERATION (PTY) LTD.",
+      "Trading Partner": "S2000",
+      "Deletion Flag": "Y",
+      "Description": "S2110NTR-PORT ELIZABETH",
+      "BAAN Customer Number": "S2110NTR",
+      "Payment Period": 60,
+      "Terms Of Payment": "Y009",
+      "Terms Of Payment Description": "30",
+      "Company Code": "0090"
+     },
+     "S2140NTR": {
+      "Caption": "S2140NTR-ASPEN SA OPERATIONS (PTY) LTD",
+      "Trading Partner": "S2000",
+      "Deletion Flag": "Y",
+      "Description": "S2140NTR-EAST LONDON",
+      "BAAN Customer Number": "S2140NTR",
+      "Country": "ZA",
+      "Distribution Channel": "LS",
+      "Terms Of Payment": "Z026",
+      "Terms Of Payment Description": "30",
+      "Company Code": "1095"
+     },
+     "S3000NTR": {
+      "Caption": "S3000NTR",
+      "Trading Partner": "S3000",
+      "Deletion Flag": "Y",
+      "Description": "S3000NTR-BRIMPHARM SOUTH AFRICA",
+      "BAAN Customer Number": "S3000NTR",
+      "Country": "ZA",
+      "Distribution Channel": "IC",
+      "Terms Of Payment": "Z126",
+      "Terms Of Payment Description": "30",
+      "Company Code": "2222"
+     }
+    },
+    "Edges": {
+     "Total Countries\tAE": 1,
+     "Total Countries\tAU": 1,
+     "Total Countries\tEG": 1,
+     "Total Countries\tIE": 1,
+     "Total Countries\tMU": 1,
+     "Total Countries\tMY": 1,
+     "Total Countries\tNG": 1,
+     "Total Countries\tUG": 1,
+     "Total Countries\tUnspecified Country": 1,
+     "Total Countries\tZA": 1,
+     "AE\tS1080NTR": 1,
+     "AU\tS0060NTR": 1,
+     "EG\tS6210NTR": 1,
+     "IE\tS1095NTR": 1,
+     "MU\tS1050NTR": 1,
+     "MY\tS1065NTR": 1,
+     "NG\tS1075NTR": 1,
+     "UG\tS6220NTR": 1,
+     "Unspecified Country\t# Customer": 1,
+     "ZA\tS0010NTR": 1,
+     "ZA\tS0090NTR": 1,
+     "ZA\tS2110NTR": 1,
+     "ZA\tS2140NTR": 1,
+     "ZA\tS3000NTR": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T10:40:18Z",
+  "member_limit": 200
+ }
+}

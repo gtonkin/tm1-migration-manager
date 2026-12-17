@@ -1,0 +1,154 @@
+#SECTION Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#========================
+#--This process is run after the import of the Sales History to calculate the sales price at an N: level and
+#--other ratios e.g. Log Fee %, Distribution Fee %, 3PL Sales Ratio etc.
+
+
+#=====PROCESS LOG=====
+sThisProcessName=GetProcessName();
+NumericGlobalVariable('PrologMinorErrorCount');
+NumericGlobalVariable('MetaDataMinorErrorCount');
+NumericGlobalVariable('DataMinorErrorCount');
+
+sProcessName='_S-System-Process Log-Initialize';
+sPar1='pProcess';
+sVal1=GetProcessName();
+sPar2='pParameters';
+sVal2=pPeriod;
+nReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not initialize the _S-Process Log!');
+	ProcessQuit();
+ENDIF;
+#========================
+
+
+#======VARIABLES=====
+sCube.Sales='Sales';
+sDim.Period='Period';
+
+sDim.Country='Country';
+sDim.Division='Division';
+
+sDim.Customer='Customer';
+sDim.Customer.Shadow='_S-'|sDim.Customer;
+
+sDim.Product='Product';
+sDim.Product.Shadow='_S-'|sDim.Product;
+
+sDim.Measures='Sales Measures';
+
+sScenario='Actual';
+sSource='SAP';
+sReportingCurrency='_S-All N';
+sMeasure='Total Sales Revenue';
+
+sThisProcessName=GetProcessName();
+#=====================
+
+
+#=====VALIDATION=====
+#--Period
+IF(DIMIX(sDim.Period,pPeriod)=0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Period: '|pPeriod);
+	ProcessQuit;
+ENDIF;
+
+IF(ELLEV(sDim.Period,pPeriod)<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Element Level Period: '|pPeriod|' - is a consolidated element');
+	ProcessQuit;
+ENDIF;
+#=====================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+sProc='_S-View-Data Source';
+sView='_S-'|sThisProcessName;
+sSubsetAllN='_S-All N';
+sVal1=sScenario;
+sVal2=pPeriod;
+sVal3=sSource;
+sVal4=sSubsetAllN;
+sVal5=sSubsetAllN;
+sVal6=sSubsetAllN;
+sVal7=sSubsetAllN;
+sVal8=sSubsetAllN;
+sVal9=sReportingCurrency;
+sVal10=sMeasure;
+nReturn_Value=ExecuteProcess(sProc, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'C', 'pPar1', sVal1, 'pPar2', sVal2, 'pPar3', sVal3, 'pPar4', sVal4, 'pPar5', sVal5, 'pPar6', sVal6, 'pPar7', sVal7, 'pPar8', sVal8, 'pPar9', sVal9, 'pPar10', sVal10);
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+
+ViewExtractSkipZeroesSet(sCube.Sales,sView,1);
+ViewExtractSkipCalcsSet(sCube.Sales,sView,0);
+ViewExtractSkipRuleValuesSet(sCube.Sales,sView,1);
+#====================
+
+
+#=====CUBE LOGGING=====
+CELLPUTS('YES','}CubeProperties',sCube.Sales,'LOGGING');
+#=======================
+
+#SECTION Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+nUnits=CellGetN(sCube.Sales, vScenario, pPeriod, vSource, vDivision, vRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Units');
+
+#--Price
+nPrice=NValue \ nUnits;
+
+#--Standard Cost
+nCostOfSales=CellGetN(sCube.Sales, vScenario, pPeriod, vSource, vDivision, vRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Cost of Sales');
+nStandardCost=nCostOfSales \ nUnits;
+
+#--Log Fee % = Log Fees \ Sales Revenue
+nLogFees=CellGetN(sCube.Sales, vScenario, pPeriod, vSource, vDivision, vRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Log Fees');
+nLogFee%=nLogFees \ NValue;
+
+CellPutN(nPrice, sCube.Sales, vScenario, pPeriod, vSource, vDivision, vRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Price');
+CellPutN(nStandardCost, sCube.Sales, vScenario, pPeriod, vSource, vDivision, vRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Standard Cost');
+CellPutN(nLogFee%, sCube.Sales, vScenario, pPeriod, vSource, vDivision, vRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Log Fee %');
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====CLEAN UP DATA SOURCE=====
+sProcessName='_S-View-Data Source';
+nReturn_Value=ExecuteProcess(sProcessName, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'D');
+#=================================
+
+
+#=====CUBE LOGGING=====
+CELLPUTS('YES','}CubeProperties',sCube.Sales,'LOGGING');
+#=======================
+
+
+#=====PROCESS LOGGING=====
+sProcessName='_S-System-Process Log-Finalize';
+sPar1='pProcess';
+sVal1=GetProcessName();
+sPar3='pError';
+nVal3=PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;
+sPar2='pMessage';
+IF(nVal3=0);
+sVal2='Completed';
+ELSE;
+sVal2='Failed';
+ENDIF;
+
+nReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2,sPar3,nVal3);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not finalize the _S-Process Log!');
+	ProcessQuit();
+ENDIF;
+#============================

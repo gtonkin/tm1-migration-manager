@@ -1,0 +1,244 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#--Process Description: Extracts data from a cube based on the specified view
+#--Note that variables go to v17 to allow for 16 dimensions and v17 would then be the SValue
+
+#=====CHILD PROCESSES=====
+# None
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====PROCESS LOG=====
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess', sThisProcessName,
+                                'pParameters', Expand('%pCube%; %pView%; %pFilename%')
+        						);
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not initialise Process Log. Error %nReturn_Value%' ) );
+	ProcessQuit();
+ENDIF;
+#========================
+
+
+#=====VARIABLES=====
+#--Control--
+nHeader=1;
+sProcessQuit = '';
+nProcessQuit = 0;
+nErrorCount = 0;
+nRecordCount = 0;
+#===================
+
+
+#=====VALIDATION=====
+#--No Cube specified
+IF( pCube @= '' );
+    sProcessQuit = Expand( 'pCube parameter not specified. Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+ENDIF;
+
+#--Cube specified is invalid
+IF( CubeExists( pCube ) = 0 );
+    sProcessQuit = Expand( 'Cube "%pCube%" does not exist. Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+#--No View specified
+IF( pView @= '' );
+    sProcessQuit = Expand( 'pView parameter not specified. Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+#--View specified is not valid
+IF( ViewExists( pCube, pView ) = 0 );
+    sProcessQuit = Expand( 'Cube "%pCube%" does not have a public view called "%pView%". Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+#--No Filename specified
+IF( pFilename @= '' );
+    sProcessQuit = Expand( 'pFilename parameter not specified. Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#====================
+
+
+#=====INITIALIZATION=====
+nDimCount=CubeDimensionCountGet( pCube );
+
+#--Dimensions--
+sDim1  = TABDIM( pCube, 1 );
+sDim2  = TABDIM( pCube, 2 );
+sDim3  = TABDIM( pCube, 3 );
+sDim4  = TABDIM( pCube, 4 );
+sDim5  = TABDIM( pCube, 5 );
+sDim6  = TABDIM( pCube, 6 );
+sDim7  = TABDIM( pCube, 7 );
+sDim8  = TABDIM( pCube, 8 );
+sDim9  = TABDIM( pCube, 9 );
+sDim10 = TABDIM( pCube, 10 );
+sDim11 = TABDIM( pCube, 11 );
+sDim12 = TABDIM( pCube, 12 );
+sDim13 = TABDIM( pCube, 13 );
+sDim14 = TABDIM( pCube, 14 );
+sDim15 = TABDIM( pCube, 15 );
+sDim16 = TABDIM( pCube, 16 );
+#=========================
+
+
+#=====DATA SOURCE=====
+DataSourceNameForServer=pCube;
+DataSourceCubeView=pView;
+#=====================
+
+#SECTION Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====EXPORT=====
+#--Header--
+IF(nHeader=1);
+    IF(nDimCount=2);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,'Value');
+    ELSEIF(nDimCount=3);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,'Value');
+    ELSEIF(nDimCount=4);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,'Value');
+    ELSEIF(nDimCount=5);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,'Value');
+    ELSEIF(nDimCount=6);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,'Value');
+    ELSEIF(nDimCount=7);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,'Value');
+    ELSEIF(nDimCount=8);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,'Value');
+    ELSEIF(nDimCount=9);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,'Value');
+    ELSEIF(nDimCount=10);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,'Value');
+    ELSEIF(nDimCount=11);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,sDim11,'Value');
+    ELSEIF(nDimCount=12);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,sDim11,sDim12,'Value');
+    ELSEIF(nDimCount=13);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,sDim11,sDim12,sDim13,'Value');
+    ELSEIF(nDimCount=14);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,sDim11,sDim12,sDim13,sDim14,'Value');
+    ELSEIF(nDimCount=15);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,sDim11,sDim12,sDim13,sDim14,sDim15,'Value');
+    ELSEIF(nDimCount=16);
+        ASCIIOUTPUT(pFilename,pCube,sDim1,sDim2,sDim3,sDim4,sDim5,sDim6,sDim7,sDim8,sDim9,sDim10,sDim11,sDim12,sDim13,sDim14,sDim15,sDim16,'Value');
+    ENDIF;
+
+    nHeader=0;
+ENDIF;
+
+#--Body--
+IF(nDimCount=2);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3);
+ELSEIF(nDimCount=3);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4);
+ELSEIF(nDimCount=4);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5);
+ELSEIF(nDimCount=5);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6);
+ELSEIF(nDimCount=6);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7);
+ELSEIF(nDimCount=7);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8);
+ELSEIF(nDimCount=8);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9);
+ELSEIF(nDimCount=9);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10);
+ELSEIF(nDimCount=10);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11);
+ELSEIF(nDimCount=11);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12);
+ELSEIF(nDimCount=12);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13);
+ELSEIF(nDimCount=13);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14);
+ELSEIF(nDimCount=14);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15);
+ELSEIF(nDimCount=15);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16);
+ELSEIF(nDimCount=16);
+    ASCIIOUTPUT(pFilename,pCube,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16,v17);
+ENDIF;
+#==================
+
+#SECTION Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF(sProcessQuit@<>'');
+  nProcessQuit=1;
+ELSE;
+  nProcessQuit=0;
+ENDIF;
+
+nErrorCount=nErrorCount+nProcessQuit;
+#EndRegion
+#==============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+IF( nRecordCount = 0);
+    ItemReject( 'WARNING: No records were found to extract.' );
+ENDIF;
+
+nErrorCount=nErrorCount+PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;
+
+#--No Emailing of logs included
+#=============================================
+
+
+#=====PROCESS LOG=====
+#Region
+nTotalErrorCount = nErrorCount;
+
+IF( nTotalErrorCount = 0 );
+    sStatus = 'Completed';
+ELSE;
+    sStatus = 'Failed - ' | sProcessQuit;
+ENDIF;
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError', nTotalErrorCount
+                               );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName%: Could not finalise Process Log.' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#============================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+  #--ProcessQuit to update Process log and leave other changes in place
+  ProcessQuit;
+ENDIF;
+#==========================================

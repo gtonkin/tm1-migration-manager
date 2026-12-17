@@ -1,0 +1,241 @@
+#SECTION Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#=====NOTES=====
+#--Process will send an email to notify process results to recipients
+#--Change Log:
+#--20261120-CJC-Script name made unique with a random suffix. Two emails sent in the same second (e.g. a child's error email and its caller's summary) wrote the same SendMail_<timestamp>.ps1, so one email was sent twice and the other was lost
+
+#=====CHILD PROCESSES=====
+#--None
+
+#=====PROCESS LOG=====
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess', sThisProcessName,
+                                'pParameters', Expand('%pTo% | %pProcess% | %pSubject% | %pBodyText% | %pBodyFile% | %pAttachment% | %pAttachmentDelete%')
+							    );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName%: Could not initialise Process Log.') );
+	ProcessQuit();
+ENDIF;
+#========================
+
+#=====VARIABLES=====
+sCube.Email='_S-Email';
+sDim.Recipient='_S-Email-Recipient';
+
+sTimeNow=TIMST(NOW(),'\Y\m\d\h\i\s');
+#--20261120-CJC-Random suffix so emails sent in the same second do not share (and overwrite) one script
+sScript = Expand( 'SendMail_%sTimeNow%_' ) | NumberToString( INT( Rand() * 10^9 ) ) | '.ps1';
+
+sTimeNow=TIMST(NOW(),'\Y-\m-\d \h:\i');
+
+DatasourceASCIIQuoteCharacter='';
+nWait=0;
+
+MinorErrorLogMax=-1;
+sProcessQuit = '';
+nProcessQuit = 0;
+nErrorCount  = 0;
+#====================
+
+
+#=====VALIDATION=====
+IF(pAttachment@<>'');
+	IF(FileExists(pAttachment)=0 & FileExists(pAttachment|'$')=0);
+        LogOutput( 'Error', 'Could not find attachment: ' | pAttachment );
+
+    	ItemReject('Invalid Attachment specified: ' | pAttachment);
+        ProcessBreak;
+    ENDIF;
+ENDIF;
+
+IF(pTo@='' & pProcess@='');
+	ItemReject('No To or Process specified - cannot determine recipients');
+    ProcessBreak;
+ENDIF;
+#====================
+
+
+#=====LOOK UP FROM ADDRESS=====
+sFrom=CELLGETS(sCube.Email, '# Configuration', '01', 'Email From Address');
+#==============================
+
+
+#=====CREATE SCRIPT=====
+#--Write first line of the script with the required security protocols
+asciioutput(sScript,'[System.Net.ServicePointManager]::SecurityProtocol = ''Tls,TLS11,TLS12''');
+#========================
+
+
+#=====DEAL WITH RECIPIENTS=====
+IF(pTo@<>'');
+	#--TO has been specified, use it
+    #--Check if User has been specified then transform e.g. CAMID("pans:u:tm1_gtonkin@aspenpharma.com")
+    IF(SCAN('CAMID', pTo)=1);
+    	sRecipients=SUBST(pTo, 15, LONG(pTo));
+        sRecipients=SUBST(sRecipients, 1, LONG(sRecipients)-2);
+    ELSE;
+    	sRecipients=pTo;
+    ENDIF;
+
+	IF(SCAN('@', sRecipients)=0);
+    	ITEMREJECT('Invalid Recipients: ' | pTo);
+    ENDIF;
+ELSE;
+	#--TO has not been specified, use the Process to lookup recipients
+	nIndex=1;
+	sSubset='_S-All N';
+	nSubsetSize=SubsetGetSize(sDim.Recipient,sSubset);
+	sRecipients='';
+	sRecipient=SubsetGetElementName(sDim.Recipient,sSubset,nIndex);
+	sEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');
+	WHILE(sEmailTo@<>'');
+
+		nActive=CELLGETN(sCube.Email,pProcess,sRecipient,'Recipient Active');
+		IF(nActive=1);
+
+			sEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');
+			sEmailFrom=CELLGETS(sCube.Email,pProcess,sRecipient,'Email From Address');
+			sRecipientName=CELLGETS(sCube.Email,pProcess,sRecipient,'Recipient Name');
+
+			IF(sRecipients@='');
+				sRecipients=sRecipients|sEmailTo;
+			ELSE;
+				sRecipients=sRecipients|', '|sEmailTo;
+			ENDIF;
+
+		#--Update Last Sent
+		CELLPUTS(sTimeNow,sCube.Email,pProcess,sRecipient,'Last Email Sent');
+
+		#--End of Active Check
+		ENDIF;
+
+		nIndex=nIndex+1;
+		sRecipient=SubsetGetElementName(sDim.Recipient,sSubset,nIndex);
+		sEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');
+	END;
+#--End of Recipients
+ENDIF;
+#=================================
+
+
+#=====FINALIZE SCRIPT=====
+IF(pSubject@<>'');
+sSubject=pSubject;
+ELSE;
+sSubject=pProcess;
+ENDIF;
+
+#--Write to the email log--
+sCommand='CMD /C ECHO '|sTimeNow|':'|pProcess|':'|sSubject|':'|sRecipients|':'|pAttachment|' >>email_send.log';
+ExecuteCommand(sCommand,nWait);
+SLEEP(100);
+
+
+#--Add a delay to the script to allow processes to finish and release files
+sCommand='Start-Sleep 5';
+asciioutput(sScript,sCommand);
+
+#--Create Send-Mail entry
+sCommand='Send-MailMessage -SmtpServer ''mail.planning-analytics.ibmcloud.com'' -UseSsl -Port 587 -From ''' | sFrom | ''' -Encoding ([System.Text.Encoding]::UTF8) -To '|sRecipients|' -Subject "'|sSubject|'" ';
+
+#--Deal with Attachments
+IF(pAttachment@<>'');
+sCommand=sCommand|' -Attachment "'|pAttachment|'" ';
+ENDIF;
+
+#--Deal with Body Text
+IF(pBodyText@<>'');
+sCommand=sCommand|' -BodyAsHTML "'|pBodyText|'" ';
+ENDIF;
+
+#--Deal with a Body File
+IF(pBodyFile@<>'');
+asciioutput(sScript,'$body = Get-Content -Path "'|pBodyFile|'" | Out-String ');
+sCommand=sCommand|' -Body $body ';
+ENDIF;
+
+#--Finalize the script
+asciioutput(sScript,sCommand);
+
+#--Clean up Attachment
+IF(pAttachment@<>'' & pAttachmentDelete@='Y');
+	asciioutput(sScript, 'Remove-Item "' | pAttachment | '" -Force');
+ENDIF;
+
+#--Remove this script that we are creating to clean up
+asciioutput(sScript, 'Remove-Item $MyINvocation.InvocationName');
+#============================
+
+
+#=====EXECUTE SCRIPT=====
+sCommand='powershell .\'|sScript;
+ExecuteCommand(sCommand,nWait);
+#==========================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF(sProcessQuit@<>'');
+  nProcessQuit=1;
+ELSE;
+  nProcessQuit=0;
+ENDIF;
+
+nErrorCount=nErrorCount+nProcessQuit;
+#EndRegion
+#==============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+nErrorCount=nErrorCount+PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;
+
+#--No Emailing of logs included
+#=============================================
+
+
+#=====PROCESS LOG=====
+#Region
+nTotalErrorCount = PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+
+IF( nTotalErrorCount = 0 );
+    sStatus = 'Completed';
+ELSE;
+    sStatus = 'Failed - ' | sProcessQuit;
+ENDIF;
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError', nTotalErrorCount
+                               );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName%: Could not finalise Process Log.') );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#============================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+  #--ProcessQuit to update Process log and leave other changes in place
+  ProcessQuit;
+ENDIF;
+#==========================================

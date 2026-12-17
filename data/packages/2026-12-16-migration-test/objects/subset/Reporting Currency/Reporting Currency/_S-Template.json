@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Reporting Currency␟Reporting Currency␟_S-Template",
+ "body": {
+  "Dimension": "Reporting Currency",
+  "Hierarchy": "Reporting Currency",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "# Reporting Currency"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:33:05Z",
+  "member_limit": 200
+ }
+}

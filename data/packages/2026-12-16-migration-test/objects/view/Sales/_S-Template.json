@@ -1,0 +1,92 @@
+{
+ "ref": "view:Sales␟_S-Template",
+ "body": {
+  "Cube": "Sales",
+  "Name": "_S-Template",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "Sales Measures",
+    "Hierarchy": "Sales Measures",
+    "Subset": "_S-Template",
+    "Expression": null
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "Reporting Currency",
+    "Hierarchy": "Reporting Currency",
+    "Subset": "_S-Template",
+    "Expression": null
+   }
+  ],
+  "Titles": [
+   {
+    "Dimension": "Scenario",
+    "Hierarchy": "Scenario",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Period",
+    "Hierarchy": "Period",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Sales Source",
+    "Hierarchy": "Sales Source",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Plant and Company Code",
+    "Hierarchy": "Plant and Company Code",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Country",
+    "Hierarchy": "Country",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Customer",
+    "Hierarchy": "Customer",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Distribution Channel",
+    "Hierarchy": "Distribution Channel",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Product",
+    "Hierarchy": "Product",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Material Price Group",
+    "Hierarchy": "Material Price Group",
+    "Subset": "_S-Template",
+    "Expression": null
+   },
+   {
+    "Dimension": "Transaction Currency",
+    "Hierarchy": "Transaction Currency",
+    "Subset": "_S-Template",
+    "Expression": null
+   }
+  ],
+  "SuppressEmptyColumns": false,
+  "SuppressEmptyRows": false,
+  "FormatString": "0.00"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

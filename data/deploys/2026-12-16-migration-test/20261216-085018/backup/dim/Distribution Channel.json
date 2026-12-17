@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Distribution Channel",
+ "body": {
+  "Name": "Distribution Channel",
+  "Hierarchies": {
+   "Distribution Channel": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:17Z",
+  "member_limit": 200
+ }
+}

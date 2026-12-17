@@ -1,0 +1,39 @@
+{
+ "ref": "dim:_S-Email-Recipient",
+ "body": {
+  "Name": "_S-Email-Recipient",
+  "Hierarchies": {
+   "_S-Email-Recipient": {
+    "Attributes": {},
+    "Elements": {
+     "01": "Numeric",
+     "02": "Numeric",
+     "03": "Numeric",
+     "04": "Numeric",
+     "05": "Numeric",
+     "06": "Numeric",
+     "07": "Numeric",
+     "08": "Numeric",
+     "09": "Numeric",
+     "10": "Numeric",
+     "11": "Numeric",
+     "12": "Numeric",
+     "13": "Numeric",
+     "14": "Numeric",
+     "15": "Numeric",
+     "16": "Numeric",
+     "17": "Numeric",
+     "18": "Numeric",
+     "19": "Numeric",
+     "20": "Numeric"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T12:41:44Z",
+  "member_limit": 200000
+ }
+}

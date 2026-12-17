@@ -1,0 +1,1076 @@
+{
+ "ref": "dim:Country-Region",
+ "body": {
+  "Name": "Country-Region",
+  "Hierarchies": {
+   "Country-Region": {
+    "Attributes": {
+     "3 Digit Code": "Alias",
+     "Alternate Name": "Alias",
+     "Country": "String",
+     "Description": "Alias",
+     "Legacy Country": "Alias"
+    },
+    "Elements": {
+     "Total Country-Regions": "Consolidated",
+     "#": "Numeric",
+     "# AE": "Numeric",
+     "# AO": "Numeric",
+     "# AU": "Numeric",
+     "# BE": "Numeric",
+     "# BF": "Numeric",
+     "# BW": "Numeric",
+     "# CH": "Numeric",
+     "# Country-Region": "Numeric",
+     "# DK": "Numeric",
+     "# EG": "Numeric",
+     "# FR": "Numeric",
+     "# GB": "Numeric",
+     "# GH": "Numeric",
+     "# IE": "Numeric",
+     "# IN": "Numeric",
+     "# IT": "Numeric",
+     "# KE": "Numeric",
+     "# LS": "Numeric",
+     "# MA": "Numeric",
+     "# MU": "Numeric",
+     "# MW": "Numeric",
+     "# MX": "Numeric",
+     "# MY": "Numeric",
+     "# MZ": "Numeric",
+     "# NA": "Numeric",
+     "# NG": "Numeric",
+     "# NL": "Numeric",
+     "# OM": "Numeric",
+     "# PL": "Numeric",
+     "# RW": "Numeric",
+     "# SC": "Numeric",
+     "# SZ": "Numeric",
+     "# TD": "Numeric",
+     "# TN": "Numeric",
+     "# TZ": "Numeric",
+     "# UG": "Numeric",
+     "# US": "Numeric",
+     "# ZA": "Numeric",
+     "# ZM": "Numeric",
+     "# ZW": "Numeric",
+     "999": "Numeric",
+     "A01": "Numeric",
+     "Eastern Cape": "Numeric",
+     "Free State": "Numeric",
+     "Gauteng": "Numeric",
+     "KwaZulu-Natal": "Numeric",
+     "Limpopo": "Numeric",
+     "Mpumalanga": "Numeric",
+     "Northern Cape": "Numeric",
+     "North West": "Numeric",
+     "O01": "Numeric",
+     "Western Cape": "Numeric",
+     "Z01": "Numeric",
+     "Z02": "Numeric",
+     "Z03": "Numeric",
+     "Z10": "Numeric",
+     "Z20": "Numeric",
+     "Z30": "Numeric",
+     "Z40": "Numeric",
+     "Z50": "Numeric",
+     "Total Regions by Country": "Consolidated",
+     "AE": "Consolidated",
+     "AO": "Consolidated",
+     "AU": "Consolidated",
+     "BE": "Consolidated",
+     "BF": "Consolidated",
+     "BW": "Consolidated",
+     "CH": "Consolidated",
+     "DK": "Consolidated",
+     "EG": "Consolidated",
+     "FR": "Consolidated",
+     "GB": "Consolidated",
+     "GH": "Consolidated",
+     "IE": "Consolidated",
+     "IN": "Consolidated",
+     "IT": "Consolidated",
+     "KE": "Consolidated",
+     "LS": "Consolidated",
+     "MA": "Consolidated",
+     "MU": "Consolidated",
+     "MW": "Consolidated",
+     "MX": "Consolidated",
+     "MY": "Consolidated",
+     "MZ": "Consolidated",
+     "NA": "Consolidated",
+     "NG": "Consolidated",
+     "NL": "Consolidated",
+     "OM": "Consolidated",
+     "PL": "Consolidated",
+     "RW": "Consolidated",
+     "SC": "Consolidated",
+     "SZ": "Consolidated",
+     "TD": "Consolidated",
+     "TN": "Consolidated",
+     "TZ": "Consolidated",
+     "UG": "Consolidated",
+     "unspecified": "Consolidated",
+     "US": "Consolidated",
+     "ZA": "Consolidated",
+     "ZM": "Consolidated",
+     "ZW": "Consolidated",
+     "_S-System Rollups": "Consolidated",
+     "_S-Export": "Consolidated",
+     "_S-Local": "Consolidated",
+     "No Country-Region": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Country-Regions": {
+      "3 Digit Code": "Total Country-Regions",
+      "Alternate Name": "Total Countries",
+      "Description": "Total Country-Regions",
+      "Legacy Country": "Total Country-Regions"
+     },
+     "#": {
+      "3 Digit Code": "#",
+      "Alternate Name": "#",
+      "Description": "#",
+      "Legacy Country": "#"
+     },
+     "# AE": {
+      "3 Digit Code": "# ARE",
+      "Alternate Name": "# AE",
+      "Country": "AE",
+      "Description": "# AE-The United Arab Emirates",
+      "Legacy Country": "# AE"
+     },
+     "# AO": {
+      "3 Digit Code": "# AO",
+      "Alternate Name": "# AO",
+      "Country": "AO",
+      "Description": "# AO-Angola",
+      "Legacy Country": "# AO"
+     },
+     "# AU": {
+      "3 Digit Code": "# AU",
+      "Alternate Name": "# AU",
+      "Country": "AU",
+      "Description": "# AU-Australia",
+      "Legacy Country": "# AU"
+     },
+     "# BE": {
+      "3 Digit Code": "# BE",
+      "Alternate Name": "# BE",
+      "Country": "BE",
+      "Description": "# BE-Belgium",
+      "Legacy Country": "# BE"
+     },
+     "# BF": {
+      "3 Digit Code": "# BF",
+      "Alternate Name": "# BF",
+      "Country": "BF",
+      "Description": "# BF-Burkina Faso",
+      "Legacy Country": "# BF"
+     },
+     "# BW": {
+      "3 Digit Code": "# BWA",
+      "Alternate Name": "# BW",
+      "Country": "BW",
+      "Description": "# BW-Botswana",
+      "Legacy Country": "# BW"
+     },
+     "# CH": {
+      "3 Digit Code": "# CH",
+      "Alternate Name": "# CH",
+      "Country": "CH",
+      "Description": "# CH-Switzerland",
+      "Legacy Country": "# CH"
+     },
+     "# Country-Region": {
+      "3 Digit Code": "# Country-Region",
+      "Alternate Name": "# Country-Region",
+      "Country": "unspecified",
+      "Description": "# Country-Region",
+      "Legacy Country": "unspecified_n"
+     },
+     "# DK": {
+      "3 Digit Code": "# DNK",
+      "Alternate Name": "# DK",
+      "Country": "DK",
+      "Description": "# DK-Denmark",
+      "Legacy Country": "# DK"
+     },
+     "# EG": {
+      "3 Digit Code": "# EG",
+      "Alternate Name": "# EG",
+      "Country": "EG",
+      "Description": "# EG-Egypt",
+      "Legacy Country": "# EG"
+     },
+     "# FR": {
+      "3 Digit Code": "# FR",
+      "Alternate Name": "# FR",
+      "Country": "FR",
+      "Description": "# FR-France",
+      "Legacy Country": "# FR"
+     },
+     "# GB": {
+      "3 Digit Code": "# GB",
+      "Alternate Name": "# GB",
+      "Country": "GB",
+      "Description": "# GB-United Kingdom",
+      "Legacy Country": "# GB"
+     },
+     "# GH": {
+      "3 Digit Code": "# GHA",
+      "Alternate Name": "# GH",
+      "Country": "GH",
+      "Description": "# GH-Ghana",
+      "Legacy Country": "# GH"
+     },
+     "# IE": {
+      "3 Digit Code": "# IE",
+      "Alternate Name": "# IE",
+      "Country": "IE",
+      "Description": "# IE-Ireland",
+      "Legacy Country": "# IE"
+     },
+     "# IN": {
+      "3 Digit Code": "# IN",
+      "Alternate Name": "# IN",
+      "Country": "IN",
+      "Description": "# IN-India",
+      "Legacy Country": "# IN"
+     },
+     "# IT": {
+      "3 Digit Code": "# IT",
+      "Alternate Name": "# IT",
+      "Country": "IT",
+      "Description": "# IT-Italy",
+      "Legacy Country": "# IT"
+     },
+     "# KE": {
+      "3 Digit Code": "# KEN",
+      "Alternate Name": "# KE",
+      "Country": "KE",
+      "Description": "# KE-Kenya",
+      "Legacy Country": "# KE"
+     },
+     "# LS": {
+      "3 Digit Code": "# LSO",
+      "Alternate Name": "# LS",
+      "Country": "LS",
+      "Description": "# LS-Lesotho",
+      "Legacy Country": "# LS"
+     },
+     "# MA": {
+      "3 Digit Code": "# MAR",
+      "Alternate Name": "# MA",
+      "Country": "MA",
+      "Description": "# MA-Morroco",
+      "Legacy Country": "# MA"
+     },
+     "# MU": {
+      "3 Digit Code": "# MUS",
+      "Alternate Name": "# MU",
+      "Country": "MU",
+      "Description": "# MU-Mauritius",
+      "Legacy Country": "# MU"
+     },
+     "# MW": {
+      "3 Digit Code": "# MWI",
+      "Alternate Name": "# MW",
+      "Country": "MW",
+      "Description": "# MW-Malawi",
+      "Legacy Country": "# MW"
+     },
+     "# MX": {
+      "3 Digit Code": "# MX",
+      "Alternate Name": "# MX",
+      "Country": "MX",
+      "Description": "# MX-Mexico",
+      "Legacy Country": "# MX"
+     },
+     "# MY": {
+      "3 Digit Code": "# MY",
+      "Alternate Name": "# MY",
+      "Country": "MY",
+      "Description": "# MY-Malaysia",
+      "Legacy Country": "# MY"
+     },
+     "# MZ": {
+      "3 Digit Code": "# MOZ",
+      "Alternate Name": "# MZ",
+      "Country": "MZ",
+      "Description": "# MZ-Mozambique",
+      "Legacy Country": "# MZ"
+     },
+     "# NA": {
+      "3 Digit Code": "# NAM",
+      "Alternate Name": "# NA",
+      "Country": "NA",
+      "Description": "# NA-Namibia",
+      "Legacy Country": "# NA"
+     },
+     "# NG": {
+      "3 Digit Code": "# NGA",
+      "Alternate Name": "# NG",
+      "Country": "NG",
+      "Description": "# NG-Nigeria",
+      "Legacy Country": "# NG"
+     },
+     "# NL": {
+      "3 Digit Code": "# NL",
+      "Alternate Name": "# NL",
+      "Country": "NL",
+      "Description": "# NL-Netherlands",
+      "Legacy Country": "# NL"
+     },
+     "# OM": {
+      "3 Digit Code": "# OMN",
+      "Alternate Name": "# OM",
+      "Country": "OM",
+      "Description": "# OM-Oman",
+      "Legacy Country": "# OM"
+     },
+     "# PL": {
+      "3 Digit Code": "# PL",
+      "Alternate Name": "# PL",
+      "Country": "PL",
+      "Description": "# PL-Poland",
+      "Legacy Country": "# PL"
+     },
+     "# RW": {
+      "3 Digit Code": "# RW",
+      "Alternate Name": "# RW",
+      "Country": "RW",
+      "Description": "# RW-Rwanda",
+      "Legacy Country": "# RW"
+     },
+     "# SC": {
+      "3 Digit Code": "# SYC",
+      "Alternate Name": "# SC",
+      "Country": "SC",
+      "Description": "# SC-Seychelles",
+      "Legacy Country": "# SC"
+     },
+     "# SZ": {
+      "3 Digit Code": "# SWZ",
+      "Alternate Name": "# SZ",
+      "Country": "SZ",
+      "Description": "# SZ-Eswatini",
+      "Legacy Country": "# SZ"
+     },
+     "# TD": {
+      "3 Digit Code": "# TD",
+      "Alternate Name": "# TD",
+      "Description": "# TD",
+      "Legacy Country": "# TD"
+     },
+     "# TN": {
+      "3 Digit Code": "# TN",
+      "Alternate Name": "# TN",
+      "Country": "TN",
+      "Description": "# TN-Tanzania",
+      "Legacy Country": "# TN"
+     },
+     "# TZ": {
+      "3 Digit Code": "# TZA",
+      "Alternate Name": "# TZ",
+      "Country": "TZ",
+      "Description": "# TZ-Tanzania",
+      "Legacy Country": "# TZ"
+     },
+     "# UG": {
+      "3 Digit Code": "# UGA",
+      "Alternate Name": "# UG",
+      "Country": "UG",
+      "Description": "# UG-Uganda",
+      "Legacy Country": "# UG"
+     },
+     "# US": {
+      "3 Digit Code": "# US",
+      "Alternate Name": "# US",
+      "Country": "US",
+      "Description": "#US - USA",
+      "Legacy Country": "# US"
+     },
+     "# ZA": {
+      "3 Digit Code": "# ZAF",
+      "Alternate Name": "# ZA",
+      "Country": "ZA",
+      "Description": "# ZA-South Africa",
+      "Legacy Country": "# ZA"
+     },
+     "# ZM": {
+      "3 Digit Code": "# ZMB",
+      "Alternate Name": "# ZM",
+      "Country": "ZM",
+      "Description": "# ZM-Zambia",
+      "Legacy Country": "# ZM"
+     },
+     "# ZW": {
+      "3 Digit Code": "# ZWE",
+      "Alternate Name": "# ZW",
+      "Country": "ZW",
+      "Description": "# ZW-Zimbabwe",
+      "Legacy Country": "# ZW"
+     },
+     "999": {
+      "3 Digit Code": "999",
+      "Alternate Name": "999",
+      "Country": "unspecified",
+      "Description": "999-Not Applicable",
+      "Legacy Country": "999"
+     },
+     "A01": {
+      "3 Digit Code": "A01",
+      "Alternate Name": "A01",
+      "Country": "unspecified",
+      "Description": "A01-Africa",
+      "Legacy Country": "A01"
+     },
+     "Eastern Cape": {
+      "3 Digit Code": "Eastern Cape",
+      "Alternate Name": "Eastern Cape",
+      "Country": "ZA",
+      "Description": "Eastern Cape",
+      "Legacy Country": "Eastern Cape"
+     },
+     "Free State": {
+      "3 Digit Code": "Free State",
+      "Alternate Name": "Free State",
+      "Country": "ZA",
+      "Description": "Free State",
+      "Legacy Country": "Free State"
+     },
+     "Gauteng": {
+      "3 Digit Code": "Gauteng",
+      "Alternate Name": "Gauteng",
+      "Country": "ZA",
+      "Description": "Gauteng",
+      "Legacy Country": "Gauteng"
+     },
+     "KwaZulu-Natal": {
+      "3 Digit Code": "KwaZulu-Natal",
+      "Alternate Name": "KwaZulu-Natal",
+      "Country": "ZA",
+      "Description": "KwaZulu-Natal",
+      "Legacy Country": "KwaZulu-Natal"
+     },
+     "Limpopo": {
+      "3 Digit Code": "Limpopo",
+      "Alternate Name": "Limpopo",
+      "Country": "ZA",
+      "Description": "Limpopo",
+      "Legacy Country": "Limpopo"
+     },
+     "Mpumalanga": {
+      "3 Digit Code": "Mpumalanga",
+      "Alternate Name": "Mpumalanga",
+      "Country": "ZA",
+      "Description": "Mpumalanga",
+      "Legacy Country": "Mpumalanga"
+     },
+     "Northern Cape": {
+      "3 Digit Code": "Northern Cape",
+      "Alternate Name": "Northern Cape",
+      "Country": "ZA",
+      "Description": "Northern Cape",
+      "Legacy Country": "Northern Cape"
+     },
+     "North West": {
+      "3 Digit Code": "North West",
+      "Alternate Name": "North West",
+      "Country": "ZA",
+      "Description": "North West",
+      "Legacy Country": "North West"
+     },
+     "O01": {
+      "3 Digit Code": "O01",
+      "Alternate Name": "O01",
+      "Country": "unspecified",
+      "Description": "O01-Other",
+      "Legacy Country": "O01"
+     },
+     "Western Cape": {
+      "3 Digit Code": "Western Cape",
+      "Alternate Name": "Western Cape",
+      "Country": "ZA",
+      "Description": "Western Cape",
+      "Legacy Country": "Western Cape"
+     },
+     "Z01": {
+      "3 Digit Code": "Z01",
+      "Alternate Name": "Z01",
+      "Country": "unspecified",
+      "Description": "Z01-North America",
+      "Legacy Country": "Z01"
+     },
+     "Z02": {
+      "3 Digit Code": "Z02",
+      "Alternate Name": "Z02",
+      "Country": "unspecified",
+      "Description": "Z02-South America",
+      "Legacy Country": "Z02"
+     },
+     "Z03": {
+      "3 Digit Code": "Z03",
+      "Alternate Name": "Z03",
+      "Country": "unspecified",
+      "Description": "Z03-Central America",
+      "Legacy Country": "Z03"
+     },
+     "Z10": {
+      "3 Digit Code": "Z10",
+      "Alternate Name": "Z10",
+      "Country": "unspecified",
+      "Description": "Z10-Asia",
+      "Legacy Country": "Z10"
+     },
+     "Z20": {
+      "3 Digit Code": "Z20",
+      "Alternate Name": "Z20",
+      "Country": "unspecified",
+      "Description": "Z20-Central Europe",
+      "Legacy Country": "Z20"
+     },
+     "Z30": {
+      "3 Digit Code": "Z30",
+      "Alternate Name": "Z30",
+      "Country": "unspecified",
+      "Description": "Z30-Australasia",
+      "Legacy Country": "Z30"
+     },
+     "Z40": {
+      "3 Digit Code": "Z40",
+      "Alternate Name": "Z40",
+      "Country": "unspecified",
+      "Description": "Z40-Middle East",
+      "Legacy Country": "Z40"
+     },
+     "Z50": {
+      "3 Digit Code": "Z50",
+      "Alternate Name": "Z50",
+      "Country": "unspecified",
+      "Description": "Z50-United Kingdom",
+      "Legacy Country": "Z50"
+     },
+     "Total Regions by Country": {
+      "3 Digit Code": "Total Regions by Country",
+      "Alternate Name": "Total Regions by Country",
+      "Description": "Total Regions by Country",
+      "Legacy Country": "Total Regions by Country"
+     },
+     "AE": {
+      "3 Digit Code": "ARE",
+      "Alternate Name": "AE",
+      "Country": "AE",
+      "Description": "The United Arab Emirates",
+      "Legacy Country": "AE"
+     },
+     "AO": {
+      "3 Digit Code": "AO",
+      "Alternate Name": "AO",
+      "Country": "AO",
+      "Description": "Angola",
+      "Legacy Country": "AO"
+     },
+     "AU": {
+      "3 Digit Code": "AU",
+      "Alternate Name": "AU",
+      "Country": "AU",
+      "Description": "Australia",
+      "Legacy Country": "AU"
+     },
+     "BE": {
+      "3 Digit Code": "BE",
+      "Alternate Name": "BE",
+      "Country": "BE",
+      "Description": "Belgium",
+      "Legacy Country": "BE"
+     },
+     "BF": {
+      "3 Digit Code": "BF",
+      "Alternate Name": "BF",
+      "Country": "BF",
+      "Description": "Burkina Faso",
+      "Legacy Country": "BF"
+     },
+     "BW": {
+      "3 Digit Code": "BWA",
+      "Alternate Name": "BW",
+      "Country": "BW",
+      "Description": "Botswana",
+      "Legacy Country": "BW"
+     },
+     "CH": {
+      "3 Digit Code": "CH",
+      "Alternate Name": "CH",
+      "Country": "CH",
+      "Description": "Switzerland",
+      "Legacy Country": "CH"
+     },
+     "DK": {
+      "3 Digit Code": "DNK",
+      "Alternate Name": "DK",
+      "Country": "DK",
+      "Description": "Denmark",
+      "Legacy Country": "DK"
+     },
+     "EG": {
+      "3 Digit Code": "EG",
+      "Alternate Name": "EG",
+      "Country": "EG",
+      "Description": "Egypt",
+      "Legacy Country": "EG"
+     },
+     "FR": {
+      "3 Digit Code": "FR",
+      "Alternate Name": "FR",
+      "Country": "FR",
+      "Description": "France",
+      "Legacy Country": "FR"
+     },
+     "GB": {
+      "3 Digit Code": "GB",
+      "Alternate Name": "GB",
+      "Country": "GB",
+      "Description": "United Kingdom",
+      "Legacy Country": "GB"
+     },
+     "GH": {
+      "3 Digit Code": "GHA",
+      "Alternate Name": "GH",
+      "Country": "GH",
+      "Description": "Ghana",
+      "Legacy Country": "GH"
+     },
+     "IE": {
+      "3 Digit Code": "IE",
+      "Alternate Name": "IE",
+      "Country": "IE",
+      "Description": "Ireland",
+      "Legacy Country": "IE"
+     },
+     "IN": {
+      "3 Digit Code": "IN",
+      "Alternate Name": "IN",
+      "Country": "IN",
+      "Description": "India",
+      "Legacy Country": "IN"
+     },
+     "IT": {
+      "3 Digit Code": "IT",
+      "Alternate Name": "IT",
+      "Country": "IT",
+      "Description": "Italy",
+      "Legacy Country": "IT"
+     },
+     "KE": {
+      "3 Digit Code": "KEN",
+      "Alternate Name": "KE",
+      "Country": "KE",
+      "Description": "Kenya",
+      "Legacy Country": "KE"
+     },
+     "LS": {
+      "3 Digit Code": "LSO",
+      "Alternate Name": "LS",
+      "Country": "LS",
+      "Description": "Lesotho",
+      "Legacy Country": "LS"
+     },
+     "MA": {
+      "3 Digit Code": "MAR",
+      "Alternate Name": "MA",
+      "Country": "MA",
+      "Description": "Morroco",
+      "Legacy Country": "MA"
+     },
+     "MU": {
+      "3 Digit Code": "MUS",
+      "Alternate Name": "MU",
+      "Country": "MU",
+      "Description": "Mauritius",
+      "Legacy Country": "MU"
+     },
+     "MW": {
+      "3 Digit Code": "MWI",
+      "Alternate Name": "MW",
+      "Country": "MW",
+      "Description": "Malawi",
+      "Legacy Country": "MW"
+     },
+     "MX": {
+      "3 Digit Code": "MX",
+      "Alternate Name": "MX",
+      "Country": "MX",
+      "Description": "Mexico",
+      "Legacy Country": "MX"
+     },
+     "MY": {
+      "3 Digit Code": "MY",
+      "Alternate Name": "MY",
+      "Country": "MY",
+      "Description": "Malaysia",
+      "Legacy Country": "MY"
+     },
+     "MZ": {
+      "3 Digit Code": "MOZ",
+      "Alternate Name": "MZ",
+      "Country": "MZ",
+      "Description": "Mozambique",
+      "Legacy Country": "MZ"
+     },
+     "NA": {
+      "3 Digit Code": "NAM",
+      "Alternate Name": "NA",
+      "Country": "NA",
+      "Description": "Namibia",
+      "Legacy Country": "NA"
+     },
+     "NG": {
+      "3 Digit Code": "NGA",
+      "Alternate Name": "NG",
+      "Country": "NG",
+      "Description": "Nigeria",
+      "Legacy Country": "NG"
+     },
+     "NL": {
+      "3 Digit Code": "NL",
+      "Alternate Name": "NL",
+      "Country": "NL",
+      "Description": "Netherlands",
+      "Legacy Country": "NL"
+     },
+     "OM": {
+      "3 Digit Code": "OMN",
+      "Alternate Name": "OM",
+      "Country": "OM",
+      "Description": "Oman",
+      "Legacy Country": "OM"
+     },
+     "PL": {
+      "3 Digit Code": "PL",
+      "Alternate Name": "PL",
+      "Country": "PL",
+      "Description": "Poland",
+      "Legacy Country": "PL"
+     },
+     "RW": {
+      "3 Digit Code": "RW",
+      "Alternate Name": "RW",
+      "Country": "RW",
+      "Description": "Rwanda",
+      "Legacy Country": "RW"
+     },
+     "SC": {
+      "3 Digit Code": "SYC",
+      "Alternate Name": "SC",
+      "Country": "SC",
+      "Description": "Seychelles",
+      "Legacy Country": "SC"
+     },
+     "SZ": {
+      "3 Digit Code": "SWZ",
+      "Alternate Name": "Swaziland",
+      "Country": "SZ",
+      "Description": "Eswatini",
+      "Legacy Country": "SZ"
+     },
+     "TD": {
+      "3 Digit Code": "TD",
+      "Alternate Name": "TD",
+      "Description": "TD",
+      "Legacy Country": "TD"
+     },
+     "TN": {
+      "3 Digit Code": "TN",
+      "Alternate Name": "TN",
+      "Country": "TN",
+      "Description": "Tunisia",
+      "Legacy Country": "TN"
+     },
+     "TZ": {
+      "3 Digit Code": "TZA",
+      "Alternate Name": "TZ",
+      "Country": "TZ",
+      "Description": "Tanzania",
+      "Legacy Country": "TZ"
+     },
+     "UG": {
+      "3 Digit Code": "UGA",
+      "Alternate Name": "UG",
+      "Country": "UG",
+      "Description": "Uganda",
+      "Legacy Country": "UG"
+     },
+     "unspecified": {
+      "3 Digit Code": "unspecified",
+      "Alternate Name": "unspecified",
+      "Country": "unspecified",
+      "Description": "unspecified",
+      "Legacy Country": "unspecified"
+     },
+     "US": {
+      "3 Digit Code": "US",
+      "Alternate Name": "US",
+      "Country": "US",
+      "Description": "USA",
+      "Legacy Country": "US"
+     },
+     "ZA": {
+      "3 Digit Code": "ZAF",
+      "Alternate Name": "ZA",
+      "Country": "ZA",
+      "Description": "South Africa",
+      "Legacy Country": "ZA"
+     },
+     "ZM": {
+      "3 Digit Code": "ZMB",
+      "Alternate Name": "ZM",
+      "Country": "ZM",
+      "Description": "Zambia",
+      "Legacy Country": "ZM"
+     },
+     "ZW": {
+      "3 Digit Code": "ZWE",
+      "Alternate Name": "ZW",
+      "Country": "ZW",
+      "Description": "Zimbabwe",
+      "Legacy Country": "ZW"
+     },
+     "_S-System Rollups": {
+      "3 Digit Code": "_S-System Rollups",
+      "Alternate Name": "_S-System Rollups",
+      "Description": "_S-System Rollups",
+      "Legacy Country": "_S-System Rollups"
+     },
+     "_S-Export": {
+      "3 Digit Code": "_S-Export",
+      "Alternate Name": "_S-Export",
+      "Description": "_S-Export",
+      "Legacy Country": "_S-Export"
+     },
+     "_S-Local": {
+      "3 Digit Code": "_S-Local",
+      "Alternate Name": "_S-Local",
+      "Description": "_S-Local",
+      "Legacy Country": "_S-Local"
+     },
+     "No Country-Region": {
+      "3 Digit Code": "No Country-Region",
+      "Alternate Name": "No Country-Region",
+      "Description": "No Country-Region",
+      "Legacy Country": "No Country-Region"
+     }
+    },
+    "Edges": {
+     "Total Country-Regions\t#": 1,
+     "Total Country-Regions\t# AE": 1,
+     "Total Country-Regions\t# AO": 1,
+     "Total Country-Regions\t# AU": 1,
+     "Total Country-Regions\t# BE": 1,
+     "Total Country-Regions\t# BF": 1,
+     "Total Country-Regions\t# BW": 1,
+     "Total Country-Regions\t# CH": 1,
+     "Total Country-Regions\t# Country-Region": 1,
+     "Total Country-Regions\t# DK": 1,
+     "Total Country-Regions\t# EG": 1,
+     "Total Country-Regions\t# FR": 1,
+     "Total Country-Regions\t# GB": 1,
+     "Total Country-Regions\t# GH": 1,
+     "Total Country-Regions\t# IE": 1,
+     "Total Country-Regions\t# IN": 1,
+     "Total Country-Regions\t# IT": 1,
+     "Total Country-Regions\t# KE": 1,
+     "Total Country-Regions\t# LS": 1,
+     "Total Country-Regions\t# MA": 1,
+     "Total Country-Regions\t# MU": 1,
+     "Total Country-Regions\t# MW": 1,
+     "Total Country-Regions\t# MX": 1,
+     "Total Country-Regions\t# MY": 1,
+     "Total Country-Regions\t# MZ": 1,
+     "Total Country-Regions\t# NA": 1,
+     "Total Country-Regions\t# NG": 1,
+     "Total Country-Regions\t# NL": 1,
+     "Total Country-Regions\t# OM": 1,
+     "Total Country-Regions\t# PL": 1,
+     "Total Country-Regions\t# RW": 1,
+     "Total Country-Regions\t# SC": 1,
+     "Total Country-Regions\t# SZ": 1,
+     "Total Country-Regions\t# TD": 1,
+     "Total Country-Regions\t# TN": 1,
+     "Total Country-Regions\t# TZ": 1,
+     "Total Country-Regions\t# UG": 1,
+     "Total Country-Regions\t# US": 1,
+     "Total Country-Regions\t# ZA": 1,
+     "Total Country-Regions\t# ZM": 1,
+     "Total Country-Regions\t# ZW": 1,
+     "Total Country-Regions\t999": 1,
+     "Total Country-Regions\tA01": 1,
+     "Total Country-Regions\tEastern Cape": 1,
+     "Total Country-Regions\tFree State": 1,
+     "Total Country-Regions\tGauteng": 1,
+     "Total Country-Regions\tKwaZulu-Natal": 1,
+     "Total Country-Regions\tLimpopo": 1,
+     "Total Country-Regions\tMpumalanga": 1,
+     "Total Country-Regions\tNorthern Cape": 1,
+     "Total Country-Regions\tNorth West": 1,
+     "Total Country-Regions\tO01": 1,
+     "Total Country-Regions\tWestern Cape": 1,
+     "Total Country-Regions\tZ01": 1,
+     "Total Country-Regions\tZ02": 1,
+     "Total Country-Regions\tZ03": 1,
+     "Total Country-Regions\tZ10": 1,
+     "Total Country-Regions\tZ20": 1,
+     "Total Country-Regions\tZ30": 1,
+     "Total Country-Regions\tZ40": 1,
+     "Total Country-Regions\tZ50": 1,
+     "Total Regions by Country\tAE": 1,
+     "Total Regions by Country\tAO": 1,
+     "Total Regions by Country\tAU": 1,
+     "Total Regions by Country\tBE": 1,
+     "Total Regions by Country\tBF": 1,
+     "Total Regions by Country\tBW": 1,
+     "Total Regions by Country\tCH": 1,
+     "Total Regions by Country\tDK": 1,
+     "Total Regions by Country\tEG": 1,
+     "Total Regions by Country\tFR": 1,
+     "Total Regions by Country\tGB": 1,
+     "Total Regions by Country\tGH": 1,
+     "Total Regions by Country\tIE": 1,
+     "Total Regions by Country\tIN": 1,
+     "Total Regions by Country\tIT": 1,
+     "Total Regions by Country\tKE": 1,
+     "Total Regions by Country\tLS": 1,
+     "Total Regions by Country\tMA": 1,
+     "Total Regions by Country\tMU": 1,
+     "Total Regions by Country\tMW": 1,
+     "Total Regions by Country\tMX": 1,
+     "Total Regions by Country\tMY": 1,
+     "Total Regions by Country\tMZ": 1,
+     "Total Regions by Country\tNA": 1,
+     "Total Regions by Country\tNG": 1,
+     "Total Regions by Country\tNL": 1,
+     "Total Regions by Country\tOM": 1,
+     "Total Regions by Country\tPL": 1,
+     "Total Regions by Country\tRW": 1,
+     "Total Regions by Country\tSC": 1,
+     "Total Regions by Country\tSZ": 1,
+     "Total Regions by Country\tTD": 1,
+     "Total Regions by Country\tTN": 1,
+     "Total Regions by Country\tTZ": 1,
+     "Total Regions by Country\tUG": 1,
+     "Total Regions by Country\tunspecified": 1,
+     "Total Regions by Country\tUS": 1,
+     "Total Regions by Country\tZA": 1,
+     "Total Regions by Country\tZM": 1,
+     "Total Regions by Country\tZW": 1,
+     "AE\t# AE": 1,
+     "AO\t# AO": 1,
+     "AU\t# AU": 1,
+     "BE\t# BE": 1,
+     "BF\t# BF": 1,
+     "BW\t# BW": 1,
+     "CH\t# CH": 1,
+     "DK\t# DK": 1,
+     "EG\t# EG": 1,
+     "FR\t# FR": 1,
+     "GB\t# GB": 1,
+     "GH\t# GH": 1,
+     "IE\t# IE": 1,
+     "IN\t# IN": 1,
+     "IT\t# IT": 1,
+     "KE\t# KE": 1,
+     "LS\t# LS": 1,
+     "MA\t# MA": 1,
+     "MU\t# MU": 1,
+     "MW\t# MW": 1,
+     "MX\t# MX": 1,
+     "MY\t# MY": 1,
+     "MZ\t# MZ": 1,
+     "NA\t# NA": 1,
+     "NG\t# NG": 1,
+     "NL\t# NL": 1,
+     "OM\t# OM": 1,
+     "PL\t# PL": 1,
+     "RW\t# RW": 1,
+     "SC\t# SC": 1,
+     "SZ\t# SZ": 1,
+     "TD\t# TD": 1,
+     "TN\t# TN": 1,
+     "TZ\t# TZ": 1,
+     "UG\t# UG": 1,
+     "unspecified\t# Country-Region": 1,
+     "unspecified\t999": 1,
+     "unspecified\tA01": 1,
+     "unspecified\tO01": 1,
+     "unspecified\tZ01": 1,
+     "unspecified\tZ02": 1,
+     "unspecified\tZ03": 1,
+     "unspecified\tZ10": 1,
+     "unspecified\tZ20": 1,
+     "unspecified\tZ30": 1,
+     "unspecified\tZ40": 1,
+     "unspecified\tZ50": 1,
+     "US\t# US": 1,
+     "ZA\t# ZA": 1,
+     "ZA\tEastern Cape": 1,
+     "ZA\tFree State": 1,
+     "ZA\tGauteng": 1,
+     "ZA\tKwaZulu-Natal": 1,
+     "ZA\tLimpopo": 1,
+     "ZA\tMpumalanga": 1,
+     "ZA\tNorthern Cape": 1,
+     "ZA\tNorth West": 1,
+     "ZA\tWestern Cape": 1,
+     "ZM\t# ZM": 1,
+     "ZW\t# ZW": 1,
+     "_S-System Rollups\t_S-Export": 1,
+     "_S-System Rollups\t_S-Local": 1,
+     "_S-Export\tAE": 1,
+     "_S-Export\tAO": 1,
+     "_S-Export\tAU": 1,
+     "_S-Export\tBE": 1,
+     "_S-Export\tBF": 1,
+     "_S-Export\tBW": 1,
+     "_S-Export\tCH": 1,
+     "_S-Export\tDK": 1,
+     "_S-Export\tEG": 1,
+     "_S-Export\tFR": 1,
+     "_S-Export\tGB": 1,
+     "_S-Export\tGH": 1,
+     "_S-Export\tIE": 1,
+     "_S-Export\tIN": 1,
+     "_S-Export\tIT": 1,
+     "_S-Export\tKE": 1,
+     "_S-Export\tLS": 1,
+     "_S-Export\tMA": 1,
+     "_S-Export\tMU": 1,
+     "_S-Export\tMW": 1,
+     "_S-Export\tMX": 1,
+     "_S-Export\tMY": 1,
+     "_S-Export\tMZ": 1,
+     "_S-Export\tNA": 1,
+     "_S-Export\tNG": 1,
+     "_S-Export\tNL": 1,
+     "_S-Export\tOM": 1,
+     "_S-Export\tPL": 1,
+     "_S-Export\tRW": 1,
+     "_S-Export\tSC": 1,
+     "_S-Export\tSZ": 1,
+     "_S-Export\tTN": 1,
+     "_S-Export\tTZ": 1,
+     "_S-Export\tUG": 1,
+     "_S-Export\tunspecified": 1,
+     "_S-Export\tUS": 1,
+     "_S-Export\tZM": 1,
+     "_S-Export\tZW": 1,
+     "_S-Local\tZA": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T06:15:32Z",
+  "member_limit": 200
+ }
+}

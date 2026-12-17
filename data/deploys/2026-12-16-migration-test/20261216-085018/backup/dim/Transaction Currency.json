@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Transaction Currency",
+ "body": {
+  "Name": "Transaction Currency",
+  "Hierarchies": {
+   "Transaction Currency": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:29Z",
+  "member_limit": 200
+ }
+}

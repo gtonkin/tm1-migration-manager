@@ -1,0 +1,34 @@
+#SECTION Prolog
+
+#=====VARIABLES=====
+#--Set the filename and write to the Logs folder
+sFolder = GetProcessErrorFileDirectory();
+sFilename = sFolder | 'findstring.txt';
+#===================
+
+
+#=====RUN THE SEARCH=====
+#--Run the child process to execute the search and build the file
+ExecuteProcess( '_S-System-Find String in DB Files');
+#========================
+
+
+#=====SET DATA SOURCE=====
+#--Configure the data source and use a colon as a separator to keep object/file name in column A and other details in subsequent columns
+DataSourceType = 'CHARACTERDELIMITED';
+DatasourceASCIIDelimiter=':';
+DatasourceNameForServer=sFilename;
+#=========================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+#=====OPEN THE FILE IN THE VIEWER=====
+#--Trigger the viewer in PAW
+ReturnCSVTableHandle();
+#=====================================

@@ -1,0 +1,17 @@
+SKIPCHECK;
+
+['Time Start']=S:
+IF(['Time Val Start']=0,
+'',
+CONTINUE);
+
+[{'Time End','Time Elapsed'}]=S:
+IF(['Time Val End']=0,
+'',
+CONTINUE);
+
+['Time Start']=S:TIMST(['Time Val Start'],'\Y-\m-\d \h:\i:\s');
+['Time End']=S:TIMST(['Time Val End'],'\Y-\m-\d \h:\i:\s');
+['Time Elapsed']=S:TIMST(['Time Val Elapsed'],'\h:\i:\s');
+
+FEEDERS;

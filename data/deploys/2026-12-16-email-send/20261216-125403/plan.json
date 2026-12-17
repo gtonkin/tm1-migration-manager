@@ -1,0 +1,1165 @@
+{
+ "package": "Email Send",
+ "target": "Migration / Migration",
+ "version": "12.6.6",
+ "run_id": "20261216-125403",
+ "source": "Aspen AHC DEV / AHC Commercial",
+ "user": "georg",
+ "started": "2026-12-16T12:53:58Z",
+ "finished": "2026-12-16T12:54:03Z",
+ "cancelled": false,
+ "items": [
+  {
+   "item": "dim:_S-Email-Measures",
+   "label": "_S-Email-Measures",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Email-Process",
+   "label": "_S-Email-Process",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 113,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Email-Recipient",
+   "label": "_S-Email-Recipient",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 21,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Email-Measures",
+   "label": "}ElementAttributes__S-Email-Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Email-Process",
+   "label": "}ElementAttributes__S-Email-Process",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Email-Recipient",
+   "label": "}ElementAttributes__S-Email-Recipient",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-Email",
+   "label": "_S-Email",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Email-Measures",
+   "label": "}ElementAttributes__S-Email-Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Email-Process",
+   "label": "}ElementAttributes__S-Email-Process",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Email-Recipient",
+   "label": "}ElementAttributes__S-Email-Recipient",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "view:_S-Email␟Default",
+   "label": "_S-Email / Default",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 6,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:_S-System-Email Send",
+   "label": "_S-System-Email Send",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [
+    "v12: ExecuteCommand is not supported on v12 (2 uses: Prolog line 138, Prolog line 180): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+   ],
+   "result": {
+    "status": "New",
+    "plus": 295,
+    "minus": 0,
+    "action": "Add",
+    "findings": [
+     {
+      "level": "warning",
+      "text": "v12: ExecuteCommand is not supported on v12 (2 uses: Prolog line 138, Prolog line 180): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+     }
+    ]
+   }
+  },
+  {
+   "item": "rules:_S-Email",
+   "label": "_S-Email",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 12,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  }
+ ],
+ "steps": [
+  {
+   "item": "dim:_S-Email-Measures",
+   "what": "Create dimension _S-Email-Measures",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Email-Measures",
+    "Hierarchies": [
+     {
+      "Name": "_S-Email-Measures"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:53:58Z",
+   "ms": 516,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Email-Measures",
+   "what": "Add 7 member(s) to _S-Email-Measures:_S-Email-Measures: Email From Address (String), Email To Address (String), Last Email Sent (String), Mail Program (String), Recipient Active (Numeric) and 2 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Email-Measures')/Hierarchies('_S-Email-Measures')/Elements",
+   "body": [
+    {
+     "Name": "Email From Address",
+     "Type": "String"
+    },
+    {
+     "Name": "Email To Address",
+     "Type": "String"
+    },
+    {
+     "Name": "Last Email Sent",
+     "Type": "String"
+    },
+    {
+     "Name": "Mail Program",
+     "Type": "String"
+    },
+    {
+     "Name": "Recipient Active",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "Recipient Name",
+     "Type": "String"
+    },
+    {
+     "Name": "SMTP Server",
+     "Type": "String"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:53:58Z",
+   "ms": 469,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Email-Process",
+   "what": "Create dimension _S-Email-Process",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Email-Process",
+    "Hierarchies": [
+     {
+      "Name": "_S-Email-Process"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:53:59Z",
+   "ms": 452,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Email-Process",
+   "what": "Add 112 member(s) to _S-Email-Process:_S-Email-Process: # Configuration (Numeric), _S-Dimension-Attribute Copy from Shadow Dimension (Numeric), _S-System-Notify on Server Restart (Numeric), D-Accounts Payable-Carry Forward Closing Balances (Numeric), D-Accounts Payable-Transfer Movements to Balance Sheet (Numeric) and 107 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Email-Process')/Hierarchies('_S-Email-Process')/Elements",
+   "body": [
+    {
+     "Name": "# Configuration",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "_S-Dimension-Attribute Copy from Shadow Dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "_S-System-Notify on Server Restart",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Accounts Payable-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Accounts Payable-Transfer Movements to Balance Sheet",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Accounts Receivable-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Accrual-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Accrual-Transfer Movements to Balance Sheet",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Balance Sheet-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Balance Transfer-Run Transfer Sequence",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Cash Flow-Import Accounts Receivable Values",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Cash Flow-Import OPEX Values",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Cash Flow-Import SLA Payable Values",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Cognos Division-Import Cognos Divisions",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Exchange Rate-Import Exchange Rate",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Exchange Rate-Import Exchange Rate-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Exchange Rate-Roll Forward",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Expense-Roll Forward",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Expenses-Import Planned Costs",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-General Ledger-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-General Ledger-Import Trial Balance",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-General Ledger-Import Trial Balance-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-General Ledger-Import Trial Balance-Take On",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-General Ledger-Import Trial Balance-Validation",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-General Ledger-Import Trial Balance Validation",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-GFS Review-Populate Sales Values",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Income Statement-Roll Forward",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Income Statement-Transfer values to Balance Sheet",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Derive Intercompany Purchases from Sales",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Actuals",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Actuals-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Planned Inventory",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Planned Inventory-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate PY at current Standard Cost",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Sales Forecast",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Sales Forecast-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Stock Expiry",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Stock Expiry-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Version Inventory",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory-Populate Version Inventory-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Inventory Provision-Populate PY at current Standard Cost",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-OPEX Assumption-Import Payment Terms",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Planning Review-Populate from Balance Sheet",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Planning Review-Populate from Expense",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Planning Review-Populate from Income Statement",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Planning Review-Populate from Sales",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Planning Review-Populate Planning Review-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales-Derive COGS by Plant or Company Code",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales-Populate Freight Recovery Contra Income",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales-Populate Freight Recovery Contra Income-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales-Transfer to Income Statement and Balance Sheet",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Cost-Import Standard Cost",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Price-Import Planned Sales Prices",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Volume-Distribution Channel Breakback - Derive Base Sales Ratio - Step 1",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Volume-Distribution Channel Breakback - Derive Planned Sales Volumes from Ratios - Step 2B",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Volume-Distribution Channel Breakback - Import Sales Volume Into Sales Cube- Step 3-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Volume-Distribution Channel Breakback - Import Sales Volume Into Sales Cube- Step 3A",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Volume-Distribution Channel Breakback - Transfer In Market Sales Volume to Sales Volume for Non LSP Distribution Channels - Step 2C",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Sales Volume-Import Planned Sales Volumes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-SLA Payable-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-SLA Receivable-Carry Forward Closing Balances",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "D-Standard Cost-Import Standard Cost-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "E-Expense-Create SAP Extract",
+     "Type": "String"
+    },
+    {
+     "Name": "E-GFS Review-Create GFS Extract",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "E-Planning Review-Create Cognos Controller Extract",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "E-Planning Review-Create SAP Extract",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Action Button File List-Populate",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Build TM1 Division Alternate Hierarchy",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Build Total Cost Centres by Division and Profit Centre",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Import Cost Centre Groups",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Import Cost Centre Groups-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Import Cost Centres",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Cost Centre-Import Cost Centres-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Customer-Import Customers",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Customer-Import Customers-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import Account Group Descriptions",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import Cost Element Groups",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import Cost Element Groups-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import Cost Element Groups from File",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import GL Accounts",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import GL Accounts-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import IFRS FSV",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-General Ledger Account-Import IFRS FSV-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Invalid Masterdata",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Material-Import Materials-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Product-Create Hierarchies from Attributes",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Product-Import Materials",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Profit Centre-Import Profit Centre Groups",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Profit Centre-Import Profit Centre Groups-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Profit Centre-Import Profit Centres",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Profit Centre-Import Profit Centres-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Scenario-Period-Update Scenario and Periods",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Vendor-Import",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-_S-Vendor-Import Vendors-Caller",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Balance Sheet-Build System Rollups",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Balance Sheet Account-Update Rollups from Shadow dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Cost Centre-Build Total Cost Centres by Division and Profit Centre",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Cost Centre-Update from Shadow dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Expense Account-Update Rollups from Shadow dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-General Ledger Account-Update from Shadow dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Income Statement Account-Create Dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Income Statement Account-Update Rollups from Shadow dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Period-Update Current Period",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Processes-Check that Daily Processes ran",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Product-Update from Shadow dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Profit-Cost Centre-Rebuild Hierarchy",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Profit Centre-Import Profit Centre Hierarchy",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Profit Centre-Import Profit Centres",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Rebuild Cube Dimensions from Shadow Dimension",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "MD-Sales Measure-Rebuild Cognos Ledger Accounts Rollups",
+     "Type": "Numeric"
+    },
+    {
+     "Name": " D-Sales Volume-Distribution Channel Breakback - Derive Planned Sales Volumes from Ratios - Step 2A",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:53:59Z",
+   "ms": 453,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Email-Recipient",
+   "what": "Create dimension _S-Email-Recipient",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Email-Recipient",
+    "Hierarchies": [
+     {
+      "Name": "_S-Email-Recipient"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:54:00Z",
+   "ms": 453,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Email-Recipient",
+   "what": "Add 20 member(s) to _S-Email-Recipient:_S-Email-Recipient: 01 (Numeric), 02 (Numeric), 03 (Numeric), 04 (Numeric), 05 (Numeric) and 15 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Email-Recipient')/Hierarchies('_S-Email-Recipient')/Elements",
+   "body": [
+    {
+     "Name": "01",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "02",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "03",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "04",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "05",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "06",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "07",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "08",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "09",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "10",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "11",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "12",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "13",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "14",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "15",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "16",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "17",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "18",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "19",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "20",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:54:00Z",
+   "ms": 468,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "cube:_S-Email",
+   "what": "Create cube _S-Email (3 dimensions)",
+   "method": "POST",
+   "path": "Cubes",
+   "body": {
+    "Name": "_S-Email",
+    "Dimensions@odata.bind": [
+     "Dimensions('_S-Email-Process')",
+     "Dimensions('_S-Email-Recipient')",
+     "Dimensions('_S-Email-Measures')"
+    ]
+   },
+   "needs": [
+    "dim:_S-Email-Process",
+    "dim:_S-Email-Recipient",
+    "dim:_S-Email-Measures"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "the cube already exists on the Target and is never recreated; left as it is",
+   "split": false,
+   "at": "2026-12-16T12:54:01Z",
+   "ms": 453,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "view:_S-Email␟Default",
+   "what": "Create MDX view _S-Email:Default",
+   "method": "POST",
+   "path": "Cubes('_S-Email')/Views",
+   "body": {
+    "@odata.type": "#ibm.tm1.api.v1.MDXView",
+    "Name": "Default",
+    "MDX": "SELECT {[_S-Email-Measures].[_S-Email-Measures].[Email To Address],[_S-Email-Measures].[_S-Email-Measures].[Recipient Name],[_S-Email-Measures].[_S-Email-Measures].[Last Email Sent],[_S-Email-Measures].[_S-Email-Measures].[Recipient Active]} ON 0, {TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Email-Process] )}, 0)}*{[_S-Email-Recipient].[_S-Email-Recipient].[01], [_S-Email-Recipient].[_S-Email-Recipient].[02], [_S-Email-Recipient].[_S-Email-Recipient].[03], [_S-Email-Recipient].[_S-Email-Recipient].[04]} ON 1 FROM [_S-Email]"
+   },
+   "needs": [
+    "cube:_S-Email"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Cubes('_S-Email')/Views('Default')",
+     "body": {
+      "Name": "Default",
+      "MDX": "SELECT {[_S-Email-Measures].[_S-Email-Measures].[Email To Address],[_S-Email-Measures].[_S-Email-Measures].[Recipient Name],[_S-Email-Measures].[_S-Email-Measures].[Last Email Sent],[_S-Email-Measures].[_S-Email-Measures].[Recipient Active]} ON 0, {TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Email-Process] )}, 0)}*{[_S-Email-Recipient].[_S-Email-Recipient].[01], [_S-Email-Recipient].[_S-Email-Recipient].[02], [_S-Email-Recipient].[_S-Email-Recipient].[03], [_S-Email-Recipient].[_S-Email-Recipient].[04]} ON 1 FROM [_S-Email]"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:54:01Z",
+   "ms": 437,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Email Send",
+   "what": "Create process _S-System-Email Send",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "_S-System-Email Send",
+    "PrologProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n#=====NOTES=====\r\n#--Process will send an email to notify process results to recipients\r\n#--Change Log:\r\n#--20261120-CJC-Script name made unique with a random suffix. Two emails sent in the same second (e.g. a child's error email and its caller's summary) wrote the same SendMail_<timestamp>.ps1, so one email was sent twice and the other was lost\r\n\r\n#=====CHILD PROCESSES=====\r\n#--None\r\n\r\n#=====PROCESS LOG=====\r\nNumericGlobalVariable( 'PrologMinorErrorCount' );\r\nNumericGlobalVariable( 'MetaDataMinorErrorCount' );\r\nNumericGlobalVariable( 'DataMinorErrorCount' );\r\n\r\nsThisProcessName = GetProcessName();\r\n\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',\r\n                                'pProcess', sThisProcessName,\r\n                                'pParameters', Expand('%pTo% | %pProcess% | %pSubject% | %pBodyText% | %pBodyFile% | %pAttachment% | %pAttachmentDelete%')\r\n\t\t\t\t\t\t\t    );\r\nIF( nReturn_Value <> 0 );\r\n\tLogOutput( 'ERROR', Expand('%sThisProcessName%: Could not initialise Process Log.') );\r\n\tProcessQuit();\r\nENDIF;\r\n#========================\r\n\r\n#=====VARIABLES=====\r\nsCube.Email='_S-Email';\r\nsDim.Recipient='_S-Email-Recipient';\r\n\r\nsTimeNow=TIMST(NOW(),'\\Y\\m\\d\\h\\i\\s');\r\n#--20261120-CJC-Random suffix so emails sent in the same second do not share (and overwrite) one script\r\nsScript = Expand( 'SendMail_%sTimeNow%_' ) | NumberToString( INT( Rand() * 10^9 ) ) | '.ps1';\r\n\r\nsTimeNow=TIMST(NOW(),'\\Y-\\m-\\d \\h:\\i');\r\n\r\nDatasourceASCIIQuoteCharacter='';\r\nnWait=0;\r\n\r\nMinorErrorLogMax=-1;\r\nsProcessQuit = '';\r\nnProcessQuit = 0;\r\nnErrorCount  = 0;\r\n#====================\r\n\r\n\r\n#=====VALIDATION=====\r\nIF(pAttachment@<>'');\r\n\tIF(FileExists(pAttachment)=0 & FileExists(pAttachment|'$')=0);\r\n        LogOutput( 'Error', 'Could not find attachment: ' | pAttachment );\r\n\r\n    \tItemReject('Invalid Attachment specified: ' | pAttachment);\r\n        ProcessBreak;\r\n    ENDIF;\r\nENDIF;\r\n\r\nIF(pTo@='' & pProcess@='');\r\n\tItemReject('No To or Process specified - cannot determine recipients');\r\n    ProcessBreak;\r\nENDIF;\r\n#====================\r\n\r\n\r\n#=====LOOK UP FROM ADDRESS=====\r\nsFrom=CELLGETS(sCube.Email, '# Configuration', '01', 'Email From Address');\r\n#==============================\r\n\r\n\r\n#=====CREATE SCRIPT=====\r\n#--Write first line of the script with the required security protocols\r\nasciioutput(sScript,'[System.Net.ServicePointManager]::SecurityProtocol = ''Tls,TLS11,TLS12''');\r\n#========================\r\n\r\n\r\n#=====DEAL WITH RECIPIENTS=====\r\nIF(pTo@<>'');\r\n\t#--TO has been specified, use it\r\n    #--Check if User has been specified then transform e.g. CAMID(\"pans:u:tm1_gtonkin@aspenpharma.com\")\r\n    IF(SCAN('CAMID', pTo)=1);\r\n    \tsRecipients=SUBST(pTo, 15, LONG(pTo));\r\n        sRecipients=SUBST(sRecipients, 1, LONG(sRecipients)-2);\r\n    ELSE;\r\n    \tsRecipients=pTo;\r\n    ENDIF;\r\n\r\n\tIF(SCAN('@', sRecipients)=0);\r\n    \tITEMREJECT('Invalid Recipients: ' | pTo);\r\n    ENDIF;\r\nELSE;\r\n\t#--TO has not been specified, use the Process to lookup recipients\r\n\tnIndex=1;\r\n\tsSubset='_S-All N';\r\n\tnSubsetSize=SubsetGetSize(sDim.Recipient,sSubset);\r\n\tsRecipients='';\r\n\tsRecipient=SubsetGetElementName(sDim.Recipient,sSubset,nIndex);\r\n\tsEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');\r\n\tWHILE(sEmailTo@<>'');\r\n\r\n\t\tnActive=CELLGETN(sCube.Email,pProcess,sRecipient,'Recipient Active');\r\n\t\tIF(nActive=1);\r\n\r\n\t\t\tsEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');\r\n\t\t\tsEmailFrom=CELLGETS(sCube.Email,pProcess,sRecipient,'Email From Address');\r\n\t\t\tsRecipientName=CELLGETS(sCube.Email,pProcess,sRecipient,'Recipient Name');\r\n\r\n\t\t\tIF(sRecipients@='');\r\n\t\t\t\tsRecipients=sRecipients|sEmailTo;\r\n\t\t\tELSE;\r\n\t\t\t\tsRecipients=sRecipients|', '|sEmailTo;\r\n\t\t\tENDIF;\r\n\r\n\t\t#--Update Last Sent\r\n\t\tCELLPUTS(sTimeNow,sCube.Email,pProcess,sRecipient,'Last Email Sent');\r\n\r\n\t\t#--End of Active Check\r\n\t\tENDIF;\r\n\r\n\t\tnIndex=nIndex+1;\r\n\t\tsRecipient=SubsetGetElementName(sDim.Recipient,sSubset,nIndex);\r\n\t\tsEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');\r\n\tEND;\r\n#--End of Recipients\r\nENDIF;\r\n#=================================\r\n\r\n\r\n#=====FINALIZE SCRIPT=====\r\nIF(pSubject@<>'');\r\nsSubject=pSubject;\r\nELSE;\r\nsSubject=pProcess;\r\nENDIF;\r\n\r\n#--Write to the email log--\r\nsCommand='CMD /C ECHO '|sTimeNow|':'|pProcess|':'|sSubject|':'|sRecipients|':'|pAttachment|' >>email_send.log';\r\nExecuteCommand(sCommand,nWait);\r\nSLEEP(100);\r\n\r\n\r\n#--Add a delay to the script to allow processes to finish and release files\r\nsCommand='Start-Sleep 5';\r\nasciioutput(sScript,sCommand);\r\n\r\n#--Create Send-Mail entry\r\nsCommand='Send-MailMessage -SmtpServer ''mail.planning-analytics.ibmcloud.com'' -UseSsl -Port 587 -From ''' | sFrom | ''' -Encoding ([System.Text.Encoding]::UTF8) -To '|sRecipients|' -Subject \"'|sSubject|'\" ';\r\n\r\n#--Deal with Attachments\r\nIF(pAttachment@<>'');\r\nsCommand=sCommand|' -Attachment \"'|pAttachment|'\" ';\r\nENDIF;\r\n\r\n#--Deal with Body Text\r\nIF(pBodyText@<>'');\r\nsCommand=sCommand|' -BodyAsHTML \"'|pBodyText|'\" ';\r\nENDIF;\r\n\r\n#--Deal with a Body File\r\nIF(pBodyFile@<>'');\r\nasciioutput(sScript,'$body = Get-Content -Path \"'|pBodyFile|'\" | Out-String ');\r\nsCommand=sCommand|' -Body $body ';\r\nENDIF;\r\n\r\n#--Finalize the script\r\nasciioutput(sScript,sCommand);\r\n\r\n#--Clean up Attachment\r\nIF(pAttachment@<>'' & pAttachmentDelete@='Y');\r\n\tasciioutput(sScript, 'Remove-Item \"' | pAttachment | '\" -Force');\r\nENDIF;\r\n\r\n#--Remove this script that we are creating to clean up\r\nasciioutput(sScript, 'Remove-Item $MyINvocation.InvocationName');\r\n#============================\r\n\r\n\r\n#=====EXECUTE SCRIPT=====\r\nsCommand='powershell .\\'|sScript;\r\nExecuteCommand(sCommand,nWait);\r\n#==========================",
+    "MetadataProcedure": "",
+    "DataProcedure": "",
+    "EpilogProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====\r\n#Region\r\nIF(sProcessQuit@<>'');\r\n  nProcessQuit=1;\r\nELSE;\r\n  nProcessQuit=0;\r\nENDIF;\r\n\r\nnErrorCount=nErrorCount+nProcessQuit;\r\n#EndRegion\r\n#==============================================\r\n\r\n\r\n#=====CHECK IF RECORDS WERE PROCESSED=====\r\nnErrorCount=nErrorCount+PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;\r\n\r\n#--No Emailing of logs included\r\n#=============================================\r\n\r\n\r\n#=====PROCESS LOG=====\r\n#Region\r\nnTotalErrorCount = PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;\r\n\r\nIF( nTotalErrorCount = 0 );\r\n    sStatus = 'Completed';\r\nELSE;\r\n    sStatus = 'Failed - ' | sProcessQuit;\r\nENDIF;\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',\r\n                                'pProcess', sThisProcessName,\r\n                                'pMessage', sStatus,\r\n                                'pError', nTotalErrorCount\r\n                               );\r\nIF( nReturn_Value <> 0 );\r\n\tLogOutput( 'ERROR', Expand('%sThisProcessName%: Could not finalise Process Log.') );\r\n\tProcessQuit();\r\nENDIF;\r\n#EndRegion\r\n#============================\r\n\r\n\r\n#=====FINALIZE EXECUTION AND ROLLBACK=====\r\nIF( nProcessQuit <> 0 );\r\n  #--ProcessQuit to update Process log and leave other changes in place\r\n  ProcessQuit;\r\nENDIF;\r\n#==========================================",
+    "DataSource": {
+     "Type": "None"
+    },
+    "Parameters": [
+     {
+      "Name": "pTo",
+      "Prompt": "To",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pProcess",
+      "Prompt": "Process",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pSubject",
+      "Prompt": "Subject",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pBodyText",
+      "Prompt": "Body text",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pBodyFile",
+      "Prompt": "Body file",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pAttachment",
+      "Prompt": "Attachment file",
+      "Value": "",
+      "Type": "String"
+     },
+     {
+      "Name": "pAttachmentDelete",
+      "Prompt": "Delete Attachment after send?",
+      "Value": "N",
+      "Type": "String"
+     }
+    ],
+    "Variables": [],
+    "HasSecurityAccess": true
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('_S-System-Email%20Send')",
+     "body": {
+      "Name": "_S-System-Email Send",
+      "PrologProcedure": "\r\n#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n#=====NOTES=====\r\n#--Process will send an email to notify process results to recipients\r\n#--Change Log:\r\n#--20261120-CJC-Script name made unique with a random suffix. Two emails sent in the same second (e.g. a child's error email and its caller's summary) wrote the same SendMail_<timestamp>.ps1, so one email was sent twice and the other was lost\r\n\r\n#=====CHILD PROCESSES=====\r\n#--None\r\n\r\n#=====PROCESS LOG=====\r\nNumericGlobalVariable( 'PrologMinorErrorCount' );\r\nNumericGlobalVariable( 'MetaDataMinorErrorCount' );\r\nNumericGlobalVariable( 'DataMinorErrorCount' );\r\n\r\nsThisProcessName = GetProcessName();\r\n\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',\r\n                                'pProcess', sThisProcessName,\r\n                                'pParameters', Expand('%pTo% | %pProcess% | %pSubject% | %pBodyText% | %pBodyFile% | %pAttachment% | %pAttachmentDelete%')\r\n\t\t\t\t\t\t\t    );\r\nIF( nReturn_Value <> 0 );\r\n\tLogOutput( 'ERROR', Expand('%sThisProcessName%: Could not initialise Process Log.') );\r\n\tProcessQuit();\r\nENDIF;\r\n#========================\r\n\r\n#=====VARIABLES=====\r\nsCube.Email='_S-Email';\r\nsDim.Recipient='_S-Email-Recipient';\r\n\r\nsTimeNow=TIMST(NOW(),'\\Y\\m\\d\\h\\i\\s');\r\n#--20261120-CJC-Random suffix so emails sent in the same second do not share (and overwrite) one script\r\nsScript = Expand( 'SendMail_%sTimeNow%_' ) | NumberToString( INT( Rand() * 10^9 ) ) | '.ps1';\r\n\r\nsTimeNow=TIMST(NOW(),'\\Y-\\m-\\d \\h:\\i');\r\n\r\nDatasourceASCIIQuoteCharacter='';\r\nnWait=0;\r\n\r\nMinorErrorLogMax=-1;\r\nsProcessQuit = '';\r\nnProcessQuit = 0;\r\nnErrorCount  = 0;\r\n#====================\r\n\r\n\r\n#=====VALIDATION=====\r\nIF(pAttachment@<>'');\r\n\tIF(FileExists(pAttachment)=0 & FileExists(pAttachment|'$')=0);\r\n        LogOutput( 'Error', 'Could not find attachment: ' | pAttachment );\r\n\r\n    \tItemReject('Invalid Attachment specified: ' | pAttachment);\r\n        ProcessBreak;\r\n    ENDIF;\r\nENDIF;\r\n\r\nIF(pTo@='' & pProcess@='');\r\n\tItemReject('No To or Process specified - cannot determine recipients');\r\n    ProcessBreak;\r\nENDIF;\r\n#====================\r\n\r\n\r\n#=====LOOK UP FROM ADDRESS=====\r\nsFrom=CELLGETS(sCube.Email, '# Configuration', '01', 'Email From Address');\r\n#==============================\r\n\r\n\r\n#=====CREATE SCRIPT=====\r\n#--Write first line of the script with the required security protocols\r\nasciioutput(sScript,'[System.Net.ServicePointManager]::SecurityProtocol = ''Tls,TLS11,TLS12''');\r\n#========================\r\n\r\n\r\n#=====DEAL WITH RECIPIENTS=====\r\nIF(pTo@<>'');\r\n\t#--TO has been specified, use it\r\n    #--Check if User has been specified then transform e.g. CAMID(\"pans:u:tm1_gtonkin@aspenpharma.com\")\r\n    IF(SCAN('CAMID', pTo)=1);\r\n    \tsRecipients=SUBST(pTo, 15, LONG(pTo));\r\n        sRecipients=SUBST(sRecipients, 1, LONG(sRecipients)-2);\r\n    ELSE;\r\n    \tsRecipients=pTo;\r\n    ENDIF;\r\n\r\n\tIF(SCAN('@', sRecipients)=0);\r\n    \tITEMREJECT('Invalid Recipients: ' | pTo);\r\n    ENDIF;\r\nELSE;\r\n\t#--TO has not been specified, use the Process to lookup recipients\r\n\tnIndex=1;\r\n\tsSubset='_S-All N';\r\n\tnSubsetSize=SubsetGetSize(sDim.Recipient,sSubset);\r\n\tsRecipients='';\r\n\tsRecipient=SubsetGetElementName(sDim.Recipient,sSubset,nIndex);\r\n\tsEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');\r\n\tWHILE(sEmailTo@<>'');\r\n\r\n\t\tnActive=CELLGETN(sCube.Email,pProcess,sRecipient,'Recipient Active');\r\n\t\tIF(nActive=1);\r\n\r\n\t\t\tsEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');\r\n\t\t\tsEmailFrom=CELLGETS(sCube.Email,pProcess,sRecipient,'Email From Address');\r\n\t\t\tsRecipientName=CELLGETS(sCube.Email,pProcess,sRecipient,'Recipient Name');\r\n\r\n\t\t\tIF(sRecipients@='');\r\n\t\t\t\tsRecipients=sRecipients|sEmailTo;\r\n\t\t\tELSE;\r\n\t\t\t\tsRecipients=sRecipients|', '|sEmailTo;\r\n\t\t\tENDIF;\r\n\r\n\t\t#--Update Last Sent\r\n\t\tCELLPUTS(sTimeNow,sCube.Email,pProcess,sRecipient,'Last Email Sent');\r\n\r\n\t\t#--End of Active Check\r\n\t\tENDIF;\r\n\r\n\t\tnIndex=nIndex+1;\r\n\t\tsRecipient=SubsetGetElementName(sDim.Recipient,sSubset,nIndex);\r\n\t\tsEmailTo=CELLGETS(sCube.Email,pProcess,sRecipient,'Email To Address');\r\n\tEND;\r\n#--End of Recipients\r\nENDIF;\r\n#=================================\r\n\r\n\r\n#=====FINALIZE SCRIPT=====\r\nIF(pSubject@<>'');\r\nsSubject=pSubject;\r\nELSE;\r\nsSubject=pProcess;\r\nENDIF;\r\n\r\n#--Write to the email log--\r\nsCommand='CMD /C ECHO '|sTimeNow|':'|pProcess|':'|sSubject|':'|sRecipients|':'|pAttachment|' >>email_send.log';\r\nExecuteCommand(sCommand,nWait);\r\nSLEEP(100);\r\n\r\n\r\n#--Add a delay to the script to allow processes to finish and release files\r\nsCommand='Start-Sleep 5';\r\nasciioutput(sScript,sCommand);\r\n\r\n#--Create Send-Mail entry\r\nsCommand='Send-MailMessage -SmtpServer ''mail.planning-analytics.ibmcloud.com'' -UseSsl -Port 587 -From ''' | sFrom | ''' -Encoding ([System.Text.Encoding]::UTF8) -To '|sRecipients|' -Subject \"'|sSubject|'\" ';\r\n\r\n#--Deal with Attachments\r\nIF(pAttachment@<>'');\r\nsCommand=sCommand|' -Attachment \"'|pAttachment|'\" ';\r\nENDIF;\r\n\r\n#--Deal with Body Text\r\nIF(pBodyText@<>'');\r\nsCommand=sCommand|' -BodyAsHTML \"'|pBodyText|'\" ';\r\nENDIF;\r\n\r\n#--Deal with a Body File\r\nIF(pBodyFile@<>'');\r\nasciioutput(sScript,'$body = Get-Content -Path \"'|pBodyFile|'\" | Out-String ');\r\nsCommand=sCommand|' -Body $body ';\r\nENDIF;\r\n\r\n#--Finalize the script\r\nasciioutput(sScript,sCommand);\r\n\r\n#--Clean up Attachment\r\nIF(pAttachment@<>'' & pAttachmentDelete@='Y');\r\n\tasciioutput(sScript, 'Remove-Item \"' | pAttachment | '\" -Force');\r\nENDIF;\r\n\r\n#--Remove this script that we are creating to clean up\r\nasciioutput(sScript, 'Remove-Item $MyINvocation.InvocationName');\r\n#============================\r\n\r\n\r\n#=====EXECUTE SCRIPT=====\r\nsCommand='powershell .\\'|sScript;\r\nExecuteCommand(sCommand,nWait);\r\n#==========================",
+      "MetadataProcedure": "",
+      "DataProcedure": "",
+      "EpilogProcedure": "#****Begin: Generated Statements***\r\n#****End: Generated Statements****\r\n\r\n#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====\r\n#Region\r\nIF(sProcessQuit@<>'');\r\n  nProcessQuit=1;\r\nELSE;\r\n  nProcessQuit=0;\r\nENDIF;\r\n\r\nnErrorCount=nErrorCount+nProcessQuit;\r\n#EndRegion\r\n#==============================================\r\n\r\n\r\n#=====CHECK IF RECORDS WERE PROCESSED=====\r\nnErrorCount=nErrorCount+PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;\r\n\r\n#--No Emailing of logs included\r\n#=============================================\r\n\r\n\r\n#=====PROCESS LOG=====\r\n#Region\r\nnTotalErrorCount = PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;\r\n\r\nIF( nTotalErrorCount = 0 );\r\n    sStatus = 'Completed';\r\nELSE;\r\n    sStatus = 'Failed - ' | sProcessQuit;\r\nENDIF;\r\nnReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',\r\n                                'pProcess', sThisProcessName,\r\n                                'pMessage', sStatus,\r\n                                'pError', nTotalErrorCount\r\n                               );\r\nIF( nReturn_Value <> 0 );\r\n\tLogOutput( 'ERROR', Expand('%sThisProcessName%: Could not finalise Process Log.') );\r\n\tProcessQuit();\r\nENDIF;\r\n#EndRegion\r\n#============================\r\n\r\n\r\n#=====FINALIZE EXECUTION AND ROLLBACK=====\r\nIF( nProcessQuit <> 0 );\r\n  #--ProcessQuit to update Process log and leave other changes in place\r\n  ProcessQuit;\r\nENDIF;\r\n#==========================================",
+      "DataSource": {
+       "Type": "None"
+      },
+      "Parameters": [
+       {
+        "Name": "pTo",
+        "Prompt": "To",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pProcess",
+        "Prompt": "Process",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pSubject",
+        "Prompt": "Subject",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pBodyText",
+        "Prompt": "Body text",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pBodyFile",
+        "Prompt": "Body file",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pAttachment",
+        "Prompt": "Attachment file",
+        "Value": "",
+        "Type": "String"
+       },
+       {
+        "Name": "pAttachmentDelete",
+        "Prompt": "Delete Attachment after send?",
+        "Value": "N",
+        "Type": "String"
+       }
+      ],
+      "Variables": [],
+      "HasSecurityAccess": true
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:54:01Z",
+   "ms": 421,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Email Send",
+   "what": "Compile process _S-System-Email Send (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('_S-System-Email%20Send')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:54:02Z",
+   "ms": 250,
+   "code": 201,
+   "status": "done",
+   "detail": "1 compile message(s): Syntax error on or before: \n(sCommand,nWait);\n equal sign not found"
+  },
+  {
+   "item": "rules:_S-Email",
+   "what": "Add rules of _S-Email",
+   "method": "PATCH",
+   "path": "Cubes('_S-Email')",
+   "body": {
+    "Rules": "SKIPCHECK;\r\n\r\n#=====STRING RULES=====\r\n['# Configuration','01',{'Mail Program','SMTP Server', 'Email From Address'}]=S:STET;\r\n['# Configuration']=S:'';\r\n[{'Mail Program', 'SMTP Server', 'Email From Address'}]=S:'';\r\n\r\n\r\n#=====NUMERIC RULES=====\r\n['# Configuration']=N:0;\r\n\r\nFEEDERS;"
+   },
+   "needs": [
+    "cube:_S-Email"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:54:02Z",
+   "ms": 469,
+   "code": 200,
+   "status": "done",
+   "detail": ""
+  }
+ ],
+ "dry_run": false,
+ "at": "2026-12-16T12:54:03Z"
+}

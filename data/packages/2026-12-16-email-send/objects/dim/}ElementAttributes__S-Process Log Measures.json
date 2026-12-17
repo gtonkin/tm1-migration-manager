@@ -1,0 +1,18 @@
+{
+ "ref": "dim:}ElementAttributes__S-Process Log Measures",
+ "body": {
+  "Name": "}ElementAttributes__S-Process Log Measures",
+  "Hierarchies": {
+   "}ElementAttributes__S-Process Log Measures": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:36Z",
+  "member_limit": 200000
+ }
+}

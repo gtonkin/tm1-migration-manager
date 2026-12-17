@@ -1,0 +1,49 @@
+SKIPCHECK;
+
+#--ADMIN GROUPS DO NOT NEED ANY ADDITIONAL PRIVILEGES
+['DataAdmin']=S:'ADMIN';
+
+[]=S:
+IF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,
+STET,
+CONTINUE);
+
+#--READ-ONLY
+['Read-Only']=S:'READ';
+
+#--CUSTODIAN ALWAYS HAS WRITE ACCESS
+['Custodian']=S:'WRITE';
+
+#--Assign WRITE Access to appropriate Country Leaf for each Country Group
+[] = S:
+  IF( DIMIX('}Groups', 'Country_'|!Country) > 0,
+    IF(!}Groups @= 'Country_' |!Country,
+      'WRITE',
+      ''),
+  CONTINUE);
+
+#--Assign WRITE Access Total Countries for each Country Group
+[] = S:
+  IF( !Country @= 'Total Countries',
+      'WRITE',
+      CONTINUE
+    );
+#--Assign WRITE Access Total Regions for each Country Group
+[] = S:
+  IF( !Country @= 'Total Regions',
+      'WRITE',
+      CONTINUE
+    );
+
+#--Assign WRITE Access to appropriate REGION Rollup for each Country Group
+[] = S: IF( ATTRS( 'Country', SUBST( !}Groups, 9, LONG( !}Groups ) - 8 ), 'Region' )| ' (R)'  @= !Country,
+            'WRITE',
+            CONTINUE
+          );
+#--Assign WRITE Access to appropriate SUB REGION Rollup for each Country Group
+[] = S: IF( ATTRS( 'Country', SUBST( !}Groups, 9, LONG( !}Groups ) - 8 ), 'Sub Region' )| ' (SR)'  @= !Country,
+            'WRITE',
+            CONTINUE
+          );
+
+FEEDERS;

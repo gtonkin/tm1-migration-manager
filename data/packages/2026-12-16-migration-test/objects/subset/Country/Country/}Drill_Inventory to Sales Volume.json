@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Country␟Country␟}Drill_Inventory to Sales Volume",
+ "body": {
+  "Dimension": "Country",
+  "Hierarchy": "Country",
+  "Name": "}Drill_Inventory to Sales Volume",
+  "Expression": null,
+  "Elements": [
+   "Total Countries"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:43:35Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,205 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#--Process Description: Called by processes that use a Cube View as a data source.
+#--The parameters for the dimensions, pPar1 to pPar16 can be of the following types:
+#---Element - passing in the name of an element/member will have it assigned to the view e.g. Rolling Forecast for Scenario
+#---Set - passing in the name of a public set will assign the set to the view e.g. _S-All N on Product
+#---MDX - This is identified by looking for a [] in the parameter and will use the passed MDX to create a static set
+
+#=====CHILD PROCESSES=====
+# None
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====VARIABLES=====
+#--Cubes\Views\Subsets
+sView =   pName;
+sSubset = pName;
+
+#--Dimensions
+sDim1  = TABDIM( pCube,1 );
+sDim2  = TABDIM( pCube,2 );
+sDim3  = TABDIM( pCube,3 );
+sDim4  = TABDIM( pCube,4 );
+sDim5  = TABDIM( pCube,5 );
+sDim6  = TABDIM( pCube,6 );
+sDim7  = TABDIM( pCube,7 );
+sDim8  = TABDIM( pCube,8 );
+sDim9  = TABDIM( pCube,9 );
+sDim10 = TABDIM( pCube,10 );
+sDim11 = TABDIM( pCube,11 );
+sDim12 = TABDIM( pCube,12 );
+sDim13 = TABDIM( pCube,13 );
+sDim14 = TABDIM( pCube,14 );
+sDim15 = TABDIM( pCube,15 );
+sDim16 = TABDIM( pCube,16 );
+sDim17 = TABDIM( pCube,17 );
+sDim18 = TABDIM( pCube,18 );
+
+#--Control
+nValidView=1;
+nIndexMax = CubeDimensionCountGet( pCube );
+MinorErrorLogMax=-1;
+
+sProcessQuit = '';
+nProcessQuit = 0;
+nErrorCount  = 0;
+#====================
+
+
+#=====VIEW/SUBSET UPDATES=====
+IF( pCreateDestroy @= 'C' );
+
+    #--View--
+    IF( ViewExists( pCube, sView )=1 );
+    	ViewDestroy( pCube, sView );
+    ENDIF;
+
+    ViewCreate( pCube, sView, pTemporaryObjects );
+    ViewExtractSkipZeroesSet(              pCube, sView, pZeroSuppressed );
+    ViewExtractSkipCalcsSet(               pCube, sView, pZeroSuppressedConsolidations);
+    ViewExtractSkipRuleValuesSet(          pCube, sView, pZeroSuppressedRuleValues );
+    ViewExtractSkipConsolidatedStringsSet( pCube, sView, pZeroSuppressedConsolidatedStrings);
+
+    LogOutput( 'INFO', Expand( 'View-Data Source: Starting View "%sView%" on Cube "%pCube%"' ) );
+
+    #--Dimensions--
+    nIndex=1;
+    WHILE( nIndex <= nIndexMax );
+        sIndex=NumberToString( nIndex );
+        sDim=Expand( '%sDim'|sIndex|'%' );
+        sPar=Expand( '%pPar'|sIndex|'%' );
+        IF( sDim @<> '' );
+
+            #--MDX--
+            IF( SCAN( '[', sPar ) > 0 );
+                IF( SubsetExists(  sDim, sSubset ) = 1 );
+                	SubsetDestroy( sDim, sSubset );
+                ENDIF;
+
+                SubsetCreate( sDim, sSubset, pTemporaryObjects );
+                SubsetMDXSet( sDim, sSubset, sPar );
+                SubsetMDXSet( sDim, sSubset, '');
+                ViewSubsetAssign( pCube, sView, sDim, sSubset);
+                LogOutput( 'INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with MDX: %sPar%' ) );
+
+            #--Multiple Elements - Delimited by semi colon
+    		ELSEIF( SCAN( ';', sPar ) > 0 );
+    			IF( SubsetExists( sDim, sSubset ) = 1 );
+    				SubsetDestroy( sDim, sSubset );
+    			ENDIF;
+    			SubsetCreate( sDim, sSubset, 1 );
+
+                #--If the parameter does not end in the expected semi-colon then add it to avoid the last item being skipped
+                sParLastChar=Subst(sPar, Long(sPar), 1);
+                IF(sParLastChar @<> ';');
+                    sPar=sPar | ';';
+                ENDIF;
+
+    			WHILE( SCAN( ';', sPar ) > 0 );
+    				sElement = SUBST( sPar, 1, SCAN( ';', sPar ) - 1 );
+    				sPar= SUBST( sPar, SCAN( ';', sPar ) + 1, LONG( sPar ) );
+    				IF( DIMIX( sDim, sElement ) > 0 );
+            			SubsetElementInsert( sDim, sSubset, sElement, 1 );
+    				ENDIF;
+    			END;
+    			ViewSubsetAssign( pCube, sView, sDim, sSubset );
+
+            #--Element--
+            ELSEIF(DimensionElementExists( sDim, sPar ) = 1 );
+                IF(SubsetExists( sDim, sSubset ) = 1 );
+                	SubsetDestroy( sDim, sSubset );
+                ENDIF;
+
+                SubsetCreate( sDim, sSubset, pTemporaryObjects );
+                SubsetElementInsert( sDim, sSubset, sPar, 1 );
+                ViewSubsetAssign( pCube, sView, sDim, sSubset);
+                LOGOUTPUT('INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with Element: %sPar%' ) );
+
+            #--Subset--
+            ELSEIF( SubsetExists( sDim, sPar ) = 1 );
+            	ViewSubsetAssign( pCube, sView, sDim, sPar );
+                LogOutput('INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with Subset: %sPar%' ) );
+
+            ELSE;
+                #--Not Found--
+                sProcessQuit = Expand( 'View-Data Source: Cannot assign Dimension %sDim% with parameter: sPar=%sPar%. Dimension nIndex=%nIndex%' );
+            	LogOutput('ERROR', sProcessQuit );
+
+                nValidView=0;
+            	nIndex=999;
+                ItemReject( sProcessQuit );
+
+            ENDIF;
+        ENDIF;
+
+        nIndex=nIndex+1;
+    END;
+ENDIF;
+#==========================
+
+#SECTION Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF(sProcessQuit@<>'');
+  nProcessQuit=1;
+ELSE;
+  nProcessQuit=0;
+ENDIF;
+
+nErrorCount=nErrorCount+nProcessQuit;
+#EndRegion
+#==============================================
+
+
+#=====ERROR HANDLING=====
+#--Clean up the View if we created it but could not assign all the correct sets
+IF( pCreateDestroy@='C' & nValidView=0 );
+	LogOutput('ERROR', 'Could not create a valid view with parameters passed.');
+ENDIF;
+#===========================
+
+
+#=====CLEAN UP=========
+IF( pCreateDestroy @= 'D' % (pCreateDestroy@='C' & nValidView=0) );
+
+    #--View---
+    IF( ViewExists( pCube, sView ) = 1 );
+      ViewDestroy( pCube, sView );
+    ENDIF;
+
+    #---Subsets---
+    nIndex = 1;
+    WHILE( nIndex <= nIndexMax );
+        sIndex = NumberToString( nIndex );
+        sDim = EXPAND( '%sDim' | sIndex | '%' );
+        IF( SubsetExists(  sDim, sSubset ) = 1 );
+        	SubsetDestroy( sDim, sSubset );
+        ENDIF;
+        nIndex = nIndex + 1;
+    END;
+ENDIF;
+#=======================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+  #--ProcessQuit to update Process log and leave other changes in place
+  ProcessQuit;
+ENDIF;
+#==========================================

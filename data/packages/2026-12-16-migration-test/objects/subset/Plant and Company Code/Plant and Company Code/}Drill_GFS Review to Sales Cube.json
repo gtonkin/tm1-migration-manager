@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Plant and Company Code␟Plant and Company Code␟}Drill_GFS Review to Sales Cube",
+ "body": {
+  "Dimension": "Plant and Company Code",
+  "Hierarchy": "Plant and Company Code",
+  "Name": "}Drill_GFS Review to Sales Cube",
+  "Expression": null,
+  "Elements": [
+   "1700"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:03Z",
+  "member_limit": 200
+ }
+}

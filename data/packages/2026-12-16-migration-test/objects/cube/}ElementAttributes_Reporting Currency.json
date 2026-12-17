@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes_Reporting Currency",
+ "body": {
+  "Name": "}ElementAttributes_Reporting Currency",
+  "Dimensions": [
+   "Reporting Currency",
+   "}ElementAttributes_Reporting Currency"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+  "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+  "retrieved_at": "2026-12-16T07:37:11Z"
+ }
+}

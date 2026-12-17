@@ -1,0 +1,16 @@
+{
+ "ref": "cube:_S-Process Log",
+ "body": {
+  "Name": "_S-Process Log",
+  "Dimensions": [
+   "}Processes",
+   "_S-Process Log Number",
+   "_S-Process Log Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T15:03:08.878Z",
+  "LastDataUpdate": "2026-12-15T15:03:08.878Z",
+  "retrieved_at": "2026-12-15T15:20:38Z"
+ }
+}

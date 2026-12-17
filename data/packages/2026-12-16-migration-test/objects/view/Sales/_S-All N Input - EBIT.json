@@ -1,0 +1,12 @@
+{
+ "ref": "view:Sales␟_S-All N Input - EBIT",
+ "body": {
+  "Cube": "Sales",
+  "Name": "_S-All N Input - EBIT",
+  "Type": "MDX",
+  "MDX": "SELECT {TM1SubsetToSet([Period].[Period],\"_S-Budget Periods with FY\",\"public\")} ON 0, {[Product].[Product].[G72021],[Product].[Product].[ITD2EM015C1],[Product].[Product].[ITTAUL051B1],[Product].[Product].[ITTAUL055D1],[Product].[Product].[G72207]} ON 1 FROM [Sales] WHERE ([Scenario].[Scenario].[Total Scenarios^Rolling Forecast], [Sales Measures].[Sales Measures].[Units], [Sales Source].[Sales Source].[Input], [Plant and Company Code].[Plant and Company Code].[Total Plants^EBIT], [Country].[Country].[Total Countries^IT], [Distribution Channel].[Distribution Channel].[BS], [Customer].[Customer].[1000001036], [Material Price Group].[Material Price Group].[Z2], [Reporting Currency].[Reporting Currency].[# Reporting Currency], [Transaction Currency].[Transaction Currency].[EUR])"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

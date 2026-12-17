@@ -1,0 +1,398 @@
+SKIPCHECK;
+
+#==STRINGS
+#=====DO NOT CALCULATE STATIC SCENARIOS=====
+#--Rolling Forecast is always Live
+[{'Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}]=S:
+IF(DB('Scenario Configuration',!Scenario,'Status')@<>'Live',
+  STET,
+  CONTINUE);
+#===========================================
+
+
+#=====DO NOT CALCULATE RULES ON NON-PLANNING PERIODS=====
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}]=S:
+IF(ELISCOMP('_S-Scenario-Period',!Period,!Scenario|'-Planning Periods')=0,
+  STET,
+  CONTINUE);
+#========================================================
+
+
+#==NUMERICS
+#=====DO NOT CALCULATE STATIC SCENARIOS=====
+[{'Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}]=N:
+IF(DB('Scenario Configuration',!Scenario,'Status')@<>'Live',
+  STET,
+  CONTINUE);
+#===========================================
+
+
+#=====DERIVE ACTUAL PERIOD VALUES FROM THE ACTUAL SCENARIO=====
+#--Uses the _S-Scenario-Period dimension which has the rollup containing Actual Periods
+# [{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},'Rule-Derived']=N:
+# IF(ElementIsComponent('_S-Scenario-Period','_S-Scenario-Period', !Period, !Scenario|'-Actual Periods')=1,
+# ['Actual','Total Sales Sources'],
+# CONTINUE);
+
+#--20260901-SCH-Removing rule derivation from Actuals due to requirement to manually populate historic months
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}]=N:
+IF(ElementIsComponent('_S-Scenario-Period','_S-Scenario-Period', !Period, !Scenario|'-Actual Periods')=1,
+  STET,
+  CONTINUE);
+#==============================================================
+
+
+#=====DO NOT CALCULATE RULES ON NON-PLANNING PERIODS=====
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}]=N:
+#--Need to try use Stats by Rule to test which is faster
+#IF(ElementIsAncestor('_S-Scenario-Period', '_S-Scenario-Period', !Scenario, !Period)=0,
+IF(ElementIsComponent('_S-Scenario-Period','_S-Scenario-Period', !Period, !Scenario|'-Actual Periods')=0 &
+   ElementIsComponent('_S-Scenario-Period','_S-Scenario-Period', !Period, !Scenario|'-Planning Periods')=0,
+    0,
+    CONTINUE);
+#========================================================
+
+
+#=====VAT CALCULATIONS=====
+#--VAT is calculated on Total Sales Revenue and the rate will be looked up by Company Code and Customer in the Customer Assumptions cube
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+'Sales Source':'Sales Source':'Rule-derived',
+'Sales Measures':'Sales Measures':'VAT'] = N:
+  ['Sales Source':'Sales Source':'Total Sales Sources','Sales Measures':'Sales Measures':'Sales Revenue']
+      *
+  #--Assuming Prices are VAT Exclusive
+  DB('VAT Customer Assumption',
+           !Scenario,
+           !Period,
+            ATTRS( 'Plant and Company Code', !Plant and Company Code, 'Company Code' ),
+           !Customer,
+            'VAT %'
+          );
+#==========================
+
+
+#=====REPORTING CURRENCY=====
+#--Non-Currency Conversion Measures
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}]=N:
+IF(!Reporting Currency@<>'# Reporting Currency' & !Reporting Currency@<>'Local Currency',
+  IF(ATTRN('Sales Measures',!Sales Measures,'Currency Conversion')=0,
+  ['# Reporting Currency'],
+  ['# Reporting Currency'] *
+    DB('Exchange Rate',!Scenario,!Period,!Transaction Currency,!Reporting Currency,'Planning Rate'))
+    ,
+CONTINUE);
+#============================
+
+
+#=====LOCAL CURRENCY=====
+#--For measures with no currency conversion, use value from # Reporting Currency as is
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Reporting Currency':'Local Currency']=N:
+IF(ATTRN('Sales Measures',!Sales Measures,'Currency Conversion')=0,
+  ['# Reporting Currency'],
+  CONTINUE);
+
+#--Where Transaction Currency is Company Code currency, use the value as is on # Reporting Currency
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+'Reporting Currency':'Reporting Currency':'Local Currency']=N:
+IF(!Transaction Currency @= DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Currency' ),
+  ['# Reporting Currency'],
+  CONTINUE);
+
+#--Convert Transaction Currency to Local Currency
+
+#--Company Code Currency is a Reporting Currency - Use normal exchange rate lookups and multiply
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+'Reporting Currency':'Reporting Currency':'Local Currency']=N:
+IF(DIMIX('Reporting Currency', DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Currency' ))>0,
+
+  ['# Reporting Currency'] *
+  DB('Exchange Rate',
+     !Scenario,
+     !Period,
+     !Transaction Currency,
+     DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Currency' ),
+     'Exchange Rate Measures':'Planning Rate'),
+    CONTINUE
+  );
+
+#-- Transaction Currency is a Reporting Currency - Use normal exchange rate lookup and divide
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+'Reporting Currency':'Reporting Currency':'Local Currency']=N:
+IF(DIMIX('Reporting Currency', !Transaction Currency)>0,
+   #--Divide
+  ['# Reporting Currency'] \
+
+  DB('Exchange Rate',
+     !Scenario,
+     !Period,
+     DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Currency' ),
+     !Transaction Currency,
+     'Exchange Rate Measures':'Planning Rate'),
+  CONTINUE
+  );
+
+#-- Neither Transaction nor Local Currency is a Reporting Currency - Use EUR as a proxy
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+'Reporting Currency':'Reporting Currency':'Local Currency']=N:
+
+#--Convert Transaction Currency to EUR - Multiply
+  ['# Reporting Currency'] *
+  DB('Exchange Rate',
+     !Scenario,
+     !Period,
+     !Transaction Currency,
+     'EUR',
+     'Exchange Rate Measures':'Planning Rate')
+
+#--Convert EUR to Local Currency - Divide
+  \
+  DB('Exchange Rate',
+     !Scenario,
+     !Period,
+     DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Currency' ),
+     'EUR',
+     'Exchange Rate Measures':'Planning Rate')
+  ;
+
+#========================
+
+
+#=====GROSS PROFIT %=====
+#--20261105-CJC-Total Sales Sources excludes the Hedge Adjustment, so the total that includes it calculates its own Gross Margin %
+['Total Sales Sources Incl Hedge','Gross Margin %']=
+  (['Gross Margin']\
+  ['Sales Measures':'Sales Measures':'Net Sales Revenue']);
+
+['Sales Hedge Adjustment','Gross Margin %']=
+  (['Gross Margin']\
+  ['Sales Measures':'Sales Measures':'Net Sales Revenue']);
+
+[{'Total Sales Sources', 'Sales Volume', 'Input'},'Gross Margin %']=
+  (['Total Sales Sources','Gross Margin']\
+  ['Total Sales Sources','Sales Measures':'Sales Measures':'Net Sales Revenue']);
+#========================
+
+#=====GROSS PROFIT LT %=====
+#--20261105-CJC-Gross Margin at Look Through % on the total that includes the Hedge Adjustment
+['Total Sales Sources Incl Hedge','Gross Margin at Look Through %']=
+  (['Gross Margin at Look Through']\
+  ['Sales Measures':'Sales Measures':'Net Sales Revenue']);
+
+['Sales Hedge Adjustment','Gross Margin at Look Through %']=
+  (['Gross Margin at Look Through']\
+  ['Sales Measures':'Sales Measures':'Net Sales Revenue']);
+
+[{'Total Sales Sources', 'Sales Volume', 'Input'},'Gross Margin at Look Through %']=
+  (['Total Sales Sources','Gross Margin at Look Through']\
+  ['Total Sales Sources','Sales Measures':'Sales Measures':'Net Sales Revenue']);
+#===========================
+
+
+FEEDERS;
+
+#=====VAT=====
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}, 'Sales Source':'Sales Source':{'Input', 'Sales Volume'}, 'Sales Measures':'Sales Measures':'Total Sales Revenue'] => ['Sales Measures':'Sales Measures':'VAT'];
+#=============
+
+
+#=====ACTUAL PERIODS=====
+#--Not converting Actual Currencies so need to feed as loaded
+# ['Actual', '_S-Actual Feeder']=>['_S-Active Scenario Feeder', 'Rule-derived'];
+#========================
+
+
+#=====REPORTING CURRENCY=====
+['_S-Active Scenario Feeder', '# Reporting Currency']=>[ 'Converted Currencies'];
+['_S-Active Scenario Feeder', '# Reporting Currency']=>[ 'Reporting Currency':'Reporting Currency':'Local Currency'];
+#============================
+
+#=====SALES COST REQUIRED FLAG=====
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Sales Source':'Sales Source':'Input','Sales Measures':'Sales Measures':'Total Units'] =>
+  DB( 'Sales Cost', !Scenario, !Period, 'Value', !Plant and Company Code, !Product, 'Sales Cost Required Flag' );
+#==================================
+
+#=====SALES COST AT LOOK THROUGH REQUIRED FLAG=====
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Sales Source':'Sales Source':'Input','Sales Measures':'Sales Measures':'Total Units'] =>
+  DB( 'Sales Cost', !Scenario, !Period, 'Value', !Plant and Company Code, !Product, 'Sales Cost at Look Through Required Flag' );
+#==================================================
+
+
+#=====VAT=====
+#--Sales Revenue
+['Scenario':'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+  'Period':'Period':'_S-Planning Feeder',
+ 'Sales Source':'Sales Source':'Total Sales Sources',
+  'Reporting Currency':'Reporting Currency':'# Reporting Currency',
+  'Sales Measures':'Sales Measures':'Sales Revenue'] =>
+
+  ['Sales Source':'Sales Source':'Rule-derived',
+  'Sales Measures':'Sales Measures':'VAT'];
+#=============
+
+
+#=====BALANCE SHEET=====
+#--20261209-CJC-Profit Centre Derived uses the _S-Product Profit Center attribute where nothing is mapped, to match the Sales transfer processes
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'}, 'Total Sales Sources','# Reporting Currency','VAT'] =>
+
+  DB('Balance Sheet',
+     !Scenario,
+     !Period,
+    'Sales Cube',
+     DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Company Code' ),
+     !Country,
+     DB('Product Plant Assumption', !Plant and Company Code, !Product, 'Profit Centre Derived'),
+     'Non-Intercompany',
+     '0050100740',
+     !Transaction Currency,
+     !Reporting Currency,
+     'Movement BS');
+#=======================
+
+
+#=====INVENTORY: PLANNED SALES=====
+['Scenario':'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+  'Sales Source':'Sales Source':'Total Sales Sources',
+  'Sales Measures':'Sales Measures':'Total Units'] =>
+  DB('Inventory',
+     !Scenario,
+     !Period,
+     'Rule-derived',
+     !Plant and Company Code,
+     !Country,
+     'Vendor':'# Vendor',
+     !Product,
+     !Transaction Currency,
+     !Reporting Currency,
+     'Planned Sales' );
+#==================================
+
+#=====INVENTORY: PLANNED SALES-VALUE=====
+['Scenario':'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+  'Sales Source':'Sales Source':'Total Sales Sources',
+  'Sales Measures':'Sales Measures':'Total Cost of Sales'] =>
+  DB('Inventory',
+     !Scenario,
+     !Period,
+     'Rule-derived',
+     !Plant and Company Code,
+     !Country,
+     'Vendor':'# Vendor',
+     !Product,
+     !Transaction Currency,
+     !Reporting Currency,
+     'Planned Sales-Value' );
+#========================================
+
+#=====COGNOS DIVISION=====
+#--20261105-CJC-Feed from the total that includes the Hedge Adjustment, as the Cognos Division rule reads it for the GFS extract
+#--20261209-CJC-Profit Centre Derived uses the _S-Product Profit Center attribute where nothing is mapped, to match the GFS processes
+[{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Fiscal Periods',
+ 'Total Sales Sources Incl Hedge',
+ 'Customer':'Customer':'Total Customers',
+ 'Total Distribution Channels',
+ 'Total Products',
+ 'Total Material Price Groups',
+ 'Total Transaction Currencies',
+ '_S-Balance Sheet Driver',
+ '_S-Cognos Division Feeder'] =>
+    DB( 'Cognos Division',
+    ATTRS( 'Plant and Company Code', !Plant and Company Code, 'Company Code' ),
+    !Country,
+    DB('Product Plant Assumption', !Plant and Company Code, !Product, 'Profit Centre Derived'),
+    'Cognos Division Required' );
+#=========================
+
+
+#=====HEDGE ADJUSTMENT UNITS=====
+#--20261105-CJC-Hedge Adjustment units feed the Sales Volume and Inventory hedge sources and hedge COGS feeds Inventory
+#--The existing Inventory feeders above stay on Total Sales Sources, so the hedge never touches existing calculations
+
+#--Sales Volume
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Sales Source':'Sales Source':'Sales Hedge Adjustment',
+ 'Reporting Currency':'Reporting Currency':'# Reporting Currency',
+ 'Sales Measures':'Sales Measures':'Units'] =>
+  DB('Sales Volume',
+     !Scenario,
+     !Period,
+     'Sales Volume Source':'Sales Hedge Adjustment',
+     !Plant and Company Code,
+     !Country,
+     !Customer,
+     !Distribution Channel,
+     !Product,
+     !Material Price Group,
+     'Sales Volume Measures':'Sales Volume' ),
+
+  DB('Sales Volume',
+     !Scenario,
+     !Period,
+     'Sales Volume Source':'Sales Hedge Adjustment',
+     !Plant and Company Code,
+     !Country,
+     !Customer,
+     !Distribution Channel,
+     !Product,
+     !Material Price Group,
+     'Sales Volume Measures':'Unconstrained Volume' );
+
+#--Inventory Units
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Sales Source':'Sales Source':'Sales Hedge Adjustment',
+ 'Sales Measures':'Sales Measures':'Total Units'] =>
+  DB('Inventory',
+     !Scenario,
+     !Period,
+     'Inventory Source':'Sales Hedge Adjustment',
+     !Plant and Company Code,
+     !Country,
+     'Vendor':'# Vendor',
+     !Product,
+     !Transaction Currency,
+     !Reporting Currency,
+     'Inventory Measures':'Planned Sales' );
+
+#--Inventory Sales Value
+[Scenario:'Scenario':{'Rolling Forecast','Active Scenario 1','Active Scenario 2','Active Scenario 3','Active Scenario 4','Active Scenario 5'},
+ 'Sales Source':'Sales Source':'Sales Hedge Adjustment',
+ 'Sales Measures':'Sales Measures':'Total Cost of Sales'] =>
+  DB('Inventory',
+     !Scenario,
+     !Period,
+     'Inventory Source':'Sales Hedge Adjustment',
+     !Plant and Company Code,
+     !Country,
+     'Vendor':'# Vendor',
+     !Product,
+     !Transaction Currency,
+     !Reporting Currency,
+     'Inventory Measures':'Planned Sales-Value' );
+#================================
+
+
+#=====PROFIT CENTRE MISSING FLAG=====
+#Region
+#--20261123-CJC-Feeds the Profit Centre Required Flag in Product Plant Assumption from Rolling Forecast Sales
+['Scenario':'Scenario':'Rolling Forecast',
+ 'Sales Source':'Sales Source':'Total Sales Sources Incl Hedge',
+ 'Reporting Currency':'Reporting Currency':'# Reporting Currency',
+ 'Sales Measures':'Sales Measures':'Total Units'] =>
+  DB('Product Plant Assumption',
+     !Plant and Company Code,
+     !Product,
+     'Profit Centre Required Flag');
+
+['Scenario':'Scenario':'Rolling Forecast',
+ 'Sales Source':'Sales Source':'Total Sales Sources Incl Hedge',
+ 'Reporting Currency':'Reporting Currency':'# Reporting Currency',
+ 'Sales Measures':'Sales Measures':'Total Sales by Income Statement Account'] =>
+  DB('Product Plant Assumption',
+     !Plant and Company Code,
+     !Product,
+     'Profit Centre Required Flag');
+#EndRegion
+#====================================

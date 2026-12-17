@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes_Sales Measures",
+ "body": {
+  "Name": "}ElementAttributes_Sales Measures",
+  "Dimensions": [
+   "Sales Measures",
+   "}ElementAttributes_Sales Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+  "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+  "retrieved_at": "2026-12-16T07:37:15Z"
+ }
+}

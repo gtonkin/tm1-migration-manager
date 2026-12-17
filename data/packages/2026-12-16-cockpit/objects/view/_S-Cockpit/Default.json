@@ -1,0 +1,12 @@
+{
+ "ref": "view:_S-Cockpit␟Default",
+ "body": {
+  "Cube": "_S-Cockpit",
+  "Name": "Default",
+  "Type": "MDX",
+  "MDX": "SELECT {TM1SubsetToSet([_S-Cockpit Measures].[_S-Cockpit Measures],\"Default\",\"public\")} ON 0, {TM1SUBSETALL([_S-Cockpit Items])} ON 1 FROM [_S-Cockpit] WHERE ([Period Daily].[Period Daily].[2022-08-16])"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:26:46Z"
+ }
+}

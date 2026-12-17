@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Transaction Currency␟Transaction Currency␟}Drill_Sales Volume to Sales",
+ "body": {
+  "Dimension": "Transaction Currency",
+  "Hierarchy": "Transaction Currency",
+  "Name": "}Drill_Sales Volume to Sales",
+  "Expression": null,
+  "Elements": [
+   "EUR"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:32Z",
+  "member_limit": 200
+ }
+}

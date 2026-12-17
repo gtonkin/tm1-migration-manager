@@ -1,0 +1,20 @@
+{
+ "ref": "dim:}ElementAttributes__S-Cockpit Items",
+ "body": {
+  "Name": "}ElementAttributes__S-Cockpit Items",
+  "Hierarchies": {
+   "}ElementAttributes__S-Cockpit Items": {
+    "Attributes": {},
+    "Elements": {
+     "Description": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:13:24Z",
+  "member_limit": 200000
+ }
+}

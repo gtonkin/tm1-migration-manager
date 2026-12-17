@@ -1,0 +1,13 @@
+{
+ "ref": "subset:}Clients␟}Clients␟Default",
+ "body": {
+  "Dimension": "}Clients",
+  "Hierarchy": "}Clients",
+  "Name": "Default",
+  "Expression": "{TM1SUBSETALL( [}Clients] )}"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:32Z",
+  "member_limit": 200
+ }
+}

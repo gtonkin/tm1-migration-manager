@@ -14,7 +14,7 @@ from ..deps import graph
 from ..inventory.cache import Inventory
 from ..tm1 import reader
 from ..tm1.objects import Ref, sort_key
-from . import engine
+from . import engine, requires
 
 log = logging.getLogger("tm1_migration.compare")
 
@@ -30,6 +30,7 @@ class Row:
     result: engine.Result | None = None
     unresolved: graph.Unresolved | None = None
     error: str = ""
+    needs: list[Ref] = field(default_factory=list)  # needed on the Target first and missing there (see requires)
 
     @property
     def key(self) -> str:
@@ -118,32 +119,39 @@ async def discover_rows(inv: Inventory, roots: list[Ref], opts: graph.Options, i
     return rows, res
 
 
+def fetch_group(ref: Ref) -> str:
+    """Objects one Target read brings together, so a run reads each group fresh once: a cube with its rules, all
+    views of a cube. Subsets are read one by one (not with their dimension), so each is its own group."""
+    if ref.type in ("cube", "rules"):
+        return "cube:" + ref.parts[0].lower()
+    if ref.type == "view":
+        return "views:" + ref.parts[0].lower()
+    return ref.key.lower()
+
+
 async def compare_rows(rows: list[Row], src: Inventory, tgt: Inventory, *,
                        progress: Callable[[int, int, str], None] | None = None) -> None:
     """Fill each row's result. Target is always read fresh; Source comes from the cache when current."""
     todo = [r for r in rows if not r.unresolved]
     done = 0
     sem = asyncio.Semaphore(4)
+    bodies: dict[str, Any] = {}
     refreshed: set[str] = set()  # Target reads made in this run: a cube read also brings its rules, a dimension its
     # subsets, and a view read all views of that cube
-
-    def group(ref: Ref) -> str:
-        if ref.type == "subset":  # subsets are read one by one, not with their dimension
-            return ref.key.lower()
-        return {"rules": "cube"}.get(ref.type, ref.type) + ":" + ref.parts[0].lower()
 
     async def one(r: Row) -> None:
         nonlocal done
         async with sem:
             try:
                 s = await src.get(r.ref)
-                g = group(r.ref)
+                g = fetch_group(r.ref)
                 t = await tgt.get(r.ref, fresh=g not in refreshed)
                 refreshed.add(g)
                 r.source_meta = (s or {}).get("meta", {})
                 r.target_meta = (t or {}).get("meta", {}) if t else {}
                 r.result = engine.compare(r.ref, s, t, target_version=tgt.version)
                 r.error = ""
+                bodies[r.key] = (s or {}).get("body")
             except Exception as exc:  # one failed read does not stop the rest
                 log.warning("compare of %s failed", r.ref.key, exc_info=True)
                 r.error = describe_error(exc)
@@ -155,12 +163,44 @@ async def compare_rows(rows: list[Row], src: Inventory, tgt: Inventory, *,
     # objects that bring others with them first (dimensions, cubes, one view per cube), then the rest
     firsts, rest, seen = [], [], set()
     for r in todo:
-        g = group(r.ref)
+        g = fetch_group(r.ref)
         (rest if g in seen else firsts).append(r)
         seen.add(g)
     await asyncio.gather(*(one(r) for r in firsts))
     await asyncio.gather(*(one(r) for r in rest))
+    mark_needs(rows, bodies, tgt)
+
+
+def mark_needs(rows: list[Row], bodies: dict[str, Any], tgt: Inventory) -> None:
+    """For each row that would deploy: what it needs on the Target that is not there (George, 2026-12-16). A need
+    in the table as New is deployed with it (Add to package takes it along); a need that is neither on the
+    Target nor in the table is a blocker finding."""
+    status = {r.ref.key.lower(): r for r in rows if not r.unresolved}
+    for r in rows:
+        r.needs = []
+        res = r.result
+        if not res or res.action not in ("Add", "Overwrite", "Replace", "Add members"):
+            continue
+        for need in requires.requirements(r.ref, bodies.get(r.key)):
+            other = status.get(need.key.lower())
+            if other is not None:
+                if other.status == "New":
+                    r.needs.append(need)
+                    res.findings.append(engine.Finding(
+                        "warning", f"Needs {need.type_label} {need.label}, which is not on the Target: it must be "
+                                   "deployed too (Add to package takes it along)"))
+                continue
+            if requires.made_by_tm1(need) or tgt.exists(need) is False:
+                if tgt.exists(need) is False:
+                    r.needs.append(need)
+                    res.findings.insert(0, engine.Finding(
+                        "blocker", f"Needs {need.type_label} {need.label}, which is not on the Target and not in "
+                                   "this list" + ("; TM1 makes it itself, so create it there first"
+                                                  if requires.made_by_tm1(need) else
+                                                  "; switch on Include dependencies or add it")))
 
 
 def default_ticked(row: Row) -> bool:
+    if row.result and row.result.action == engine.NOT_ON_V12:
+        return False
     return row.status in ("New", "Differs") or (row.status == "Not compared" and not row.unresolved)

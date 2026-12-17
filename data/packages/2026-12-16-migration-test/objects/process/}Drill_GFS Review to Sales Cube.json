@@ -1,0 +1,93 @@
+{
+ "ref": "process:}Drill_GFS Review to Sales Cube",
+ "body": {
+  "Name": "}Drill_GFS Review to Sales Cube",
+  "PrologProcedure": "\n#=====VARIABLES=====\nsCube = 'Sales';\nsView = GetProcessName();\nsSubset = sView;\n#====================\n\n\n#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====\n\n#--Create Drill view\nIF(ViewExists( sCube, sView ) = 0);\n    ViewCreate( sCube, sView );\nENDIF;\n\n\n#--Scenario\n#----Inherited from source cube view\nsDim = 'Scenario';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pScenario, 1 );\n\n\n#--Period\n#----Inherited from source cube view\nsDim = 'Period';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pPeriod, 1 );\n\n\n#--Source\nsDim = 'Sales Source';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n#--20261109-CJC-A drill from the Hedge Adjustment or the total that includes it opens the matching Sales source\nsSource = 'Total Sales Sources';\nIF( pGFSSource @= 'Sales Hedge Adjustment' );\n    sSource = 'Sales Hedge Adjustment';\nELSEIF( pGFSSource @= 'Total GFS Review Sources Incl Hedge' );\n    sSource = 'Total Sales Sources Incl Hedge';\nENDIF;\n\nSubsetElementInsert( sDim, sSubset, sSource, 1 );\n\n\n#--Plant and Company Code\n#----Inherited from source cube view\nsDim = 'Plant and Company Code';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pPlant, 1 );\n\n\n\n#--Country\n#----Inherited from source cube view\nsDim = 'Country';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pCountry, 1 );\n\n#--Customer\nsDim = 'Customer';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n#--For Sales Revenue we need to Split between Intercompany and Non-Intercompany Customers\nIF( pGFSGroupAccount @= 'IS1000');\n    sCusomer = 'Non-Intercompany';\n    SubsetElementInsert( sDim, sSubset, sCusomer, 1 );\nELSEIF(pGFSGroupAccount @= 'IS1010');\n    sMDX.Customer = '{EXCEPT(TM1FILTERBYLEVEL(DESCENDANTS([Customer].[Customer].[Total Customers by Intercompany]) , 1) , {[Customer].[Customer].[Non-Intercompany]} , ALL)}';\n    SubsetMDXSet( sDim, sSubset, sMDX.Customer );\nELSE;\n    #-- All other Group Accounts will use Total Customers, as they are not split\n    sCusomer = 'Total Customers';\n    SubsetElementInsert( sDim, sSubset, sCusomer, 1 );\nENDIF;\n\n\n#--Distribution Channel\nsDim = 'Distribution Channel';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, 'Total Distribution Channels', 1 );\n\n\n#--Product\n#----Inherited from source cube view\nsDim = 'Product';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pProduct, 1 );\n\n\n#--Material Price Group\nsDim = 'Material Price Group';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, 'Total Material Price Groups', 1 );\n\n#--Transaction Currency\n#----Inherited from source cube view\nsDim = 'Transaction Currency';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pTransactionCurrency, 1 );\n\n\n#--Reporting Currency\nsDim = 'Reporting Currency';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, 'Local Currency', 1 );\n\n\n#--Sales Measures\nsDim = 'Sales Measures';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\n\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n\n#--Depends on if we get Volume or Amount in Local Currency\nIF( pMeasure @= 'Volume');\n    #-- We will simply look at Units\n    sSalesMeasure = 'Units';\nELSE;\n    IF( pGFSGroupAccount @= 'Total GFS Group Accounts');\n        sSalesMeasure = 'GFS Group Accounts';\n    ELSE;\n        #--We might need to add the combined measure for Sales Revenue related items\n        IF( pGFSGroupAccount @= 'IS1000' % pGFSGroupAccount @= 'IS1010'  );\n            sSalesMeasureAdditional = 'IS1000/IS1010';\n            SubsetElementInsert( sDim, sSubset, sSalesMeasureAdditional, 1 );\n        ENDIF;\n\n        #-- We will look at the Group Account rollup in Measures\n        sSalesMeasure = pGFSGroupAccount;\n    ENDIF;\nENDIF;\nSubsetElementInsert( sDim, sSubset, sSalesMeasure, 1 );\n#==========================================================\n\n\n#=====FORMAT VIEW=====\nViewTitleDimensionSet( sCube, sView, 'Scenario');\nViewTitleDimensionSet( sCube, sView, 'Sales Source');\nViewTitleDimensionSet( sCube, sView, 'Plant and Company Code');\nViewTitleDimensionSet( sCube, sView, 'Country');\nViewTitleDimensionSet( sCube, sView, 'Distribution Channel');\nViewTitleDimensionSet( sCube, sView, 'Product');\nViewTitleDimensionSet( sCube, sView, 'Material price Group');\nViewTitleDimensionSet( sCube, sView, 'Transaction Currency');\nViewTitleDimensionSet( sCube, sView, 'Reporting Currency');\n\nViewRowDimensionSet( sCube, sView, 'Customer', 1);\nViewRowDimensionSet( sCube, sView, 'Sales Measures', 2);\n\nViewColumnDimensionSet( sCube, sView, 'Period', 1);\n\nViewRowSuppressZeroesSet( sCube, sView, 1 );\n#=====================",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "\nRETURNVIEWHANDLE( sCube, sView );",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "cubename",
+    "Prompt": "",
+    "Value": "GFS Review",
+    "Type": "String"
+   },
+   {
+    "Name": "pScenario",
+    "Prompt": "",
+    "Value": "Total Scenarios",
+    "Type": "String"
+   },
+   {
+    "Name": "pGFSVersion",
+    "Prompt": "",
+    "Value": "g.coetzee@mci.co.za",
+    "Type": "String"
+   },
+   {
+    "Name": "pPeriod",
+    "Prompt": "",
+    "Value": "Fiscal Periods",
+    "Type": "String"
+   },
+   {
+    "Name": "pGFSSource",
+    "Prompt": "",
+    "Value": "Total GFS Review Sources",
+    "Type": "String"
+   },
+   {
+    "Name": "pPlant",
+    "Prompt": "",
+    "Value": "Total Plants",
+    "Type": "String"
+   },
+   {
+    "Name": "pCountry",
+    "Prompt": "",
+    "Value": "Total Countries",
+    "Type": "String"
+   },
+   {
+    "Name": "pCustomer",
+    "Prompt": "",
+    "Value": "Total Customers",
+    "Type": "String"
+   },
+   {
+    "Name": "pProduct",
+    "Prompt": "",
+    "Value": "ALPHOSYL",
+    "Type": "String"
+   },
+   {
+    "Name": "pGFSGroupAccount",
+    "Prompt": "",
+    "Value": "Total GFS Group Accounts",
+    "Type": "String"
+   },
+   {
+    "Name": "pTransactionCurrency",
+    "Prompt": "",
+    "Value": "Total Transaction Currencies",
+    "Type": "String"
+   },
+   {
+    "Name": "pMeasure",
+    "Prompt": "",
+    "Value": "Amount in Company Code Currency",
+    "Type": "String"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n\n#=====VARIABLES=====\nsCube = 'Sales';\nsView = GetProcessName();\nsSubset = sView;\n#====================\n\n\n#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====\n\n#--Create Drill view\nIF(ViewExists( sCube, sView ) = 0);\n    ViewCreate( sCube, sView );\nENDIF;\n\n\n#--Scenario\n#----Inherited from source cube view\nsDim = 'Scenario';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pScenario, 1 );\n\n\n#--Period\n#----Inherited from source cube view\nsDim = 'Period';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pPeriod, 1 );\n\n\n#--Source\nsDim = 'Sales Source';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n#--20261109-CJC-A drill from the Hedge Adjustment or the total that includes it opens the matching Sales source\nsSource = 'Total Sales Sources';\nIF( pGFSSource @= 'Sales Hedge Adjustment' );\n    sSource = 'Sales Hedge Adjustment';\nELSEIF( pGFSSource @= 'Total GFS Review Sources Incl Hedge' );\n    sSource = 'Total Sales Sources Incl Hedge';\nENDIF;\n\nSubsetElementInsert( sDim, sSubset, sSource, 1 );\n\n\n#--Plant and Company Code\n#----Inherited from source cube view\nsDim = 'Plant and Company Code';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pPlant, 1 );\n\n\n\n#--Country\n#----Inherited from source cube view\nsDim = 'Country';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pCountry, 1 );\n\n#--Customer\nsDim = 'Customer';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n#--For Sales Revenue we need to Split between Intercompany and Non-Intercompany Customers\nIF( pGFSGroupAccount @= 'IS1000');\n    sCusomer = 'Non-Intercompany';\n    SubsetElementInsert( sDim, sSubset, sCusomer, 1 );\nELSEIF(pGFSGroupAccount @= 'IS1010');\n    sMDX.Customer = '{EXCEPT(TM1FILTERBYLEVEL(DESCENDANTS([Customer].[Customer].[Total Customers by Intercompany]) , 1) , {[Customer].[Customer].[Non-Intercompany]} , ALL)}';\n    SubsetMDXSet( sDim, sSubset, sMDX.Customer );\nELSE;\n    #-- All other Group Accounts will use Total Customers, as they are not split\n    sCusomer = 'Total Customers';\n    SubsetElementInsert( sDim, sSubset, sCusomer, 1 );\nENDIF;\n\n\n#--Distribution Channel\nsDim = 'Distribution Channel';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, 'Total Distribution Channels', 1 );\n\n\n#--Product\n#----Inherited from source cube view\nsDim = 'Product';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pProduct, 1 );\n\n\n#--Material Price Group\nsDim = 'Material Price Group';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, 'Total Material Price Groups', 1 );\n\n#--Transaction Currency\n#----Inherited from source cube view\nsDim = 'Transaction Currency';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, pTransactionCurrency, 1 );\n\n\n#--Reporting Currency\nsDim = 'Reporting Currency';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\nSubsetElementInsert( sDim, sSubset, 'Local Currency', 1 );\n\n\n#--Sales Measures\nsDim = 'Sales Measures';\nIF( SubsetExists(  sDim, sSubset ) = 0 );\n    SubsetCreate( sDim, sSubset );\nELSE;\n    SubsetDeleteAllElements( sDim, sSubset );\nENDIF;\n\nViewSubsetAssign( sCube, sView, sDim, sSubset);\n\n\n#--Depends on if we get Volume or Amount in Local Currency\nIF( pMeasure @= 'Volume');\n    #-- We will simply look at Units\n    sSalesMeasure = 'Units';\nELSE;\n    IF( pGFSGroupAccount @= 'Total GFS Group Accounts');\n        sSalesMeasure = 'GFS Group Accounts';\n    ELSE;\n        #--We might need to add the combined measure for Sales Revenue related items\n        IF( pGFSGroupAccount @= 'IS1000' % pGFSGroupAccount @= 'IS1010'  );\n            sSalesMeasureAdditional = 'IS1000/IS1010';\n            SubsetElementInsert( sDim, sSubset, sSalesMeasureAdditional, 1 );\n        ENDIF;\n\n        #-- We will look at the Group Account rollup in Measures\n        sSalesMeasure = pGFSGroupAccount;\n    ENDIF;\nENDIF;\nSubsetElementInsert( sDim, sSubset, sSalesMeasure, 1 );\n#==========================================================\n\n\n#=====FORMAT VIEW=====\nViewTitleDimensionSet( sCube, sView, 'Scenario');\nViewTitleDimensionSet( sCube, sView, 'Sales Source');\nViewTitleDimensionSet( sCube, sView, 'Plant and Company Code');\nViewTitleDimensionSet( sCube, sView, 'Country');\nViewTitleDimensionSet( sCube, sView, 'Distribution Channel');\nViewTitleDimensionSet( sCube, sView, 'Product');\nViewTitleDimensionSet( sCube, sView, 'Material price Group');\nViewTitleDimensionSet( sCube, sView, 'Transaction Currency');\nViewTitleDimensionSet( sCube, sView, 'Reporting Currency');\n\nViewRowDimensionSet( sCube, sView, 'Customer', 1);\nViewRowDimensionSet( sCube, sView, 'Sales Measures', 2);\n\nViewColumnDimensionSet( sCube, sView, 'Period', 1);\n\nViewRowSuppressZeroesSet( sCube, sView, 1 );\n#=====================\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n\nRETURNVIEWHANDLE( sCube, sView );\n"
+}

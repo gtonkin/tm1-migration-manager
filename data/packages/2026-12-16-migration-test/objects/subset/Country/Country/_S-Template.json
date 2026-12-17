@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Country␟Country␟_S-Template",
+ "body": {
+  "Dimension": "Country",
+  "Hierarchy": "Country",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "UA"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:30:58Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes_Country",
+ "body": {
+  "Name": "}ElementAttributes_Country",
+  "Dimensions": [
+   "Country",
+   "}ElementAttributes_Country"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+  "LastDataUpdate": "2026-11-30T06:12:40.945Z",
+  "retrieved_at": "2026-12-16T07:36:39Z"
+ }
+}

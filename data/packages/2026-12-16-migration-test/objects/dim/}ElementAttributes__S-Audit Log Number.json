@@ -1,0 +1,18 @@
+{
+ "ref": "dim:}ElementAttributes__S-Audit Log Number",
+ "body": {
+  "Name": "}ElementAttributes__S-Audit Log Number",
+  "Hierarchies": {
+   "}ElementAttributes__S-Audit Log Number": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T12:35:30Z",
+  "member_limit": 200000
+ }
+}

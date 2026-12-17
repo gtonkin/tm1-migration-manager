@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Sales Measures␟Sales Measures␟_S-Template",
+ "body": {
+  "Dimension": "Sales Measures",
+  "Hierarchy": "Sales Measures",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "Units"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:33:11Z",
+  "member_limit": 200
+ }
+}

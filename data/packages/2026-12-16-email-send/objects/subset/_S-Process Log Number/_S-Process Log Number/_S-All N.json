@@ -1,0 +1,12 @@
+{
+ "ref": "subset:_S-Process Log Number␟_S-Process Log Number␟_S-All N",
+ "body": {
+  "Dimension": "_S-Process Log Number",
+  "Hierarchy": "_S-Process Log Number",
+  "Name": "_S-All N",
+  "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Process Log Number] )}, 0)}"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:28:37Z"
+ }
+}

@@ -1,0 +1,552 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#--Process Description: Transfers planned Sales values to Accounts Payable
+#--Sales measures map to Accounts Payable measures through the Sales Measures attribute Accounts Payable Measure (only Freight Recoveries Paid is mapped)
+#--The payable sits on the paying company, against its Sales - Freight Recovery Vendor and that vendor's Trading Partner (e.g. 1091 -> S1093TR / S1093)
+#--Process Type: data-view-source
+#--Parameters: pCompanyCode, pPeriodTargetStart, pPeriodTargetEnd
+#--Data Source: Sales view, Rolling Forecast, Total Sales Sources, # Reporting Currency
+#--Change Log:
+#--20261214-CJC: A run for one company only posts to that company, the only area that was zeroed out, so repeating it no longer
+#--  duplicates freight. A run for all companies gives the same result as before
+#--20261119-CJC: Vendor read from the paying company, intercompany customers only, attribute name aligned, headers and messages corrected
+#===============
+
+
+#=====CHILD PROCESSES=====
+#--_S-System-Process Log-Initialize, _S-View-Data Source, _S-View-Zero, _S-System-Email Send, _S-System-Process Log-Finalize
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+sTM1User         = TM1User();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',    sThisProcessName,
+                                'pParameters', Expand( '%pCompanyCode%|%pPeriodTargetStart%|%pPeriodTargetEnd%' )
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#--Constants
+nRollbackOnError      = 0;
+sScenario             = 'Rolling Forecast';
+sReportingCurrency    = '# Reporting Currency';
+sSourceSalesTotal     = 'Total Sales Sources';
+sSourceSalesCube      = 'Sales Cube';
+sInterCompanyNone     = 'Non-Intercompany';
+
+#--Timestamps
+sTimeNow              = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+MinorErrorLogMax      = -1;
+
+#--Cubes
+sCube.Sales           = 'Sales';
+sCube.AccountsPayable = 'Accounts Payable';
+
+#--Dimensions
+sDim.CompanyCode      = 'Company Code';
+sDim.Period           = 'Period';
+sDim.ScenarioPeriod   = '_S-Scenario-Period';
+sDim.Vendor           = 'Vendor';
+sDim.Vendor.Shadow    = '_S-Vendor';
+sDim.Customer.Shadow  = '_S-Customer';
+sDim.InterCompany     = 'Intercompany';
+sDim.SalesMeasures    = 'Sales Measures';
+sDim.APMeasures       = 'Accounts Payable Measures';
+
+#--Temporary objects
+sView                 = Expand( '_S-%sThisProcessName%_%sTimeNow%_' ) | NumberToString( INT( Rand() * 10^9 ) );
+sSubset               = sView;
+sSubsetAllN           = '_S-All N';
+
+#--Control
+sProcessQuit          = '';
+nProcessQuit          = 0;
+nErrorCount           = 0;
+nRecordCount          = 0;
+
+#--Read by the Epilog even if the Prolog stops early
+nLogging              = 0;
+sNoRecordsNote        = '';
+#===================
+
+
+#=====DETERMINE USER=====
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#========================
+
+
+#=====VALIDATION=====
+#Region Company Code
+IF( pCompanyCode @<> '' );
+    IF( DIMIX( sDim.CompanyCode, pCompanyCode ) = 0 );
+        sProcessQuit = Expand( 'Invalid Company Code: %pCompanyCode%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+
+    IF( ELLEV( sDim.CompanyCode, pCompanyCode ) <> 0 );
+        sProcessQuit = Expand( 'Invalid Company Code: %pCompanyCode% is a consolidated element' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+
+    #--Principal name, because the Data tab compares it with the company codes it posts to
+    pCompanyCode = DimensionElementPrincipalName( sDim.CompanyCode, pCompanyCode );
+ENDIF;
+#EndRegion
+
+#Region Period
+IF( DIMIX( sDim.Period, pPeriodTargetStart ) = 0 );
+    sProcessQuit = Expand( 'Invalid Start Period: %pPeriodTargetStart%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetStart ) <> 0 );
+    sProcessQuit = Expand( 'Invalid Start Period: %pPeriodTargetStart% is a consolidated element' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( DIMIX( sDim.Period, pPeriodTargetEnd ) = 0 );
+    sProcessQuit = Expand( 'Invalid End Period: %pPeriodTargetEnd%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetEnd ) <> 0 );
+    sProcessQuit = Expand( 'Invalid End Period: %pPeriodTargetEnd% is a consolidated element' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+sFiscalPeriodTargetStart = ATTRS( sDim.Period, pPeriodTargetStart, 'Fiscal Period' );
+sFiscalPeriodTargetEnd   = ATTRS( sDim.Period, pPeriodTargetEnd,   'Fiscal Period' );
+nFiscalYearStart         = StringToNumber( SUBST( sFiscalPeriodTargetStart, 1, 4 ) );
+nFiscalYearEnd           = StringToNumber( SUBST( sFiscalPeriodTargetEnd,   1, 4 ) );
+nFiscalMonthStart        = StringToNumber( SUBST( sFiscalPeriodTargetStart, 6, 2 ) );
+nFiscalMonthEnd          = StringToNumber( SUBST( sFiscalPeriodTargetEnd,   6, 2 ) );
+
+IF( nFiscalYearEnd < nFiscalYearStart % ( nFiscalYearEnd = nFiscalYearStart & nFiscalMonthEnd < nFiscalMonthStart ) );
+    sProcessQuit = Expand( 'The Target Period End %pPeriodTargetEnd% is before the Target Period Start %pPeriodTargetStart%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====CREATE THE PERIOD SUBSET FOR BASE VALUES=====
+#Region
+IF( SubsetExists( sDim.Period, sSubset ) = 0 );
+    SubsetCreate( sDim.Period, sSubset, 0 );
+ELSE;
+    SubsetDeleteAllElements( sDim.Period, sSubset );
+ENDIF;
+#EndRegion
+#==================================================
+
+
+#=====DEFINE BASE PERIODS SUBSET=====
+#Region
+sPeriod = pPeriodTargetStart;
+
+WHILE( DimensionElementExists( sDim.Period, sPeriod ) <> 0 );
+    IF( ElementIsComponent( sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, sScenario | '-Actual Periods' ) <> 0 );
+        sProcessQuit = Expand( 'Period %sPeriod% is part of the Actual Periods in Scenario %sScenario%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+
+    SubsetElementInsert( sDim.Period, sSubset, sPeriod, 1 );
+    sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+END;
+#EndRegion
+#====================================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+#Region
+IF( pCompanyCode @= '' );
+    sDataSourcePlants = '{Descendants([Plant and Company Code].[Plant and Company Code].[Total Company Codes], 1)}';
+ELSE;
+    sDataSourcePlants = pCompanyCode;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube',             sCube.Sales,
+                                'pName',             sView,
+                                'pCreateDestroy',    'C',
+                                'pPar1',             sScenario,
+                                'pPar2',             sSubset,
+                                'pPar3',             sSourceSalesTotal,
+                                'pPar4',             sDataSourcePlants,
+                                'pPar5',             'Total Countries',
+                                'pPar6',             sSubsetAllN,
+                                'pPar7',             'Total Distribution Channels',
+                                'pPar8',             sSubsetAllN,
+                                'pPar9',             'Total Material Price Groups',
+                                'pPar10',            sSubsetAllN,
+                                'pPar11',            sReportingCurrency,
+                                'pPar12',            sSubsetAllN,
+                                'pTemporaryObjects', 0
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Could not create view %sCube.Sales% - %sView%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView      = sView;
+#EndRegion
+#====================================
+
+
+#=====ACCOUNTS PAYABLE - VIEW ZERO OUT TARGET AREA=====
+#Region
+IF( pCompanyCode @= '' );
+    sZeroOutCompanyCodes = sSubsetAllN;
+ELSE;
+    sZeroOutCompanyCodes = pCompanyCode;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube', sCube.AccountsPayable,
+                                'pPar1', sScenario,
+                                'pPar2', sSubset,
+                                'pPar3', sSourceSalesCube,
+                                'pPar4', sZeroOutCompanyCodes,
+                                'pPar5', sSubsetAllN,
+                                'pPar6', sSubsetAllN,
+                                'pPar7', sSubsetAllN,
+                                'pPar8', sReportingCurrency,
+                                'pPar9', sSubsetAllN
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Zero out process failed on %sCube.AccountsPayable%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#======================================================
+
+
+#=====CUBE LOGGING=====
+nLogging = CubeGetLogChanges( sCube.AccountsPayable );
+IF( nLogging <> 0 );
+    CubeSetLogChanges( sCube.AccountsPayable, 0 );
+ENDIF;
+#======================
+
+#SECTION Metadata
+
+#=====SKIPS=====
+sAPMeasure = ATTRS( sDim.SalesMeasures, vMeasure, 'Accounts Payable Measure' );
+
+IF( sAPMeasure @= '' );
+    ItemSkip;
+ENDIF;
+
+sCustomerTradingPartner = ATTRS( sDim.Customer.Shadow, vCustomer, 'Trading Partner' );
+
+IF( sCustomerTradingPartner @= '' % sCustomerTradingPartner @= sInterCompanyNone );
+    ItemSkip;
+ENDIF;
+#===============
+
+
+#=====VALIDATE COMPANY CODES=====
+IF( DIMIX( sDim.CompanyCode, vPlant ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: The Company Code rollup %vPlant% from the Plant and Company Code dimension does not exist in the Company Code dimension' ) );
+ENDIF;
+#================================
+
+#SECTION Data
+
+#=====SKIPS=====
+sAPMeasure = ATTRS( sDim.SalesMeasures, vMeasure, 'Accounts Payable Measure' );
+
+IF( sAPMeasure @= '' );
+    ItemSkip;
+ENDIF;
+
+sCustomerTradingPartner = ATTRS( sDim.Customer.Shadow, vCustomer, 'Trading Partner' );
+
+IF( sCustomerTradingPartner @= '' % sCustomerTradingPartner @= sInterCompanyNone );
+    ItemSkip;
+ENDIF;
+#===============
+
+#=====VALIDATE COMPANY CODES=====
+
+IF( pCompanyCode @<> '' );
+    IF( DIMIX( sDim.CompanyCode, pCompanyCode ) = 0 );
+        sProcessQuit = Expand( 'Invalid Company Code: %pCompanyCode%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+ENDIF;
+
+#================================
+
+
+#=====FREIGHT RECOVERIES PAID=====
+
+#--Determine the Company Code that the intercompany customer belongs to
+#--Example:
+#--Customer = S1091TELDE
+#--Customer Trading Partner = S1091
+#--Company Code Cognos Code = S1091
+#--Target AP Company Code = 1091
+
+
+IF( sCustomerTradingPartner @= '' );
+    ItemReject( Expand( '%sThisProcessName%: Customer %vCustomer% has no Trading Partner' ) );
+ENDIF;
+
+#--Find the Company Code whose Cognos Code matches the Customer Trading Partner
+sTargetCompanyCode = '';
+
+nCompanyCount = DIMSIZ( sDim.CompanyCode );
+nCompanyIndex = 1;
+
+WHILE( nCompanyIndex <= nCompanyCount );
+
+    sCheckCompanyCode = DIMNM( sDim.CompanyCode, nCompanyIndex );
+    sCognosCode = ATTRS( sDim.CompanyCode, sCheckCompanyCode, 'Cognos Code' );
+
+    IF( sCognosCode @= sCustomerTradingPartner );
+        sTargetCompanyCode = sCheckCompanyCode;
+        BREAK;
+    ENDIF;
+
+    nCompanyIndex = nCompanyIndex + 1;
+
+END;
+
+IF( sTargetCompanyCode @= '' );
+    ItemReject( Expand( '%sThisProcessName%: No Company Code found with Cognos Code %sCustomerTradingPartner% for Customer %vCustomer%' ) );
+ENDIF;
+
+#--A run for one company only posts to that company
+IF( pCompanyCode @<> '' & sTargetCompanyCode @<> pCompanyCode );
+    ItemSkip;
+ENDIF;
+
+#--Get the Freight Recovery Vendor
+sVendor = ATTRS( sDim.CompanyCode, sTargetCompanyCode, 'Sales - Freight Recovery Vendor' );
+
+IF( sVendor @= '' );
+    ItemReject( Expand( '%sThisProcessName%: Company Code %sTargetCompanyCode% has no Sales - Freight Recovery Vendor' ) );
+ENDIF;
+
+IF( DIMIX( sDim.Vendor, sVendor ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: Company Code %sTargetCompanyCode% has an invalid Sales - Freight Recovery Vendor: %sVendor%' ) );
+ENDIF;
+
+
+#--Get the Trading Partner
+sInterCompany = ATTRS( sDim.Vendor.Shadow, sVendor, 'Trading Partner' );
+
+IF( sInterCompany @= '' );
+    ItemReject( Expand( '%sThisProcessName%: Vendor %sVendor% has no Trading Partner' ) );
+ENDIF;
+
+IF( DIMIX( sDim.InterCompany, sInterCompany ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: Vendor %sVendor% has an invalid Trading Partner: %sInterCompany%' ) );
+ENDIF;
+
+#--Validate AP Measure
+IF( DimensionElementExists( sDim.APMeasures, sAPMeasure ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: The Sales Measure %vMeasure% is linked to an incorrect Accounts Payable Measure: %sAPMeasure%' ) );
+ENDIF;
+
+#=================================
+
+#=====FREIGHT RECOVERIES PAID=====
+#--Example: 1091 loads Freight Recoveries Paid against customer S1091TELDE
+# #--Company Code = 1091 (paying entity), Vendor = S1093TR (1091's Sales - Freight Recovery Vendor), Intercompany = S1093 (the vendor's Trading Partner)
+# sVendor = ATTRS( sDim.CompanyCode, vPlant, 'Sales - Freight Recovery Vendor' );
+
+# IF( sVendor @= '' );
+#     ItemReject( Expand( '%sThisProcessName%: Company Code %vPlant% has no Sales - Freight Recovery Vendor' ) );
+# ENDIF;
+
+# IF( DIMIX( sDim.Vendor, sVendor ) = 0 );
+#     ItemReject( Expand( '%sThisProcessName%: Company Code %vPlant% has an invalid Sales - Freight Recovery Vendor: %sVendor%' ) );
+# ENDIF;
+
+# sInterCompany = ATTRS( sDim.Vendor.Shadow, sVendor, 'Trading Partner' );
+
+# IF( DIMIX( sDim.InterCompany, sInterCompany ) = 0 );
+#     ItemReject( Expand( '%sThisProcessName%: Vendor %sVendor% has an invalid Trading Partner: %sInterCompany%' ) );
+# ENDIF;
+
+# IF( DimensionElementExists( sDim.APMeasures, sAPMeasure ) = 0 );
+#     ItemReject( Expand( '%sThisProcessName%: The Sales Measure %vMeasure% is linked to an incorrect Accounts Payable Measure: %sAPMeasure%' ) );
+# ENDIF;
+#=================================
+
+nRecordCount = nRecordCount + 1;
+
+#=====WRITE TO ACCOUNTS PAYABLE CUBE=====
+CellIncrementN( vValue * -1,
+                sCube.AccountsPayable,
+                vScenario,
+                vPeriod,
+                sSourceSalesCube,
+                sTargetCompanyCode,
+                sInterCompany,
+                sVendor,
+                vTransactionCurrency,
+                vReportingCurrency,
+                'Freight Recoveries Paid'
+              );
+#========================================
+
+#SECTION Epilog
+
+#=====CLEAN UP DATA SOURCE=====
+#Region
+IF( ViewExists( sCube.Sales, sView ) = 1 );
+    nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                    'pCube',          sCube.Sales,
+                                    'pName',          sView,
+                                    'pCreateDestroy', 'D'
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Unable to clean up data source %sView%. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+
+IF( SubsetExists( sDim.Period, sSubset ) = 1 );
+    SubsetDestroy( sDim.Period, sSubset );
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====CUBE LOGGING=====
+IF( nLogging <> 0 );
+    CubeSetLogChanges( sCube.AccountsPayable, 1 );
+ENDIF;
+#======================
+
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+IF( nRecordCount = 0 & nProcessQuit = 0 );
+    sNoRecordsNote = ' - No data records were processed';
+    LogOutput( 'INFO', Expand( '%sThisProcessName%: No data records were processed (Company Code %pCompanyCode%)' ) );
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',       sEmailTo,
+                                    'pProcess',  sThisProcessName,
+                                    'pSubject',  Expand( '%sThisProcessName% - No data records' ),
+                                    'pBodyText', Expand( 'Completed with no data records to transfer (Company Code %pCompanyCode%)' ),
+                                    'pBodyFile', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the no-records email. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    IF( sProcessQuit @= '' );
+        sProcessQuit = 'Errors encountered during execution';
+    ENDIF;
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nProcessQuit <> 0 );
+    sStatus = Expand( 'Failed - %sProcessQuit%' );
+ELSEIF( nErrorCount <> 0 );
+    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';
+ELSE;
+    sStatus = 'Completed: ' | NumberToString( nRecordCount ) | sNoRecordsNote;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError',   nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+    IF( nRollbackOnError = 1 );
+        ProcessError();
+    ELSE;
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#=========================================

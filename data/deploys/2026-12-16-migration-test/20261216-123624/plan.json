@@ -1,0 +1,1388 @@
+{
+ "package": "Migration Test",
+ "target": "Migration / Migration",
+ "version": "12.6.6",
+ "run_id": "20261216-123624",
+ "source": "Aspen AHC DEV / AHC Commercial",
+ "user": "georg",
+ "started": "2026-12-16T12:36:19Z",
+ "finished": "2026-12-16T12:36:24Z",
+ "cancelled": false,
+ "items": [
+  {
+   "item": "dim:_S-Audit Log Measures",
+   "label": "_S-Audit Log Measures",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 5,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Audit Log Number",
+   "label": "_S-Audit Log Number",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 229,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Audit Log Measures",
+   "label": "}ElementAttributes__S-Audit Log Measures",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Audit Log Number",
+   "label": "}ElementAttributes__S-Audit Log Number",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-Audit Log",
+   "label": "_S-Audit Log",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Audit Log Measures",
+   "label": "}ElementAttributes__S-Audit Log Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Audit Log Number",
+   "label": "}ElementAttributes__S-Audit Log Number",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:_S-System-Audit Log-Populate",
+   "label": "_S-System-Audit Log-Populate",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 82,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  }
+ ],
+ "steps": [
+  {
+   "item": "dim:_S-Audit Log Measures",
+   "what": "Create dimension _S-Audit Log Measures",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Audit Log Measures",
+    "Hierarchies": [
+     {
+      "Name": "_S-Audit Log Measures"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:19Z",
+   "ms": 1359,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Audit Log Measures",
+   "what": "Add 4 member(s) to _S-Audit Log Measures:_S-Audit Log Measures: DateTime (String), User (String), Process (String), Parameters (String)",
+   "method": "POST",
+   "path": "Dimensions('_S-Audit%20Log%20Measures')/Hierarchies('_S-Audit%20Log%20Measures')/Elements",
+   "body": [
+    {
+     "Name": "DateTime",
+     "Type": "String"
+    },
+    {
+     "Name": "User",
+     "Type": "String"
+    },
+    {
+     "Name": "Process",
+     "Type": "String"
+    },
+    {
+     "Name": "Parameters",
+     "Type": "String"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:20Z",
+   "ms": 625,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Audit Log Number",
+   "what": "Create dimension _S-Audit Log Number",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-Audit Log Number",
+    "Hierarchies": [
+     {
+      "Name": "_S-Audit Log Number"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:21Z",
+   "ms": 467,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-Audit Log Number",
+   "what": "Add 228 member(s) to _S-Audit Log Number:_S-Audit Log Number: 0001 (Numeric), 0002 (Numeric), 0003 (Numeric), 0004 (Numeric), 0005 (Numeric) and 223 more",
+   "method": "POST",
+   "path": "Dimensions('_S-Audit%20Log%20Number')/Hierarchies('_S-Audit%20Log%20Number')/Elements",
+   "body": [
+    {
+     "Name": "0001",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0002",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0003",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0004",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0005",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0006",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0007",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0008",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0009",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0010",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0011",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0012",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0013",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0014",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0015",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0016",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0017",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0018",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0019",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0020",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0021",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0022",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0023",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0024",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0025",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0026",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0027",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0028",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0029",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0030",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0031",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0032",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0033",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0034",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0035",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0036",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0037",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0038",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0039",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0040",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0041",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0042",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0043",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0044",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0045",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0046",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0047",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0048",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0049",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0050",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0051",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0052",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0053",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0054",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0055",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0056",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0057",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0058",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0059",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0060",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0061",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0062",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0063",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0064",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0065",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0066",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0067",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0068",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0069",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0070",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0071",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0072",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0073",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0074",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0075",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0076",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0077",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0078",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0079",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0080",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0081",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0082",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0083",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0084",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0085",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0086",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0087",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0088",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0089",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0090",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0091",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0092",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0093",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0094",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0095",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0096",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0097",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0098",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0099",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0100",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0101",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0102",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0103",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0104",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0105",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0106",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0107",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0108",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0109",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0110",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0111",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0112",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0113",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0114",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0115",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0116",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0117",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0118",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0119",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0120",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0121",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0122",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0123",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0124",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0125",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0126",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0127",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0128",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0129",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0130",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0131",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0132",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0133",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0134",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0135",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0136",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0137",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0138",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0139",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0140",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0141",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0142",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0143",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0144",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0145",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0146",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0147",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0148",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0149",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0150",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0151",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0152",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0153",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0154",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0155",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0156",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0157",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0158",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0159",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0160",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0161",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0162",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0163",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0164",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0165",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0166",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0167",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0168",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0169",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0170",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0171",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0172",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0173",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0174",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0175",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0176",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0177",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0178",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0179",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0180",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0181",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0182",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0183",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0184",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0185",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0186",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0187",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0188",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0189",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0190",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0191",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0192",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0193",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0194",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0195",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0196",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0197",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0198",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0199",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0200",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0201",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0202",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0203",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0204",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0205",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0206",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0207",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0208",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0209",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0210",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0211",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0212",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0213",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0214",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0215",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0216",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0217",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0218",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0219",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0220",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0221",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0222",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0223",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0224",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0225",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0226",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0227",
+     "Type": "Numeric"
+    },
+    {
+     "Name": "0228",
+     "Type": "Numeric"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:21Z",
+   "ms": 485,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Audit Log Measures",
+   "what": "Create dimension }ElementAttributes__S-Audit Log Measures",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "}ElementAttributes__S-Audit Log Measures",
+    "Hierarchies": [
+     {
+      "Name": "}ElementAttributes__S-Audit Log Measures"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:22Z",
+   "ms": 530,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Audit Log Number",
+   "what": "Create dimension }ElementAttributes__S-Audit Log Number",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "}ElementAttributes__S-Audit Log Number",
+    "Hierarchies": [
+     {
+      "Name": "}ElementAttributes__S-Audit Log Number"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:22Z",
+   "ms": 483,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "cube:_S-Audit Log",
+   "what": "Create cube _S-Audit Log (2 dimensions)",
+   "method": "POST",
+   "path": "Cubes",
+   "body": {
+    "Name": "_S-Audit Log",
+    "Dimensions@odata.bind": [
+     "Dimensions('_S-Audit Log Number')",
+     "Dimensions('_S-Audit Log Measures')"
+    ]
+   },
+   "needs": [
+    "dim:_S-Audit Log Number",
+    "dim:_S-Audit Log Measures"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "the cube already exists on the Target and is never recreated; left as it is",
+   "split": false,
+   "at": "2026-12-16T12:36:23Z",
+   "ms": 500,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Audit Log-Populate",
+   "what": "Create process _S-System-Audit Log-Populate",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "_S-System-Audit Log-Populate",
+    "PrologProcedure": "\r\n#=====CUBE LOGGING=====\r\nCELLPUTS('NO','}CubeProperties','_S-Audit Log','LOGGING');\r\n#========================\r\n\r\nCubeClearData( '_S-Audit Log' );\r\n\r\nnLine = 1;",
+    "MetadataProcedure": "",
+    "DataProcedure": "\r\nsLine=NumberToStringEx( nLine, '0000', '', '' );\r\nIF(DIMIX('_S-Audit Log Number', sLine) = 0);\r\n    DimensionElementInsertDirect( '_S-Audit Log Number', '', sLine, 'N' );\r\nENDIF;\r\n\r\nCellPutS( vDateTime,   '_S-Audit Log', sLine, 'DateTime' );\r\nCellPutS( vProcess,    '_S-Audit Log', sLine, 'Process' );\r\nCellPutS( vUser,       '_S-Audit Log', sLine, 'User' );\r\nCellPutS( vParameters, '_S-Audit Log', sLine, 'Parameters' );\r\n\r\nnLine=nLine+1;",
+    "EpilogProcedure": "\r\nDimensionUpdateDirect( '_S-Audit Log Number' );\r\n\r\n#=====CUBE LOGGING=====\r\nCELLPUTS('YES','}CubeProperties','_S-Audit Log','LOGGING');\r\n#========================",
+    "DataSource": {
+     "Type": "ASCII",
+     "asciiDecimalSeparator": ".",
+     "asciiDelimiterChar": ",",
+     "asciiDelimiterType": "Character",
+     "asciiHeaderRecords": 0,
+     "asciiQuoteCharacter": "\"",
+     "asciiThousandSeparator": ",",
+     "dataSourceNameForClient": "..\\Logs\\Audit.txt",
+     "dataSourceNameForServer": "..\\Logs\\Audit.txt"
+    },
+    "Parameters": [],
+    "Variables": [
+     {
+      "Name": "vDateTime",
+      "Type": "String",
+      "Position": 1,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vProcess",
+      "Type": "String",
+      "Position": 2,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vUser",
+      "Type": "String",
+      "Position": 3,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vParameters",
+      "Type": "String",
+      "Position": 4,
+      "StartByte": 0,
+      "EndByte": 0
+     }
+    ],
+    "HasSecurityAccess": false
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('_S-System-Audit%20Log-Populate')",
+     "body": {
+      "Name": "_S-System-Audit Log-Populate",
+      "PrologProcedure": "\r\n#=====CUBE LOGGING=====\r\nCELLPUTS('NO','}CubeProperties','_S-Audit Log','LOGGING');\r\n#========================\r\n\r\nCubeClearData( '_S-Audit Log' );\r\n\r\nnLine = 1;",
+      "MetadataProcedure": "",
+      "DataProcedure": "\r\nsLine=NumberToStringEx( nLine, '0000', '', '' );\r\nIF(DIMIX('_S-Audit Log Number', sLine) = 0);\r\n    DimensionElementInsertDirect( '_S-Audit Log Number', '', sLine, 'N' );\r\nENDIF;\r\n\r\nCellPutS( vDateTime,   '_S-Audit Log', sLine, 'DateTime' );\r\nCellPutS( vProcess,    '_S-Audit Log', sLine, 'Process' );\r\nCellPutS( vUser,       '_S-Audit Log', sLine, 'User' );\r\nCellPutS( vParameters, '_S-Audit Log', sLine, 'Parameters' );\r\n\r\nnLine=nLine+1;",
+      "EpilogProcedure": "\r\nDimensionUpdateDirect( '_S-Audit Log Number' );\r\n\r\n#=====CUBE LOGGING=====\r\nCELLPUTS('YES','}CubeProperties','_S-Audit Log','LOGGING');\r\n#========================",
+      "DataSource": {
+       "Type": "ASCII",
+       "asciiDecimalSeparator": ".",
+       "asciiDelimiterChar": ",",
+       "asciiDelimiterType": "Character",
+       "asciiHeaderRecords": 0,
+       "asciiQuoteCharacter": "\"",
+       "asciiThousandSeparator": ",",
+       "dataSourceNameForClient": "..\\Logs\\Audit.txt",
+       "dataSourceNameForServer": "..\\Logs\\Audit.txt"
+      },
+      "Parameters": [],
+      "Variables": [
+       {
+        "Name": "vDateTime",
+        "Type": "String",
+        "Position": 1,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vProcess",
+        "Type": "String",
+        "Position": 2,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vUser",
+        "Type": "String",
+        "Position": 3,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vParameters",
+        "Type": "String",
+        "Position": 4,
+        "StartByte": 0,
+        "EndByte": 0
+       }
+      ],
+      "HasSecurityAccess": false
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:23Z",
+   "ms": 453,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Audit Log-Populate",
+   "what": "Compile process _S-System-Audit Log-Populate (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('_S-System-Audit%20Log-Populate')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T12:36:24Z",
+   "ms": 250,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  }
+ ],
+ "dry_run": false,
+ "at": "2026-12-16T12:36:24Z"
+}

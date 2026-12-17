@@ -1,0 +1,45 @@
+SKIPCHECK;
+FEEDSTRINGS;
+#=====BLOCK COMPANY CODE ROLLUPS NOT IN COMPANY CODE DIMENSION=====
+#--Make sure it is a Consolidated item, is a child of Total Company Codes and check that it is a member in Company Codes dimension
+[]=S: IF( ELLEV( 'Plant and Company Code', !Plant and Company Code ) = 0, STET, CONTINUE );
+[]=S: IF(  ELISPAR( 'Plant and Company Code', 'Total Company Codes', !Plant and Company Code ) = 0, STET, CONTINUE );
+
+[]=S: IF(  DIMIX( 'Company Code', !Plant and Company Code ) = 0, 'NOT IN COMPANY CODE DIMENSION', CONTINUE );
+#==================================================================
+
+#=====COMPANY CODE=====
+['}ElementAttributes_Plant and Company Code':'}ElementAttributes_Plant and Company Code':'Company Code']
+= S: IF( DIMIX( 'Company Code', !Plant and Company Code ) = 0, STET, !Plant and Company Code );
+
+#======================
+
+#=====COMPANY CODE CAPTION=====
+['}ElementAttributes_Plant and Company Code':'}ElementAttributes_Plant and Company Code':'Caption']
+=S: ATTRS( 'Company Code', !Plant and Company Code, 'Caption' );
+
+#==============================
+
+
+#=====COMPANY CODE CURRENCY=====
+['}ElementAttributes_Plant and Company Code':'}ElementAttributes_Plant and Company Code':'Currency']
+=S: ATTRS( 'Company Code', !Plant and Company Code, 'Currency' );
+
+#===============================
+
+
+#=====COGNOS CODE=====
+['}ElementAttributes_Plant and Company Code':'}ElementAttributes_Plant and Company Code':'Cognos Code']
+=S: ATTRS( 'Company Code', !Plant and Company Code, 'Cognos Code' );
+#=====================
+
+
+#=====COUNTRY CODE=====
+['}ElementAttributes_Plant and Company Code':'}ElementAttributes_Plant and Company Code':'Country Code']
+=S: ATTRS( 'Company Code', !Plant and Company Code, 'Country' );
+#=====================
+
+#=====Sales - Freight Recovery Cost Company=====
+['}ElementAttributes_Plant and Company Code':'}ElementAttributes_Plant and Company Code':'Sales - Freight Recovery Cost Company']
+=S: ATTRS( 'Company Code', !Plant and Company Code, 'Sales - Freight Recovery Cost Company' );
+#=====================

@@ -1,0 +1,38 @@
+{
+ "ref": "view:_S-Process Log␟Default",
+ "body": {
+  "Cube": "_S-Process Log",
+  "Name": "Default",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "_S-Process Log Measures",
+    "Hierarchy": "_S-Process Log Measures",
+    "Subset": "Default",
+    "Expression": null
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "}Processes",
+    "Hierarchy": "}Processes",
+    "Subset": "_S-All N",
+    "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [}Processes] )}, 0)}"
+   }
+  ],
+  "Titles": [
+   {
+    "Dimension": "_S-Process Log Number",
+    "Hierarchy": "_S-Process Log Number",
+    "Subset": "_S-All N",
+    "Expression": "{TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Process Log Number] )}, 0)}"
+   }
+  ],
+  "SuppressEmptyColumns": false,
+  "SuppressEmptyRows": true,
+  "FormatString": "0.#########"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:26:51Z"
+ }
+}

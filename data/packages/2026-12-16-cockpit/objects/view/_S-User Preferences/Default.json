@@ -1,0 +1,31 @@
+{
+ "ref": "view:_S-User Preferences␟Default",
+ "body": {
+  "Cube": "_S-User Preferences",
+  "Name": "Default",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "_S-User Preferences",
+    "Hierarchy": "_S-User Preferences",
+    "Subset": "Default",
+    "Expression": "{TM1SUBSETALL( [_S-User Preferences] )}"
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "}Clients",
+    "Hierarchy": "}Clients",
+    "Subset": "Default",
+    "Expression": "{TM1SUBSETALL( [}Clients] )}"
+   }
+  ],
+  "Titles": [],
+  "SuppressEmptyColumns": false,
+  "SuppressEmptyRows": false,
+  "FormatString": "0.00"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:26:52Z"
+ }
+}

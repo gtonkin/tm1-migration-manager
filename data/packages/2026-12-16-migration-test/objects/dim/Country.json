@@ -1,0 +1,1380 @@
+{
+ "ref": "dim:Country",
+ "body": {
+  "Name": "Country",
+  "Hierarchies": {
+   "Country": {
+    "Attributes": {
+     "3 Digit Code": "Alias",
+     "Caption": "Alias",
+     "Deletion Flag": "String",
+     "Description": "Alias",
+     "Region": "String",
+     "Sub Region": "String"
+    },
+    "Elements": {
+     "Total Countries": "Consolidated",
+     "# Country": "Numeric",
+     "AE": "Numeric",
+     "AF": "Numeric",
+     "AL": "Numeric",
+     "AM": "Numeric",
+     "AO": "Numeric",
+     "AR": "Numeric",
+     "AT": "Numeric",
+     "AU": "Numeric",
+     "AZ": "Numeric",
+     "BA": "Numeric",
+     "BE": "Numeric",
+     "BG": "Numeric",
+     "BH": "Numeric",
+     "BL": "Numeric",
+     "BN": "Numeric",
+     "BR": "Numeric",
+     "BW": "Numeric",
+     "BY": "Numeric",
+     "CA": "Numeric",
+     "CC": "Numeric",
+     "CH": "Numeric",
+     "CL": "Numeric",
+     "CN": "Numeric",
+     "CO": "Numeric",
+     "CR": "Numeric",
+     "CS": "Numeric",
+     "CY": "Numeric",
+     "CZ": "Numeric",
+     "DE": "Numeric",
+     "DK": "Numeric",
+     "DZ": "Numeric",
+     "EC": "Numeric",
+     "EE": "Numeric",
+     "EG": "Numeric",
+     "ES": "Numeric",
+     "FI": "Numeric",
+     "FR": "Numeric",
+     "GB": "Numeric",
+     "GE": "Numeric",
+     "GH": "Numeric",
+     "GR": "Numeric",
+     "HK": "Numeric",
+     "HR": "Numeric",
+     "HU": "Numeric",
+     "ID": "Numeric",
+     "IE": "Numeric",
+     "IL": "Numeric",
+     "IN": "Numeric",
+     "IQ": "Numeric",
+     "IR": "Numeric",
+     "IS": "Numeric",
+     "IT": "Numeric",
+     "JO": "Numeric",
+     "JP": "Numeric",
+     "KE": "Numeric",
+     "KG": "Numeric",
+     "KR": "Numeric",
+     "KW": "Numeric",
+     "KZ": "Numeric",
+     "LB": "Numeric",
+     "LC": "Numeric",
+     "LK": "Numeric",
+     "LS": "Numeric",
+     "LT": "Numeric",
+     "LV": "Numeric",
+     "LY": "Numeric",
+     "MA": "Numeric",
+     "MD": "Numeric",
+     "MK": "Numeric",
+     "ML": "Numeric",
+     "MO": "Numeric",
+     "MT": "Numeric",
+     "MU": "Numeric",
+     "MW": "Numeric",
+     "MX": "Numeric",
+     "MY": "Numeric",
+     "MZ": "Numeric",
+     "NA": "Numeric",
+     "NG": "Numeric",
+     "NL": "Numeric",
+     "NO": "Numeric",
+     "OM": "Numeric",
+     "PA": "Numeric",
+     "PE": "Numeric",
+     "PH": "Numeric",
+     "PL": "Numeric",
+     "PR": "Numeric",
+     "PT": "Numeric",
+     "QA": "Numeric",
+     "RO": "Numeric",
+     "RS": "Numeric",
+     "RU": "Numeric",
+     "RW": "Numeric",
+     "SA": "Numeric",
+     "SC": "Numeric",
+     "SD": "Numeric",
+     "SDZ": "Numeric",
+     "SE": "Numeric",
+     "SG": "Numeric",
+     "SI": "Numeric",
+     "SK": "Numeric",
+     "SM": "Numeric",
+     "ST": "Numeric",
+     "SY": "Numeric",
+     "SZ": "Numeric",
+     "TD": "Numeric",
+     "TH": "Numeric",
+     "TN": "Numeric",
+     "TO": "Numeric",
+     "TR": "Numeric",
+     "TW": "Numeric",
+     "TZ": "Numeric",
+     "UA": "Numeric",
+     "UG": "Numeric",
+     "US": "Numeric",
+     "UZ": "Numeric",
+     "VN": "Numeric",
+     "YE": "Numeric",
+     "ZA": "Numeric",
+     "ZM": "Numeric",
+     "ZW": "Numeric",
+     "Total Regions": "Consolidated",
+     "AFRICA (R)": "Consolidated",
+     "AFRICA (SR)": "Consolidated",
+     "ASIA (R)": "Consolidated",
+     "ASIA (SR)": "Consolidated",
+     "BENELUX (R)": "Consolidated",
+     "BENELUX (SR)": "Consolidated",
+     "CANADA (R)": "Consolidated",
+     "CANADA (SR)": "Consolidated",
+     "CEE (R)": "Consolidated",
+     "BALTICS (SR)": "Consolidated",
+     "CZECH-SLOVAKIA (SR)": "Consolidated",
+     "HUNGARY-ADRIATICS (SR)": "Consolidated",
+     "POLAND (SR)": "Consolidated",
+     "ROMANIA-BALKANS (SR)": "Consolidated",
+     "CH AUS (R)": "Consolidated",
+     "AUS-CH (SR)": "Consolidated",
+     "FRANCE (R)": "Consolidated",
+     "FRANCE (SR)": "Consolidated",
+     "GERMANY (R)": "Consolidated",
+     "GERMANY (SR)": "Consolidated",
+     "MENA (R)": "Consolidated",
+     "MENA (SR)": "Consolidated",
+     "NORDICS (R)": "Consolidated",
+     "NORDICS (SR)": "Consolidated",
+     "RUSSIA CIS (R)": "Consolidated",
+     "CIS (SR)": "Consolidated",
+     "RUSSIA (SR)": "Consolidated",
+     "SOUTHERN EUROPE (R)": "Consolidated",
+     "GREECE-CYPRUS (SR)": "Consolidated",
+     "IBERIA (SR)": "Consolidated",
+     "ITALY-MALTA (SR)": "Consolidated",
+     "UK IE (R)": "Consolidated",
+     "UK-IRE (SR)": "Consolidated"
+    },
+    "AttributeValues": {
+     "Total Countries": {
+      "Caption": "Total Countries",
+      "3 Digit Code": "Total Countries",
+      "Deletion Flag": "N",
+      "Description": "Total Countries"
+     },
+     "# Country": {
+      "Caption": "# Country",
+      "3 Digit Code": "# Country",
+      "Deletion Flag": "N",
+      "Description": "# Country"
+     },
+     "AE": {
+      "Caption": "United Arab Emirates",
+      "3 Digit Code": "ARE",
+      "Description": "United Arab Emirates",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "AF": {
+      "Caption": "Afghanistan",
+      "3 Digit Code": "AFG",
+      "Description": "Afghanistan"
+     },
+     "AL": {
+      "Caption": "Albania",
+      "3 Digit Code": "ALB",
+      "Description": "Albania",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "AM": {
+      "Caption": "Armenia",
+      "3 Digit Code": "ARM",
+      "Description": "Armenia",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "AO": {
+      "Caption": "Angola",
+      "3 Digit Code": "AGO",
+      "Description": "Angola"
+     },
+     "AR": {
+      "Caption": "AR",
+      "3 Digit Code": "AR",
+      "Description": "AR"
+     },
+     "AT": {
+      "Caption": "Austria",
+      "3 Digit Code": "AUT",
+      "Description": "Austria",
+      "Region": "CH AUS",
+      "Sub Region": "AUS-CH"
+     },
+     "AU": {
+      "Caption": "Australia",
+      "3 Digit Code": "AUS",
+      "Description": "Australia"
+     },
+     "AZ": {
+      "Caption": "Azerbaijan",
+      "3 Digit Code": "AZE",
+      "Description": "Azerbaijan",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "BA": {
+      "Caption": "Bosnia and Herzegovina",
+      "3 Digit Code": "BIH",
+      "Description": "Bosnia and Herzegovina",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "BE": {
+      "Caption": "Belgium",
+      "3 Digit Code": "BEL",
+      "Description": "Belgium",
+      "Region": "BENELUX",
+      "Sub Region": "BENELUX"
+     },
+     "BG": {
+      "Caption": "Bulgaria",
+      "3 Digit Code": "BGR",
+      "Description": "Bulgaria",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "BH": {
+      "Caption": "Bahrain",
+      "3 Digit Code": "BHR",
+      "Description": "Bahrain",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "BL": {
+      "Caption": "BL",
+      "3 Digit Code": "BL",
+      "Description": "BL"
+     },
+     "BN": {
+      "Caption": "Brunei",
+      "3 Digit Code": "BRN",
+      "Description": "Brunei"
+     },
+     "BR": {
+      "Caption": "Brazil",
+      "3 Digit Code": "BRA",
+      "Description": "Brazil"
+     },
+     "BW": {
+      "Caption": "Botswana",
+      "3 Digit Code": "BWA",
+      "Description": "Botswana",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "BY": {
+      "Caption": "Belarus",
+      "3 Digit Code": "BLR",
+      "Description": "Belarus",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "CA": {
+      "Caption": "Canada",
+      "3 Digit Code": "CAN",
+      "Description": "Canada",
+      "Region": "CANADA",
+      "Sub Region": "CANADA"
+     },
+     "CC": {
+      "Caption": "Cocos (Keeling) Islands",
+      "3 Digit Code": "CCK",
+      "Description": "Cocos (Keeling) Islands"
+     },
+     "CH": {
+      "Caption": "Switzerland",
+      "3 Digit Code": "CHE",
+      "Description": "Switzerland",
+      "Region": "CH AUS",
+      "Sub Region": "AUS-CH"
+     },
+     "CL": {
+      "Caption": "Chile",
+      "3 Digit Code": "CHL",
+      "Description": "Chile"
+     },
+     "CN": {
+      "Caption": "China",
+      "3 Digit Code": "CHN",
+      "Description": "China",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "CO": {
+      "Caption": "Colombia",
+      "3 Digit Code": "COL",
+      "Description": "Colombia"
+     },
+     "CR": {
+      "Caption": "CR",
+      "3 Digit Code": "CR",
+      "Description": "CR"
+     },
+     "CS": {
+      "Caption": "Serbia and Montenegro (Historical code)",
+      "3 Digit Code": "SCG",
+      "Description": "Serbia and Montenegro (Historical code)",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "CY": {
+      "Caption": "Cyprus",
+      "3 Digit Code": "CYP",
+      "Description": "Cyprus",
+      "Region": "SOUTHERN EUROPE",
+      "Sub Region": "GREECE-CYPRUS"
+     },
+     "CZ": {
+      "Caption": "Czech Republic",
+      "3 Digit Code": "CZE",
+      "Description": "Czech Republic",
+      "Region": "CEE",
+      "Sub Region": "CZECH-SLOVAKIA"
+     },
+     "DE": {
+      "Caption": "Germany",
+      "3 Digit Code": "DEU",
+      "Description": "Germany",
+      "Region": "GERMANY",
+      "Sub Region": "GERMANY"
+     },
+     "DK": {
+      "Caption": "Denmark",
+      "3 Digit Code": "DNK",
+      "Description": "Denmark",
+      "Region": "NORDICS",
+      "Sub Region": "NORDICS"
+     },
+     "DZ": {
+      "Caption": "Algeria",
+      "3 Digit Code": "DZA",
+      "Description": "Algeria",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "EC": {
+      "Caption": "Ecuador",
+      "3 Digit Code": "ECU",
+      "Description": "Ecuador"
+     },
+     "EE": {
+      "Caption": "Estonia",
+      "3 Digit Code": "EST",
+      "Description": "Estonia",
+      "Region": "CEE",
+      "Sub Region": "BALTICS"
+     },
+     "EG": {
+      "Caption": "Egypt",
+      "3 Digit Code": "EGY",
+      "Description": "Egypt",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "ES": {
+      "Caption": "Spain",
+      "3 Digit Code": "ESP",
+      "Description": "Spain",
+      "Region": "SOUTHERN EUROPE",
+      "Sub Region": "IBERIA"
+     },
+     "FI": {
+      "Caption": "Finland",
+      "3 Digit Code": "FIN",
+      "Description": "Finland",
+      "Region": "NORDICS",
+      "Sub Region": "NORDICS"
+     },
+     "FR": {
+      "Caption": "France",
+      "3 Digit Code": "FRA",
+      "Description": "France",
+      "Region": "FRANCE",
+      "Sub Region": "FRANCE"
+     },
+     "GB": {
+      "Caption": "United Kingdom",
+      "3 Digit Code": "GBR",
+      "Description": "United Kingdom",
+      "Region": "UK IE",
+      "Sub Region": "UK-IRE"
+     },
+     "GE": {
+      "Caption": "Georgia",
+      "3 Digit Code": "GEO",
+      "Description": "Georgia",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "GH": {
+      "Caption": "Ghana",
+      "3 Digit Code": "GHA",
+      "Description": "Ghana"
+     },
+     "GR": {
+      "Caption": "Greece",
+      "3 Digit Code": "GRC",
+      "Description": "Greece",
+      "Region": "SOUTHERN EUROPE",
+      "Sub Region": "GREECE-CYPRUS"
+     },
+     "HK": {
+      "Caption": "Hong Kong",
+      "3 Digit Code": "HKG",
+      "Description": "Hong Kong",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "HR": {
+      "Caption": "Croatia",
+      "3 Digit Code": "HRV",
+      "Description": "Croatia",
+      "Region": "CEE",
+      "Sub Region": "HUNGARY-ADRIATICS"
+     },
+     "HU": {
+      "Caption": "Hungary",
+      "3 Digit Code": "HUN",
+      "Description": "Hungary",
+      "Region": "CEE",
+      "Sub Region": "HUNGARY-ADRIATICS"
+     },
+     "ID": {
+      "Caption": "Indonesia",
+      "3 Digit Code": "IDN",
+      "Description": "Indonesia",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "IE": {
+      "Caption": "Ireland",
+      "3 Digit Code": "IRL",
+      "Description": "Ireland",
+      "Region": "UK IE",
+      "Sub Region": "UK-IRE"
+     },
+     "IL": {
+      "Caption": "Israel",
+      "3 Digit Code": "ISR",
+      "Description": "Israel",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "IN": {
+      "Caption": "India",
+      "3 Digit Code": "IND",
+      "Description": "India",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "IQ": {
+      "Caption": "Iraq",
+      "3 Digit Code": "IRQ",
+      "Description": "Iraq",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "IR": {
+      "Caption": "Iran",
+      "3 Digit Code": "IRN",
+      "Description": "Iran",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "IS": {
+      "Caption": "Iceland",
+      "3 Digit Code": "ISL",
+      "Description": "Iceland",
+      "Region": "NORDICS",
+      "Sub Region": "NORDICS"
+     },
+     "IT": {
+      "Caption": "Italy",
+      "3 Digit Code": "ITA",
+      "Description": "Italy",
+      "Region": "SOUTHERN EUROPE",
+      "Sub Region": "ITALY-MALTA"
+     },
+     "JO": {
+      "Caption": "Jordan",
+      "3 Digit Code": "JOR",
+      "Description": "Jordan",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "JP": {
+      "Caption": "JP",
+      "3 Digit Code": "JP",
+      "Description": "JP"
+     },
+     "KE": {
+      "Caption": "Kenya",
+      "3 Digit Code": "KEN",
+      "Description": "Kenya"
+     },
+     "KG": {
+      "Caption": "Kyrgyzstan",
+      "3 Digit Code": "KGZ",
+      "Description": "Kyrgyzstan"
+     },
+     "KR": {
+      "Caption": "South Korea",
+      "3 Digit Code": "KOR",
+      "Description": "South Korea",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "KW": {
+      "Caption": "Kuwait",
+      "3 Digit Code": "KWT",
+      "Description": "Kuwait",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "KZ": {
+      "Caption": "Kazakhstan",
+      "3 Digit Code": "KAZ",
+      "Description": "Kazakhstan",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "LB": {
+      "Caption": "Lebanon",
+      "3 Digit Code": "LBN",
+      "Description": "Lebanon",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "LC": {
+      "Caption": "LC",
+      "3 Digit Code": "LC",
+      "Description": "LC"
+     },
+     "LK": {
+      "Caption": "Sri Lanka",
+      "3 Digit Code": "LKA",
+      "Description": "Sri Lanka"
+     },
+     "LS": {
+      "Caption": "Lesotho",
+      "3 Digit Code": "LSO",
+      "Description": "Lesotho",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "LT": {
+      "Caption": "Lithuania",
+      "3 Digit Code": "LTU",
+      "Description": "Lithuania",
+      "Region": "CEE",
+      "Sub Region": "BALTICS"
+     },
+     "LV": {
+      "Caption": "Latvia",
+      "3 Digit Code": "LVA",
+      "Description": "Latvia",
+      "Region": "CEE",
+      "Sub Region": "BALTICS"
+     },
+     "LY": {
+      "Caption": "Libya",
+      "3 Digit Code": "LBY",
+      "Description": "Libya",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "MA": {
+      "Caption": "Morocco",
+      "3 Digit Code": "MAR",
+      "Description": "Morocco",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "MD": {
+      "Caption": "Moldova",
+      "3 Digit Code": "MDA",
+      "Description": "Moldova",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "MK": {
+      "Caption": "North Macedonia",
+      "3 Digit Code": "MKD",
+      "Description": "North Macedonia",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "ML": {
+      "Caption": "ML",
+      "3 Digit Code": "ML",
+      "Description": "ML"
+     },
+     "MO": {
+      "Caption": "MO",
+      "3 Digit Code": "MO",
+      "Description": "MO"
+     },
+     "MT": {
+      "Caption": "Malta",
+      "3 Digit Code": "MLT",
+      "Description": "Malta",
+      "Region": "SOUTHERN EUROPE",
+      "Sub Region": "ITALY-MALTA"
+     },
+     "MU": {
+      "Caption": "Mauritius",
+      "3 Digit Code": "MUS",
+      "Description": "Mauritius",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "MW": {
+      "Caption": "Malawi",
+      "3 Digit Code": "MWI",
+      "Description": "Malawi",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "MX": {
+      "Caption": "Mexico",
+      "3 Digit Code": "MEX",
+      "Description": "Mexico"
+     },
+     "MY": {
+      "Caption": "Malaysia",
+      "3 Digit Code": "MYS",
+      "Description": "Malaysia",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "MZ": {
+      "Caption": "Mozambique",
+      "3 Digit Code": "MOZ",
+      "Description": "Mozambique",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "NA": {
+      "Caption": "Namibia",
+      "3 Digit Code": "NAM",
+      "Description": "Namibia",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "NG": {
+      "Caption": "Nigeria",
+      "3 Digit Code": "NGA",
+      "Description": "Nigeria"
+     },
+     "NL": {
+      "Caption": "Netherlands",
+      "3 Digit Code": "NLD",
+      "Description": "Netherlands",
+      "Region": "BENELUX",
+      "Sub Region": "BENELUX"
+     },
+     "NO": {
+      "Caption": "Norway",
+      "3 Digit Code": "NOR",
+      "Description": "Norway",
+      "Region": "NORDICS",
+      "Sub Region": "NORDICS"
+     },
+     "OM": {
+      "Caption": "Oman",
+      "3 Digit Code": "OMN",
+      "Description": "Oman",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "PA": {
+      "Caption": "Panama",
+      "3 Digit Code": "PAN",
+      "Description": "Panama"
+     },
+     "PE": {
+      "Caption": "PE",
+      "3 Digit Code": "PE",
+      "Description": "PE"
+     },
+     "PH": {
+      "Caption": "Philippines",
+      "3 Digit Code": "PHL",
+      "Description": "Philippines",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "PL": {
+      "Caption": "Poland",
+      "3 Digit Code": "POL",
+      "Description": "Poland",
+      "Region": "CEE",
+      "Sub Region": "POLAND"
+     },
+     "PR": {
+      "Caption": "PR",
+      "3 Digit Code": "PR",
+      "Description": "PR"
+     },
+     "PT": {
+      "Caption": "Portugal",
+      "3 Digit Code": "PRT",
+      "Description": "Portugal",
+      "Region": "SOUTHERN EUROPE",
+      "Sub Region": "IBERIA"
+     },
+     "QA": {
+      "Caption": "Qatar",
+      "3 Digit Code": "QAT",
+      "Description": "Qatar",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "RO": {
+      "Caption": "Romania",
+      "3 Digit Code": "ROU",
+      "Description": "Romania",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "RS": {
+      "Caption": "Serbia",
+      "3 Digit Code": "SRB",
+      "Description": "Serbia",
+      "Region": "CEE",
+      "Sub Region": "ROMANIA-BALKANS"
+     },
+     "RU": {
+      "Caption": "Russia",
+      "3 Digit Code": "RUS",
+      "Description": "Russia",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "RUSSIA"
+     },
+     "RW": {
+      "Caption": "Rwanda",
+      "3 Digit Code": "RWA",
+      "Description": "Rwanda"
+     },
+     "SA": {
+      "Caption": "Saudi Arabia",
+      "3 Digit Code": "SAU",
+      "Description": "Saudi Arabia",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "SC": {
+      "Caption": "Seychelles",
+      "3 Digit Code": "SYC",
+      "Description": "Seychelles",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "SD": {
+      "Caption": "Sudan",
+      "3 Digit Code": "SDN",
+      "Description": "Sudan",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "SDZ": {
+      "Caption": "SDZ",
+      "3 Digit Code": "SDZ",
+      "Description": "SDZ"
+     },
+     "SE": {
+      "Caption": "Sweden",
+      "3 Digit Code": "SWE",
+      "Description": "Sweden",
+      "Region": "NORDICS",
+      "Sub Region": "NORDICS"
+     },
+     "SG": {
+      "Caption": "Singapore",
+      "3 Digit Code": "SGP",
+      "Description": "Singapore",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "SI": {
+      "Caption": "Slovenia",
+      "3 Digit Code": "SVN",
+      "Description": "Slovenia",
+      "Region": "CEE",
+      "Sub Region": "HUNGARY-ADRIATICS"
+     },
+     "SK": {
+      "Caption": "Slovakia",
+      "3 Digit Code": "SVK",
+      "Description": "Slovakia",
+      "Region": "CEE",
+      "Sub Region": "CZECH-SLOVAKIA"
+     },
+     "SM": {
+      "Caption": "San Marino",
+      "3 Digit Code": "SMR",
+      "Description": "San Marino"
+     },
+     "ST": {
+      "Caption": "ST",
+      "3 Digit Code": "ST",
+      "Description": "ST"
+     },
+     "SY": {
+      "Caption": "Syria",
+      "3 Digit Code": "SYR",
+      "Description": "Syria",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "SZ": {
+      "Caption": "Eswatini (Swaziland)",
+      "3 Digit Code": "SWZ",
+      "Description": "Eswatini (Swaziland)",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "TD": {
+      "Caption": "Chad",
+      "3 Digit Code": "TCD",
+      "Description": "Chad"
+     },
+     "TH": {
+      "Caption": "Thailand",
+      "3 Digit Code": "THA",
+      "Description": "Thailand",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "TN": {
+      "Caption": "Tunisia",
+      "3 Digit Code": "TUN",
+      "Description": "Tunisia",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "TO": {
+      "Caption": "Tonga",
+      "3 Digit Code": "TON",
+      "Description": "Tonga"
+     },
+     "TR": {
+      "Caption": "Turkey",
+      "3 Digit Code": "TUR",
+      "Description": "Turkey",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "TW": {
+      "Caption": "Taiwan",
+      "3 Digit Code": "TWN",
+      "Description": "Taiwan",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "TZ": {
+      "Caption": "Tanzania",
+      "3 Digit Code": "TZA",
+      "Description": "Tanzania"
+     },
+     "UA": {
+      "Caption": "Ukraine",
+      "3 Digit Code": "UKR",
+      "Description": "Ukraine",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "UG": {
+      "Caption": "Uganda",
+      "3 Digit Code": "UGA",
+      "Description": "Uganda"
+     },
+     "US": {
+      "Caption": "United States",
+      "3 Digit Code": "USA",
+      "Description": "United States",
+      "Region": "USA",
+      "Sub Region": "USA"
+     },
+     "UZ": {
+      "Caption": "Uzbekistan",
+      "3 Digit Code": "UZB",
+      "Description": "Uzbekistan",
+      "Region": "RUSSIA CIS",
+      "Sub Region": "CIS"
+     },
+     "VN": {
+      "Caption": "Vietnam",
+      "3 Digit Code": "VNM",
+      "Description": "Vietnam",
+      "Region": "ASIA",
+      "Sub Region": "ASIA"
+     },
+     "YE": {
+      "Caption": "Yemen",
+      "3 Digit Code": "YEM",
+      "Description": "Yemen",
+      "Region": "MENA",
+      "Sub Region": "MENA"
+     },
+     "ZA": {
+      "Caption": "South Africa",
+      "3 Digit Code": "ZAF",
+      "Description": "South Africa",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "ZM": {
+      "Caption": "Zambia",
+      "3 Digit Code": "ZMB",
+      "Description": "Zambia",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "ZW": {
+      "Caption": "Zimbabwe",
+      "3 Digit Code": "ZWE",
+      "Description": "Zimbabwe",
+      "Region": "AFRICA",
+      "Sub Region": "AFRICA"
+     },
+     "Total Regions": {
+      "Caption": "Total Regions",
+      "3 Digit Code": "Total Regions",
+      "Description": "Total Regions"
+     },
+     "AFRICA (R)": {
+      "Caption": "AFRICA (R)",
+      "3 Digit Code": "AFRICA (R)",
+      "Description": "AFRICA (R)"
+     },
+     "AFRICA (SR)": {
+      "Caption": "AFRICA (SR)",
+      "3 Digit Code": "AFRICA (SR)",
+      "Description": "AFRICA (SR)"
+     },
+     "ASIA (R)": {
+      "Caption": "ASIA (R)",
+      "3 Digit Code": "ASIA (R)",
+      "Description": "ASIA (R)"
+     },
+     "ASIA (SR)": {
+      "Caption": "ASIA (SR)",
+      "3 Digit Code": "ASIA (SR)",
+      "Description": "ASIA (SR)"
+     },
+     "BENELUX (R)": {
+      "Caption": "BENELUX (R)",
+      "3 Digit Code": "BENELUX (R)",
+      "Description": "BENELUX (R)"
+     },
+     "BENELUX (SR)": {
+      "Caption": "BENELUX (SR)",
+      "3 Digit Code": "BENELUX (SR)",
+      "Description": "BENELUX (SR)"
+     },
+     "CANADA (R)": {
+      "Caption": "CANADA (R)",
+      "3 Digit Code": "CANADA (R)",
+      "Description": "CANADA (R)"
+     },
+     "CANADA (SR)": {
+      "Caption": "CANADA (SR)",
+      "3 Digit Code": "CANADA (SR)",
+      "Description": "CANADA (SR)"
+     },
+     "CEE (R)": {
+      "Caption": "CEE (R)",
+      "3 Digit Code": "CEE (R)",
+      "Description": "CEE (R)"
+     },
+     "BALTICS (SR)": {
+      "Caption": "BALTICS (SR)",
+      "3 Digit Code": "BALTICS (SR)",
+      "Description": "BALTICS (SR)"
+     },
+     "CZECH-SLOVAKIA (SR)": {
+      "Caption": "CZECH-SLOVAKIA (SR)",
+      "3 Digit Code": "CZECH-SLOVAKIA (SR)",
+      "Description": "CZECH-SLOVAKIA (SR)"
+     },
+     "HUNGARY-ADRIATICS (SR)": {
+      "Caption": "HUNGARY-ADRIATICS (SR)",
+      "3 Digit Code": "HUNGARY-ADRIATICS (SR)",
+      "Description": "HUNGARY-ADRIATICS (SR)"
+     },
+     "POLAND (SR)": {
+      "Caption": "POLAND (SR)",
+      "3 Digit Code": "POLAND (SR)",
+      "Description": "POLAND (SR)"
+     },
+     "ROMANIA-BALKANS (SR)": {
+      "Caption": "ROMANIA-BALKANS (SR)",
+      "3 Digit Code": "ROMANIA-BALKANS (SR)",
+      "Description": "ROMANIA-BALKANS (SR)"
+     },
+     "CH AUS (R)": {
+      "Caption": "CH AUS (R)",
+      "3 Digit Code": "CH AUS (R)",
+      "Description": "CH AUS (R)"
+     },
+     "AUS-CH (SR)": {
+      "Caption": "AUS-CH (SR)",
+      "3 Digit Code": "AUS-CH (SR)",
+      "Description": "AUS-CH (SR)"
+     },
+     "FRANCE (R)": {
+      "Caption": "FRANCE (R)",
+      "3 Digit Code": "FRANCE (R)",
+      "Description": "FRANCE (R)"
+     },
+     "FRANCE (SR)": {
+      "Caption": "FRANCE (SR)",
+      "3 Digit Code": "FRANCE (SR)",
+      "Description": "FRANCE (SR)"
+     },
+     "GERMANY (R)": {
+      "Caption": "GERMANY (R)",
+      "3 Digit Code": "GERMANY (R)",
+      "Description": "GERMANY (R)"
+     },
+     "GERMANY (SR)": {
+      "Caption": "GERMANY (SR)",
+      "3 Digit Code": "GERMANY (SR)",
+      "Description": "GERMANY (SR)"
+     },
+     "MENA (R)": {
+      "Caption": "MENA (R)",
+      "3 Digit Code": "MENA (R)",
+      "Description": "MENA (R)"
+     },
+     "MENA (SR)": {
+      "Caption": "MENA (SR)",
+      "3 Digit Code": "MENA (SR)",
+      "Description": "MENA (SR)"
+     },
+     "NORDICS (R)": {
+      "Caption": "NORDICS (R)",
+      "3 Digit Code": "NORDICS (R)",
+      "Description": "NORDICS (R)"
+     },
+     "NORDICS (SR)": {
+      "Caption": "NORDICS (SR)",
+      "3 Digit Code": "NORDICS (SR)",
+      "Description": "NORDICS (SR)"
+     },
+     "RUSSIA CIS (R)": {
+      "Caption": "RUSSIA CIS (R)",
+      "3 Digit Code": "RUSSIA CIS (R)",
+      "Description": "RUSSIA CIS (R)"
+     },
+     "CIS (SR)": {
+      "Caption": "CIS (SR)",
+      "3 Digit Code": "CIS (SR)",
+      "Description": "CIS (SR)"
+     },
+     "RUSSIA (SR)": {
+      "Caption": "RUSSIA (SR)",
+      "3 Digit Code": "RUSSIA (SR)",
+      "Description": "RUSSIA (SR)"
+     },
+     "SOUTHERN EUROPE (R)": {
+      "Caption": "SOUTHERN EUROPE (R)",
+      "3 Digit Code": "SOUTHERN EUROPE (R)",
+      "Description": "SOUTHERN EUROPE (R)"
+     },
+     "GREECE-CYPRUS (SR)": {
+      "Caption": "GREECE-CYPRUS (SR)",
+      "3 Digit Code": "GREECE-CYPRUS (SR)",
+      "Description": "GREECE-CYPRUS (SR)"
+     },
+     "IBERIA (SR)": {
+      "Caption": "IBERIA (SR)",
+      "3 Digit Code": "IBERIA (SR)",
+      "Description": "IBERIA (SR)"
+     },
+     "ITALY-MALTA (SR)": {
+      "Caption": "ITALY-MALTA (SR)",
+      "3 Digit Code": "ITALY-MALTA (SR)",
+      "Description": "ITALY-MALTA (SR)"
+     },
+     "UK IE (R)": {
+      "Caption": "UK IE (R)",
+      "3 Digit Code": "UK IE (R)",
+      "Description": "UK IE (R)"
+     },
+     "UK-IRE (SR)": {
+      "Caption": "UK-IRE (SR)",
+      "3 Digit Code": "UK-IRE (SR)",
+      "Description": "UK-IRE (SR)"
+     }
+    },
+    "Edges": {
+     "Total Countries\t# Country": 1,
+     "Total Countries\tAE": 1,
+     "Total Countries\tAF": 1,
+     "Total Countries\tAL": 1,
+     "Total Countries\tAM": 1,
+     "Total Countries\tAO": 1,
+     "Total Countries\tAR": 1,
+     "Total Countries\tAT": 1,
+     "Total Countries\tAU": 1,
+     "Total Countries\tAZ": 1,
+     "Total Countries\tBA": 1,
+     "Total Countries\tBE": 1,
+     "Total Countries\tBG": 1,
+     "Total Countries\tBH": 1,
+     "Total Countries\tBL": 1,
+     "Total Countries\tBN": 1,
+     "Total Countries\tBR": 1,
+     "Total Countries\tBW": 1,
+     "Total Countries\tBY": 1,
+     "Total Countries\tCA": 1,
+     "Total Countries\tCC": 1,
+     "Total Countries\tCH": 1,
+     "Total Countries\tCL": 1,
+     "Total Countries\tCN": 1,
+     "Total Countries\tCO": 1,
+     "Total Countries\tCR": 1,
+     "Total Countries\tCS": 1,
+     "Total Countries\tCY": 1,
+     "Total Countries\tCZ": 1,
+     "Total Countries\tDE": 1,
+     "Total Countries\tDK": 1,
+     "Total Countries\tDZ": 1,
+     "Total Countries\tEC": 1,
+     "Total Countries\tEE": 1,
+     "Total Countries\tEG": 1,
+     "Total Countries\tES": 1,
+     "Total Countries\tFI": 1,
+     "Total Countries\tFR": 1,
+     "Total Countries\tGB": 1,
+     "Total Countries\tGE": 1,
+     "Total Countries\tGH": 1,
+     "Total Countries\tGR": 1,
+     "Total Countries\tHK": 1,
+     "Total Countries\tHR": 1,
+     "Total Countries\tHU": 1,
+     "Total Countries\tID": 1,
+     "Total Countries\tIE": 1,
+     "Total Countries\tIL": 1,
+     "Total Countries\tIN": 1,
+     "Total Countries\tIQ": 1,
+     "Total Countries\tIR": 1,
+     "Total Countries\tIS": 1,
+     "Total Countries\tIT": 1,
+     "Total Countries\tJO": 1,
+     "Total Countries\tJP": 1,
+     "Total Countries\tKE": 1,
+     "Total Countries\tKG": 1,
+     "Total Countries\tKR": 1,
+     "Total Countries\tKW": 1,
+     "Total Countries\tKZ": 1,
+     "Total Countries\tLB": 1,
+     "Total Countries\tLC": 1,
+     "Total Countries\tLK": 1,
+     "Total Countries\tLS": 1,
+     "Total Countries\tLT": 1,
+     "Total Countries\tLV": 1,
+     "Total Countries\tLY": 1,
+     "Total Countries\tMA": 1,
+     "Total Countries\tMD": 1,
+     "Total Countries\tMK": 1,
+     "Total Countries\tML": 1,
+     "Total Countries\tMO": 1,
+     "Total Countries\tMT": 1,
+     "Total Countries\tMU": 1,
+     "Total Countries\tMW": 1,
+     "Total Countries\tMX": 1,
+     "Total Countries\tMY": 1,
+     "Total Countries\tMZ": 1,
+     "Total Countries\tNA": 1,
+     "Total Countries\tNG": 1,
+     "Total Countries\tNL": 1,
+     "Total Countries\tNO": 1,
+     "Total Countries\tOM": 1,
+     "Total Countries\tPA": 1,
+     "Total Countries\tPE": 1,
+     "Total Countries\tPH": 1,
+     "Total Countries\tPL": 1,
+     "Total Countries\tPR": 1,
+     "Total Countries\tPT": 1,
+     "Total Countries\tQA": 1,
+     "Total Countries\tRO": 1,
+     "Total Countries\tRS": 1,
+     "Total Countries\tRU": 1,
+     "Total Countries\tRW": 1,
+     "Total Countries\tSA": 1,
+     "Total Countries\tSC": 1,
+     "Total Countries\tSD": 1,
+     "Total Countries\tSDZ": 1,
+     "Total Countries\tSE": 1,
+     "Total Countries\tSG": 1,
+     "Total Countries\tSI": 1,
+     "Total Countries\tSK": 1,
+     "Total Countries\tSM": 1,
+     "Total Countries\tST": 1,
+     "Total Countries\tSY": 1,
+     "Total Countries\tSZ": 1,
+     "Total Countries\tTD": 1,
+     "Total Countries\tTH": 1,
+     "Total Countries\tTN": 1,
+     "Total Countries\tTO": 1,
+     "Total Countries\tTR": 1,
+     "Total Countries\tTW": 1,
+     "Total Countries\tTZ": 1,
+     "Total Countries\tUA": 1,
+     "Total Countries\tUG": 1,
+     "Total Countries\tUS": 1,
+     "Total Countries\tUZ": 1,
+     "Total Countries\tVN": 1,
+     "Total Countries\tYE": 1,
+     "Total Countries\tZA": 1,
+     "Total Countries\tZM": 1,
+     "Total Countries\tZW": 1,
+     "Total Regions\tAFRICA (R)": 1,
+     "Total Regions\tASIA (R)": 1,
+     "Total Regions\tBENELUX (R)": 1,
+     "Total Regions\tCANADA (R)": 1,
+     "Total Regions\tCEE (R)": 1,
+     "Total Regions\tCH AUS (R)": 1,
+     "Total Regions\tFRANCE (R)": 1,
+     "Total Regions\tGERMANY (R)": 1,
+     "Total Regions\tMENA (R)": 1,
+     "Total Regions\tNORDICS (R)": 1,
+     "Total Regions\tRUSSIA CIS (R)": 1,
+     "Total Regions\tSOUTHERN EUROPE (R)": 1,
+     "Total Regions\tUK IE (R)": 1,
+     "AFRICA (R)\tAFRICA (SR)": 1,
+     "AFRICA (SR)\tBW": 1,
+     "AFRICA (SR)\tLS": 1,
+     "AFRICA (SR)\tMW": 1,
+     "AFRICA (SR)\tMZ": 1,
+     "AFRICA (SR)\tNA": 1,
+     "AFRICA (SR)\tSC": 1,
+     "AFRICA (SR)\tSZ": 1,
+     "ASIA (R)\tASIA (SR)": 1,
+     "ASIA (SR)\tCN": 1,
+     "ASIA (SR)\tHK": 1,
+     "ASIA (SR)\tID": 1,
+     "ASIA (SR)\tIN": 1,
+     "ASIA (SR)\tKR": 1,
+     "ASIA (SR)\tMY": 1,
+     "ASIA (SR)\tPH": 1,
+     "ASIA (SR)\tSG": 1,
+     "ASIA (SR)\tTH": 1,
+     "BENELUX (R)\tBENELUX (SR)": 1,
+     "BENELUX (SR)\tBE": 1,
+     "BENELUX (SR)\tNL": 1,
+     "CANADA (R)\tCANADA (SR)": 1,
+     "CANADA (SR)\tCA": 1,
+     "CEE (R)\tBALTICS (SR)": 1,
+     "CEE (R)\tCZECH-SLOVAKIA (SR)": 1,
+     "CEE (R)\tHUNGARY-ADRIATICS (SR)": 1,
+     "CEE (R)\tPOLAND (SR)": 1,
+     "CEE (R)\tROMANIA-BALKANS (SR)": 1,
+     "BALTICS (SR)\tEE": 1,
+     "BALTICS (SR)\tLT": 1,
+     "BALTICS (SR)\tLV": 1,
+     "CZECH-SLOVAKIA (SR)\tCZ": 1,
+     "CZECH-SLOVAKIA (SR)\tSK": 1,
+     "HUNGARY-ADRIATICS (SR)\tHR": 1,
+     "HUNGARY-ADRIATICS (SR)\tHU": 1,
+     "HUNGARY-ADRIATICS (SR)\tSI": 1,
+     "POLAND (SR)\tPL": 1,
+     "ROMANIA-BALKANS (SR)\tAL": 1,
+     "ROMANIA-BALKANS (SR)\tBA": 1,
+     "ROMANIA-BALKANS (SR)\tBG": 1,
+     "ROMANIA-BALKANS (SR)\tCS": 1,
+     "ROMANIA-BALKANS (SR)\tMD": 1,
+     "ROMANIA-BALKANS (SR)\tMK": 1,
+     "ROMANIA-BALKANS (SR)\tRO": 1,
+     "ROMANIA-BALKANS (SR)\tRS": 1,
+     "CH AUS (R)\tAUS-CH (SR)": 1,
+     "AUS-CH (SR)\tAT": 1,
+     "AUS-CH (SR)\tCH": 1,
+     "FRANCE (R)\tFRANCE (SR)": 1,
+     "FRANCE (SR)\tFR": 1,
+     "GERMANY (R)\tGERMANY (SR)": 1,
+     "GERMANY (SR)\tDE": 1,
+     "MENA (R)\tMENA (SR)": 1,
+     "MENA (SR)\tAE": 1,
+     "MENA (SR)\tBH": 1,
+     "MENA (SR)\tDZ": 1,
+     "MENA (SR)\tEG": 1,
+     "MENA (SR)\tIL": 1,
+     "MENA (SR)\tIQ": 1,
+     "MENA (SR)\tIR": 1,
+     "MENA (SR)\tJO": 1,
+     "MENA (SR)\tKW": 1,
+     "MENA (SR)\tLB": 1,
+     "MENA (SR)\tLY": 1,
+     "MENA (SR)\tMA": 1,
+     "MENA (SR)\tMU": 1,
+     "MENA (SR)\tOM": 1,
+     "MENA (SR)\tQA": 1,
+     "MENA (SR)\tSA": 1,
+     "MENA (SR)\tSD": 1,
+     "MENA (SR)\tSY": 1,
+     "NORDICS (R)\tNORDICS (SR)": 1,
+     "NORDICS (SR)\tDK": 1,
+     "NORDICS (SR)\tFI": 1,
+     "NORDICS (SR)\tIS": 1,
+     "NORDICS (SR)\tNO": 1,
+     "NORDICS (SR)\tSE": 1,
+     "RUSSIA CIS (R)\tCIS (SR)": 1,
+     "RUSSIA CIS (R)\tRUSSIA (SR)": 1,
+     "CIS (SR)\tAM": 1,
+     "CIS (SR)\tAZ": 1,
+     "CIS (SR)\tBY": 1,
+     "CIS (SR)\tGE": 1,
+     "CIS (SR)\tKZ": 1,
+     "RUSSIA (SR)\tRU": 1,
+     "SOUTHERN EUROPE (R)\tGREECE-CYPRUS (SR)": 1,
+     "SOUTHERN EUROPE (R)\tIBERIA (SR)": 1,
+     "SOUTHERN EUROPE (R)\tITALY-MALTA (SR)": 1,
+     "GREECE-CYPRUS (SR)\tCY": 1,
+     "GREECE-CYPRUS (SR)\tGR": 1,
+     "IBERIA (SR)\tES": 1,
+     "IBERIA (SR)\tPT": 1,
+     "ITALY-MALTA (SR)\tIT": 1,
+     "ITALY-MALTA (SR)\tMT": 1,
+     "UK IE (R)\tUK-IRE (SR)": 1,
+     "UK-IRE (SR)\tGB": 1,
+     "UK-IRE (SR)\tIE": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:34:24Z",
+  "member_limit": 200
+ }
+}

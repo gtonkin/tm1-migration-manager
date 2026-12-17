@@ -1,0 +1,20 @@
+{
+ "ref": "dim:}ElementAttributes_Period Daily",
+ "body": {
+  "Name": "}ElementAttributes_Period Daily",
+  "Hierarchies": {
+   "}ElementAttributes_Period Daily": {
+    "Attributes": {},
+    "Elements": {
+     "Caption": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:13:25Z",
+  "member_limit": 200000
+ }
+}

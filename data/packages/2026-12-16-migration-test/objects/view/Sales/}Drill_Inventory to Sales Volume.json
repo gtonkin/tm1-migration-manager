@@ -1,0 +1,92 @@
+{
+ "ref": "view:Sales␟}Drill_Inventory to Sales Volume",
+ "body": {
+  "Cube": "Sales",
+  "Name": "}Drill_Inventory to Sales Volume",
+  "Type": "Native",
+  "Columns": [
+   {
+    "Dimension": "Sales Measures",
+    "Hierarchy": "Sales Measures",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   }
+  ],
+  "Rows": [
+   {
+    "Dimension": "Product",
+    "Hierarchy": "Product",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   }
+  ],
+  "Titles": [
+   {
+    "Dimension": "Scenario",
+    "Hierarchy": "Scenario",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Sales Source",
+    "Hierarchy": "Sales Source",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Country",
+    "Hierarchy": "Country",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Customer",
+    "Hierarchy": "Customer",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Distribution Channel",
+    "Hierarchy": "Distribution Channel",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Material Price Group",
+    "Hierarchy": "Material Price Group",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Transaction Currency",
+    "Hierarchy": "Transaction Currency",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Reporting Currency",
+    "Hierarchy": "Reporting Currency",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Plant and Company Code",
+    "Hierarchy": "Plant and Company Code",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   },
+   {
+    "Dimension": "Period",
+    "Hierarchy": "Period",
+    "Subset": "}Drill_Inventory to Sales Volume",
+    "Expression": null
+   }
+  ],
+  "SuppressEmptyColumns": true,
+  "SuppressEmptyRows": true,
+  "FormatString": "0.00"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

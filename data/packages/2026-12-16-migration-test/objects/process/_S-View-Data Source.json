@@ -1,0 +1,177 @@
+{
+ "ref": "process:_S-View-Data Source",
+ "body": {
+  "Name": "_S-View-Data Source",
+  "PrologProcedure": "\n#=====NOTES=====\n#--Process Description: Called by processes that use a Cube View as a data source.\n#--The parameters for the dimensions, pPar1 to pPar16 can be of the following types:\n#---Element - passing in the name of an element/member will have it assigned to the view e.g. Rolling Forecast for Scenario\n#---Set - passing in the name of a public set will assign the set to the view e.g. _S-All N on Product\n#---MDX - This is identified by looking for a [] in the parameter and will use the passed MDX to create a static set\n\n#=====CHILD PROCESSES=====\n# None\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#=====VARIABLES=====\n#--Cubes\\Views\\Subsets\nsView =   pName;\nsSubset = pName;\n\n#--Dimensions\nsDim1  = TABDIM( pCube,1 );\nsDim2  = TABDIM( pCube,2 );\nsDim3  = TABDIM( pCube,3 );\nsDim4  = TABDIM( pCube,4 );\nsDim5  = TABDIM( pCube,5 );\nsDim6  = TABDIM( pCube,6 );\nsDim7  = TABDIM( pCube,7 );\nsDim8  = TABDIM( pCube,8 );\nsDim9  = TABDIM( pCube,9 );\nsDim10 = TABDIM( pCube,10 );\nsDim11 = TABDIM( pCube,11 );\nsDim12 = TABDIM( pCube,12 );\nsDim13 = TABDIM( pCube,13 );\nsDim14 = TABDIM( pCube,14 );\nsDim15 = TABDIM( pCube,15 );\nsDim16 = TABDIM( pCube,16 );\nsDim17 = TABDIM( pCube,17 );\nsDim18 = TABDIM( pCube,18 );\n\n#--Control\nnValidView=1;\nnIndexMax = CubeDimensionCountGet( pCube );\nMinorErrorLogMax=-1;\n\nsProcessQuit = '';\nnProcessQuit = 0;\nnErrorCount  = 0;\n#====================\n\n\n#=====VIEW/SUBSET UPDATES=====\nIF( pCreateDestroy @= 'C' );\n\n    #--View--\n    IF( ViewExists( pCube, sView )=1 );\n    \tViewDestroy( pCube, sView );\n    ENDIF;\n\n    ViewCreate( pCube, sView, pTemporaryObjects );\n    ViewExtractSkipZeroesSet(              pCube, sView, pZeroSuppressed );\n    ViewExtractSkipCalcsSet(               pCube, sView, pZeroSuppressedConsolidations);\n    ViewExtractSkipRuleValuesSet(          pCube, sView, pZeroSuppressedRuleValues );\n    ViewExtractSkipConsolidatedStringsSet( pCube, sView, pZeroSuppressedConsolidatedStrings);\n\n    LogOutput( 'INFO', Expand( 'View-Data Source: Starting View \"%sView%\" on Cube \"%pCube%\"' ) );\n\n    #--Dimensions--\n    nIndex=1;\n    WHILE( nIndex <= nIndexMax );\n        sIndex=NumberToString( nIndex );\n        sDim=Expand( '%sDim'|sIndex|'%' );\n        sPar=Expand( '%pPar'|sIndex|'%' );\n        IF( sDim @<> '' );\n\n            #--MDX--\n            IF( SCAN( '[', sPar ) > 0 );\n                IF( SubsetExists(  sDim, sSubset ) = 1 );\n                \tSubsetDestroy( sDim, sSubset );\n                ENDIF;\n\n                SubsetCreate( sDim, sSubset, pTemporaryObjects );\n                SubsetMDXSet( sDim, sSubset, sPar );\n                SubsetMDXSet( sDim, sSubset, '');\n                ViewSubsetAssign( pCube, sView, sDim, sSubset);\n                LogOutput( 'INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with MDX: %sPar%' ) );\n\n            #--Multiple Elements - Delimited by semi colon\n    \t\tELSEIF( SCAN( ';', sPar ) > 0 );\n    \t\t\tIF( SubsetExists( sDim, sSubset ) = 1 );\n    \t\t\t\tSubsetDestroy( sDim, sSubset );\n    \t\t\tENDIF;\n    \t\t\tSubsetCreate( sDim, sSubset, 1 );\n\n                #--If the parameter does not end in the expected semi-colon then add it to avoid the last item being skipped\n                sParLastChar=Subst(sPar, Long(sPar), 1);\n                IF(sParLastChar @<> ';');\n                    sPar=sPar | ';';\n                ENDIF;\n\n    \t\t\tWHILE( SCAN( ';', sPar ) > 0 );\n    \t\t\t\tsElement = SUBST( sPar, 1, SCAN( ';', sPar ) - 1 );\n    \t\t\t\tsPar= SUBST( sPar, SCAN( ';', sPar ) + 1, LONG( sPar ) );\n    \t\t\t\tIF( DIMIX( sDim, sElement ) > 0 );\n            \t\t\tSubsetElementInsert( sDim, sSubset, sElement, 1 );\n    \t\t\t\tENDIF;\n    \t\t\tEND;\n    \t\t\tViewSubsetAssign( pCube, sView, sDim, sSubset );\n\n            #--Element--\n            ELSEIF(DimensionElementExists( sDim, sPar ) = 1 );\n                IF(SubsetExists( sDim, sSubset ) = 1 );\n                \tSubsetDestroy( sDim, sSubset );\n                ENDIF;\n\n                SubsetCreate( sDim, sSubset, pTemporaryObjects );\n                SubsetElementInsert( sDim, sSubset, sPar, 1 );\n                ViewSubsetAssign( pCube, sView, sDim, sSubset);\n                LOGOUTPUT('INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with Element: %sPar%' ) );\n\n            #--Subset--\n            ELSEIF( SubsetExists( sDim, sPar ) = 1 );\n            \tViewSubsetAssign( pCube, sView, sDim, sPar );\n                LogOutput('INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with Subset: %sPar%' ) );\n\n            ELSE;\n                #--Not Found--\n                sProcessQuit = Expand( 'View-Data Source: Cannot assign Dimension %sDim% with parameter: sPar=%sPar%. Dimension nIndex=%nIndex%' );\n            \tLogOutput('ERROR', sProcessQuit );\n\n                nValidView=0;\n            \tnIndex=999;\n                ItemReject( sProcessQuit );\n\n            ENDIF;\n        ENDIF;\n\n        nIndex=nIndex+1;\n    END;\nENDIF;\n#==========================",
+  "MetadataProcedure": "\n#****Begin: Generated Statements***\n#****End: Generated Statements****",
+  "DataProcedure": "\n#****Begin: Generated Statements***\n#****End: Generated Statements****",
+  "EpilogProcedure": "#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====\n#Region\nIF(sProcessQuit@<>'');\n  nProcessQuit=1;\nELSE;\n  nProcessQuit=0;\nENDIF;\n\nnErrorCount=nErrorCount+nProcessQuit;\n#EndRegion\n#==============================================\n\n\n#=====ERROR HANDLING=====\n#--Clean up the View if we created it but could not assign all the correct sets\nIF( pCreateDestroy@='C' & nValidView=0 );\n\tLogOutput('ERROR', 'Could not create a valid view with parameters passed.');\nENDIF;\n#===========================\n\n\n#=====CLEAN UP=========\nIF( pCreateDestroy @= 'D' % (pCreateDestroy@='C' & nValidView=0) );\n\n    #--View---\n    IF( ViewExists( pCube, sView ) = 1 );\n      ViewDestroy( pCube, sView );\n    ENDIF;\n\n    #---Subsets---\n    nIndex = 1;\n    WHILE( nIndex <= nIndexMax );\n        sIndex = NumberToString( nIndex );\n        sDim = EXPAND( '%sDim' | sIndex | '%' );\n        IF( SubsetExists(  sDim, sSubset ) = 1 );\n        \tSubsetDestroy( sDim, sSubset );\n        ENDIF;\n        nIndex = nIndex + 1;\n    END;\nENDIF;\n#=======================\n\n\n#=====FINALIZE EXECUTION AND ROLLBACK=====\nIF( nProcessQuit <> 0 );\n  #--ProcessQuit to update Process log and leave other changes in place\n  ProcessQuit;\nENDIF;\n#==========================================",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "pCube",
+    "Prompt": "",
+    "Value": "Sales Price",
+    "Type": "String"
+   },
+   {
+    "Name": "pName",
+    "Prompt": "",
+    "Value": "_S-D-Sales Price-Roll forward Actual Months",
+    "Type": "String"
+   },
+   {
+    "Name": "pCreateDestroy",
+    "Prompt": "C=Create;D=Destroy",
+    "Value": "C",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar1",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar2",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar3",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar4",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar5",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar6",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar7",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar8",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar9",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar10",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar11",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar12",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar13",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar14",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar15",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar16",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar17",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pPar18",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pZeroSuppressed",
+    "Prompt": "",
+    "Value": 1,
+    "Type": "Numeric"
+   },
+   {
+    "Name": "pZeroSuppressedConsolidations",
+    "Prompt": "",
+    "Value": 0,
+    "Type": "Numeric"
+   },
+   {
+    "Name": "pZeroSuppressedRuleValues",
+    "Prompt": "",
+    "Value": 0,
+    "Type": "Numeric"
+   },
+   {
+    "Name": "pZeroSuppressedConsolidatedStrings",
+    "Prompt": "",
+    "Value": 0,
+    "Type": "Numeric"
+   },
+   {
+    "Name": "pTemporaryObjects",
+    "Prompt": "",
+    "Value": 1,
+    "Type": "Numeric"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": true
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n\n#=====NOTES=====\n#--Process Description: Called by processes that use a Cube View as a data source.\n#--The parameters for the dimensions, pPar1 to pPar16 can be of the following types:\n#---Element - passing in the name of an element/member will have it assigned to the view e.g. Rolling Forecast for Scenario\n#---Set - passing in the name of a public set will assign the set to the view e.g. _S-All N on Product\n#---MDX - This is identified by looking for a [] in the parameter and will use the passed MDX to create a static set\n\n#=====CHILD PROCESSES=====\n# None\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#=====VARIABLES=====\n#--Cubes\\Views\\Subsets\nsView =   pName;\nsSubset = pName;\n\n#--Dimensions\nsDim1  = TABDIM( pCube,1 );\nsDim2  = TABDIM( pCube,2 );\nsDim3  = TABDIM( pCube,3 );\nsDim4  = TABDIM( pCube,4 );\nsDim5  = TABDIM( pCube,5 );\nsDim6  = TABDIM( pCube,6 );\nsDim7  = TABDIM( pCube,7 );\nsDim8  = TABDIM( pCube,8 );\nsDim9  = TABDIM( pCube,9 );\nsDim10 = TABDIM( pCube,10 );\nsDim11 = TABDIM( pCube,11 );\nsDim12 = TABDIM( pCube,12 );\nsDim13 = TABDIM( pCube,13 );\nsDim14 = TABDIM( pCube,14 );\nsDim15 = TABDIM( pCube,15 );\nsDim16 = TABDIM( pCube,16 );\nsDim17 = TABDIM( pCube,17 );\nsDim18 = TABDIM( pCube,18 );\n\n#--Control\nnValidView=1;\nnIndexMax = CubeDimensionCountGet( pCube );\nMinorErrorLogMax=-1;\n\nsProcessQuit = '';\nnProcessQuit = 0;\nnErrorCount  = 0;\n#====================\n\n\n#=====VIEW/SUBSET UPDATES=====\nIF( pCreateDestroy @= 'C' );\n\n    #--View--\n    IF( ViewExists( pCube, sView )=1 );\n    \tViewDestroy( pCube, sView );\n    ENDIF;\n\n    ViewCreate( pCube, sView, pTemporaryObjects );\n    ViewExtractSkipZeroesSet(              pCube, sView, pZeroSuppressed );\n    ViewExtractSkipCalcsSet(               pCube, sView, pZeroSuppressedConsolidations);\n    ViewExtractSkipRuleValuesSet(          pCube, sView, pZeroSuppressedRuleValues );\n    ViewExtractSkipConsolidatedStringsSet( pCube, sView, pZeroSuppressedConsolidatedStrings);\n\n    LogOutput( 'INFO', Expand( 'View-Data Source: Starting View \"%sView%\" on Cube \"%pCube%\"' ) );\n\n    #--Dimensions--\n    nIndex=1;\n    WHILE( nIndex <= nIndexMax );\n        sIndex=NumberToString( nIndex );\n        sDim=Expand( '%sDim'|sIndex|'%' );\n        sPar=Expand( '%pPar'|sIndex|'%' );\n        IF( sDim @<> '' );\n\n            #--MDX--\n            IF( SCAN( '[', sPar ) > 0 );\n                IF( SubsetExists(  sDim, sSubset ) = 1 );\n                \tSubsetDestroy( sDim, sSubset );\n                ENDIF;\n\n                SubsetCreate( sDim, sSubset, pTemporaryObjects );\n                SubsetMDXSet( sDim, sSubset, sPar );\n                SubsetMDXSet( sDim, sSubset, '');\n                ViewSubsetAssign( pCube, sView, sDim, sSubset);\n                LogOutput( 'INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with MDX: %sPar%' ) );\n\n            #--Multiple Elements - Delimited by semi colon\n    \t\tELSEIF( SCAN( ';', sPar ) > 0 );\n    \t\t\tIF( SubsetExists( sDim, sSubset ) = 1 );\n    \t\t\t\tSubsetDestroy( sDim, sSubset );\n    \t\t\tENDIF;\n    \t\t\tSubsetCreate( sDim, sSubset, 1 );\n\n                #--If the parameter does not end in the expected semi-colon then add it to avoid the last item being skipped\n                sParLastChar=Subst(sPar, Long(sPar), 1);\n                IF(sParLastChar @<> ';');\n                    sPar=sPar | ';';\n                ENDIF;\n\n    \t\t\tWHILE( SCAN( ';', sPar ) > 0 );\n    \t\t\t\tsElement = SUBST( sPar, 1, SCAN( ';', sPar ) - 1 );\n    \t\t\t\tsPar= SUBST( sPar, SCAN( ';', sPar ) + 1, LONG( sPar ) );\n    \t\t\t\tIF( DIMIX( sDim, sElement ) > 0 );\n            \t\t\tSubsetElementInsert( sDim, sSubset, sElement, 1 );\n    \t\t\t\tENDIF;\n    \t\t\tEND;\n    \t\t\tViewSubsetAssign( pCube, sView, sDim, sSubset );\n\n            #--Element--\n            ELSEIF(DimensionElementExists( sDim, sPar ) = 1 );\n                IF(SubsetExists( sDim, sSubset ) = 1 );\n                \tSubsetDestroy( sDim, sSubset );\n                ENDIF;\n\n                SubsetCreate( sDim, sSubset, pTemporaryObjects );\n                SubsetElementInsert( sDim, sSubset, sPar, 1 );\n                ViewSubsetAssign( pCube, sView, sDim, sSubset);\n                LOGOUTPUT('INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with Element: %sPar%' ) );\n\n            #--Subset--\n            ELSEIF( SubsetExists( sDim, sPar ) = 1 );\n            \tViewSubsetAssign( pCube, sView, sDim, sPar );\n                LogOutput('INFO', Expand( 'View-Data Source: Assigned Dimension %sDim% with Subset: %sPar%' ) );\n\n            ELSE;\n                #--Not Found--\n                sProcessQuit = Expand( 'View-Data Source: Cannot assign Dimension %sDim% with parameter: sPar=%sPar%. Dimension nIndex=%nIndex%' );\n            \tLogOutput('ERROR', sProcessQuit );\n\n                nValidView=0;\n            \tnIndex=999;\n                ItemReject( sProcessQuit );\n\n            ENDIF;\n        ENDIF;\n\n        nIndex=nIndex+1;\n    END;\nENDIF;\n#==========================\n\n#SECTION Metadata\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#SECTION Data\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#SECTION Epilog\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====\n#Region\nIF(sProcessQuit@<>'');\n  nProcessQuit=1;\nELSE;\n  nProcessQuit=0;\nENDIF;\n\nnErrorCount=nErrorCount+nProcessQuit;\n#EndRegion\n#==============================================\n\n\n#=====ERROR HANDLING=====\n#--Clean up the View if we created it but could not assign all the correct sets\nIF( pCreateDestroy@='C' & nValidView=0 );\n\tLogOutput('ERROR', 'Could not create a valid view with parameters passed.');\nENDIF;\n#===========================\n\n\n#=====CLEAN UP=========\nIF( pCreateDestroy @= 'D' % (pCreateDestroy@='C' & nValidView=0) );\n\n    #--View---\n    IF( ViewExists( pCube, sView ) = 1 );\n      ViewDestroy( pCube, sView );\n    ENDIF;\n\n    #---Subsets---\n    nIndex = 1;\n    WHILE( nIndex <= nIndexMax );\n        sIndex = NumberToString( nIndex );\n        sDim = EXPAND( '%sDim' | sIndex | '%' );\n        IF( SubsetExists(  sDim, sSubset ) = 1 );\n        \tSubsetDestroy( sDim, sSubset );\n        ENDIF;\n        nIndex = nIndex + 1;\n    END;\nENDIF;\n#=======================\n\n\n#=====FINALIZE EXECUTION AND ROLLBACK=====\nIF( nProcessQuit <> 0 );\n  #--ProcessQuit to update Process log and leave other changes in place\n  ProcessQuit;\nENDIF;\n#==========================================\n"
+}

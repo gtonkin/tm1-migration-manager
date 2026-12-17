@@ -1,0 +1,120 @@
+#SECTION Prolog
+
+#--NOTES
+#--Retaining Context from source view for Scenario, Period, Country, Transaction Currency, Reporting Currency
+
+
+#=====VARIABLES=====
+sCube='Sales Price';
+sView=GetProcessName();
+sSubset=sView;
+#====================
+
+
+#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====
+
+IF(ViewExists( sCube, sView ) = 0);
+    ViewCreate( sCube, sView );
+ENDIF;
+
+#--Scenario
+#----Inherited from source cube view
+
+#--Period
+#----Inherited from source cube view
+
+
+#--Source
+sDim='Sales Price Source';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sSourceMDX = '{[Sales Price Source].[Sales Price Source].[Final], [Sales Price Source].[Sales Price Source].[Base],
+[Sales Price Source].[Sales Price Source].[Input],[Sales Price Source].[Sales Price Source].[Value]}';
+SubsetMDXSet( sDim, sSubset, sSourceMDX );
+SubsetMDXSet( sDim, sSubset, '' );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Plant and Company Code
+#----Inherited from source cube view
+
+
+#--Country
+#----Inherited from source cube view
+
+
+ #--Distribution Channel
+
+#--20261028-No longer inherited from the source view. BS_1 and TENDER_1 have no prices of their own -
+#--they are priced from BS and TENDER - so open the drill on the channel's Price Distribution Channel. All other channels open on the drilled channel as before.
+sDim = 'Distribution Channel';
+sDistributionChannel = pDistributionChannel;
+IF( ELLEV( sDim, sDistributionChannel ) = 0 );
+    sPriceChannel = ATTRS( sDim, sDistributionChannel, 'Price Distribution Channel' );
+    IF( sPriceChannel @<> '' );
+        sDistributionChannel = sPriceChannel;
+    ENDIF;
+ENDIF;
+
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+SubsetElementInsert( sDim, sSubset, sDistributionChannel, 1 );
+
+
+#--Product
+#----Inherited from source cube view
+
+
+#--Material Price Group
+#----Inherited from source cube view
+
+
+#--Sales Price Measures
+sDim='Sales Price Measures';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+sMeasureMDX = '{Descendants([Sales Price Measures].[Sales Price Measures].[Net Price after Distribution
+]),[Sales Price Measures].[Currency], [Sales Price Measures].[Sales Price Required Flag]}';
+SubsetMDXSet( sDim, sSubset, sMeasureMDX );
+SubsetMDXSet( sDim, sSubset, '' );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Period' );
+ViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );
+ViewTitleDimensionSet( sCube, sView, 'Country' );
+ViewTitleDimensionSet( sCube, sView, 'Distribution Channel' );
+ViewTitleDimensionSet( sCube, sView, 'Product' );
+ViewTitleDimensionSet( sCube, sView, 'Material Price Group' );
+
+ViewRowDimensionSet( sCube, sView, 'Sales Price Measures', 1 );
+ViewColumnDimensionSet( sCube, sView, 'Sales Price Source', 1 );
+
+ViewRowSuppressZeroesSet( sCube, sView, 0 );
+ViewColumnSuppressZeroesSet( sCube, sView, 0 );
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+ReturnViewHandle( sCube, sView );

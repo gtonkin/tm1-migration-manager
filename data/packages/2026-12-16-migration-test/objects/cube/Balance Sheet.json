@@ -1,0 +1,24 @@
+{
+ "ref": "cube:Balance Sheet",
+ "body": {
+  "Name": "Balance Sheet",
+  "Dimensions": [
+   "Scenario",
+   "Period",
+   "Balance Sheet Source",
+   "Company Code",
+   "Country",
+   "Profit Centre",
+   "Intercompany",
+   "Balance Sheet Account",
+   "Transaction Currency",
+   "Reporting Currency",
+   "Balance Sheet Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+  "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+  "retrieved_at": "2026-12-15T13:31:27Z"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Scenario",
+ "body": {
+  "Name": "Scenario",
+  "Hierarchies": {
+   "Scenario": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:27Z",
+  "member_limit": 200
+ }
+}

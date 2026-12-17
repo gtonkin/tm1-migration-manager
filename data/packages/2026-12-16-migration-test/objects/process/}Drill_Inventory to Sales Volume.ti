@@ -1,0 +1,170 @@
+#SECTION Prolog
+
+sCube='Sales';
+sView=GetProcessName();
+sSubset=sView;
+
+IF(ViewExists( sCube, sView ) = 1);
+    ViewDestroy( sCube, sView );
+ENDIF;
+
+ViewCreate( sCube, sView );
+ViewSuppressZeroesSet( sCube, sView, 1 );
+
+#--Assign Sets to Dimensions
+#--Scenario
+sDim='Scenario';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pScenario, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Period';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pPeriod, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Sales Source';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+#--20261109-CJC-A drill from the Hedge Adjustment or the total that includes it opens the matching Sales source
+sSource = 'Total Sales Sources';
+IF( pInventorySource @= 'Sales Hedge Adjustment' );
+    sSource = 'Sales Hedge Adjustment';
+ELSEIF( pInventorySource @= 'Total Inventory Sources Incl Hedge' );
+    sSource = 'Total Sales Sources Incl Hedge';
+ENDIF;
+
+sDim='Plant and Company Code';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pPlantandCompanyCode, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Country';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pCountry, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Customer';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, 'Total Customers', 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Distribution Channel';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, 'Total Distribution Channels', 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Product';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pProduct, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Material Price Group';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, 'Total Material Price Groups', 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Transaction Currency';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pTransactionCurrency, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Reporting Currency';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, pReportingCurrency, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sDim='Sales Measures';
+IF( SubsetExists(  sDim, sSubset ) = 1 );
+    SubsetDestroy( sDim, sSubset );
+ENDIF;
+
+SubsetCreate( sDim, sSubset );
+SubsetElementInsert( sDim, sSubset, 'Total Units', 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Period' );
+ViewTitleDimensionSet( sCube, sView, 'Sales Source' );
+ViewTitleDimensionSet( sCube, sView, 'Country' );
+ViewTitleDimensionSet( sCube, sView, 'Customer' );
+ViewTitleDimensionSet( sCube, sView, 'Distribution Channel' );
+ViewTitleDimensionSet( sCube, sView, 'Material Price Group' );
+ViewTitleDimensionSet( sCube, sView, 'Transaction Currency' );
+ViewTitleDimensionSet( sCube, sView, 'Reporting Currency' );
+
+
+IF(ELLEV( 'Product', pProduct ) = 0);
+    ViewTitleDimensionSet( sCube, sView, 'Product' );
+    ViewRowDimensionSet( sCube, sView, 'Plant and Company Code', 1 );
+ELSE;
+    ViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );
+    ViewRowDimensionSet( sCube, sView, 'Product', 1 );
+ENDIF;
+
+IF(ELLEV( 'Period', pPeriod ) = 0);
+    ViewTitleDimensionSet( sCube, sView, 'Period' );
+    ViewColumnDimensionSet( sCube, sView, 'Sales Measures', 1 );
+ELSE;
+    ViewTitleDimensionSet( sCube, sView, 'Sales Measures' );
+    ViewColumnDimensionSet( sCube, sView, 'Period', 1 );
+ENDIF;
+
+
+
+
+
+#SubsetMDXSet( sDim, sSubset, sPar );
+#SubsetMDXSet( sDim, sSubset, '');
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+ReturnViewHandle( sCube, sView );

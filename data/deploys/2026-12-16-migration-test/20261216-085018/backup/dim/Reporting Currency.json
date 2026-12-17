@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Reporting Currency",
+ "body": {
+  "Name": "Reporting Currency",
+  "Hierarchies": {
+   "Reporting Currency": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:23Z",
+  "member_limit": 200
+ }
+}

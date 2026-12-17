@@ -1,0 +1,18 @@
+{
+ "ref": "cube:VAT Customer Assumption",
+ "body": {
+  "Name": "VAT Customer Assumption",
+  "Dimensions": [
+   "Scenario",
+   "Period",
+   "Company Code",
+   "Customer",
+   "VAT Customer Assumptions Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:49.447Z",
+  "LastDataUpdate": "2026-12-10T14:34:41.514Z",
+  "retrieved_at": "2026-12-16T07:34:23Z"
+ }
+}

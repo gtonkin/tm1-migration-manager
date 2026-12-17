@@ -1,0 +1,25 @@
+{
+ "ref": "dim:}ElementAttributes_Country",
+ "body": {
+  "Name": "}ElementAttributes_Country",
+  "Hierarchies": {
+   "}ElementAttributes_Country": {
+    "Attributes": {},
+    "Elements": {
+     "3 Digit Code": "String",
+     "Caption": "String",
+     "Deletion Flag": "String",
+     "Description": "String",
+     "Region": "String",
+     "Sub Region": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:25:34Z",
+  "member_limit": 200
+ }
+}

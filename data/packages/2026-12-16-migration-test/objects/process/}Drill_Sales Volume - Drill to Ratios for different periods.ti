@@ -1,0 +1,171 @@
+#SECTION Prolog
+
+
+#=====VARIABLES=====
+sCube = 'Sales Volume';
+sThisProcessName = GetProcessName();
+sView = sThisProcessName;
+sSubsetAllN = '_S-All N';
+#===================
+
+
+#=====CREATE DRILL VIEW=====
+IF(ViewExists( sCube,sView ) = 1 );
+    ViewDestroy( sCube, sView );
+ENDIF;
+ViewCreate( sCube, sView );
+ViewRowSuppressZeroesSet( sCube, sView, 1 );
+
+DataSourceNameForServer = sCube;
+DataSourceCubeView = sView;
+#===========================
+
+
+#=====CONFIGURE VIEW=====
+#--Scenario
+IF(SubsetExists('Scenario', sView ) = 0 );
+	SubsetCreate('Scenario', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Scenario', sView);
+ENDIF;
+SubsetElementInsert( 'Scenario', sView, pScenario, 1);
+ViewSubsetAssign(sCube, sView, 'Scenario', sView);
+
+
+#--Period
+#--Insert _S-Planning Period subset
+ViewSubsetAssign( sCube, sView, 'Period', '_S-Planning Periods' );
+
+
+#--Sales Volume Source
+IF(SubsetExists('Sales Volume Source', sView) = 0 );
+	SubsetCreate('Sales Volume Source', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Sales Volume Source', sView);
+ENDIF;
+SubsetElementInsert( 'Sales Volume Source', sView, 'Sales Ratio', 1);
+ViewSubsetAssign( sCube, sView, 'Sales Volume Source', sView );
+
+
+#--Plant
+IF( SubsetExists( 'Plant and Company Code', sView ) = 0 );
+	SubsetCreate( 'Plant and Company Code', sView );
+ELSE;
+	SubsetDeleteAllElements( 'Plant and Company Code', sView );
+ENDIF;
+sMDX = '{DESCENDANTS([Plant and Company Code].[Plant and Company Code].['|pPlant|'] , '|NumberToString( ElementLevel( 'Plant and Company Code', 'Plant and Company Code', pPlant ) )|')}';
+SubsetMDXSet( 'Plant and Company Code',sView, sMDX );
+SubsetMDXSet( 'Plant and Company Code',sView, '');
+ViewSubsetAssign(sCube, sView, 'Plant and Company Code', sView);
+
+
+#--Country
+IF(SubsetExists( 'Country', sView ) = 0 );
+	SubsetCreate('Country', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Country', sView);
+ENDIF;
+sMDX = '{DESCENDANTS([Country].[Country].['|pCountry|'] , '|NumberToString( ElementLevel( 'Country', 'Country', pCountry ) )|')}';
+SubsetMDXSet( 'Country',sView, sMDX );
+SubsetMDXSet( 'Country',sView, '');
+ViewSubsetAssign(sCube, sView, 'Country', sView);
+
+
+#--Customer
+IF(SubsetExists('Customer', sView) = 0 );
+	SubsetCreate('Customer', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Customer', sView);
+ENDIF;
+sMDX = '{DESCENDANTS([Customer].[Customer].['|pCustomer|'] , '|NumberToString( ElementLevel( 'Customer', 'Customer', pCustomer ) )|')}';
+SubsetMDXSet( 'Customer',sView, sMDX );
+SubsetMDXSet( 'Customer',sView, '');
+ViewSubsetAssign(sCube, sView, 'Customer', sView);
+
+
+#--Distribution Channel
+IF(SubsetExists('Distribution Channel', sView) = 0 );
+	SubsetCreate('Distribution Channel', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Distribution Channel', sView);
+ENDIF;
+ sMDX = '{
+          EXCEPT(
+                 DRILLDOWNMEMBER(
+                                 {[Distribution Channel].[Distribution Channel].[LSP]} ,
+                                 {[Distribution Channel].[Distribution Channel].[LSP]} , RECURSIVE
+                                 ),
+                  {[Distribution Channel].[Distribution Channel].[LSP],
+                   [Distribution Channel].[Distribution Channel].[# LSP]
+                  } , ALL)
+         }';
+SubsetMDXSet( 'Distribution Channel',sView, sMDX );
+SubsetMDXSet( 'Distribution Channel',sView, '');
+ViewSubsetAssign(sCube, sView, 'Distribution Channel', sView);
+
+
+#--Product
+IF(SubsetExists('Product', sView) = 0 );
+	SubsetCreate('Product', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Product', sView);
+ENDIF;
+sMDX = '{DESCENDANTS([Product].[Product].['|pProduct|'] , '|NumberToString( ElementLevel( 'Product', 'Product', pProduct ) )|')}';
+
+SubsetMDXSet( 'Product',sView, sMDX );
+SubsetMDXSet( 'Product',sView, '');
+ViewSubsetAssign(sCube, sView, 'Product', sView);
+
+
+#--Material Price Group
+IF(SubsetExists('Material Price Group', sView) = 0 );
+	SubsetCreate('Material Price Group', sView);
+ELSE;
+	SubsetDeleteAllElements( 'Material Price Group', sView);
+ENDIF;
+SubsetElementInsert( 'Material Price Group', sView, pMaterialPriceGroup, 1 );
+ViewSubsetAssign( sCube, sView,'Material Price Group', sView );
+
+
+#--Sales Volume Measures
+If(SubsetExists('Sales Volume Measures', sView ) = 0);
+	SubsetCreate('Sales Volume Measures', sView );
+Else;
+	SubsetDeleteAllElements( 'Sales Volume Measures', sView );
+EndIf;
+sMDX = '{
+         [Sales Volume Measures].[Sales Volume Measures].[Base Sales Ratio],
+         [Sales Volume Measures].[Sales Volume Measures].[Override],
+         [Sales Volume Measures].[Sales Volume Measures].[Override Ratio]
+        }';
+
+SubsetMDXSet( 'Sales Volume Measures',sView, sMDX );
+SubsetMDXSet( 'Sales Volume Measures',sView, '');
+ViewSubsetAssign(sCube, sView, 'Sales Volume Measures', sView);
+#=====================
+
+
+#=====FORMAT VIEW=====
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Material price Group' );
+ViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );
+ViewTitleDimensionSet( sCube, sView, 'Product' );
+ViewTitleDimensionSet( sCube, sView, 'Country' );
+ViewTitleDimensionSet( sCube, sView, 'Customer' );
+
+ViewRowDimensionSet( sCube, sView, 'Period', 1);
+
+ViewColumnDimensionSet( sCube, sView, 'Sales Volume Source', 1);
+ViewColumnDimensionSet( sCube, sView, 'Sales Volume Measures', 2);
+ViewColumnDimensionSet( sCube, sView, 'Distribution Channel', 3);
+#=====================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+RETURNVIEWHANDLE( sCube, sView );

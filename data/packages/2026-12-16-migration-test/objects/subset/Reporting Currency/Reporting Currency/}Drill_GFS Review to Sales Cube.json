@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Reporting Currency␟Reporting Currency␟}Drill_GFS Review to Sales Cube",
+ "body": {
+  "Dimension": "Reporting Currency",
+  "Hierarchy": "Reporting Currency",
+  "Name": "}Drill_GFS Review to Sales Cube",
+  "Expression": null,
+  "Elements": [
+   "Local Currency"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:13Z",
+  "member_limit": 200
+ }
+}

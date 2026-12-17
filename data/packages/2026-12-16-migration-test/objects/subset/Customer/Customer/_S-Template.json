@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Customer␟Customer␟_S-Template",
+ "body": {
+  "Dimension": "Customer",
+  "Hierarchy": "Customer",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "# Customer"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:31:29Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "ref": "rules:}ElementSecurity_Sales Source",
+ "body": {
+  "Cube": "}ElementSecurity_Sales Source",
+  "Rules": "SKIPCHECK;\n\n#--ADMIN GROUPS DO NOT NEED ANY ADDITIONAL PRIVILEGES\n['DataAdmin']=S:'ADMIN';\n\n[]=S:\nIF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,\nSTET,\nCONTINUE);\n\n#--CUSTODIAN ALWAYS HAS WRITE ACCESS\n['Custodian']=S:'WRITE';\n\n\n#--Sales Hedge Adjustment\n['Sales Source':'Sales Source':'Sales Hedge Adjustment'] = S:\n  IF( DB('}ElementAttributes_}Groups', !}Groups, 'Sales Hedge Adjustment') = 1,\n      'WRITE',\n       CONTINUE\n    );\n\n['Sales Source':'Sales Source':'Sales Hedge Adjustment'] = S:\n  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = -1,\n      'READ',\n       ''\n    );\n\n['Sales Source':'Sales Source':'Total Sales Sources Incl Hedge'] = S:\n  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = 1,\n      'READ',\n       CONTINUE\n\n    );\n\n['Sales Source':'Sales Source':'Total Sales Sources Incl Hedge'] = S:\n  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = -1,\n      'READ',\n       ''\n    );\n\n#--READ-ONLY\n['Read-Only']=S:'READ';\n\n\n#--All Other Sources have WRITE Access\n[] = S:IF( ELLEV( 'Sales Source', !Sales Source ) = 0,\n           'WRITE',\n           'READ'\n         );"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.775Z",
+  "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+  "retrieved_at": "2026-12-16T07:38:40Z"
+ },
+ "text": "SKIPCHECK;\n\n#--ADMIN GROUPS DO NOT NEED ANY ADDITIONAL PRIVILEGES\n['DataAdmin']=S:'ADMIN';\n\n[]=S:\nIF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,\nSTET,\nCONTINUE);\n\n#--CUSTODIAN ALWAYS HAS WRITE ACCESS\n['Custodian']=S:'WRITE';\n\n\n#--Sales Hedge Adjustment\n['Sales Source':'Sales Source':'Sales Hedge Adjustment'] = S:\n  IF( DB('}ElementAttributes_}Groups', !}Groups, 'Sales Hedge Adjustment') = 1,\n      'WRITE',\n       CONTINUE\n    );\n\n['Sales Source':'Sales Source':'Sales Hedge Adjustment'] = S:\n  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = -1,\n      'READ',\n       ''\n    );\n\n['Sales Source':'Sales Source':'Total Sales Sources Incl Hedge'] = S:\n  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = 1,\n      'READ',\n       CONTINUE\n\n    );\n\n['Sales Source':'Sales Source':'Total Sales Sources Incl Hedge'] = S:\n  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = -1,\n      'READ',\n       ''\n    );\n\n#--READ-ONLY\n['Read-Only']=S:'READ';\n\n\n#--All Other Sources have WRITE Access\n[] = S:IF( ELLEV( 'Sales Source', !Sales Source ) = 0,\n           'WRITE',\n           'READ'\n         );"
+}

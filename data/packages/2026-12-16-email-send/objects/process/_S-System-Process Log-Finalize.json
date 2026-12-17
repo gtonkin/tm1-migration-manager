@@ -1,0 +1,39 @@
+{
+ "ref": "process:_S-System-Process Log-Finalize",
+ "body": {
+  "Name": "_S-System-Process Log-Finalize",
+  "PrologProcedure": "\n#=====VARIABLES=====\nsCube='_S-Process Log';\nsDim.LogNo='_S-Process Log Number';\n#====================\n\n#===CUBE LOGGING===\nCellPutS('NO', '}CubeProperties', sCube, 'LOGGING');\n#====================\n\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****",
+  "MetadataProcedure": "\n#****Begin: Generated Statements***\n#****End: Generated Statements****",
+  "DataProcedure": "\n#****Begin: Generated Statements***\n#****End: Generated Statements****",
+  "EpilogProcedure": "\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n\n\n#--Update Log 01--Assuming we are writing to line 1 to complete logging\nsLog='01';\nCELLPUTS('Completed',sCube,pProcess,sLog,'Status');\nCELLPUTN(NOW,sCube,pProcess,sLog,'Time Val End');\nCELLPUTN(pError,sCube,pProcess,sLog,'Error');\nCELLPUTS(pMessage,sCube,pProcess,sLog,'Message');\n\n\n#===CUBE LOGGING===\nCellPutS('YES', '}CubeProperties', sCube, 'LOGGING');\n#====================",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "pProcess",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pMessage",
+    "Prompt": "",
+    "Value": "",
+    "Type": "String"
+   },
+   {
+    "Name": "pError",
+    "Prompt": "",
+    "Value": 0,
+    "Type": "Numeric"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": true
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:14Z"
+ },
+ "text": "#SECTION Prolog\n\n#=====VARIABLES=====\nsCube='_S-Process Log';\nsDim.LogNo='_S-Process Log Number';\n#====================\n\n#===CUBE LOGGING===\nCellPutS('NO', '}CubeProperties', sCube, 'LOGGING');\n#====================\n\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#SECTION Metadata\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#SECTION Data\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#SECTION Epilog\n\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n\n\n#--Update Log 01--Assuming we are writing to line 1 to complete logging\nsLog='01';\nCELLPUTS('Completed',sCube,pProcess,sLog,'Status');\nCELLPUTN(NOW,sCube,pProcess,sLog,'Time Val End');\nCELLPUTN(pError,sCube,pProcess,sLog,'Error');\nCELLPUTS(pMessage,sCube,pProcess,sLog,'Message');\n\n\n#===CUBE LOGGING===\nCellPutS('YES', '}CubeProperties', sCube, 'LOGGING');\n#====================\n"
+}

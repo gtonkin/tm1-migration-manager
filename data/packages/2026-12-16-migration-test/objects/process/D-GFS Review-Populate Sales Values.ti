@@ -1,0 +1,654 @@
+#SECTION Prolog
+#=====NOTES=====
+#--Process Description: Populates the GFS Review cube for a version from the Sales cube (Local Currency, GFS Extract Group Accounts)
+#--Sales Revenue (IS1000/IS1010) is split into IS1000 (non-intercompany) and IS1010 (intercompany) and also carries Volume
+#--The version defaults to the running user
+#--20261106-CJC-Hedge Adjustment
+#--  The data source also reads the Sales Hedge Adjustment source, which sits outside Total Sales Sources
+#===============
+
+
+#=====CHILD PROCESSES=====
+#--_S-System-Process Log-Initialize, _S-Hierarchy-Element Insert, _S-View-Data Source, _S-View-Zero,
+#--_S-System-Email Send, _S-System-Process Log-Finalize
+#=========================
+
+
+#=====SET VERSION=====
+sUser = TM1User();
+
+IF( pVersion @= '' );
+    pVersion = sUser;
+ENDIF;
+#=====================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess', sThisProcessName,
+                                'pParameters', Expand( '%pCompanyCode%|%pScenario%|%pPeriodStart%|%pPeriodEnd%|%pVersion%' )
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not initialise Process Log.' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#--Cubes
+sCube.GFSReview = 'GFS Review';
+sCube.CognosDivision = 'Cognos Division';
+sCube.Sales = 'Sales';
+
+#--Dimensions
+sDim.Plant = 'Plant and Company Code';
+sDim.CompanyCode = 'Company Code';
+sDim.Period = 'Period';
+sDim.Scenario = 'Scenario';
+sDim.Version = 'GFS Review Version';
+sDim.Customer.Shadow = '_S-Customer';
+sDim.Intercompany = 'Intercompany';
+sDim.GFSGroupAccount = 'GFS Group Account';
+sDim.ProfitCentre = 'Profit Centre';
+sDim.ProfitCentre.Shadow = '_S-Profit Centre';
+sDim.Product.Shadow = '_S-Product';
+sDim.Measures = 'Sales Measures';
+
+#--Constants
+cReportingCurrency = '# Reporting Currency';
+cSourceSalesTotal = 'Total Sales Sources';
+cSourceSalesCube = 'Sales Cube';
+cSourceHedge = 'Sales Hedge Adjustment';
+cGroupAccountSalesRevenue = 'IS1000/IS1010';
+
+#--Target source, set per record in the Data tab
+sSourceGFS = cSourceSalesCube;
+
+#--Temporary objects
+sTimeNow = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+sView = Expand( '_S-%sThisProcessName%_%sTimeNow%_' | NumberToString( Rand() * 10^9 ) );
+sSubsetAllN = '_S-All N';
+
+#--Control
+MinorErrorLogMax = -1;
+sProcessQuit = '';
+nProcessQuit = 0;
+nErrorCount = 0;
+nRecordCount = 0;
+#===================
+
+
+#=====DETERMINE USER=====
+    #--20261119-CJC-Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email
+    sTM1User = TM1User();
+    IF( SCAN( '@', sTM1User ) > 0 );
+        sEmailTo = sTM1User;
+    ELSE;
+        sEmailTo = '';
+    ENDIF;
+#========================
+
+
+#=====VALIDATION=====
+#Region Company Code
+IF( pCompanyCode @= '' );
+    pCompanyCode = 'Total Company Codes';
+ENDIF;
+
+IF( DIMIX( sDim.CompanyCode, pCompanyCode ) = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid Company Code: %pCompanyCode%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#EndRegion
+
+#Region Period
+IF( DIMIX( sDim.Period, pPeriodStart ) = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid Start Period: %pPeriodStart%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+IF( DIMIX( sDim.Period, pPeriodEnd ) = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid End Period: %pPeriodEnd%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodStart ) <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid Start Period: %pPeriodStart% is a consolidated element' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodEnd ) <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid End Period: %pPeriodEnd% is a consolidated element' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+#--Period order: 2020-OCT -> 2020-10 -> 202010
+nPeriodStart = NUMBR( DELET( ATTRS( sDim.Period, pPeriodStart, 'Month' ), 5, 1 ) );
+nPeriodEnd = NUMBR( DELET( ATTRS( sDim.Period, pPeriodEnd, 'Month' ), 5, 1 ) );
+
+IF( nPeriodStart > nPeriodEnd );
+    sProcessQuit = Expand( '%sThisProcessName%: The Start Period %pPeriodStart% must come before the End Period %pPeriodEnd%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#EndRegion
+
+#Region Scenario
+IF( DIMIX( sDim.Scenario, pScenario ) = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid Scenario: %pScenario%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+IF( ELLEV( sDim.Scenario, pScenario ) <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Invalid Scenario: %pScenario% is a consolidated element' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#EndRegion
+
+#Region Version
+#--Add the Version if it does not exist
+IF( pVersion @= sUser );
+    IF( SCAN( 'CAMID', sUser ) = 1 );
+        sVersion = SUBST( sUser, 15, LONG( sUser ) );
+        sVersion = SUBST( sVersion, 1, LONG( sVersion ) - 2 );
+    ELSE;
+        sVersion = sUser;
+    ENDIF;
+ELSE;
+    sVersion = pVersion;
+ENDIF;
+
+IF( DIMIX( sDim.Version, sVersion ) = 0 );
+    nReturn_Value = ExecuteProcess( '_S-Hierarchy-Element Insert',
+                                    'pDim', sDim.Version,
+                                    'pMember', sVersion,
+                                    'pType', 'N'
+                                  );
+    IF( nReturn_Value <> 0 );
+        sProcessQuit = Expand( '%sThisProcessName%: Could not insert the Version %sVersion%. Error %nReturn_Value%' );
+        LogOutput( 'ERROR', sProcessQuit );
+        ItemReject( sProcessQuit );
+    ENDIF;
+
+    DimensionElementInsert( sDim.Version, '', sVersion, 'N' );
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====DEFINE TARGET PERIODS FOR OUR SOURCE=====
+#Region
+sPeriodBaseEndMonth = ATTRS( sDim.Period, pPeriodEnd, 'Month' );
+nPeriodBaseEnd = DayNo( sPeriodBaseEndMonth | '-01' );
+
+sPeriod = pPeriodStart;
+sPeriodMonth = ATTRS( sDim.Period, sPeriod, 'Month' );
+nPeriodMonth = DayNo( sPeriodMonth | '-01' );
+
+sMDX.Period = '{';
+WHILE( nPeriodMonth <= nPeriodBaseEnd );
+    #--Add Period to our MDX
+    sMDX.Period = sMDX.Period | '[Period].[' | sPeriod | '], ';
+
+    #--Get Next Month
+    sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+    sPeriod = DimensionElementPrincipalName( sDim.Period, sPeriod );
+    sPeriodMonth = ATTRS( sDim.Period, sPeriod, 'Month' );
+    nPeriodMonth = DayNo( sPeriodMonth | '-01' );
+END;
+sMDX.Period = SUBST( sMDX.Period, 1, LONG( sMDX.Period ) - 2 ) | '}';
+#EndRegion
+#==============================================
+
+
+#=====DEFINE PLANTS TO BE USED IN OUR SOURCE=====
+
+#--20261119-CJC-Need to look up the Profit Centre from the Plant Now
+IF( pCompanyCode @= '' );
+    sMDX.Plant = '{TM1FilterByLevel({Descendants([Plant and Company Code].[Plant and Company Code].[Total Company Codes])}, 0)}';
+ELSE;
+    sMDX.Plant = '{TM1FilterByLevel({Descendants([Plant and Company Code].[Plant and Company Code].['|pCompanyCode|'])}, 0)}';
+ENDIF;
+#================================================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+#Region
+#--20261106-CJC-Include Hedge Source
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube', sCube.Sales,
+                                'pName', sView,
+                                'pCreateDestroy', 'C',
+                                'pPar1', pScenario,
+                                'pPar2', sMDX.Period,
+                                'pPar3', cSourceSalesTotal | ';' | cSourceHedge | ';',
+                                'pPar4', sMDX.Plant,
+                                'pPar5', sSubsetAllN,
+                                'pPar6', sSubsetAllN,
+                                'pPar7', 'Total Distribution Channels',
+                                'pPar8', sSubsetAllN,
+                                'pPar9', 'Total Material Price Groups',
+                                'pPar10', sSubsetAllN,
+                                'pPar11', cReportingCurrency,
+                                'pPar12', '_S-GFS Extract Group Accounts',
+                                'pTemporaryObjects', 1
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Could not create view %sCube.Sales% - %sView%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+#EndRegion
+#====================================
+
+
+#=====GFS REVIEW - VIEW ZERO OUT TARGET AREA=====
+#Region
+#--20261106-CJC-Zero Out both Sales Hedge and Sales Cube Sources
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube', sCube.GFSReview,
+                                'pPar1', pScenario,
+                                'pPar2', sVersion,
+                                'pPar3', sMDX.Period,
+                                'pPar4', cSourceSalesCube | ';' | cSourceHedge | ';',
+                                'pPar5', sMDX.Plant,
+                                'pPar6', sSubsetAllN,
+                                'pPar7', sSubsetAllN,
+                                'pPar8', sSubsetAllN,
+                                'pPar9', sSubsetAllN,
+                                'pPar10', sSubsetAllN,
+                                'pPar11', sSubsetAllN
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: Zero out process failed on %sCube.GFSReview%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#EndRegion
+#================================================
+
+
+#=====CUBE LOGGING=====
+#--Turn logging off
+CellPutS( 'NO', '}CubeProperties', sCube.GFSReview, 'LOGGING' );
+#======================
+
+#SECTION Metadata
+
+#=====VALIDATE TRADING PARTNER AGAINST SALES REVENUE=====
+#--Intercompany is only relevant for the Sales Revenue member
+IF( vGroupAccount @= cGroupAccountSalesRevenue );
+    sIntercompany = ATTRS( sDim.Customer.Shadow, vCustomer, 'Trading Partner' );
+
+    #--Will set to non-intercompany if attribute is blank
+    IF( sIntercompany @= '' );
+        sIntercompany = 'Non-Intercompany';
+    ENDIF;
+
+    #--Validate that the Trading Partner is valid
+    IF( DIMIX( sDim.Intercompany, sIntercompany ) = 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( '%sThisProcessName%: The Customer %vCustomer% is linked to an invalid Trading Partner: %sIntercompany%' ) );
+    ENDIF;
+
+    #--Validate that the Trading Partner is a leaf member
+    IF( ELLEV( sDim.Intercompany, sIntercompany ) <> 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( '%sThisProcessName%: The Customer %vCustomer% is linked to a consolidated Trading Partner: %sIntercompany%' ) );
+    ENDIF;
+ENDIF;
+#========================================================
+
+
+#=====VALIDATE GFS GROUP ACCOUNT FROM SALES MEASURE=====
+#--Validation is only required for members other than Sales Revenue
+IF( vGroupAccount @<> cGroupAccountSalesRevenue );
+    #--Validate that the Group Account is valid
+    IF( DIMIX( sDim.GFSGroupAccount, vGroupAccount ) = 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( '%sThisProcessName%: The Sales Measure %vGroupAccount% is linked to an invalid GFS Group Account' ) );
+    ENDIF;
+
+    #--Validate that the Group Account is a leaf member
+    IF( ELLEV( sDim.GFSGroupAccount, vGroupAccount ) <> 0 );
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( '%sThisProcessName%: The Sales Measure %vGroupAccount% is linked to a consolidated GFS Group Account' ) );
+    ENDIF;
+ENDIF;
+#=======================================================
+
+
+#=====VALIDATE COMPANY CODE, PROFIT CENTRE AND COGNOS DIVISION=====
+#--Lookup and validate the Company Code from Plant
+sCompanyCode = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+
+IF( DIMIX( sDim.CompanyCode, sCompanyCode ) = 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%: The Plant %vPlant% is linked to an invalid Company Code: %sCompanyCode%' ) );
+ENDIF;
+
+IF( ELLEV( sDim.CompanyCode, sCompanyCode ) <> 0 );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%: The Plant %vPlant% is linked to a consolidated Company Code: %sCompanyCode%' ) );
+ENDIF;
+
+#--Lookup and validate the Profit Centre from Product
+#--20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube
+sProfitCentre = CellGetS( 'Product Plant Assumption', vPlant, vProduct, 'Profit Centre Derived' );
+
+IF( DimensionElementExists( sDim.ProfitCentre, sProfitCentre ) = 0 );
+    IF( DimensionElementExists( sDim.ProfitCentre.Shadow, sProfitCentre ) = 0 );
+        IF( sProfitCentre @= '' );
+            sProfitCentre = '<blank>';
+        ENDIF;
+        nErrorCount = nErrorCount + 1;
+        ItemReject( Expand( '%sThisProcessName%: The Product %vProduct% is linked to an invalid Profit Centre: %sProfitCentre%' ) );
+    ELSE;
+        DimensionElementInsert( sDim.ProfitCentre, '', sProfitCentre, 'N' );
+        DimensionElementComponentAdd( sDim.ProfitCentre, 'Total Profit Centres', sProfitCentre, 1 );
+    ENDIF;
+ENDIF;
+
+#--Lookup and validate the Cognos Division
+sCognosDivision = CellGetS( sCube.CognosDivision,
+                            sCompanyCode,
+                            vCountry,
+                            sProfitCentre,
+                            'Cognos Division'
+                          );
+
+IF( sCognosDivision @= '' );
+    nErrorCount = nErrorCount + 1;
+    ItemReject( Expand( '%sThisProcessName%: There is no Cognos Division mapped against Company Code %sCompanyCode%, Country %vCountry% and Profit Centre %sProfitCentre%' ) );
+ENDIF;
+#==================================================================
+
+#SECTION Data
+
+#=====VALIDATE TRADING PARTNER AGAINST SALES REVENUE=====
+#--Intercompany is only relevant for the Sales Revenue member
+IF( vGroupAccount @= cGroupAccountSalesRevenue );
+    sIntercompany = ATTRS( sDim.Customer.Shadow, vCustomer, 'Trading Partner' );
+
+    #--Will set to non-intercompany if attribute is blank
+    IF( sIntercompany @= '' );
+        sIntercompany = 'Non-Intercompany';
+    ENDIF;
+
+    #--Invalid or consolidated Trading Partners were rejected in the Metadata tab
+    IF( DIMIX( sDim.Intercompany, sIntercompany ) = 0 );
+        ItemSkip;
+    ENDIF;
+
+    IF( ELLEV( sDim.Intercompany, sIntercompany ) <> 0 );
+        ItemSkip;
+    ENDIF;
+ENDIF;
+#========================================================
+
+
+#=====VALIDATE GFS GROUP ACCOUNT FROM SALES MEASURE=====
+#--Invalid or consolidated Group Accounts were rejected in the Metadata tab
+IF( vGroupAccount @<> cGroupAccountSalesRevenue );
+    IF( DIMIX( sDim.GFSGroupAccount, vGroupAccount ) = 0 );
+        ItemSkip;
+    ENDIF;
+
+    IF( ELLEV( sDim.GFSGroupAccount, vGroupAccount ) <> 0 );
+        ItemSkip;
+    ENDIF;
+ENDIF;
+#=======================================================
+
+
+#=====VALIDATE COMPANY CODE AND PROFIT CENTRE=====
+#--Invalid values were rejected in the Metadata tab
+sCompanyCode = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+
+IF( DIMIX( sDim.CompanyCode, sCompanyCode ) = 0 );
+    ItemSkip;
+ENDIF;
+
+IF( ELLEV( sDim.CompanyCode, sCompanyCode ) <> 0 );
+    ItemSkip;
+ENDIF;
+
+#--20261118-SCH: As per URS Ref 11, Profit Centre now looked up from Assumption cube
+sProfitCentre = CellGetS( 'Product Plant Assumption', vPlant, vProduct, 'Profit Centre Derived' );
+
+IF( DimensionElementExists( sDim.ProfitCentre, sProfitCentre ) = 0 );
+    ItemSkip;
+ENDIF;
+#=================================================
+
+
+#=====DERIVE TARGET SOURCE=====
+#--20261106-CJC-Hedge Adjustment lands on the Sales Hedge Adjustment source, everything else on Sales Cube
+IF( vSource @= cSourceHedge );
+    sSourceGFS = cSourceHedge;
+ELSE;
+    sSourceGFS = cSourceSalesCube;
+ENDIF;
+#==============================
+
+
+#=====DERIVE VALUE IN LOCAL CURRENCY=====
+nValueInLocalCurrency = CellGetN( sCube.Sales,
+                                  vScenario,
+                                  vPeriod,
+                                  vSource,
+                                  vPlant,
+                                  vCountry,
+                                  vCustomer,
+                                  vDistributionChannel,
+                                  vProduct,
+                                  vMaterialPriceGroup,
+                                  vTransactionCurrency,
+                                  'Local Currency',
+                                  vGroupAccount
+                                );
+#========================================
+
+
+#=====DERIVE VOLUME FOR SALES REVENUE=====
+nVolume = 0;
+IF( vGroupAccount @= cGroupAccountSalesRevenue );
+    nVolume = CellGetN( sCube.Sales,
+                        vScenario,
+                        vPeriod,
+                        vSource,
+                        vPlant,
+                        vCountry,
+                        vCustomer,
+                        vDistributionChannel,
+                        vProduct,
+                        vMaterialPriceGroup,
+                        'Total Transaction Currencies',
+                        cReportingCurrency,
+                        'Units'
+                      );
+ENDIF;
+#=========================================
+
+
+#=====SIGNAGE FLAG=====
+nSignageFlag = ATTRN( sDim.Measures, vGroupAccount, 'Signage Flag' );
+#======================
+
+
+#=====DEFINE GROUP ACCOUNT FOR SALES REVENUE=====
+sGroupAccount = vGroupAccount;
+IF( vGroupAccount @= cGroupAccountSalesRevenue );
+    IF( sIntercompany @= 'Non-Intercompany' );
+        sGroupAccount = 'IS1000';
+    ELSE;
+        sGroupAccount = 'IS1010';
+    ENDIF;
+ENDIF;
+#================================================
+
+nRecordCount = nRecordCount + 1;
+
+
+#=====POPULATE GFS REVIEW CUBE=====
+#--Value in Local Currency
+CellIncrementN( nValueInLocalCurrency * nSignageFlag,
+                sCube.GFSReview,
+                vScenario,
+                sVersion,
+                vPeriod,
+                sSourceGFS,
+                vPlant,
+                vCountry,
+                vCustomer,
+                vProduct,
+                sGroupAccount,
+                vTransactionCurrency,
+                'Amount in Company Code Currency'
+              );
+
+#--Volume
+IF( nVolume <> 0 );
+    CellIncrementN( nVolume * nSignageFlag,
+                    sCube.GFSReview,
+                    vScenario,
+                    sVersion,
+                    vPeriod,
+                    sSourceGFS,
+                    vPlant,
+                    vCountry,
+                    vCustomer,
+                    vProduct,
+                    sGroupAccount,
+                    vTransactionCurrency,
+                    'Volume'
+                  );
+ENDIF;
+#==================================
+
+#SECTION Epilog
+
+#=====CUBE LOGGING=====
+#--Turn logging back on
+CellPutS( 'YES', '}CubeProperties', sCube.GFSReview, 'LOGGING' );
+#======================
+
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    sProcessQuit = 'Errors encountered during execution';
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    #--20261119-CJC-An email failure is logged only; the process carries on so the Process Log is still finalised
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+ENDIF;
+#EndRegion
+#==================================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+IF( nRecordCount = 0 );
+    sProcessQuit = Expand( '%sThisProcessName%: No data records were processed' );
+    nErrorCount = nErrorCount + 1;
+    nProcessQuit = 1;
+
+    #--Send an email notification
+    sSubject = sThisProcessName;
+    sBodyText = 'Process Failed - ' | sProcessQuit;
+    sBodyFile = '';
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',       sEmailTo,
+                                    'pProcess',  sThisProcessName,
+                                    'pSubject',  sSubject,
+                                    'pBodyText', sBodyText,
+                                    'pBodyFile', sBodyFile
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not send email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+
+    LogOutput( 'ERROR', sProcessQuit );
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nErrorCount = 0 );
+    sStatus = 'Completed: ' | NumberToString( nRecordCount );
+ELSE;
+    sStatus = 'Failed - ' | sProcessQuit;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError', nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not finalise Process Log.' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+    #--ProcessQuit to update Process log and leave other changes in place
+    ProcessQuit;
+ENDIF;
+#=========================================

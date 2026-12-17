@@ -1,0 +1,65 @@
+{
+ "ref": "dim:_S-User Preferences",
+ "body": {
+  "Name": "_S-User Preferences",
+  "Hierarchies": {
+   "_S-User Preferences": {
+    "Attributes": {
+     "Picklist": "String"
+    },
+    "Elements": {
+     "Period": "String",
+     "Cost Centre": "String",
+     "Expense Account": "String",
+     "Product": "String",
+     "General Ledger Account": "String",
+     "Company Code": "String",
+     "Company Code - Search": "String",
+     "Vendor": "String",
+     "Customer": "String",
+     "Plant - Company Code": "String",
+     "Plant - Plant": "String",
+     "Groups - Company Code": "String",
+     "Groups - Plants": "String",
+     "Free text search": "String",
+     "Transaction Currency": "String",
+     "Accrual Account": "String",
+     "File Size Folder": "String",
+     "}Dimensions": "String",
+     "Process - Search": "String",
+     "Cube - Search": "String",
+     "_S-Change Control-Requested By": "String",
+     "_S-Change Control-Object Type": "String",
+     "_S-Change Control-Object Name": "String",
+     "_S-Change Control-Changed By": "String",
+     "_S-Change Control-Notes": "String"
+    },
+    "AttributeValues": {
+     "Company Code": {
+      "Picklist": "Subset:Company Code:_S-User Preferences"
+     },
+     "Plant - Company Code": {
+      "Picklist": "Subset:Plant and Company Code:Total Company Codes"
+     },
+     "Groups - Company Code": {
+      "Picklist": "Subset:}Groups:_S-Company Groups"
+     },
+     "Groups - Plants": {
+      "Picklist": "Subset:}Groups:_S-Plant Groups"
+     },
+     "Transaction Currency": {
+      "Picklist": "Subset:Transaction Currency:_S-All N-Description"
+     },
+     "Accrual Account": {
+      "Picklist": "Subset:Accrual Account:_S-All N-Caption"
+     }
+    },
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:25:59Z",
+  "member_limit": 200000
+ }
+}

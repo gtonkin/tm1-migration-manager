@@ -1,0 +1,426 @@
+#SECTION Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#=====PROCESS LOG=====
+sThisProcessName=GetProcessName();
+NumericGlobalVariable('PrologMinorErrorCount');
+NumericGlobalVariable('MetaDataMinorErrorCount');
+NumericGlobalVariable('DataMinorErrorCount');
+
+sProcessName='_S-System-Process Log-Initialize';
+sPar1='pProcess';
+sVal1=GetProcessName();
+nReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not initialize the _S-Process Log!');
+	ProcessQuit();
+ENDIF;
+#========================
+
+#====VARIABLES=====
+sCube.Sales = 'Sales';
+sCube.Assumption = '_S-Assumption';
+sCube.CognosDivisionMapping = '_S-Cognos Division Mapping';
+
+sDim.ProfitCostCentre= '_S-Profit-Cost Centre';
+sDim.CognosDivisionKey = '_S-Cognos Division Mapping Key';
+sDim.Period = 'Period';
+sDim.Scenario = 'Scenario';
+sDim.ScenarioPeriod = '_S-Scenario-Period';
+sDim.Customer = 'Customer';
+sDim.Customer.Shadow = '_S-'|sDim.Customer;
+sDim.CountryRegion = 'Country-Region';
+sDim.Product = '_S-Product';
+sDim.SalesMeasures = 'Sales Measures';
+sDim.ProfitCenter = '_S-Profit Centre';
+sDim.Division = 'Division';
+sDim.CognosDivision = '_S-Cognos Division';
+sDim.Country = 'Country';
+sDim.GLAccount='_S-General Ledger Account';
+
+sDim.CompanyCode = 'Company Code';
+sDim.COPADivision = '_S-COPA Division';
+
+sCostCentre = '';
+
+#==Company Code Currency==
+sCompanyCodeCurrency = CellGetS(sCube.Assumption, pCompanyCode, 'Company Code Currency', 'Value' );
+#===================
+
+#==Cognos Controller Company Code==
+sCognosControllerCompanyCode = CellGetS(sCube.Assumption, pCompanyCode, 'Cognos Controller Company Code',  'Value' );
+#===================
+
+
+#=====SET TEXTFILE PROPERTIES=====
+sFolder=CellGetS(sCube.Assumption,pCompanyCode,  'Export Folder', 'Value');
+sTimeNow=TIMST(NOW(),'\Y\m\d\h\i',1);
+sFileName = sFolder | 'TM1_D_GFS_Sales_' | pCompanyCode | '_' | sTimeNow | '.csv';
+
+DatasourceASCIIQuoteCharacter='';
+DatasourceASCIIDelimiter=char(9);
+DatasourceASCIIDecimalSeparator=Char(46);
+#===================================
+
+
+#=====VALIDATION=====
+#--Scenario
+IF(DIMIX(sDim.Scenario,pScenario)=0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Scenario: '|pScenario);
+ProcessQuit;
+ENDIF;
+
+IF(ELLEV(sDim.Scenario,pScenario)<>0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Element Level Scenario: '|pScenario|' - is a consolidated element');
+ProcessQuit;
+ENDIF;
+
+#--Company Code
+IF(DIMIX(sDim.CompanyCode,pCompanyCode)=0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Company Code: '|pCompanyCode);
+ProcessQuit;
+ENDIF;
+
+#--Period Start
+IF(DIMIX(sDim.Period,pPeriodStart)=0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Period: '|pPeriodStart);
+ProcessQuit;
+ENDIF;
+
+IF(ELLEV(sDim.Period,pPeriodStart)<>0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Element Level Period: '|pPeriodStart|' - is a consolidated element');
+ProcessQuit;
+ENDIF;
+
+#--Period End
+IF(DIMIX(sDim.Period,pPeriodEnd)=0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Period: '|pPeriodEnd);
+ProcessQuit;
+ENDIF;
+
+IF(ELLEV(sDim.Period,pPeriodEnd)<>0);
+LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Element Level Period: '|pPeriodEnd|' - is a consolidated element');
+ProcessQuit;
+ENDIF;
+#=====================
+
+
+#=====DEFINE TARGET PERIODS FOR OUR SOURCE=====
+sPeriodBaseEndMonth=ATTRS(sDim.Period,pPeriodEnd,'Month');
+nPeriodBaseEnd=DayNo(sPeriodBaseEndMonth|'-01');
+
+sPeriod=pPeriodStart;
+sPeriodMonth=ATTRS(sDim.Period,sPeriod,'Month');
+nPeriodMonth=DayNo(sPeriodMonth|'-01');
+
+sMDX.Period='{';
+WHILE(nPeriodMonth<=nPeriodBaseEnd);
+	#--Check that the Period is part of the Planning Periods
+    IF(ElementIsComponent(sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, pScenario|'-Planning Periods')=0);
+    	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|' Period: '|sPeriod|' is not part of the Planning Periods in Scenario ' | pScenario);
+		ProcessQuit;
+    ENDIF;
+
+	#--Add Period to our MDX
+    sMDX.Period=sMDX.Period | '[Period].[' | sPeriod | '], ';
+
+    #--Get Next Month
+    sPeriod=ATTRS(sDim.Period,sPeriod,'Next Period');
+    sPeriod=DimensionElementPrincipalName(sDim.Period,sPeriod);
+    sPeriodMonth=ATTRS(sDim.Period,sPeriod,'Month');
+    nPeriodMonth=DayNo(sPeriodMonth|'-01');
+END;
+sMDX.Period=SUBST(sMDX.Period, 1, LONG(sMDX.Period)-2) | '}';
+#=====================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+sProc='_S-View-Data Source';
+sView='_S-'|sThisProcessName;
+sSubsetAllN='_S-All N';
+sVal1= pScenario;
+sVal2=sMDX.Period;
+sVal3='Total Sales Sources';
+sVal4='{TM1FILTERBYLEVEL( {FILTER( {TM1SUBSETALL( [Division] )}, [Division].[Company Code] = "' | pCompanyCode | '")}, 0)}';
+sVal5=sSubsetAllN;
+sVal6=sSubsetAllN;
+sVal7=sSubsetAllN;
+sVal8=sSubsetAllN;
+sVal9='# Reporting Currency';
+sVal10='{FILTER( {TM1SUBSETALL( [Sales Measures] )}, [Sales Measures].[Income Statement Account] <> "")}';
+
+nReturn_Value=ExecuteProcess(sProc, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'C', 'pPar1', sVal1, 'pPar2', sVal2, 'pPar3', sVal3, 'pPar4', sVal4, 'pPar5', sVal5,  'pPar6', sVal6, 'pPar7', sVal7, 'pPar8', sVal8, 'pPar9', sVal9, 'pPar10', sVal10);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not create view '|sCube.Sales|' - '|sView);
+	ProcessQuit();
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+#=====================
+
+
+MinorErrorLogMax=-1;
+nErrorCount=0;
+nRecordCount=0;
+vHeader = 0;
+
+#SECTION Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====VALIDATION=====
+#--Must have the Customer in the Shadow Dimension
+IF(DIMIX(sDim.Customer.Shadow,vCustomer)=0);
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Customer! Not found in Shadow dimension.' | vCustomer);
+ENDIF;
+
+#--Period
+IF(SUBST(vPeriod,1,1)@='#');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Period! Sales should not be allocated to # Members.' | vPeriod);
+ENDIF;
+
+#--Division
+IF(SUBST(vDivision,1,1)@='#');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Division! Sales should not be allocated to # Members.' | vDivision);
+ENDIF;
+
+#--Invalid Country-Region
+IF(SUBST(vCountryRegion,1,1)@='#');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Country-Region! Sales should not be allocated to # Members.' | vCountryRegion);
+ENDIF;
+
+#--Invalid Customer
+IF(SUBST(vCustomer,1,1)@='#');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Customer! Sales should not be allocated to # Members.' | vCustomer);
+ENDIF;
+
+#--Invalid Product
+IF(SUBST(vProduct,1,1)@='#');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Product! Sales should not be allocated to # Members.' | vProduct);
+ENDIF;
+
+#--Invalid TransactionCurrency
+IF(SUBST(vTransactionCurrency,1,1)@='#');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Transaction Currency! Sales should not be allocated to # Members.' | vTransactionCurrency);
+ENDIF;
+
+#--Invalide Market (State/Private)
+sPrivateState = ATTRS(sDim.Customer.Shadow, vCustomer, 'Market Description');
+IF(sPrivateState@<>'Private' & sPrivateState@<>'State');
+	nErrorCount=nErrorCount+1;
+	ItemReject('Invalid Market! Should be either Private or State.' | sPrivateState);
+ENDIF;
+
+#--Profit Centre
+sProfitCenter = ATTRS(sDim.Product, vProduct, 'Profit Center');
+IF(DIMIX(sDim.ProfitCenter,sProfitCenter)= 0);
+	nErrorCount=nErrorCount+1;
+	ItemReject('Product is not linked to a valid Profit Centre. Please correct. ' | vProduct | ' - ' | sProfitCenter);
+ENDIF;
+
+#--COGNOS DIVISION
+#--COPA Division
+sCOPADivision = ATTRS(sDim.Division, vDivision, 'COPA Division');
+IF(DIMIX(sDim.COPADivision, sCOPADivision)=0);
+	nErrorCount=nErrorCount+1;
+    ItemReject('Invalid COPA Division: ' | sCOPADivision);
+ENDIF;
+
+#--Country
+sCountry = ATTRS(sDim.CountryRegion, vCountryRegion, 'Country');
+IF(DIMIX(sDim.Country, sCountry)=0);
+	nErrorCount=nErrorCount+1;
+    ItemReject('Invalid Country: ' | sCountry);
+ENDIF;
+
+#--Match Key to Cognos Division
+#--Test if Key exists in mapping
+sCognosDivisionKey = sProfitCenter |''|sCOPADivision|''|sCountry;
+IF(DIMIX(sDim.CognosDivisionKey, sCognosDivisionKey)= 0);
+	nErrorCount=nErrorCount+1;
+	ItemReject('Cognos Division Key is not found: ' | sCognosDivisionKey);
+
+ELSE;
+	#--Get Cognos Division from Key
+	sCognosDivision = CellGetS(sCube.CognosDivisionMapping,pCompanyCode, sCognosDivisionKey, 'Cognos Division');
+	IF(DIMIX(sDim.CognosDivision,sCognosDivision)=0);
+	    IF(sCognosDivision@='');
+	    	sCognosDivision='<blank>';
+	    ENDIF;
+        nErrorCount=nErrorCount+1;
+		ItemReject('Could not find a match to a valid Cognos Division: ' | sCognosDivision | '  -  Key: ' | sCognosDivisionKey);
+	ENDIF;
+ENDIF;
+#============================================
+
+#SECTION Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====SKIPS=====
+IF(nErrorCount>0);
+	ProcessBreak;
+ENDIF;
+
+IF(vProduct@='No Product' % vCustomer@='No Customer');
+	ItemSkip;
+ENDIF;
+#===============
+
+
+#=====SALES FISCAL YEAR AND MONTH=====
+sYear= SUBST(ATTRS(sDim.Period, vPeriod, 'Long Month Name'),1,4);
+sMonth = DELET(ATTRS(sDim.Period, vPeriod, 'Long Month Name'),1,5);
+#=====================================
+
+
+#=====PRODUCT DESCRIPTION=====
+sDescription = ATTRS(sDim.Product, vProduct, 'Caption');
+
+IF(Long(sDescription) >= Long(vProduct) );
+	sProductDescription = Delet(sDescription,1,Long(vProduct)+1);
+ELSE;
+	sProductDescription = vProduct;
+ENDIF;
+#=============================
+
+
+#=====GL ACCOUNT=====
+sGLAccount = TRIM(ATTRS(sDim.SalesMeasures, vSalesMeasure, 'Income Statement Account'));
+IF(sGLAccount @= '');
+	ItemSkip;
+ENDIF;
+
+sGroupAccount=ATTRS(sDim.GLAccount, sGLAccount, 'Group Account Number');
+#====================
+
+
+#=====CUSTOMER (DESCRIPTION ONLY)=====
+sCutomerDescription= ATTRS(sDim.Customer, vCustomer, 'Caption');
+
+IF(Long(sCutomerDescription)>= Long(vCustomer) );
+	sCustomer = Delet(sCutomerDescription,1,Long(vCustomer)+1);
+ELSE;
+	sCustomer = vCustomer;
+ENDIF;
+
+sCustomer = CAPIT(LOWER(sCustomer));
+#=====================================
+
+
+#=====PRIVATE / STATE=====
+sPrivateState = '';
+IF(DIMIX(sDim.Customer.Shadow,vCustomer)>0);
+	sPrivateState = ATTRS(sDim.Customer.Shadow, vCustomer, 'Market Description');
+ENDIF;
+#=========================
+
+
+#=====QUANTITY=====
+sQuantity = NumberToString(CellGetN(sCube.Sales, vScenario, vPeriod, vSalesSource, vDivision, vCountryRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, 'Units' ));
+#==================
+
+
+#=====ADJUSTMENTS=====
+sAdjustments = NumberToString(CellGetN(sCube.Sales, vScenario, vPeriod, 'Adjustments', vDivision, vCountryRegion, vCustomer, vProduct, vTransactionCurrency, vReportingCurrency, vSalesMeasure ));
+#=====================
+
+
+#=====CUSTOMER COUNTRY=====
+sCustomerCountry = ATTRS(sDim.Customer, vCustomer, 'Country');
+
+IF(DIMIX(sDim.Country, sCustomerCountry)>0);
+	sCustomerCountry =  ATTRS(sDim.Country,sCustomerCountry, 'Caption');
+ENDIF;
+#=========================
+
+
+#=====WRITE DATA TO FILE=====
+#--Insert Header Row
+IF ( vHeader = 0);
+AsciiOutput(sFileName,'Local Currency',	'Company Code',	'Year',	'Month',	'Local Product Code',	'Local Product name (Trade Name)',	'Customer Country',	'Customer',
+'Cognos Division', 'Private/Public',	'Total Volume',	'Value in Local Currency (full)',	'Specific Adj Value',	'Prorate Adjustment Value',
+'Financial Accounts Value',	'Ledger Account');
+vHeader = 1;
+ENDIF;
+
+#--Write data to file
+AsciiOutput(sFileName, sCompanyCodeCurrency, sCognosControllerCompanyCode, sYear, sMonth, vProduct, sProductDescription, sCustomerCountry, sCustomer, sCognosDivision,
+sPrivateState, sQuantity, sValue, sAdjustments, sAdjustments, sValue, sGroupAccount);
+#===============================
+
+
+nRecordCount=nRecordCount+1;
+
+#SECTION Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#=====CLEAN UP DATA SOURCE=====
+sProcessName='_S-View-Data Source';
+nReturn_Value=ExecuteProcess(sProcessName, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'D');
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not clean up data source!');
+	ProcessQuit();
+ENDIF;
+#=================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+IF(nErrorCount>0);
+    DataMinorErrorCount=1;
+
+    #--Send an email notification
+    sSubject = sThisProcessName;
+    sBodyText = 'Process Failed, Metadata and Data records were not processed';
+    sBodyFile = '';
+    sAttachment = '..\logs\' | GetProcessErrorFilename;
+
+    nReturn_Value=ExecuteProcess('_S-System-Email Send', 'pSubject',sSubject ,' pBodyText', sBodyText , 'pBodyFile', sBodyFile , 'pAttachment', sAttachment,' pProcess', sThisProcessName);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not send email notification!');
+        ProcessQuit();
+    ENDIF;
+    ProcessError();
+ENDIF;
+#=============================================
+
+
+#=====PROCESS LOGGING=====
+sProcessName='_S-System-Process Log-Finalize';
+sPar1='pProcess';
+sVal1=GetProcessName();
+sPar3='pError';
+nVal3=PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;
+sPar2='pMessage';
+IF(nVal3=0);
+sVal2='Completed';
+ELSE;
+sVal2='Failed';
+ENDIF;
+
+nReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2,sPar3,nVal3);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not finalize the _S-Process Log!');
+	ProcessQuit();
+ENDIF;
+#============================
+
+IF(nErrorCount>0);
+	ProcessError();
+ENDIF;

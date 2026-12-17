@@ -1,0 +1,53 @@
+{
+ "ref": "dim:}ElementAttributes_Product",
+ "body": {
+  "Name": "}ElementAttributes_Product",
+  "Hierarchies": {
+   "}ElementAttributes_Product": {
+    "Attributes": {},
+    "Elements": {
+     "ABC Indicator": "String",
+     "Alternate Name": "String",
+     "Base Unit Of Measure": "String",
+     "Date Updated": "String",
+     "Deletion Flag": "String",
+     "Demand Planner Code": "String",
+     "Demand Planner Description": "String",
+     "Description": "String",
+     "EAN Category": "String",
+     "EAN Code": "String",
+     "Front Shop Category": "String",
+     "Group Brand": "String",
+     "Input Category": "String",
+     "Item Group Code": "String",
+     "Item Group Description": "String",
+     "Lead Time DRP": "String",
+     "Lead Time Total": "String",
+     "Licensor / Applicant": "String",
+     "Local / Global": "String",
+     "Material Type": "String",
+     "Minimum Remaining Shelf Life": "String",
+     "Minimum Safety Stock Units": "String",
+     "NAPPI Code": "String",
+     "Order Interval": "String",
+     "Plant": "String",
+     "Price Currency": "String",
+     "Priority": "String",
+     "Product Hierarchy": "String",
+     "Product Manager": "String",
+     "Product Schedule": "String",
+     "Profit Center": "String",
+     "Proposed Strategy": "String",
+     "Rollup-Vendor": "String",
+     "Root": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:37Z",
+  "member_limit": 200
+ }
+}

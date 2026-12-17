@@ -1,0 +1,18 @@
+{
+ "ref": "cube:Exchange Rate",
+ "body": {
+  "Name": "Exchange Rate",
+  "Dimensions": [
+   "Scenario",
+   "Period",
+   "Transaction Currency",
+   "Reporting Currency",
+   "Exchange Rate Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+  "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+  "retrieved_at": "2026-12-15T13:31:28Z"
+ }
+}

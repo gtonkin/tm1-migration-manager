@@ -1,0 +1,17 @@
+{
+ "ref": "cube:Cognos Division",
+ "body": {
+  "Name": "Cognos Division",
+  "Dimensions": [
+   "Company Code",
+   "Country",
+   "Profit Centre",
+   "Cognos Division Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+  "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+  "retrieved_at": "2026-12-15T13:31:28Z"
+ }
+}

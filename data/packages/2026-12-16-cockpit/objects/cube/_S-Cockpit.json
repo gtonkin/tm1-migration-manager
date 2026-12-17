@@ -1,0 +1,16 @@
+{
+ "ref": "cube:_S-Cockpit",
+ "body": {
+  "Name": "_S-Cockpit",
+  "Dimensions": [
+   "Period Daily",
+   "_S-Cockpit Items",
+   "_S-Cockpit Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-16T03:00:24.587Z",
+  "LastDataUpdate": "2026-12-16T03:00:24.587Z",
+  "retrieved_at": "2026-12-16T13:13:21Z"
+ }
+}

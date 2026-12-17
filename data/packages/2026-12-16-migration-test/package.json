@@ -1,0 +1,5477 @@
+{
+ "schema": 1,
+ "id": "2026-12-16-migration-test",
+ "name": "Migration Test",
+ "description": "",
+ "created": "2026-12-16T08:16:31Z",
+ "updated": "2026-12-16T12:36:24Z",
+ "source": {
+  "conn": "aspen-ahc-dev",
+  "database": "AHC Commercial",
+  "version": "11.8.03500.6"
+ },
+ "target": {
+  "conn": "migration-test",
+  "database": "Migration",
+  "version": ""
+ },
+ "options": {
+  "control": true,
+  "dependencies": true,
+  "resolve_lookups": false,
+  "insert_members": true,
+  "attr_values": true
+ },
+ "roots": [
+  "cube:Sales",
+  "process:_S-View-Data Source",
+  "process:_S-View-Extract",
+  "process:_S-View-Zero",
+  "cube:_S-Audit Log"
+ ],
+ "items": [
+  {
+   "ref": "cube:Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:c587cc993338f6aea1aaae26b78571f0dfc63ba768c423b18eef87f313bd424a",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-15T15:00:41Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:59:31.795Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.594Z",
+    "retrieved_at": "2026-12-16T12:23:36Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:23:36Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:_S-Scenario-Period",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "ELISCOMP line 15"
+    }
+   ],
+   "source_hash": "sha256:100292d4aedb63438609002a06e4b5261eb2ce3561ef136c294ee03f7cdd87ed",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:34:04Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:23:38Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:23:39Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Country",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ad5d1739c2c8f4bcd10c2ca71ef7717e7e1a89f7695c231b816bfd7667dbc0dd",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:34:24Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:23:41Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:23:42Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Customer",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:1759564015d4d708cca0a8705c60867f61c1f2bd700d48796b6eb5c068389701",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:23:43Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:23:47Z",
+    "member_limit": 200000
+   },
+   "status": "Differs",
+   "action": "Add members",
+   "plus": 967,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:34:04Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Distribution Channel",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:3a86c9d179ec283bf47ea92b0729328769d638fb8cbe6ebe2789f5c9a0cf8b36",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:34:27Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:23:53Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:23:54Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Material Price Group",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:95a0b4e0d41c7c60c5f744f30bfa4b3c10fc771772a529dcc67fd166fbb28824",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:34:45Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:23:56Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:23:57Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Period",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a79c0b88021e6955aad7fb0399d59c7eb075a401e1a740ade0c563d7bc8e2baf",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:23:57Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:23:58Z",
+    "member_limit": 200000
+   },
+   "status": "Differs",
+   "action": "Add members",
+   "plus": 1801,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:00Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Plant and Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    },
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "ATTRS line 67"
+    }
+   ],
+   "source_hash": "sha256:53f0159c98a076b5126a67a022ff36578f19853562cfaa18c0d8982550ad0290",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:24:00Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:02Z",
+    "member_limit": 200000
+   },
+   "status": "Differs",
+   "action": "Add members",
+   "plus": 372,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:04Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Product",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:bec588cf62f65cdfb90ae6c62d1482dfd3ea858f4211eb88c5ffff2339dd6624",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:24:04Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:11Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:14Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Reporting Currency",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    },
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "DIMIX line 107"
+    }
+   ],
+   "source_hash": "sha256:5e9d36d7cabaf2079b5d50dd75b7661d616692d333348dfe3b1a53b4ac4b36be",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:34:53Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:19Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:21Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Sales Measures",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    },
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "ATTRN line 78"
+    }
+   ],
+   "source_hash": "sha256:3158eec7ca74f42d81828517f5f23682ea0db0064e8a601ca10a45c157418931",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:24:23Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:28Z",
+    "member_limit": 200000
+   },
+   "status": "Differs",
+   "action": "Add members",
+   "plus": 1,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:31Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Sales Source",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e752613655e84030e971b7fcd7710222bbab869eb8b16c24482777f128718ff0",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:35:03Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:34Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:36Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Scenario",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a389ee82ba8a6a5a6e4e7b8dd400c2466d1014d1bd8c56755c051c408c1f8c4f",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:35:08Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:38Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:39Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Transaction Currency",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:67db518fe3b1b241a40111f7ff4aab5ad66fbc400d0da41640f410521ada3ebe",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T14:35:16Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:42Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:43Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Country",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Country",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:91db223b93e201104e7289ff9b1d81f7709b3af1c8efeaaef58e867118d87253",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:25:34Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:45Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:46Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Customer",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Customer",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:291f9028d008a5db1d2a2be42018d5985a0787dc275fb4e6aa5df3b0f27a98bc",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:41:38Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:49Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:50Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Distribution Channel",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Distribution Channel",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a18cb60533d42c82ebb61a8fcccec799fa52092e07db9218c56e76a27bbba264",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:41:38Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:24:56Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:24:57Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Material Price Group",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Material Price Group",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b319c09b83a8197ec35cda23aa15f1953b08ce8bbb964999562046f34b91c789",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:41:52Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:00Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:01Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Period",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Period",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:afab0b9abe7a84990e610b9ef2dd1354594255633e6f76d4a41588c652cff2a3",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:25:34Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:03Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:05Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Plant and Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Plant and Company Code",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:16aa9f7094885d3ae28b41e9d5f1bcc76ca86b015ac1d048fd818069d5f805eb",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:41:58Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:06Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:11Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Product",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Product",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d5f9851de2e81a71ca1e4d811fda0b519386756b6a5f78bffc5a61e7d3df8254",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:41:59Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:13Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:15Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Reporting Currency",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Reporting Currency",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e91ae5e6b57a4e2cc02b3f667a7328192288fe9af4d6a4fffe52918a3e21d393",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:25:36Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:18Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:19Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Sales Measures",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Sales Measures",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6ab5d806675770bace93309fdf833fabade5d5b56c914cd9131e76f511a4a649",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:42:04Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:21Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:22Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Sales Source",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Sales Source",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6971d858ee1f659cd6a6b2c67c67aafbcaf2ca644ecec2b5a5bbea568339c504",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:42:07Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:25Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:26Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Scenario",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Scenario",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ee4030f1374aea1963ac888aa7dfb2728e6613536648ac9d83391ceb19af7db5",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:25:36Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:29Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:30Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Transaction Currency",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Transaction Currency",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:dfa3575dd1f19e4bb30855460d60d461b1bfc693a181005ed1765f5f8bede6ca",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:25:36Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:32Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:33Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Country␟Country␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d27fdc39e05bfe4acdef4a0691aed73b9d05b002e9f90aeb5df9586848677db7",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:30:58Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:36Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:36Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Country␟Country␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:96f37413bce89faf41b0e6f33040f20669c9c776db4700bbc1a2ad50608730c4",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:32Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:40Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:40Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Country␟Country␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6252f802f79494195b1618a0affe8d14590702b9e3812a0b6a2286e46debc656",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:33Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:45Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:45Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Country␟Country␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ef3f1014520be01a3679d5a872dd59d39dc3774b5c73bbc4ccfa8c636f15a890",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:34Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:48Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:48Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Country␟Country␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:da9c2b18adf7fbc649403cf0e09ea38e40ce8d0254aea3a12b58aa75c71c3393",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:35Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:51Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:52Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Customer␟Customer␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:85e07507de7649bad5ab78a5274d0447357d23dcccddf31ced6bc527f9793fd5",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:31:29Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:54Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:54Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Customer␟Customer␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d18b199bbfca5cdb54005de60ae24f521efaa7eadea487ce4c7102c5f3a3557c",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:25:55Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 652,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:56Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Customer␟Customer␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6a8d8951d64924808ac7b2435d8b210ad1e0960ba512f346f87492d7bb23aeaa",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:38Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:25:58Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:25:58Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Customer␟Customer␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:7730bd80f30a2ebe6e0f64286764106b5ff96b839399c833e903b3d801c00cd3",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:38Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:00Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:00Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Customer␟Customer␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ba45b41496258745e4ac7d4223d0b1bb9949c33d287b222396f2b4e4f0d66ee0",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:38Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:03Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:03Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Distribution Channel␟Distribution Channel␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:786bb9b4439caf382f69dc57af5cdb14dbfff7729a8a634c28efde527467bb6d",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:31:31Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:05Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:05Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Distribution Channel␟Distribution Channel␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:017deeb75ab64db6ce77674832114ee624e873a7dba035ab3b44d3df986fbf9c",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:40Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:07Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:07Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Distribution Channel␟Distribution Channel␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:4810bd98c7e16f1093af756f5655335f59ad26348dedafa31e790395b3b4facb",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:40Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:08Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:08Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Distribution Channel␟Distribution Channel␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:000bfd9cc0d80e63667a794962e5fc1868223d0b76104fdc49d7a528d72a452e",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:40Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:10Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:10Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Distribution Channel␟Distribution Channel␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:8fe15678557bfe920e71ebcfc49c592a383884aeb216015d5036ceb0833c9273",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:41Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:12Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:12Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Distribution Channel␟Distribution Channel␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6b10d0e2de4035252881a6f4b0d7731addb5371f5547f2df76050a3c51c69eb5",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:42Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:13Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:13Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Material Price Group␟Material Price Group␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e068b02a0f905d3f38f1a14373e589ec30a4266e7c79e956417188ac127b6b45",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:32:13Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:15Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:15Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Material Price Group␟Material Price Group␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:08b3a683c2ffa1f7e27a9fdd8b8b41ab10d3d60f5de781f7208b7bb91a6fadcc",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:56Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:16Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:16Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Material Price Group␟Material Price Group␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:78aab697077cc143e9799054931d54681fda2a2a42757d86c721a3610554f86e",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:56Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:18Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:18Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Material Price Group␟Material Price Group␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a7b96b3e6a731cda2487e123380269ab4ced56927d68689a78714ea3151d9bb8",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:56Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:19Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:19Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Material Price Group␟Material Price Group␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a234708a06b2e9182d47d627f750e698a5d974b10214e7b3721582402eb180ee",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:57Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:21Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:21Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Material Price Group␟Material Price Group␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:8bab0cd2d78bc5e8f57c86f6afcd7cd942d2707f0b0b304c880445ad6b070aa3",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:43:58Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:23Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:23Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Period␟Period␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:77d72e815e286e031b65ec91b23e54f478e1572384d254a862bf158d00c453af",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:32:28Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:24Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:24Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Period␟Period␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6939371511632394361695e709d73c0b18f771c39140ebebe53a9b25a973e97c",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:00Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:26Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:26Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Period␟Period␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:1f8ba4b127e4e75afcbb4eed912b68cc6750c63a3fbf3e0ac188ff2623b32962",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:00Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:28Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:28Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Plant and Company Code␟Plant and Company Code␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b6b5b037a573b423f8f88c1de9387dd712f179bc38b994533d04017eb753fea9",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:32:46Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:30Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:30Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Plant and Company Code␟Plant and Company Code␟Default",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:fc072e07cdf37481c161748129180620a9f79ac5d8bcf249cf90319b8156949a",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:00:03Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:30Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:30Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Plant and Company Code␟Plant and Company Code␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:0677262b01ceee6162232229293bc3da5cf38b9e241bc316dc30c47d2d0dae90",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:02Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:32Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:32Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Plant and Company Code␟Plant and Company Code␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:62279a27ed6b0018cd48ccc29eed233c6334f85b80989892de4111c01b67bbc6",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:02Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:34Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:34Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Plant and Company Code␟Plant and Company Code␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:75980e4eb4a07b8f2b88b692d8753e540fd463ce098ec15896e952fb4a815586",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:03Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:35Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:36Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Plant and Company Code␟Plant and Company Code␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:058f360d61eedc18d335c0c05d58576c315ea6bc47bd14a908c1d38a93995513",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:03Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:37Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:37Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Product␟Product␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:3054da4e3f33c356a7f29def4bdcb0953c43610a371dac9e59050f360310ce70",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:32:51Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:40Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:40Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Product␟Product␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:42f3fd77ae4bd6c9205bd08b897cf31d4dadb0d9b4d11df427d021bba76b2a17",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:26:41Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 3614,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:41Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Product␟Product␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:79b9c579c45ba87695de17c9463e318bdb0f93a7f251e5e8f27eada22fe898a4",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:05Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:43Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:43Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Product␟Product␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:00df30ee43025805ac3856bf54845f7dcfe3a7fe93fc3314c557c8cf789e0417",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:06Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:45Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:45Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Product␟Product␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:7200dd1cfa97719fd427fd3067cd551bbdb0235e4c85250b3c6724882d8c3792",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:06Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:47Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:47Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Product␟Product␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:564c46e2a8f59679f3d00c447eb9acdae1a0f55ccc4f5edda781f6eeb4455bd9",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:06Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:48Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:48Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Reporting Currency␟Reporting Currency␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:828dc63a11280c454b528cb629996ebbcf943500c1cb8ddced58004a94b90918",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:33:05Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:50Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:50Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Reporting Currency␟Reporting Currency␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e490f20071f6600d8532b9525a2d02dad4243fba325adec3b9eba82db7195689",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:13Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:52Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:52Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Reporting Currency␟Reporting Currency␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:1cefd956d19ab04fb1c1c58fbf4b3d963e074618769a6a8bb8b2e3b5f9b1853a",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:13Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:54Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:54Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Reporting Currency␟Reporting Currency␟}Drill_Sales Volume to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Sales Volume to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:63700d4f54c45a0492e94bf9f279559e136b7e98fd5f12092005b5ceaec6571d",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:14Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:55Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:55Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b88f141c39dc41bdc2693c4a7c3f7220cb0f2bbe5386990b0dfe3371b78e98d2",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:33:11Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:57Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:57Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:9e8c87800471b38bdcf69afdced83a665809fc12614aebc9f3a00afa16963dce",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:17Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:26:59Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:26:59Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:20ad27b1affe429b21cfb94e30a568a3fefff42cfe6506146a197192f7b50e6b",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:17Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:01Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:01Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e0ce62c074252e5e469ea30f82dde69cb692204f60d216e7f2bed33caa208949",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:18Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:03Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:03Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:00395da7eb850e43a115fa9c239c82ff1dea009219c7e6177f14a226dd09280c",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:18Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:05Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:05Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e6895f15219f1b641cc7217de4af61a370170025cbf7070c1faf461f2a1d4eaa",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:19Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:07Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:07Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Measures␟Sales Measures␟}Drill_Sales Volume to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Sales Volume to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:8cb1f271c65b419ad891a041af5f552e370b5a43cbfe92cf02a5a41339d97a9b",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:19Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:09Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:09Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:814c518bfbb486f44d55374cddcd3e6cb663e75ae9d45f208c26cff2bd940a70",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:33:23Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:11Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:11Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Accrual to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:5457e3acbbeb78878735f18705118acf16942c96e4c2e58058473092cf9c583f",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:21Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:14Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:14Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_AR to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:9f2732864e44deb4000387fd898484f37349e5ab85275a7684ff490b73d635fc",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:21Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:16Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:16Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:295e4f1b3e61adfbb8873d5a5f16cdb2466ca98c519ac426c56dcb6a750837ac",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:22Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:19Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:19Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Income Statement to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:815e2c3e48e69808335367497db78e594e9cb36fed2df70f6c744e6e3dbaa1fd",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:22Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:20Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:20Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:4b96a240e73a5fbba33f9c9855766fa052a5fa16dbdfae924c4b67c8c399844e",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:22Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:22Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:22Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Sales Source␟Sales Source␟}Drill_Sales Volume to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Sales Volume to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:7062a38169c7d50584e6e44d15db42008d595066d14ea8499146879d076da470",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:23Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:24Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:24Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Scenario␟Scenario␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:c9f6e8b41e8858fe7abf0424aeab584dbf0c3d9abc55c11d8831694655be046b",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:33:43Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:26Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:26Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Scenario␟Scenario␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ce42944d21319097dbfcecd1d3b1043a5283e6de2e2186bd618981bf0598c7b1",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:26Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:27Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:27Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Scenario␟Scenario␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:7a53ac033e5a405c3d9360115d91ef3b40f0eec91b825958234b6280213bf45b",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:26Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:29Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:29Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Transaction Currency␟Transaction Currency␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟_S-Template",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:dfb2e8ef0cea94ee0e4320454d313f5f680e857befa298ecfbbf1a74374ebad8",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:33:47Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:32Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:32Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Transaction Currency␟Transaction Currency␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_GFS Review to Sales Cube",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b2d4763c69690f306405bd0b632b3230454066ea140910136c3df8967a82bb46",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:31Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:34Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:34Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Transaction Currency␟Transaction Currency␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Inventory to Sales Volume",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:abb859d3bd1ac94016d574792d6ab5de53fbb98c1cbb48da9727f5eb3d003387",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:31Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:36Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:36Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:Transaction Currency␟Transaction Currency␟}Drill_Sales Volume to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:Sales␟}Drill_Sales Volume to Sales",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:92df52ef8113fe6e1029ff09d017eb9d40dbb317dcb2d71edf53bd1cfba16275",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:32Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:38Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:38Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Balance Sheet",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "feeder target",
+     "confidence": "exact",
+     "detail": "DB line 240"
+    }
+   ],
+   "source_hash": "sha256:4467e6f3dd280ca78060143ae85d17c30696aac5b082126dc5df0e086076b110",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+    "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+    "retrieved_at": "2026-12-15T13:31:27Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 16,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:39Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Cognos Division",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "feeder target",
+     "confidence": "exact",
+     "detail": "DB line 302"
+    }
+   ],
+   "source_hash": "sha256:7df2e3e1be250188631076e5ca8211c504bf520768ee775d7956283c0b1014b1",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+    "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+    "retrieved_at": "2026-12-15T13:31:28Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 9,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:39Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Exchange Rate",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "DB line 81"
+    }
+   ],
+   "source_hash": "sha256:188afe9743900b51c27e1166f759a2cc852e2886546084381cf34c8120d18dbc",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-15T13:31:28Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 10,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:40Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Inventory",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "feeder target",
+     "confidence": "exact",
+     "detail": "DB line 259"
+    }
+   ],
+   "source_hash": "sha256:b8aa9b079ae94160a59c1ef874cbe73908fe4b26506dfd29deb1d2f99feaea6d",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+    "retrieved_at": "2026-12-15T13:31:29Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 15,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:41Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Product Plant Assumption",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "DB line 246"
+    },
+    {
+     "from": "rules:Sales",
+     "kind": "feeder target",
+     "confidence": "exact",
+     "detail": "DB line 384"
+    }
+   ],
+   "source_hash": "sha256:fa323d445469473c5f6943b1d0f00987294ef14cb5904aca6de49251b8e59a73",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+    "retrieved_at": "2026-12-15T13:31:30Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 8,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:42Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Sales Cost",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "feeder target",
+     "confidence": "exact",
+     "detail": "DB line 213"
+    }
+   ],
+   "source_hash": "sha256:d0551171fc1c5026efdf5265b0a45d4247474ac82fd1f5e04448b30e24e57d05",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+    "retrieved_at": "2026-12-15T13:31:30Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 11,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:43Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "feeder target",
+     "confidence": "exact",
+     "detail": "DB line 319"
+    }
+   ],
+   "source_hash": "sha256:c47013c6a9bfa1150dca9789c700a5af7aab33a2314f617a815b45d076dbd013",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.775Z",
+    "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+    "retrieved_at": "2026-12-15T12:59:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 15,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:44Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:Scenario Configuration",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "DB line 7"
+    }
+   ],
+   "source_hash": "sha256:5d48e04bc3995828aaf37157c32f5fc7c889d94ab6d1dad7de3da08e4ba110e4",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-15T13:31:31Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 7,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:45Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:VAT Customer Assumption",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "DB line 64"
+    }
+   ],
+   "source_hash": "sha256:a276d5bb2ec2559e8504e712b40de9c1b350e292280f50d9b714a8d5143cca8b",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:49.447Z",
+    "LastDataUpdate": "2026-12-10T14:34:41.514Z",
+    "retrieved_at": "2026-12-16T07:34:23Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 10,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:45Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}CellSecurity_Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:5034ca5ffbfa655b1da99e8a3ca3dce76cf14083d7b176a7231cdef466a652fc",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-16T07:34:34Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.594Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.594Z",
+    "retrieved_at": "2026-12-16T12:27:46Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:46Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}CubeDrill_Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:dea05f3667f73eaa266c3d672e7952d01d82514f5dc1a5589e9541fba24f39bb",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-10T14:34:41.530Z",
+    "retrieved_at": "2026-12-16T07:32:15Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 18,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:47Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Country",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Country",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:0302e520ec88135d15f163e3b9e4f20b071a7f9624284326bedce6a60f4864ac",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+    "LastDataUpdate": "2026-11-30T06:12:40.945Z",
+    "retrieved_at": "2026-12-16T07:36:39Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:26.252Z",
+    "LastDataUpdate": "2026-12-16T09:12:20.356Z",
+    "retrieved_at": "2026-12-16T12:27:47Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:48Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Customer",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Customer",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d46d9c4b86a93e6fa6a776b175ca6486e9afab80cf08100cfbbc883a930e7302",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-10T14:34:41.530Z",
+    "LastDataUpdate": "2026-12-10T14:34:41.530Z",
+    "retrieved_at": "2026-12-16T07:36:39Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:59:31.795Z",
+    "LastDataUpdate": "2026-12-16T10:59:31.795Z",
+    "retrieved_at": "2026-12-16T12:27:48Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:48Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Distribution Channel",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Distribution Channel",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:aa3aaf726e3b89ea831ad62a4f5b26b609759af8c238117138c58e15a48c505b",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:36:41Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T09:20:24.016Z",
+    "LastDataUpdate": "2026-12-16T09:20:24.016Z",
+    "retrieved_at": "2026-12-16T12:27:49Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:49Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Material Price Group",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Material Price Group",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d2cfa84de4ff78e700622feef47be33f44575e629972692a3b35adb72b359b35",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:37:01Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T09:20:27.091Z",
+    "LastDataUpdate": "2026-12-16T09:20:27.091Z",
+    "retrieved_at": "2026-12-16T12:27:50Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:50Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Period",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Period",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:9b2bf08c7892d2e1d1ff41c2fc91e7f63de04ad73c83ae1985969ae511ad8b37",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:25:40Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.022Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.022Z",
+    "retrieved_at": "2026-12-16T12:27:50Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:50Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Plant and Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "rules:Sales",
+     "kind": "rule reference",
+     "confidence": "exact",
+     "detail": "DB line 98"
+    },
+    {
+     "from": "dim:Plant and Company Code",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:8b9efed9ce18b81550360512b9c7294c036f0736f950586c9694da990d781932",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-11-24T13:07:27.158Z",
+    "retrieved_at": "2026-12-16T07:37:08Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.594Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.594Z",
+    "retrieved_at": "2026-12-16T12:27:51Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:51Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Product",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Product",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:27c7356acd34bf4c0365675b2210e137004fc494ccd1d0a421ae729722da9ed5",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-30T06:14:18.045Z",
+    "LastDataUpdate": "2026-11-30T06:14:18.045Z",
+    "retrieved_at": "2026-12-16T07:37:08Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:34.137Z",
+    "LastDataUpdate": "2026-12-16T10:11:34.137Z",
+    "retrieved_at": "2026-12-16T12:27:52Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:52Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Reporting Currency",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Reporting Currency",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:4f18641aba2afad628b1df266b11e44e3a244c80fa1b745b777da37427419ed1",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:37:11Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:10:49.955Z",
+    "LastDataUpdate": "2026-12-16T10:10:49.955Z",
+    "retrieved_at": "2026-12-16T12:27:53Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:53Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Sales Measures",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Sales Measures",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:f8027aaa6a492c4e55f4838510025df56fcf281f6e46b0023f32a29946a89693",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-16T07:37:15Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:10:51.821Z",
+    "LastDataUpdate": "2026-12-16T10:10:51.821Z",
+    "retrieved_at": "2026-12-16T12:27:54Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:54Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Sales Source",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Sales Source",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6fdab49b6630ab3305c6177538b35f1bff333d093d7aa147dc105e9038cf9178",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.775Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:37:20Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 7,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:54Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Scenario",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Scenario",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d196366aabcdd12e9f49384bd5059c694b0ef9c059d88a85298a8683cc463ebb",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:37:25Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:10:53.669Z",
+    "LastDataUpdate": "2026-12-16T10:10:53.669Z",
+    "retrieved_at": "2026-12-16T12:27:55Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:55Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Transaction Currency",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Transaction Currency",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:16d56e982a6cd00137b0b9deadf867b1e7945d100b4c435c70e29a8219c226af",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:37:32Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:10:55.294Z",
+    "LastDataUpdate": "2026-12-16T10:10:55.294Z",
+    "retrieved_at": "2026-12-16T12:27:56Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:56Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementSecurity_Country",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Country",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:efda26fe7cd8df1d996c64dda726c5bc9dd721c0e4115659c9a654e3c45f4c2a",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+    "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+    "retrieved_at": "2026-12-16T07:25:41Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:26.252Z",
+    "LastDataUpdate": "2026-12-16T10:11:26.213Z",
+    "retrieved_at": "2026-12-16T12:27:56Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:56Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementSecurity_Plant and Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Plant and Company Code",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:59a505fc64f956bba0da0628d2aebfe19ead9771a3221b842a837553e935ac3d",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+    "retrieved_at": "2026-12-16T07:38:39Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.594Z",
+    "LastDataUpdate": "2026-12-16T09:51:06.605Z",
+    "retrieved_at": "2026-12-16T12:27:57Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:57Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementSecurity_Sales Source",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Sales Source",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:237a40b4082abe7b13a998388e3135f296cbaf543dd679fe5c018c1bfd509bf1",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.775Z",
+    "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+    "retrieved_at": "2026-12-16T07:38:40Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T08:49:49.135Z",
+    "LastDataUpdate": "2026-12-16T08:49:49.108Z",
+    "retrieved_at": "2026-12-16T12:27:57Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:57Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}SecurityOverlayGlobal_Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:acea75471caf24d2bd9b6bec62801044c4b8e9841dd6a381517d84017c1e0e5d",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-16T07:39:08Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.022Z",
+    "LastDataUpdate": "2026-12-16T10:11:35.064Z",
+    "retrieved_at": "2026-12-16T12:27:58Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:58Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-All N Input - EBIT",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ada5f5f27582980df26ec81ee36c3d562a8ab6ffff2ef8ce7a1e41679ec5d112",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-Europe Qlikview Extract",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:4b5da296f2ec76489ef34d01f37db4f2d5780ffdf6ec4cc19bc45a3f243d6696",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-Freight Recoveries Recon",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:58c7af67321c125d25e1f2a48b160e679239880390ec7e7416da407d92f30ecf",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-Inventory Purchases Recon View",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ce9169bd46d5950444bc2d5b1a1a27a60351188f3069896f35a8f32f13b33f28",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-Sales to IS Recon",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:5776f19b14a01418424ebcfe3e0248386e2b375e12996dc911c70e56df74823e",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-Template",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:35104a2d1d8dc8a1a7f97ffcf857e888002d8bcce504df31044b57b3d6435a37",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟_S-Template-Sales Volume Cube Comparason",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:3ae5ba8f36f7d3089fb6c8e9c4ddcd58c3693afd1fd5446b7dec7f9cc0301859",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟Default",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:04ebd2c2a127f08d3fe08efa3644a36249b26bf83e23c4e5fbd4a809b1db2504",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:27:59Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b9585011a925b116bd37f37c5f32ce62da530a462c570385d512bbd0c9453ba6",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:e56358faa75c3b0d87bfe04592e9b298099462078712b258654dfc50a053f592",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:4c742e3425b7ac7243487892368049a1b64c13f2c6f151e4cc2439e9077ef80a",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:50d1db30cfc121777abe2ad39d21c2b24fd75ecadd00c2a81e1177a143116789",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a6ad8d4216c00fb8788f88b22fcb40db7cca388ab10d7317af23cc05ebc05aaf",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "view:Sales␟}Drill_Sales Volume to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b885d7b17e1a4bb5a04aa375bfe26703129d9ee559ca35629736f0d542871b24",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T13:27:56Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 86,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:27:59Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Accounts Payable-Import Planned Sales Values",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Epilog line 4"
+    }
+   ],
+   "source_hash": "sha256:54d68305e35fd71c7364b4503ffebeb81ddb6ceb4ee2023f171db6d9bd34b926",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:00Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (2 uses: Prolog line 256, Epilog line 24): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (1 use: Prolog line 254): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:00Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Accounts Receivable-Import Planned Sales Values",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Data line 199"
+    }
+   ],
+   "source_hash": "sha256:eb17848f43523cd60867982cfa38ce34cb5952358c2580676c7ae5398ae4b3de",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:01Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (2 uses: Prolog line 296, Epilog line 24): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (1 use: Prolog line 294): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:01Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Accrual-Import Planned Sales Value Adjustments",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Epilog line 3"
+    }
+   ],
+   "source_hash": "sha256:0b2bd84276ca12fb34eb75b54fb36f939214fe1edd3ab32085112107f9844c7c",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:01Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (2 uses: Prolog line 273, Epilog line 48): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (1 use: Prolog line 271): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:02Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-General Ledger-Import Trial Balance",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CellIncrementN in Data line 976"
+    }
+   ],
+   "source_hash": "sha256:20872ff0a31613248837b43ee30ad509be07b4b7c157d90d3b3ac39487328739",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:02Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: ExecuteCommand is not supported on v12 (1 use: Epilog line 88): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:03Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-GFS Review-Populate Sales Values",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Data line 70"
+    }
+   ],
+   "source_hash": "sha256:75e29e0e9df57b619a5d270241e07217555c8c0e8abc647af2bc2323d432f1d5",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:03Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:04Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Inventory-Derive Intercompany Purchases from Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "DataSource in Data source"
+    }
+   ],
+   "source_hash": "sha256:88faf9fb3f9d38a059e4b416b4c86779ec1d1d0ec0b0a3b2bbe462ed9ff76c87",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:04Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:04Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Planning Review-Populate from Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Data line 58"
+    }
+   ],
+   "source_hash": "sha256:cdc879712947842267953e372ec5fc9677f60c2b87750aad2d2db1a49e5c54c9",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:05Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (2 uses: Prolog line 240, Epilog line 22): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (1 use: Prolog line 238): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:05Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Sales End Customer - End Customer Breakback - Break Sales Cube back to Sales Volume - Step 2",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "DataSource in Data source"
+    }
+   ],
+   "source_hash": "sha256:02db301a01af914a428b7e722a3a0bb76bca7ff532827871d2a27f729d5db090",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:06Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:06Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Sales Volume-Distribution Channel Breakback - Import Sales Volume Into Sales Cube- Step 3A",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CubeGetLogChanges in Prolog line 183"
+    },
+    {
+     "from": "cube:Sales",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CubeSetLogChanges in Prolog line 185"
+    }
+   ],
+   "source_hash": "sha256:ebaa50879254363558d2054f90baaa26cbf27bde868e0604029b65a2f6ca238b",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:06Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (2 uses: Prolog line 185, Epilog line 22): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (1 use: Prolog line 183): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:07Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Sales-Derive COGS by Plant or Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CubeGetLogChanges in Prolog line 226"
+    },
+    {
+     "from": "cube:Sales",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CubeSetLogChanges in Prolog line 228"
+    }
+   ],
+   "source_hash": "sha256:da20cae737471a75b68f94ab85f4e84587446d2371aa247291c09c3561c25699",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:07Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (2 uses: Prolog line 228, Epilog line 22): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (1 use: Prolog line 226): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:07Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Sales-Populate Freight Recovery Contra Income",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CellIncrementN in Data line 65"
+    },
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Epilog line 9"
+    }
+   ],
+   "source_hash": "sha256:df72e76b5c898b82ae18e66b4a0d4af81af88ada4d89933d36cb0be6d64f2698",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:08Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:08Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Sales-Sales History-Derive Ratios",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExtractSkipZeroesSet in Prolog line 84"
+    },
+    {
+     "from": "cube:Sales",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CellPutN in Data line 18"
+    }
+   ],
+   "source_hash": "sha256:bced712de45692a1a676fa626f6ad668f1b47ca649f62751d5a87a5da73118e3",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:09Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:09Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-Sales-Transfer to Income Statement and Balance Sheet",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CubeGetLogChanges in Prolog line 276"
+    },
+    {
+     "from": "cube:Sales",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CubeSetLogChanges in Prolog line 287"
+    }
+   ],
+   "source_hash": "sha256:98b2e51e76149c9be5e159389008ea403c6c3a5d92fdfecc9dc646a4e32d12e6",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:10Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: CubeSetLogChanges is not supported on v12 (6 uses: Prolog line 279, Prolog line 283, Prolog line 287, Epilog line 24, Epilog line 28, Epilog line 32): v12 always logs; remove the call"
+    },
+    {
+     "level": "warning",
+     "text": "v12: CubeGetLogChanges is not supported on v12 (3 uses: Prolog line 274, Prolog line 275, Prolog line 276): v12 always logs"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:10Z",
+   "note": ""
+  },
+  {
+   "ref": "process:E-Sales-Create GFS Extract",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Data line 65"
+    }
+   ],
+   "source_hash": "sha256:0b4590091c04f78fb8ebe01131ad00dfbe0a99f3e738f1a75c479382bce76c07",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:11Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:11Z",
+   "note": ""
+  },
+  {
+   "ref": "process:E-Sales-Create Local COGS GFS Extract",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "DataSource in Data source"
+    }
+   ],
+   "source_hash": "sha256:c5ecce75bb224bece1ce89f19702dea9d17fa112212f51da282fa9f5d0981b4a",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:12Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:12Z",
+   "note": ""
+  },
+  {
+   "ref": "process:E-Sales-Create Local COGS GFS Extract-Russia Bonus",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Data line 12"
+    }
+   ],
+   "source_hash": "sha256:52ca53b5876be011347f5f12fed1749e364328199642c4ffd01424eccdd4156f",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:12Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: ExecuteCommand is not supported on v12 (1 use: Epilog line 49): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+    }
+   ],
+   "compared_at": "2026-12-16T12:28:13Z",
+   "note": ""
+  },
+  {
+   "ref": "process:E-Sales-Create Sales QliKview Extract",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Data line 52"
+    }
+   ],
+   "source_hash": "sha256:9bd78f19ae8b61c533b0a3c46da207bf6e2d59243415b4531741abe1acb3b62a",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:13Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:13Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Accrual to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 13"
+    }
+   ],
+   "source_hash": "sha256:4f763ea036ad4273fff909cf9ea5f6932c7fcc895f4aab6ac261a52d9cc28a6c",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:14Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:14Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_AP to Inventory",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 10"
+    }
+   ],
+   "source_hash": "sha256:15aab1a2d151bb65f616ba585e74f01b2e71d8fae2f85c271ee3ba4d364d726d",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:15Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:15Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_AR to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 10"
+    }
+   ],
+   "source_hash": "sha256:6de6a322e529042c076641abc3f7d4ae8c0c96cf71e17e9e1694bb68460b38d8",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:16Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:16Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_GFS Review to Sales Cube",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 12"
+    }
+   ],
+   "source_hash": "sha256:a26ef734ffc1792d7661300860c4f7a0bed36911de335f78e8a70542b12a9fd0",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:16Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:17Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Income Statement to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 14"
+    }
+   ],
+   "source_hash": "sha256:75cf09f95abc0dac71071b777f2dbc73342250b89485d3cf2a0b4b4d6db10766",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:17Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:17Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Inventory to Sales Volume",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 6"
+    }
+   ],
+   "source_hash": "sha256:cf7b497214b613f2a6df027db5da4315fb503dd168c37b243953ce851bbbc3fd",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:18Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:18Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales Measures",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "pattern",
+     "detail": "name matches the cube"
+    }
+   ],
+   "source_hash": "sha256:adeb3381c8c97a05c52898ab5825da76a5f151cefccddcb85504574fb4e17383",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:19Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:19Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales to Income Statement",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "exact",
+     "detail": "drill assignment (rules)"
+    }
+   ],
+   "source_hash": "sha256:a0d8d8cf869cfc1c0abd0573823694e83ca93483b17ea5af3c2ba459cee3808f",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:20Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:20Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales to Sales Cost",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "exact",
+     "detail": "drill assignment (rules)"
+    }
+   ],
+   "source_hash": "sha256:897f8ab0dfbdbc7849a0d6314b7ca93c2770a5ea31c7858a15f2687c82d21e2e",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:20Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:20Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales Volume - Drill to Ratios for different periods",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "pattern",
+     "detail": "name matches the cube"
+    }
+   ],
+   "source_hash": "sha256:4b6c0744e62de73fd7dcdbec5b5bc32c60e68c6cfbfd3fa998190bf875e6b144",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:21Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:21Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales Volume to Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "ViewExists in Prolog line 13"
+    },
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "pattern",
+     "detail": "name matches the cube"
+    }
+   ],
+   "source_hash": "sha256:4d3adc603fcad065f5dae13e08487275f2702b43b2c2c381c024c1bf84073943",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:22Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:22Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales Volume to Sales Cost",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "pattern",
+     "detail": "name matches the cube"
+    }
+   ],
+   "source_hash": "sha256:9c114a965456b3ab553666b10c9320e4c5fe4d1d96587374c0c32edcbf0a59ba",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:22Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:22Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales Volume to Sales Price",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "pattern",
+     "detail": "name matches the cube"
+    }
+   ],
+   "source_hash": "sha256:b58b28a2a4a858bdf18d3a23aec65e183ff7d85f90884a11c1f152b550536ba7",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:23Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:23Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Sales Volume-Drill to leaf level Product Override and Override Ratio",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "drill",
+     "confidence": "pattern",
+     "detail": "name matches the cube"
+    }
+   ],
+   "source_hash": "sha256:699a51516fbdd80e223b5d3b72c6dc24d6342cd10ab98e075973890746cd21a2",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:24Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:Sales",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:94953ce6adc7c37eb4990db844f039cb49a36b09c94b32f16d31e4a898d824dc",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-15T15:00:41Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:59:31.795Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.594Z",
+    "retrieved_at": "2026-12-16T12:23:36Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}CellSecurity_Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CellSecurity_Sales",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d289e8e4f497efac9428513daea0b5d20d75c4cf82a3bb2c2e36868d90018303",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-16T07:34:34Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.594Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.594Z",
+    "retrieved_at": "2026-12-16T12:27:46Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}CubeDrill_Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill_Sales",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:3f4606eb66bfabfcc5406e228f1c01d6064e08823041cbac22eee142f1d87b9e",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-10T14:34:41.530Z",
+    "retrieved_at": "2026-12-16T07:32:15Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 24,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementAttributes_Customer",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementAttributes_Customer",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:46502b9b9c7a6aeeb9b6654f2da46637a6274c22d75ff7fb77ad23412c981081",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-10T14:34:41.530Z",
+    "LastDataUpdate": "2026-12-10T14:34:41.530Z",
+    "retrieved_at": "2026-12-16T07:36:39Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:59:31.795Z",
+    "LastDataUpdate": "2026-12-16T10:59:31.795Z",
+    "retrieved_at": "2026-12-16T12:27:48Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementAttributes_Period",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementAttributes_Period",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:18d85aa3454c3d9a79744b8fe93392dca64dd7429bbaaa4699540c6463ff57f9",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:25:40Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.022Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.022Z",
+    "retrieved_at": "2026-12-16T12:27:50Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementAttributes_Plant and Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementAttributes_Plant and Company Code",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:4545c0d2a5c273db8560cdb4f98820527299987ed0547afed2080668b0b636c6",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-11-24T13:07:27.158Z",
+    "retrieved_at": "2026-12-16T07:37:08Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.594Z",
+    "LastDataUpdate": "2026-12-16T10:11:33.594Z",
+    "retrieved_at": "2026-12-16T12:27:51Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementAttributes_Product",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementAttributes_Product",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:c867deffdbbe558ba172c96cc137dd0c1ede929334ef5b59e4b9129434537b22",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-30T06:14:18.045Z",
+    "LastDataUpdate": "2026-11-30T06:14:18.045Z",
+    "retrieved_at": "2026-12-16T07:37:08Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:34.137Z",
+    "LastDataUpdate": "2026-12-16T10:11:34.137Z",
+    "retrieved_at": "2026-12-16T12:27:52Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementSecurity_Country",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementSecurity_Country",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:08d72f9c9fa9399aa5e523b7ad34004d806435b3a5f7592e76e499b31d3c90e1",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.197Z",
+    "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+    "retrieved_at": "2026-12-16T07:25:41Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:26.252Z",
+    "LastDataUpdate": "2026-12-16T10:11:26.213Z",
+    "retrieved_at": "2026-12-16T12:27:56Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementSecurity_Plant and Company Code",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementSecurity_Plant and Company Code",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6ebab1778c8b691fa5d51802324ccd5b06560db46b0b613a64a89af9a600c9a3",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+    "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+    "retrieved_at": "2026-12-16T07:38:39Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.594Z",
+    "LastDataUpdate": "2026-12-16T09:51:06.605Z",
+    "retrieved_at": "2026-12-16T12:27:57Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}ElementSecurity_Sales Source",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}ElementSecurity_Sales Source",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:bd1b9294ce3debb7bbc2460ed06da4fcfea8c0564cf8e441e06612eeadddf27b",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-14T14:21:50.775Z",
+    "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+    "retrieved_at": "2026-12-16T07:38:40Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T08:49:49.135Z",
+    "LastDataUpdate": "2026-12-16T08:49:49.108Z",
+    "retrieved_at": "2026-12-16T12:27:57Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}SecurityOverlayGlobal_Sales",
+   "added": "2026-12-16T08:36:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}SecurityOverlayGlobal_Sales",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:765e5e2ed4b36b7fb848891ef28adefec730b527d242886e1a6238126ea0baa8",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+    "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+    "retrieved_at": "2026-12-16T07:39:08Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T10:11:33.022Z",
+    "LastDataUpdate": "2026-12-16T10:11:35.064Z",
+    "retrieved_at": "2026-12-16T12:27:58Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:24Z",
+   "note": ""
+  },
+  {
+   "ref": "process:_S-View-Data Source",
+   "added": "2026-12-16T08:47:54Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ca9906ec8376873eb4f8bb0ef33c4617ba2270364944da0ca3b86ae507a1a82a",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:25Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:25Z",
+   "note": ""
+  },
+  {
+   "ref": "process:_S-View-Extract",
+   "added": "2026-12-16T08:47:54Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:11836c0cb8a37d5ddf44b9dc88e578970b181d40f5ec378ca2bb103885686c30",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:26Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:26Z",
+   "note": ""
+  },
+  {
+   "ref": "process:_S-View-Zero",
+   "added": "2026-12-16T08:47:54Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ebb6265ac5b20341dd53e2114d37714b2878ab21a57ac94bbd24792cf7defe16",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T12:28:27Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:28:27Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:_S-Audit Log",
+   "added": "2026-12-16T12:34:46Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d9756a503d73362b99a443633afcb98916ca662aa05e58ae5e401a33d379bc26",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T12:35:29Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 7,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:_S-Audit Log Measures",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Audit Log",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:5f396c147a9dcefab6a56588add68a5af83ca4ea3ba52f22bbbdafb2a0fae419",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:35:29Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 5,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:_S-Audit Log Number",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Audit Log",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:2e271e40a42c45356ba1776c7fdf18a8dbc72809166388184ab5c8cb78ce9160",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:35:30Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 229,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes__S-Audit Log Measures",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Audit Log Measures",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:7b52cf530d7b7e99aaa572f2d3d50ed3022f03a867a6d2984c8f5e145665b18c",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:35:30Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 1,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes__S-Audit Log Number",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Audit Log Number",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a272fcec5ce63cf43a4912af7e94dabb9f31a69c303c647c1d23ed77882ba103",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T12:35:30Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 1,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes__S-Audit Log Measures",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Audit Log Measures",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6802d2ad1428adac4cd8579d6fcb4823fed57a719522d01638bae5ff77df6850",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:34:59Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 7,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes__S-Audit Log Number",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Audit Log Number",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:639b31edb9fe496aeac553aef04047b778fc500b791c4d82d5b08b208ecb8cc8",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:35:00Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 7,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  },
+  {
+   "ref": "process:_S-System-Audit Log-Populate",
+   "added": "2026-12-16T12:35:43Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Audit Log",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CubeClearData in Prolog line 6"
+    }
+   ],
+   "source_hash": "sha256:c678290df3f18609ada4c4f2aa56f483c427ff0ce1284ab70f5ee82b06047e7f",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T12:59:50Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 82,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T12:36:06Z",
+   "note": ""
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-16T08:16:31Z",
+   "event": "created",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-16T08:36:17Z",
+   "event": "added",
+   "detail": "171 item(s), 171 new"
+  },
+  {
+   "at": "2026-12-16T08:37:33Z",
+   "event": "dry run",
+   "detail": "to Migration / Migration: 157 to deploy, 2003 calls, 14 skipped"
+  },
+  {
+   "at": "2026-12-16T08:37:46Z",
+   "event": "dry run",
+   "detail": "to Migration / Migration: 157 to deploy, 2003 calls, 14 skipped"
+  },
+  {
+   "at": "2026-12-16T08:47:54Z",
+   "event": "added",
+   "detail": "3 item(s), 3 new"
+  },
+  {
+   "at": "2026-12-16T08:50:18Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 53 done, 97 failed, 24 skip; 39 call(s) failed; log in 20261216-085018"
+  },
+  {
+   "at": "2026-12-16T08:51:04Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T10:07:14Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T10:11:37Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 77 done, 26 failed, 71 skip; 18 call(s) failed; log in 20261216-101136"
+  },
+  {
+   "at": "2026-12-16T10:12:29Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T10:28:59Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T10:30:26Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 1 failed; 1 call(s) failed; log in 20261216-103026"
+  },
+  {
+   "at": "2026-12-16T10:31:57Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T10:38:55Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T10:59:32Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 1 failed; 5 call(s) failed; log in 20261216-105932"
+  },
+  {
+   "at": "2026-12-16T11:01:01Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T12:03:03Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T12:05:04Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T12:09:51Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 1 failed; 1 call(s) failed; log in 20261216-120951"
+  },
+  {
+   "at": "2026-12-16T12:11:24Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T12:13:12Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T12:28:28Z",
+   "event": "added",
+   "detail": "7 item(s), 0 new"
+  },
+  {
+   "at": "2026-12-16T12:28:28Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration; 7 item(s) updated from Source"
+  },
+  {
+   "at": "2026-12-16T12:34:46Z",
+   "event": "added",
+   "detail": "1 item(s), 1 new"
+  },
+  {
+   "at": "2026-12-16T12:35:43Z",
+   "event": "added",
+   "detail": "8 item(s), 7 new"
+  },
+  {
+   "at": "2026-12-16T12:36:24Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 6 done, 2 skip; 0 call(s) failed; log in 20261216-123624"
+  }
+ ],
+ "ui": {
+  "view": "dependency"
+ }
+}

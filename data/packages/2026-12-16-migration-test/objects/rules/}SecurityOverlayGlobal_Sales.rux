@@ -1,0 +1,36 @@
+SKIPCHECK;
+
+#=====ONLY OPEN PLANNING SCENARIOS=====
+['OverlayData']=S:
+IF(ELISCOMP('Scenario',!Scenario,'_S-Active Scenario Feeder')=0,
+'1',
+CONTINUE);
+#=======================================
+
+
+#=====ONLY OPEN LIVE SCENARIOS=====
+['OverlayData']=S:
+IF(DB('Scenario Configuration',!Scenario,'Status')@<>'Live',
+'1',
+CONTINUE);
+#==================================
+
+
+#=====ONLY OPEN PLANNING PERIODS FOR INPUT SOURCES=====
+['OverlayData']=S:
+IF(ELISCOMP('_S-Scenario-Period',!Period,!Scenario|'-Planning Periods')<>1,
+'1',
+CONTINUE);
+#======================================================
+
+
+#=====OPEN INPUT MEASURES=====
+['OverlayData']=S:
+IF(DB('}ElementAttributes_Sales Measures',!Sales Measures,'Input Category')@<>'',
+'0',
+CONTINUE);
+#==============================
+
+['OverlayData']=S:'1';
+
+FEEDERS;

@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Period␟Period␟}Drill_Inventory to Sales Volume",
+ "body": {
+  "Dimension": "Period",
+  "Hierarchy": "Period",
+  "Name": "}Drill_Inventory to Sales Volume",
+  "Expression": null,
+  "Elements": [
+   "2024-OCT"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:00Z",
+  "member_limit": 200
+ }
+}

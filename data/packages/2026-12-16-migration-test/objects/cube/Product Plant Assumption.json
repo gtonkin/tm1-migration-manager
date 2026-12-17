@@ -1,0 +1,16 @@
+{
+ "ref": "cube:Product Plant Assumption",
+ "body": {
+  "Name": "Product Plant Assumption",
+  "Dimensions": [
+   "Plant and Company Code",
+   "_S-Product",
+   "Product Plant Assumption Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.416Z",
+  "LastDataUpdate": "2026-12-14T09:42:38.171Z",
+  "retrieved_at": "2026-12-15T13:31:30Z"
+ }
+}

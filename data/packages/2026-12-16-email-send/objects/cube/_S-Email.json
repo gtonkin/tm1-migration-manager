@@ -1,0 +1,16 @@
+{
+ "ref": "cube:_S-Email",
+ "body": {
+  "Name": "_S-Email",
+  "Dimensions": [
+   "_S-Email-Process",
+   "_S-Email-Recipient",
+   "_S-Email-Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-23T12:30:47.826Z",
+  "LastDataUpdate": "2026-11-23T12:31:44.298Z",
+  "retrieved_at": "2026-12-15T14:21:58Z"
+ }
+}

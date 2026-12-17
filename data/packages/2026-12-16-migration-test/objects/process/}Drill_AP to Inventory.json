@@ -1,0 +1,81 @@
+{
+ "ref": "process:}Drill_AP to Inventory",
+ "body": {
+  "Name": "}Drill_AP to Inventory",
+  "PrologProcedure": "#=====VARIABLES=====\nsCube = 'Sales';\nsThisProcessName = GetProcessName();\nsView = sThisProcessName;\nsSubsetAllN = '_S-All N';\n#===================\n\n\n#=====CREATE DRILL VIEW=====\nIF(ViewExists( sCube,sView ) = 1 );\n    ViewDestroy( sCube, sView );\nENDIF;\n\nViewCreate( sCube, sView );\nViewRowSuppressZeroesSet( sCube, sView, 1 );\n\nDataSourceNameForServer = sCube;\nDataSourceCubeView = sView;\n#===========================\n\n\n#=====CONFIGURE VIEW=====\n# #--Scenario\n# IF(SubsetExists('Scenario', sView ) = 0 );\n# \tSubsetCreate('Scenario', sView);\n# ELSE;\n# \tSubsetDeleteAllElements( 'Scenario', sView);\n# ENDIF;\n# SubsetElementInsert( 'Scenario', sView, pScenario, 1);\n# ViewSubsetAssign(sCube, sView, 'Scenario', sView);\n\n# #--Period\n# IF(SubsetExists('Period', sView ) = 0 );\n# \tSubsetCreate('Period', sView);\n# ELSE;\n# \tSubsetDeleteAllElements( 'Period', sView);\n# ENDIF;\n# #--Insert the Children of the _S-Sales Volume Feeder Parent\n# sMDX = '{DESCENDANTS([Period].[Period].[_S-Sales Volume Base Period Parent] , 1)}';\n# SubsetMDXSet( 'Period',sView, sMDX );\n# SubsetMDXSet( 'Period',sView, '');\n# ViewSubsetAssign(sCube, sView, 'Period', sView);\n\n#--Sales Source\nIF(SubsetExists('Sales Source', sView) = 0 );\n\tSubsetCreate('Sales Source', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Sales Source', sView);\nENDIF;\nSubsetElementInsert( 'Sales Source', sView, 'Total Sales Sources', 1);\nViewSubsetAssign( sCube, sView, 'Sales Source', sView );\n\n#--Plant\nIF( SubsetExists( 'Plant and Company Code', sView ) = 0 );\n\tSubsetCreate( 'Plant and Company Code', sView );\nELSE;\n\tSubsetDeleteAllElements( 'Plant and Company Code', sView );\nENDIF;\n\nsPlant = pCompanyCode;\nIF(DimensionElementExists( 'Plant and Company Code', pCompanyCode ) = 0);\n    sPlant = 'Total Plants';\nENDIF;\n\nSubsetElementInsert( 'Plant and Company Code', sView, sPlant, 1 );\nViewSubsetAssign(sCube, sView, 'Plant and Company Code', sView);\n\n#--Country\nIF(SubsetExists( 'Country', sView ) = 0 );\n\tSubsetCreate('Country', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Country', sView);\nENDIF;\n\nSubsetElementInsert( 'Country', sView, 'Total Countries', 1 );\nViewSubsetAssign(sCube, sView, 'Country', sView);\n\n# #--Customer\n# IF(SubsetExists('Customer', sView) = 0 );\n# \tSubsetCreate('Customer', sView);\n# ELSE;\n# \tSubsetDeleteAllElements( 'Customer', sView);\n# ENDIF;\n\n# SubsetElementInsert( 'Customer', sView, pCustomer, 1 );\n# ViewSubsetAssign(sCube, sView, 'Customer', sView);\n\n#--Distribution Channel\nIF(SubsetExists('Distribution Channel', sView) = 0 );\n\tSubsetCreate('Distribution Channel', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Distribution Channel', sView);\nENDIF;\n\nSubsetElementInsert( 'Distribution Channel', sView, 'Total Distribution Channels', 1 );\nViewSubsetAssign(sCube, sView, 'Distribution Channel', sView);\n\n#--Product\nIF(SubsetExists('Product', sView) = 0 );\n\tSubsetCreate('Product', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Product', sView);\nENDIF;\nSubsetElementInsert( 'Product', sView, 'Total Products', 1 );\nViewSubsetAssign(sCube, sView, 'Product', sView);\n\n#--Material Price Group\nIF(SubsetExists('Material Price Group', sView) = 0 );\n\tSubsetCreate('Material Price Group', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Material Price Group', sView);\nENDIF;\nSubsetElementInsert( 'Material Price Group', sView, 'Total Material Price Groups', 1 );\nViewSubsetAssign( sCube, sView,'Material Price Group', sView );\n\n#--Sales Measures\nIf(SubsetExists('Sales Measures', sView ) = 0);\n\tSubsetCreate('Sales Measures', sView );\nElse;\n\tSubsetDeleteAllElements( 'Sales Measures', sView );\nEndIf;\nSubsetElementInsert( 'Sales Measures', sView, 'Sales Revenue', 1 );\nViewSubsetAssign(sCube, sView, 'Sales  Measures', sView);\n#=====================\n\n\n#=====FORMAT VIEW=====\nViewTitleDimensionSet( sCube, sView, 'Scenario');\nViewTitleDimensionSet( sCube, sView, 'Period');\nViewTitleDimensionSet( sCube, sView, 'Sales Source');\nViewTitleDimensionSet( sCube, sView, 'Plant and Company Code');\nViewTitleDimensionSet( sCube, sView, 'Country');\nViewTitleDimensionSet( sCube, sView, 'Distribution Channel');\nViewTitleDimensionSet( sCube, sView, 'Product');\nViewTitleDimensionSet( sCube, sView, 'Material price Group');\nViewTitleDimensionSet( sCube, sView, 'Transaction Currency');\nViewTitleDimensionSet( sCube, sView, 'Reporting Currency');\n\nViewRowDimensionSet( sCube, sView, 'Customer', 1);\n\nViewColumnDimensionSet( sCube, sView, 'Sales Measures', 1);\n#=====================",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "\nRETURNVIEWHANDLE( sCube, sView );",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "cubename",
+    "Prompt": "",
+    "Value": "Accounts Payable",
+    "Type": "String"
+   },
+   {
+    "Name": "pScenario",
+    "Prompt": "",
+    "Value": "Total Scenarios",
+    "Type": "String"
+   },
+   {
+    "Name": "pPeriod",
+    "Prompt": "",
+    "Value": "Fiscal Periods",
+    "Type": "String"
+   },
+   {
+    "Name": "pAccountsPayableSource",
+    "Prompt": "",
+    "Value": "Total Accounts Payable Sources",
+    "Type": "String"
+   },
+   {
+    "Name": "pCompanyCode",
+    "Prompt": "",
+    "Value": "Total Company Codes",
+    "Type": "String"
+   },
+   {
+    "Name": "pIntercompany",
+    "Prompt": "",
+    "Value": "Total Intercompany",
+    "Type": "String"
+   },
+   {
+    "Name": "pVendor",
+    "Prompt": "",
+    "Value": "Total Vendors",
+    "Type": "String"
+   },
+   {
+    "Name": "pTransactionCurrency",
+    "Prompt": "",
+    "Value": "Total Transaction Currencies",
+    "Type": "String"
+   },
+   {
+    "Name": "pReportingCurrency",
+    "Prompt": "",
+    "Value": "Total Reporting Currencies",
+    "Type": "String"
+   },
+   {
+    "Name": "pAccountsPayableMeasures",
+    "Prompt": "",
+    "Value": "Closing Balance",
+    "Type": "String"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n#=====VARIABLES=====\nsCube = 'Sales';\nsThisProcessName = GetProcessName();\nsView = sThisProcessName;\nsSubsetAllN = '_S-All N';\n#===================\n\n\n#=====CREATE DRILL VIEW=====\nIF(ViewExists( sCube,sView ) = 1 );\n    ViewDestroy( sCube, sView );\nENDIF;\n\nViewCreate( sCube, sView );\nViewRowSuppressZeroesSet( sCube, sView, 1 );\n\nDataSourceNameForServer = sCube;\nDataSourceCubeView = sView;\n#===========================\n\n\n#=====CONFIGURE VIEW=====\n# #--Scenario\n# IF(SubsetExists('Scenario', sView ) = 0 );\n# \tSubsetCreate('Scenario', sView);\n# ELSE;\n# \tSubsetDeleteAllElements( 'Scenario', sView);\n# ENDIF;\n# SubsetElementInsert( 'Scenario', sView, pScenario, 1);\n# ViewSubsetAssign(sCube, sView, 'Scenario', sView);\n\n# #--Period\n# IF(SubsetExists('Period', sView ) = 0 );\n# \tSubsetCreate('Period', sView);\n# ELSE;\n# \tSubsetDeleteAllElements( 'Period', sView);\n# ENDIF;\n# #--Insert the Children of the _S-Sales Volume Feeder Parent\n# sMDX = '{DESCENDANTS([Period].[Period].[_S-Sales Volume Base Period Parent] , 1)}';\n# SubsetMDXSet( 'Period',sView, sMDX );\n# SubsetMDXSet( 'Period',sView, '');\n# ViewSubsetAssign(sCube, sView, 'Period', sView);\n\n#--Sales Source\nIF(SubsetExists('Sales Source', sView) = 0 );\n\tSubsetCreate('Sales Source', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Sales Source', sView);\nENDIF;\nSubsetElementInsert( 'Sales Source', sView, 'Total Sales Sources', 1);\nViewSubsetAssign( sCube, sView, 'Sales Source', sView );\n\n#--Plant\nIF( SubsetExists( 'Plant and Company Code', sView ) = 0 );\n\tSubsetCreate( 'Plant and Company Code', sView );\nELSE;\n\tSubsetDeleteAllElements( 'Plant and Company Code', sView );\nENDIF;\n\nsPlant = pCompanyCode;\nIF(DimensionElementExists( 'Plant and Company Code', pCompanyCode ) = 0);\n    sPlant = 'Total Plants';\nENDIF;\n\nSubsetElementInsert( 'Plant and Company Code', sView, sPlant, 1 );\nViewSubsetAssign(sCube, sView, 'Plant and Company Code', sView);\n\n#--Country\nIF(SubsetExists( 'Country', sView ) = 0 );\n\tSubsetCreate('Country', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Country', sView);\nENDIF;\n\nSubsetElementInsert( 'Country', sView, 'Total Countries', 1 );\nViewSubsetAssign(sCube, sView, 'Country', sView);\n\n# #--Customer\n# IF(SubsetExists('Customer', sView) = 0 );\n# \tSubsetCreate('Customer', sView);\n# ELSE;\n# \tSubsetDeleteAllElements( 'Customer', sView);\n# ENDIF;\n\n# SubsetElementInsert( 'Customer', sView, pCustomer, 1 );\n# ViewSubsetAssign(sCube, sView, 'Customer', sView);\n\n#--Distribution Channel\nIF(SubsetExists('Distribution Channel', sView) = 0 );\n\tSubsetCreate('Distribution Channel', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Distribution Channel', sView);\nENDIF;\n\nSubsetElementInsert( 'Distribution Channel', sView, 'Total Distribution Channels', 1 );\nViewSubsetAssign(sCube, sView, 'Distribution Channel', sView);\n\n#--Product\nIF(SubsetExists('Product', sView) = 0 );\n\tSubsetCreate('Product', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Product', sView);\nENDIF;\nSubsetElementInsert( 'Product', sView, 'Total Products', 1 );\nViewSubsetAssign(sCube, sView, 'Product', sView);\n\n#--Material Price Group\nIF(SubsetExists('Material Price Group', sView) = 0 );\n\tSubsetCreate('Material Price Group', sView);\nELSE;\n\tSubsetDeleteAllElements( 'Material Price Group', sView);\nENDIF;\nSubsetElementInsert( 'Material Price Group', sView, 'Total Material Price Groups', 1 );\nViewSubsetAssign( sCube, sView,'Material Price Group', sView );\n\n#--Sales Measures\nIf(SubsetExists('Sales Measures', sView ) = 0);\n\tSubsetCreate('Sales Measures', sView );\nElse;\n\tSubsetDeleteAllElements( 'Sales Measures', sView );\nEndIf;\nSubsetElementInsert( 'Sales Measures', sView, 'Sales Revenue', 1 );\nViewSubsetAssign(sCube, sView, 'Sales  Measures', sView);\n#=====================\n\n\n#=====FORMAT VIEW=====\nViewTitleDimensionSet( sCube, sView, 'Scenario');\nViewTitleDimensionSet( sCube, sView, 'Period');\nViewTitleDimensionSet( sCube, sView, 'Sales Source');\nViewTitleDimensionSet( sCube, sView, 'Plant and Company Code');\nViewTitleDimensionSet( sCube, sView, 'Country');\nViewTitleDimensionSet( sCube, sView, 'Distribution Channel');\nViewTitleDimensionSet( sCube, sView, 'Product');\nViewTitleDimensionSet( sCube, sView, 'Material price Group');\nViewTitleDimensionSet( sCube, sView, 'Transaction Currency');\nViewTitleDimensionSet( sCube, sView, 'Reporting Currency');\n\nViewRowDimensionSet( sCube, sView, 'Customer', 1);\n\nViewColumnDimensionSet( sCube, sView, 'Sales Measures', 1);\n#=====================\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n\nRETURNVIEWHANDLE( sCube, sView );\n"
+}

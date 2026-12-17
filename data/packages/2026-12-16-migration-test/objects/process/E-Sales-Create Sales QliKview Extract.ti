@@ -1,0 +1,401 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#Region
+#--Process Description: Writes the Rolling Forecast Sales measures for the period range to a csv in the Export Folder
+#--  for QlikView ('Sales Cube Extract_<yyyymmddhhmi>.csv'): one row per plant, country, customer, distribution
+#--  channel, product and transaction currency with Units on the Sales Volume source (Total Material Price Groups),
+#--  with the revenue, deduction and cost measures in # Reporting Currency at Total Transaction Currencies beside it,
+#--  and the price currency from Sales Price. Run on its own or by E- Create Qlikview Extract-Caller.
+#--Process Type: data-view-source
+#--Parameters: pPeriodTargetStart, pPeriodTargetEnd
+#--Data Source: Temporary view of Sales (Rolling Forecast, the periods, Sales Volume, all leaves, Total Material Price Groups,
+#--  # Reporting Currency, Units)
+#--Change Log:
+#EndRegion
+#===============
+
+
+#=====CHILD PROCESSES=====
+#Region
+#--_S-System-Process Log-Initialize, _S-View-Data Source, _S-System-Email Send, _S-System-Process Log-Finalize
+#EndRegion
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+sTM1User         = TM1User();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',    sThisProcessName,
+                                'pParameters', Expand( '%pPeriodTargetStart%|%pPeriodTargetEnd%' )
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#Region
+#--Constants
+nRollbackOnError = 0;
+sScenario        = 'Rolling Forecast';
+nWalkMax         = 600;
+
+#--Timestamps
+sTimeNow         = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+#--The file name keeps its existing timestamp format (yyyymmddhhmi) for QlikView
+sFileTime        = TIMST( NOW(), '\Y\m\d\h\i', 1 );
+MinorErrorLogMax = -1;
+
+#--Objects
+sCube            = 'Sales';
+sDim.Period      = 'Period';
+sView            = Expand( '_S-%sThisProcessName%_%sTimeNow%_' | NumberToString( INT( Rand() * 10^9 ) ) );
+sFolder          = CellGetS( '_S-Assumption', '# Company Code', 'Export Folder', 'Value' );
+sFilename        = Expand( '%sFolder%Sales Cube Extract_%sFileTime%.csv' );
+
+#--Control
+sProcessQuit     = '';
+nProcessQuit     = 0;
+nErrorCount      = 0;
+nRecordCount     = 0;
+#EndRegion
+#===================
+
+
+#=====VALIDATION=====
+#Region
+IF( sFolder @= '' );
+    sProcessQuit = 'No Export Folder in _S-Assumption';
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+#--Periods: both required, leaf periods, start on or before end
+sPeriodStart = TRIM( pPeriodTargetStart );
+sPeriodEnd   = TRIM( pPeriodTargetEnd );
+
+IF( sPeriodStart @= '' % sPeriodEnd @= '' );
+    sProcessQuit = 'Period Start and Period End are required';
+ELSEIF( DIMIX( sDim.Period, sPeriodStart ) = 0 );
+    sProcessQuit = Expand( 'Invalid Period Start: %sPeriodStart%' );
+ELSEIF( ELLEV( sDim.Period, sPeriodStart ) <> 0 );
+    sProcessQuit = Expand( 'Period Start %sPeriodStart% is a consolidated element' );
+ELSEIF( DIMIX( sDim.Period, sPeriodEnd ) = 0 );
+    sProcessQuit = Expand( 'Invalid Period End: %sPeriodEnd%' );
+ELSEIF( ELLEV( sDim.Period, sPeriodEnd ) <> 0 );
+    sProcessQuit = Expand( 'Period End %sPeriodEnd% is a consolidated element' );
+ELSEIF( DayNo( ATTRS( sDim.Period, sPeriodStart, 'Month' ) | '-01' ) > DayNo( ATTRS( sDim.Period, sPeriodEnd, 'Month' ) | '-01' ) );
+    sProcessQuit = Expand( 'Period Start %sPeriodStart% is after Period End %sPeriodEnd%' );
+ENDIF;
+IF( sProcessQuit @<> '' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====PERIOD LIST=====
+#Region
+#--Semicolon list of the periods from start to end, walking Next Period; nWalk guards against a broken chain
+sPeriodEnd  = DimensionElementPrincipalName( sDim.Period, sPeriodEnd );
+sPeriod     = DimensionElementPrincipalName( sDim.Period, sPeriodStart );
+sPeriodList = '';
+nWalk       = 0;
+nFound      = 0;
+WHILE( sPeriod @<> '' & nWalk < nWalkMax );
+    sPeriodList = sPeriodList | sPeriod | ';';
+    IF( sPeriod @= sPeriodEnd );
+        nFound  = 1;
+        sPeriod = '';
+    ELSE;
+        sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+        IF( DIMIX( sDim.Period, sPeriod ) = 0 );
+            sPeriod = '';
+        ELSE;
+            sPeriod = DimensionElementPrincipalName( sDim.Period, sPeriod );
+        ENDIF;
+    ENDIF;
+    nWalk = nWalk + 1;
+END;
+
+IF( nFound = 0 );
+    sProcessQuit = Expand( 'Could not reach Period End %sPeriodEnd% from %sPeriodStart% on the Next Period attribute' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====DATA SOURCE=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube',             sCube,
+                                'pName',             sView,
+                                'pCreateDestroy',    'C',
+                                'pPar1',             sScenario,
+                                'pPar2',             sPeriodList,
+                                'pPar3',             'Sales Volume',
+                                'pPar4',             '_S-All N',
+                                'pPar5',             '_S-All N',
+                                'pPar6',             '_S-All N',
+                                'pPar7',             '_S-All N',
+                                'pPar8',             '_S-All N',
+                                'pPar9',             'Total Material Price Groups',
+                                'pPar10',            '_S-All N',
+                                'pPar11',            '# Reporting Currency',
+                                'pPar12',            'Units',
+                                'pTemporaryObjects', 1
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Could not create the source view. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+DataSourceType          = 'VIEW';
+DataSourceNameForServer = sCube;
+DatasourceCubeview      = sView;
+#EndRegion
+#=====================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+#=====WRITE THE ROW=====
+#Region
+IF( nRecordCount = 0 );
+    ASCIIOutput( sFilename,
+                 'Country',
+                 'Company Code',
+                 'Company Code Currency',
+                 'Plant',
+                 'Product Code',
+                 'Product Description',
+                 'Period',
+                 'Customer Code',
+                 'Customer Description',
+                 'Transaction Currency',
+                 'Distribution Channel',
+                 'Net Sales Revenue',
+                 'Invoice Sales Revenue',
+                 'Sales Revenue',
+                 'Gross Sales (Internal)',
+                 'Sales Adjustments',
+                 'Suspense Sales',
+                 'Export Sales Revenue',
+                 'Revenue By Cust/Manu',
+                 'Unit Adjustments',
+                 'Unit Returns',
+                 'Discount On Sales - Rebates',
+                 'Commission',
+                 'Rebate (On-Invoice Discount)',
+                 'Rebate (Wholesaler Discount)',
+                 'Rebate (Mandatory Discount)',
+                 'Rebate (Buy/Sell Dist Fee)',
+                 'Rebate (Off-Invoice Rebates)',
+                 'Promo',
+                 'Returns',
+                 'Sales Force Commission',
+                 'Free of Cost & Tax',
+                 'Logistics',
+                 'Bad Debts',
+                 'Logistics and Distribution',
+                 'Cash Discount',
+                 'LSP Fees',
+                 'Units'
+               );
+ENDIF;
+
+#--The descriptions are the captions after the code ('<code>-<description>')
+sProductCaption  = ATTRS( 'Product', vProduct, 'Caption' );
+sCustomerCaption = ATTRS( 'Customer', vCustomer, 'Caption' );
+
+#--Amounts at Total Transaction Currencies; the currency is the Sales Price currency (Value source, Z2)
+nNetSalesRevenue = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Net Sales Revenue' );
+nInvoiceSalesRevenue = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Invoice Sales Revenue' );
+nSalesRevenue = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Sales Revenue' );
+nGrossSalesInternal = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Gross Sales (Internal)' );
+nSalesAdjustments = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Sales Adjustments' );
+nSuspenseSales = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Suspense Sales' );
+nExportSalesRevenue = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Export Sales Revenue' );
+nRevenueByCustManu = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Revenue By Cust/Manu' );
+nUnitAdjustments = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Unit Adjustments' );
+nUnitReturns = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Unit Returns' );
+nDiscountOnSalesRebates = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Discount On Sales - Rebates' );
+nCommission = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Commission' );
+nRebateOnInvoiceDiscount = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Rebate (On-Invoice Discount)' );
+nRebateWholesalerDiscount = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Rebate (Wholesaler Discount)' );
+nRebateMandatoryDiscount = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Rebate (Mandatory Discount)' );
+nRebateBuySellDistFee = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Rebate (Buy/Sell Dist Fee)' );
+nRebateOffInvoiceRebates = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Rebate (Off-Invoice Rebates)' );
+nPromo = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Promo' );
+nReturns = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Returns' );
+nSalesForceCommission = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Sales Force Commission' );
+nFreeofCostTax = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Free of Cost & Tax' );
+nLogistics = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Logistics' );
+nBadDebts = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Bad Debts' );
+nLogisticsandDistribution = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Logistics and Distribution' );
+nCashDiscount = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Cash Discount' );
+nLSPFees = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'LSP Fees' );
+nUnits = CellGetN( sCube, vScenario, vPeriod, vSource, vPlant, vCountry, vCustomer, vDistributionChannel, vProduct, vMaterialPriceGroup, 'Total Transaction Currencies', vReportingCurrency, 'Units' );
+
+sCurrency = CellGetS( 'Sales Price', vScenario, vPeriod, 'Value', vPlant, vCountry, vDistributionChannel, vProduct, 'Z2', 'Currency' );
+
+ASCIIOutput( sFilename,
+             ATTRS( 'Country', vCountry, 'Caption' ),
+             ATTRS( 'Plant and Company Code', vPlant, 'Company Code' ),
+             ATTRS( 'Plant and Company Code', vPlant, 'Currency' ),
+             DimensionElementPrincipalName( 'Plant and Company Code', vPlant ),
+             DimensionElementPrincipalName( 'Product', vProduct ),
+             SUBST( sProductCaption, SCAN( '-', sProductCaption ) + 1, LONG( sProductCaption ) ),
+             vPeriod,
+             DimensionElementPrincipalName( 'Customer', vCustomer ),
+             SUBST( sCustomerCaption, SCAN( '-', sCustomerCaption ) + 1, LONG( sCustomerCaption ) ),
+             sCurrency,
+             DimensionElementPrincipalName( 'Distribution Channel', vDistributionChannel ),
+             NumberToString( nNetSalesRevenue ),
+             NumberToString( nInvoiceSalesRevenue ),
+             NumberToString( nSalesRevenue ),
+             NumberToString( nGrossSalesInternal ),
+             NumberToString( nSalesAdjustments ),
+             NumberToString( nSuspenseSales ),
+             NumberToString( nExportSalesRevenue ),
+             NumberToString( nRevenueByCustManu ),
+             NumberToString( nUnitAdjustments ),
+             NumberToString( nUnitReturns ),
+             NumberToString( nDiscountOnSalesRebates ),
+             NumberToString( nCommission ),
+             NumberToString( nRebateOnInvoiceDiscount ),
+             NumberToString( nRebateWholesalerDiscount ),
+             NumberToString( nRebateMandatoryDiscount ),
+             NumberToString( nRebateBuySellDistFee ),
+             NumberToString( nRebateOffInvoiceRebates ),
+             NumberToString( nPromo ),
+             NumberToString( nReturns ),
+             NumberToString( nSalesForceCommission ),
+             NumberToString( nFreeofCostTax ),
+             NumberToString( nLogistics ),
+             NumberToString( nBadDebts ),
+             NumberToString( nLogisticsandDistribution ),
+             NumberToString( nCashDiscount ),
+             NumberToString( nLSPFees ),
+             NumberToString( nUnits )
+           );
+#EndRegion
+#=======================
+
+nRecordCount = nRecordCount + 1;
+
+#SECTION Epilog
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;
+
+#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+#--No data in the range is a notification, not a failure; no file is written
+IF( nRecordCount = 0 & nProcessQuit = 0 );
+    LogOutput( 'INFO', Expand( '|%sThisProcessName%|%sTM1User%|No %sScenario% data in %sCube% from %sPeriodStart% to %sPeriodEnd%' ) );
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    IF( sProcessQuit @= '' );
+        sProcessQuit = 'Errors encountered during execution';
+    ENDIF;
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nProcessQuit <> 0 );
+    sStatus = Expand( 'Failed - %sProcessQuit%' );
+ELSEIF( nErrorCount <> 0 );
+    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';
+ELSEIF( nRecordCount = 0 );
+    sStatus = 'Completed: 0 - No data records were processed';
+ELSE;
+    sStatus = 'Completed: ' | NumberToString( nRecordCount );
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError',   nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+#Region
+#--Read-only extract: nothing to roll back
+IF( nProcessQuit <> 0 );
+    IF( nRollbackOnError = 1 );
+        ProcessError();
+    ELSE;
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================================

@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes__S-Email-Process",
+ "body": {
+  "Name": "}ElementAttributes__S-Email-Process",
+  "Dimensions": [
+   "_S-Email-Process",
+   "}ElementAttributes__S-Email-Process"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-23T12:30:47.826Z",
+  "LastDataUpdate": "2026-11-23T12:30:47.826Z",
+  "retrieved_at": "2026-12-16T07:35:49Z"
+ }
+}

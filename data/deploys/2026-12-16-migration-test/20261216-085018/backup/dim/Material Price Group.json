@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Material Price Group",
+ "body": {
+  "Name": "Material Price Group",
+  "Hierarchies": {
+   "Material Price Group": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:18Z",
+  "member_limit": 200
+ }
+}

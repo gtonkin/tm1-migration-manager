@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Sales Measures␟Sales Measures␟}Drill_Income Statement to Sales",
+ "body": {
+  "Dimension": "Sales Measures",
+  "Hierarchy": "Sales Measures",
+  "Name": "}Drill_Income Statement to Sales",
+  "Expression": null,
+  "Elements": [
+   "Freight Recoveries Paid"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:18Z",
+  "member_limit": 200
+ }
+}

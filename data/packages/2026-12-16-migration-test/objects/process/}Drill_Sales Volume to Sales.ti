@@ -1,0 +1,150 @@
+#SECTION Prolog
+
+#--NOTES
+#--Retaining Context from source view for Scenario, Period, Country, Transaction Currency, Reporting Currency
+
+
+#=====VARIABLES=====
+sCube='Sales';
+sView=GetProcessName();
+sSubset=sView;
+#====================
+
+#=====CREATE VIEW IF IT DOES NOT EXIST=====
+IF(ViewExists( sCube, sView ) = 0);
+    ViewCreate( sCube, sView );
+ENDIF;
+#==========================================
+
+#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====
+
+#--Scenario
+#----Inherited from source cube view
+
+#--Period
+#----Inherited from source cube view
+
+#--Source
+sDim='Sales Source';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+#--20261109-CJC-A drill from the Hedge Adjustment or the total that includes it opens the matching Sales source
+sSource = 'Total Sales Sources';
+IF( pSalesVolumeSource @= 'Sales Hedge Adjustment' );
+    sSource = 'Sales Hedge Adjustment';
+ELSEIF( pSalesVolumeSource @= 'Total Sales Volume Sources Incl Hedge' );
+    sSource = 'Total Sales Sources Incl Hedge';
+ENDIF;
+
+
+#--Plant and Company Code
+#----Inherited from source cube view
+
+
+#--Country
+#----Inherited from source cube view
+
+
+#--Customer
+#----Inherited from source cube view
+
+
+#--Distribution Channel
+#--20261028-CJC-No longer inherited from the source view. BS_1 and TENDER_1 have no Sales cube data of their own -
+#--Step 3A loads their Units, Revenue and Cost of Sales against BS and TENDER - so open the drill on the channel's Price Distribution Channel. All other channels open on the drilled channel as before.
+sDim = 'Distribution Channel';
+sDistributionChannel = pDistributionChannel;
+IF( ELLEV( sDim, sDistributionChannel ) = 0 );
+    sPriceChannel = ATTRS( sDim, sDistributionChannel, 'Price Distribution Channel' );
+    IF( sPriceChannel @<> '' );
+        sDistributionChannel = sPriceChannel;
+    ENDIF;
+ENDIF;
+
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+SubsetElementInsert( sDim, sSubset, sDistributionChannel, 1 );
+
+#--Product
+#----Inherited from source cube view
+
+
+#--Material Price Group
+#----Inherited from source cube view
+
+
+#--Transaction Currency
+sTransactionCurrency = ATTRS( 'Plant and Company Code', pPlantandCompanyCode, 'Currency' );
+sDim='Transaction Currency';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+SubsetElementInsert( sDim, sSubset, sTransactionCurrency, 1 );
+
+#--Reporting Currency
+sDim='Reporting Currency';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+SubsetElementInsert( sDim, sSubset, '# Reporting Currency', 1 );
+
+
+#--Sales Measures
+sDim='Sales Measures';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+SubsetElementInsert( sDim, sSubset, 'Units', 1 );
+
+
+#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Period' );
+ViewTitleDimensionSet( sCube, sView, 'Sales Source' );
+ViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );
+
+
+ViewTitleDimensionSet( sCube, sView, 'Country' );
+ViewTitleDimensionSet( sCube, sView, 'Customer' );
+ViewTitleDimensionSet( sCube, sView, 'Distribution Channel' );
+ViewTitleDimensionSet( sCube, sView, 'Product' );
+ViewTitleDimensionSet( sCube, sView, 'Material Price Group' );
+ViewTitleDimensionSet( sCube, sView, 'Transaction Currency' );
+ViewTitleDimensionSet( sCube, sView, 'Reporting Currency' );
+
+ViewRowDimensionSet( sCube, sView, 'Product' , 1);
+ViewColumnDimensionSet( sCube, sView, 'Sales Measures', 1 );
+
+ViewSuppressZeroesSet( sCube, sView, 1 );
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+ReturnViewHandle( sCube, sView );

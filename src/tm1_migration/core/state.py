@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from .. import paths
 from . import config as cfgmod
+from . import known_issues
 from .session import PawSession
 
 
@@ -29,6 +30,7 @@ class Settings(BaseModel):
     group_by: str = "dependency"
     max_members: int = 100  # skip element comparison for hierarchies and static subsets with more members
     tree_width: float = 25.0  # Compare page: percent of the width given to the Source tree
+    v12_issues: list[str] | None = None  # known v11-to-v12 issues, "type | name | action | note"; None = defaults
 
 
 class AppState:
@@ -37,12 +39,17 @@ class AppState:
 
         self.config = cfgmod.load(paths.CONFIG_PATH)
         self.settings = self._load_settings()
+        known_issues.set_active(self.settings.v12_issues)
         self._sessions: dict[str, PawSession] = {}
         self._inventories: dict[tuple[str, str], Any] = {}
         self.indexes: dict[tuple[str, str], Any] = {}
         self.packages = PackageStore(paths.PACKAGES_DIR)
         self._listeners: list[Callable[[], None]] = []
         self.last_results: dict[str, Any] = {}  # the Compare tab's latest table, by object key
+        # the Compare tab's working state (picked objects, rows, ticks, status line), kept while the app runs so
+        # moving to another tab and back keeps everything
+        self.compare_state: dict[str, Any] = {"rows": [], "roots": [], "compared": False, "ticked": [],
+                                              "status": "", "source": None, "target": None}
 
     # settings ----------------------------------------------------------------
     def _load_settings(self) -> Settings:
@@ -58,6 +65,7 @@ class AppState:
         from ..inventory.cache import atomic_write
 
         atomic_write(paths.SETTINGS_PATH, json.dumps(self.settings.model_dump(), indent=1))
+        known_issues.set_active(self.settings.v12_issues)
 
     def excluded(self, name: str) -> bool:
         return any(fnmatch.fnmatch(name.lower(), p.lower()) for p in self.settings.exclude if p.strip())

@@ -1,0 +1,13 @@
+{
+ "ref": "rules:_S-Email",
+ "body": {
+  "Cube": "_S-Email",
+  "Rules": "SKIPCHECK;\n\n#=====STRING RULES=====\n['# Configuration','01',{'Mail Program','SMTP Server', 'Email From Address'}]=S:STET;\n['# Configuration']=S:'';\n[{'Mail Program', 'SMTP Server', 'Email From Address'}]=S:'';\n\n\n#=====NUMERIC RULES=====\n['# Configuration']=N:0;\n\nFEEDERS;"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-23T12:30:47.826Z",
+  "LastDataUpdate": "2026-11-23T12:31:44.298Z",
+  "retrieved_at": "2026-12-15T14:21:58Z"
+ },
+ "text": "SKIPCHECK;\n\n#=====STRING RULES=====\n['# Configuration','01',{'Mail Program','SMTP Server', 'Email From Address'}]=S:STET;\n['# Configuration']=S:'';\n[{'Mail Program', 'SMTP Server', 'Email From Address'}]=S:'';\n\n\n#=====NUMERIC RULES=====\n['# Configuration']=N:0;\n\nFEEDERS;"
+}

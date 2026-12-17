@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Plant and Company Code␟Plant and Company Code␟_S-Template",
+ "body": {
+  "Dimension": "Plant and Company Code",
+  "Hierarchy": "Plant and Company Code",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "ALVN"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:32:46Z",
+  "member_limit": 200
+ }
+}

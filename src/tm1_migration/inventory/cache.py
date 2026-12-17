@@ -287,7 +287,19 @@ class Inventory:
             self.cache.set_list(f"views:{cube.lower()}", lst)
         return [Ref.parse(x) for x in lst or []]
 
+    async def drill_names(self, drill_cube: str, dims: list[str]) -> list[str]:
+        """Drill names held as values in a }CubeDrill_ cube (read once, cached with the cache age)."""
+        key = f"drillnames:{drill_cube.lower()}"
+        got = self.cache.get_list(key, None if self.offline else self.max_age_h)
+        if got is None and not self.offline:
+            self._say(f"Reading drill assignments in {drill_cube}")
+            async with self._sem:
+                got = await reader.string_cells(self.c, drill_cube, dims)  # type: ignore[arg-type]
+            self.cache.set_list(key, got)
+        return list(got or [])
+
     def _say(self, msg: str) -> None:
+        log.debug("%s/%s: %s", self.cache.dir.parent.name, self.cache.dir.name, msg)
         if self.on_read:
             self.on_read(msg)
 

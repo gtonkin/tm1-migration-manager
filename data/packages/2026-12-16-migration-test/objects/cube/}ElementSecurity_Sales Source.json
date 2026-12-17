@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementSecurity_Sales Source",
+ "body": {
+  "Name": "}ElementSecurity_Sales Source",
+  "Dimensions": [
+   "Sales Source",
+   "}Groups"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-14T14:21:50.775Z",
+  "LastDataUpdate": "2026-12-08T12:55:28.830Z",
+  "retrieved_at": "2026-12-16T07:38:40Z"
+ }
+}

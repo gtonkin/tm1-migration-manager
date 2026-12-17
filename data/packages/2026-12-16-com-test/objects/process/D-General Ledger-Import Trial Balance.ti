@@ -1,0 +1,1632 @@
+#SECTION Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#=====NOTES=====
+#pTraceCustomer and pTraceProduct can be used to troubleshoot and find why certain records are not mapped.
+#pMatchingOnly is used to run the process but not write any data or zero out
+
+#=====PROCESS LOG=====
+sThisProcessName=GetProcessName();
+NumericGlobalVariable('PrologMinorErrorCount');
+NumericGlobalVariable('MetaDataMinorErrorCount');
+NumericGlobalVariable('DataMinorErrorCount');
+
+sProcessName='_S-System-Process Log-Initialize';
+sPar1='pProcess';
+sVal1=GetProcessName();
+sPar2='pParameters';
+sVal2=pFilename;
+nReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not initialize the _S-Process Log!');
+	ProcessQuit();
+ENDIF;
+#========================
+
+
+#======VARIABLES=====
+sCube.GL='General Ledger';
+sCube.BS='Balance Sheet';
+
+sDim.Account.GL='General Ledger Account';
+sDim.Account.GL.Shadow='_S-General Ledger Account';
+sDim.Account.BS='Balance Sheet Account';
+
+sTotalLeavesParent.Account.GL='Total '|sDim.Account.GL|'s';
+sTotalLeavesParent.Account.BS='Total '|sDim.Account.BS|'s';
+
+sCube.Expense='Expense';
+sDim.Account.Expense='Expense Account';
+sTotalLeavesParent.Account.Expense='Total '|sDim.Account.Expense|'s';
+
+sCube.IncomeStatement='Income Statement';
+sDim.Account.IncomeStatement='Income Statement Account';
+sTotalLeavesParent.Account.IncomeStatement='Total '|sDim.Account.IncomeStatement|'s';
+
+sCube.Sales='Sales';
+sCube.SalesPlanning='Sales Planning';
+
+sDim.Division='Division';
+sDim.ProfitabilitySegment='_S-Profitability Segment';
+
+sDim.ProfitCentre='Profit Centre';
+sDim.ProfitCentre.Shadow='_S-Profit Centre';
+sTotalLeavesParent.ProfitCentre='Total '|sDim.ProfitCentre|'s';
+
+sDim.CostCentre='Cost Centre';
+sDim.CostCentre.Shadow='_S-Cost Centre';
+sTotalLeavesParent.CostCentre='Total '|sDim.CostCentre|'s';
+
+sDim.Intercompany='Intercompany';
+sTotalLeavesParent.Intercompany='Total Intercompany';
+
+sCube.ExchangeRate='Exchange Rate';
+
+sDim.Customer='Customer';
+sDim.Customer.Shadow='_S-'|sDim.Customer;
+sTotalLeavesParent.Customer='Total '|sDim.Customer|'s';
+
+sDim.Product='Product';
+sDim.Product.Shadow='_S-'|sDim.Product;
+sTotalLeavesParent.Product='Total '|sDim.Product|'s';
+
+sDim.Country='Country';
+sTotalLeavesParent.Country='Total Countries';
+
+sDim.CountryRegion='Country-Region';
+sTotalLeavesParent.CountryRegion='Total Country-Regions';
+sTotalLeavesParent.RegionsByCountry='Total Regions by Country';
+
+sDim.3PL='3PL';
+
+sDim.ReportingCurrency='Reporting Currency';
+
+sDim.Period='Period';
+
+sScenario='Actual';
+sSource='SAP';
+sReportingCurrency='# Reporting Currency';
+
+sDim.CognosDivisonMappingKey = '_S-Cognos Division Mapping Key';
+sTotalLeavesParent.Sales = 'Rule 1-Sales';
+sTotalLeavesParent.Expense = 'Rule 2-Expenses';
+sTotalLeavesParent.ISandBS = 'Rule 3-Income Statement and Balance Sheet';
+
+sDim.SalesMeasures='Sales Measures';
+sDim.SalesPlanningMeasures='Sales Planning Measures';
+
+MinorErrorLogMax=-1;
+
+#--Unmapped Divisions
+sTimeNow=TIMST(NOW,'\Y\m\d_\h\i');
+nUnmapped=0;
+#=====================
+
+#=====DERIVE COMPANY CODE FROM FILENAME=====
+#--Get File Mask
+sFileMask=CELLGETS('_S-Process Assumption',sThisProcessName,'File Mask');
+IF(SCAN(sFileMask,pFilename)=0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid file: '|pFilename|' - Expecting '|sFileMask|'_<CompanyCode<DateTime>.txt');
+	ProcessQuit;
+ENDIF;
+
+#--Company Code is after File Mask
+sCompanyCode=SUBST(pFilename,SCAN(sFileMask,pFilename)+LONG(sFileMask),4);
+IF(DIMIX('Company Code',sCompanyCode)=0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Company Code: '|pFilename|' - '|sCompanyCode);
+	ProcessQuit;
+ENDIF;
+
+MinorErrorLogMax=-1;
+#=====================
+
+
+#=====FILENAME=====
+#--Chop Quotes if Copy as Path used
+IF(SUBST(pFilename,1,1)@='"');
+	pFilename=SUBST(pFilename,2,LONG(pFilename)-2);
+ENDIF;
+sFileFolder=CellGetS('_S-Assumption', sCompanyCode, 'Import Folder','Value');
+
+IF(SUBST(pFilename,LONG(pFilename)-3,4)@<>'.txt');
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid file: '|pFilename|' - Expecting '|sFileMask|'_'|sCompanyCode|'<DateTime>.txt');
+	ProcessQuit;
+ENDIF;
+
+sFilename=pFilename;
+IF(FileExists(sFilename)=0);
+	sFilename=sFileFolder|pFilename;
+	IF(FileExists(sFilename)=0);
+    	#--Trim filename if we are calling from CCC
+		#-- e.g. format like 04/20/2021  11:01 PM        457,519 SAP_D_ROE_20210420225103.txt
+        sFilename=sFileFolder|SUBST(pFilename,SCAN(sFileMask,pFilename), LONG(pFilename));
+        IF(FileExists(sFilename)=0);
+			LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Cannot find specified file: '|sFilename);
+			ProcessQuit;
+        ENDIF;
+	ENDIF;
+ENDIF;
+
+#--All good - set data source
+DataSourceNameForServer=sFilename;
+
+sFolderUnmatched=CellGetS('_S-Assumption', '# Company Code', 'Logs Folder','Value');
+sFilenameUnmatched=sFolderUnmatched | SUBST(sFilename,1, LONG(sFilename)-4) | '_Unmatched.txt';
+sTraceLog=GetProcessErrorFileDirectory | SUBST(sFilename,1, LONG(sFilename)-4) | '_TraceLog.txt';
+#===================
+
+
+#=====VALIDATION=====
+#--Period is after Company Code
+sPeriod=SUBST(sFilename,SCAN(sFileMask,sFilename)+LONG(sFileMask)+5,8);
+sPeriod=SUBST(sPeriod,5,4) | '.' | SUBST(sPeriod,2,2);
+
+#--Period
+IF(DIMIX(sDim.Period,sPeriod)=0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Period: '|sPeriod);
+	ProcessQuit;
+ENDIF;
+
+IF(ELLEV(sDim.Period,sPeriod)<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Invalid Element Level Period: '|sPeriod|' - is a consolidated element');
+	ProcessQuit;
+ENDIF;
+
+sPeriod=DimensionElementPrincipalName(sDim.Period,sPeriod);
+sFiscal_Period=ATTRS(sDim.Period,sPeriod,'Fiscal Period');
+LogOutput('INFO', 'Trial Balance Import - ' | sFilename |' - Period: ' | sPeriod);
+#=====================
+
+
+IF(pMatchingOnly@<>'Y');
+#--Run as Normal, Zero out and update records
+
+    #=====GENERAL LEDGER - VIEW ZERO OUT=====
+    sProcess.Zero='_S-View-Zero';
+    sVal1=sScenario;
+    sVal2=sPeriod;
+    sVal3=sSource;
+    sVal4=sCompanyCode;
+    sVal5='';
+    sVal6='';
+    sVal7='';
+    sVal8='';
+    sVal9='';
+    sVal10='Movement IS; Movement BS; Populated Flag;';
+    nReturn_Value=ExecuteProcess(sProcess.Zero,'pCube',sCube.GL,'pPar1',sVal1,'pPar2',sVal2,'pPar3',sVal3,'pPar4',sVal4,'pPar5',sVal5,'pPar6',sVal6,'pPar7',sVal7,'pPar8',sVal8,'pPar9',sVal9,'pPar10',sVal10);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Zero out process failed: '|sCube.GL|'. Please review.');
+        ProcessQuit;
+    ENDIF;
+    #========================
+
+
+    #=====BALANCE SHEET - VIEW ZERO OUT=====
+    sProcess.Zero='_S-View-Zero';
+    sVal1=sScenario;
+    sVal2=sPeriod;
+    sVal3=sSource;
+    sVal4=sCompanyCode;
+    sVal5='';
+    sVal6='';
+    sVal7='';
+    sVal8='';
+    sVal9='';
+    sVal10='Movement IS; Movement BS; Populated Flag;';
+    nReturn_Value=ExecuteProcess(sProcess.Zero,'pCube',sCube.BS,'pPar1',sVal1,'pPar2',sVal2,'pPar3',sVal3,'pPar4',sVal4,'pPar5',sVal5,'pPar6',sVal6,'pPar7',sVal7,'pPar8',sVal8,'pPar9',sVal9,'pPar10',sVal10);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Zero out process failed: '|sCube.GL|'. Please review.');
+        ProcessQuit;
+    ENDIF;
+    #========================
+
+
+    #=====EXPENSE - VIEW ZERO OUT=====
+    sProcess.Zero='_S-View-Zero';
+    sVal1=sScenario;
+    sVal2=sPeriod;
+    sVal3=sSource;
+    sVal4='';
+    sVal5='';
+    sVal6='';
+    sVal7='';
+    sVal8='';
+    sVal9='';
+    sVal10='';
+    sVal11='';
+    sVal12='';
+    nReturn_Value=ExecuteProcess(sProcess.Zero,'pCube',sCube.Expense,'pPar1',sVal1,'pPar2',sVal2,'pPar3',sVal3,'pPar4',sVal4,'pPar5',sVal5,'pPar6',sVal6,'pPar7',sVal7,'pPar8',sVal8,'pPar9',sVal9,'pPar10',sVal10,'pPar11',sVal11,'pPar12',sVal12);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Zero out process failed: '|sCube.Expense|'. Please review.');
+        ProcessQuit;
+    ENDIF;
+    #========================
+
+
+    #=====INCOME STATEMENT - VIEW ZERO OUT=====
+    sProcess.Zero='_S-View-Zero';
+    sVal1=sScenario;
+    sVal2=sPeriod;
+    sVal3=sSource;
+    sVal4='';
+    sVal5='';
+    sVal6='';
+    sVal7='';
+    sVal8='';
+    sVal9='';
+    sVal10='';
+    sVal11='';
+    sVal12='';
+    sVal13='';
+    nReturn_Value=ExecuteProcess(sProcess.Zero,'pCube',sCube.IncomeStatement,'pPar1',sVal1,'pPar2',sVal2,'pPar3',sVal3,'pPar4',sVal4,'pPar5',sVal5,'pPar6',sVal6,'pPar7',sVal7,'pPar8',sVal8,'pPar9',sVal9,'pPar10',sVal10,'pPar11',sVal11,'pPar12',sVal12,'pPar13',sVal13);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Zero out process failed: '|sCube.IncomeStatement|'. Please review.');
+        ProcessQuit;
+    ENDIF;
+    #========================
+
+
+    #=====SALES - VIEW ZERO OUT=====
+    #--Clearing all measures etc. as any ratios would most likely need to be recalculated based on latest data
+    sProcess.Zero='_S-View-Zero';
+    sVal1=sScenario;
+    sVal2=sPeriod;
+    sVal3='SAP';
+    sVal4='';
+    sVal5='';
+    sVal6='';
+    sVal7='';
+    sVal8='';
+    sVal9='';
+    sVal10='';
+    nReturn_Value=ExecuteProcess(sProcess.Zero,'pCube',sCube.Sales,'pPar1',sVal1,'pPar2',sVal2,'pPar3',sVal3,'pPar4',sVal4,'pPar5',sVal5,'pPar6',sVal6,'pPar7',sVal7,'pPar8',sVal8,'pPar9',sVal9,'pPar10',sVal10);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Zero out process failed: '|sCube.Sales|'. Please review.');
+        ProcessQuit;
+    ENDIF;
+    #========================
+
+
+    #=====SALES PLANNING - VIEW ZERO OUT=====
+    sProcess.Zero='_S-View-Zero';
+    sVal1=sScenario;
+    sVal2=sPeriod;
+    sVal3='SAP';
+    sVal4='';
+    sVal5='';
+    sVal6='';
+    sVal7='';
+    sVal8='';
+    sVal9='';
+    nReturn_Value=ExecuteProcess(sProcess.Zero,'pCube',sCube.SalesPlanning,'pPar1',sVal1,'pPar2',sVal2,'pPar3',sVal3,'pPar4',sVal4,'pPar5',sVal5,'pPar6',sVal6,'pPar7',sVal7,'pPar8',sVal8,'pPar9',sVal9);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Zero out process failed: '|sCube.SalesPlanning|'. Please review.');
+        ProcessQuit;
+    ENDIF;
+    #========================
+
+
+    #=====CUBE LOGGING=====
+    CELLPUTS('NO','}CubeProperties',sCube.Sales,'LOGGING');
+    CELLPUTS('NO','}CubeProperties',sCube.SalesPlanning,'LOGGING');
+    CELLPUTS('NO','}CubeProperties',sCube.GL,'LOGGING');
+    CELLPUTS('NO','}CubeProperties',sCube.BS,'LOGGING');
+    CELLPUTS('NO','}CubeProperties',sCube.Expense,'LOGGING');
+    CELLPUTS('NO','}CubeProperties',sCube.IncomeStatement,'LOGGING');
+    #========================
+
+#--End of Matching only
+ENDIF;
+
+nErrorCount=0;
+nRecordCount=0;
+nHeaderRecord=0;
+nHeaderRecordTrace=0;
+
+#--Ignore Service Materials
+sServiceMaterialsToSkip=CellGetS('_S-Assumption',sCompanyCode,'Service Materials to Skip','Value');
+
+
+#=====CUBE LOCK OVERRIDE=====
+#--20240828-GWT: Added in the override to allow non-admin users e.g. Finance to import the TB
+CubeLockOverride( 1 );
+#============================
+
+#SECTION Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#=====SKIPS=====
+#--Only Import Leading Ledger
+IF(vLeading_Ledger@<>'0L');
+	Itemskip;
+ENDIF;
+
+IF(vCompany_Code@<>sCompanyCode);
+	ItemSkip;
+ENDIF;
+
+IF(vBalance_Transaction_Currency@='');
+	ItemSkip;
+ENDIF;
+
+sPeriod_Year=SUBST(vPeriod_Year,5,4)|'.'|SUBST(vPeriod_Year,2,2);
+IF(sPeriod_Year@<>sFiscal_Period);
+	ItemSkip;
+ENDIF;
+
+IF(vAccount_Number@='');
+	ItemReject('Invalid Account Number!');
+ENDIF;
+#===============
+
+
+#=====UPDATE NEW ACCOUNTS - GL=====
+WHILE(LONG(vAccount_Number)<10);
+	vAccount_Number='0'|vAccount_Number;
+END;
+
+#--Update Shadow Dimension
+IF(DIMIX(sDim.Account.GL.Shadow,vAccount_Number)=0);
+	ItemReject('Invalid Account - does not appear in the Shadow Dimension: ' | vAccount_Number);
+ENDIF;
+
+#--Update Cube GL Account Dimension
+IF(DIMIX(sDim.Account.GL,vAccount_Number)=0);
+	DimensionElementInsert(sDim.Account.GL,'',vAccount_Number,'N');
+ENDIF;
+IF(ElementParent(sDim.Account.GL,sDim.Account.GL,vAccount_Number,1)@<>sTotalLeavesParent.Account.GL);
+	DimensionElementComponentAdd(sDim.Account.GL,sTotalLeavesParent.Account.GL,vAccount_Number,1);
+ENDIF;
+#=================================
+
+
+#=====UPDATE NEW ACCOUNTS - BS=====
+WHILE(LONG(vAccount_Number)<10);
+vAccount_Number='0'|vAccount_Number;
+END;
+
+#--Update Cube Balance Sheet Account Dimension
+IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@='B');
+	IF(DIMIX(sDim.Account.BS,vAccount_Number)=0);
+		DimensionElementInsert(sDim.Account.BS,'',vAccount_Number,'N');
+	ENDIF;
+	IF(ElementParent(sDim.Account.BS,sDim.Account.BS,vAccount_Number,1)@<>sTotalLeavesParent.Account.BS);
+		DimensionElementComponentAdd(sDim.Account.BS,sTotalLeavesParent.Account.BS,vAccount_Number,1);
+	ENDIF;
+ENDIF;
+#=================================
+
+IF(vCost_Center@<>'');
+    #--GWT-20210601 - TEMPORARY FIX TO RELOAD YTD ACTUALS
+    sOverride_Cost_Center=ATTRS(sDim.CostCentre.Shadow, vCost_Center, 'Override Cost Centre');
+    IF(sOverride_Cost_Center@<>'');
+    	vCost_Center=sOverride_Cost_Center;
+        vProfit_Center=ATTRS(sDim.CostCentre.Shadow, vCost_Center, 'SAP Profit Centre');
+    ENDIF;
+ENDIF;
+
+#=====UPDATE NEW ACCOUNTS - EXPENSES=====
+#--Only Add Relevant Accounts for Expenses - and where we have a Cost Centre
+#--No Attribute yet to identify Expense accounts so using Income Statement. CR/DR Account flag is all set to Debit Account
+IF(vCost_Center@<>'');
+	IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+		IF(DIMIX(sDim.Account.Expense,vAccount_Number)=0);
+			DimensionElementInsert(sDim.Account.Expense,'',vAccount_Number,'N');
+		ENDIF;
+        IF(ElementParent(sDim.Account.Expense,sDim.Account.Expense,vAccount_Number,1)@<>sTotalLeavesParent.Account.Expense);
+			DimensionElementComponentAdd(sDim.Account.Expense,sTotalLeavesParent.Account.Expense,vAccount_Number,1);
+		ENDIF;
+    ENDIF;
+ENDIF;
+#========================================
+
+
+#=====UPDATE NEW ACCOUNTS - INCOME STATEMENT=====
+#--Only Add Relevant Accounts for Income Statement
+IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+	IF(DIMIX(sDim.Account.IncomeStatement,vAccount_Number)=0);
+		DimensionElementInsert(sDim.Account.IncomeStatement,'',vAccount_Number,'N');
+	ENDIF;
+	IF(ElementParent(sDim.Account.IncomeStatement,sDim.Account.IncomeStatement,vAccount_Number,1)@<>sTotalLeavesParent.Account.IncomeStatement);
+		DimensionElementComponentAdd(sDim.Account.IncomeStatement,sTotalLeavesParent.Account.IncomeStatement,vAccount_Number,1);
+    ENDIF;
+ENDIF;
+#================================================
+
+
+#=====UPDATE NEW PROFIT CENTRES=====
+IF(vProfit_Center@<>'');
+	IF(DIMIX(sDim.ProfitCentre,vProfit_Center)=0);
+		DimensionElementInsert(sDim.ProfitCentre,'',vProfit_Center,'N');
+	ENDIF;
+	IF(ElementParent(sDim.ProfitCentre,sDim.ProfitCentre,vProfit_Center,1)@<>sTotalLeavesParent.ProfitCentre);
+		DimensionElementComponentAdd(sDim.ProfitCentre,sTotalLeavesParent.ProfitCentre,vProfit_Center,1);
+    ENDIF;
+ENDIF;
+#===================================
+
+
+#=====UPDATE NEW COST CENTRES=====
+IF(vCost_Center@<>'');
+	IF(DIMIX(sDim.CostCentre,vCost_Center)=0);
+		DimensionElementInsert(sDim.CostCentre,'',vCost_Center,'N');
+	ENDIF;
+    IF(ElementParent(sDim.CostCentre,sDim.CostCentre,vCost_Center,1)@<>sTotalLeavesParent.CostCentre);
+    	DimensionElementComponentAdd(sDim.CostCentre,sTotalLeavesParent.CostCentre,vCost_Center,1);
+    ENDIF;
+ENDIF;
+
+IF(vCost_Center@='');
+	#--Try derive from Profit Centre if there is only one child
+	IF(ElementComponentCount(sDim.CostCentre.Shadow, sDim.CostCentre.Shadow, vProfit_Center)=1);
+    	sCost_Center=ElementComponent(sDim.CostCentre.Shadow, sDim.CostCentre.Shadow, vProfit_Center, 1);
+        IF(DIMIX(sDim.CostCentre.Shadow, sCost_Center)>0);
+            #--We have the CC in the Shadow but not in the main dimension - add it.
+	        IF(DIMIX(sDim.CostCentre, sCost_Center)=0);
+            	DimensionElementInsert(sDim.CostCentre,'',sCost_Center,'N');
+    	    	DimensionElementComponentAdd(sDim.CostCentre,sTotalLeavesParent.CostCentre,sCost_Center,1);
+        	ENDIF;
+        ENDIF;
+    ENDIF;
+ENDIF;
+#==================================
+
+
+#=====UPDATE NEW CUSTOMERS=====
+#--Shadow Dimension
+#--Cannot proceed if we do not have the Customer in the shadow dimension - will be missing attributes we need later
+nCustomerExists=0;
+IF(DIMIX(sDim.Customer.Shadow,vCustomer)=0);
+	#nErrorCount=nErrorCount+1;
+	#ITEMREJECT('Invalid Customer - Does not exist in the Shadow Dimension: ' | vCustomer);
+ELSE;
+	nCustomerExists=1;
+
+	#--Main Dimension - Add if it does not exist
+	IF(DIMIX(sDim.Customer,vCustomer)=0);
+		DimensionElementInsert(sDim.Customer,'',vCustomer,'N');
+		DimensionElementComponentAdd(sDim.Customer,sTotalLeavesParent.Customer,vCustomer,1);
+	ENDIF;
+
+
+	#=====UPDATE COUNTRY=====
+    sCountry=ATTRS(sDim.Customer.Shadow, vCustomer, 'Country');
+    #--Add to Country
+    IF(DIMIX(sDim.Country,sCountry)=0);
+        DimensionELementInsert(sDim.Country,'',sCountry,'C');
+        DimensionElementComponentAdd(sDim.Country, sTotalLeavesParent.Country, sCountry,1);
+    ENDIF;
+
+    #--Add to Country-Region and add hash element as a Leaf
+    IF(DIMIX(sDim.CountryRegion,sCountry)=0);
+        DimensionELementInsert(sDim.CountryRegion, '',sCountry,'C');
+
+        IF(sCountry@='ZA');
+            sProvince=ATTRS(sDim.Customer.Shadow, vCustomer, 'Province');
+            IF(sProvince@<>'');
+                IF(DIMIX(sDim.CountryRegion,sProvince)=0);
+                    DimensionELementInsert(sDim.CountryRegion, '', sProvince, 'C');
+                ENDIF;
+            ENDIF;
+
+			#--20211125-GWT-Removed - no more areas, only Provinces
+#             sRegion=ATTRS(sDim.Customer.Shadow, vCustomer, 'Area');
+#             IF(sRegion@<>'');
+#                 IF(DIMIX(sDim.CountryRegion,sRegion)=0);
+#                     DimensionELementInsert(sDim.CountryRegion, '', sRegion, 'N');
+#                     DimensionElementComponentAdd(sDim.CountryRegion,sTotalLeavesParent.CountryRegion, sRegion,1);
+#                     IF(sProvince@<>'');
+#                         #---2021-04-25 - GWT--Removed due to issue with bad meta data
+#                         #DimensionElementComponentAdd(sDim.CountryRegion,sProvince, sRegion,1);
+#                     ENDIF;
+#                 ENDIF;
+#             ENDIF;
+
+        ELSE;
+            #--Not ZA - other countries without Provinces and Regions
+            sRegion='# ' | sCountry;
+            DimensionELementInsert(sDim.CountryRegion, '', sRegion, 'N');
+            DimensionElementComponentAdd(sDim.CountryRegion,sTotalLeavesParent.CountryRegion, sRegion,1);
+
+            DimensionElementComponentAdd(sDim.CountryRegion,sCountry, sRegion,1);
+            DimensionElementComponentAdd(sDim.CountryRegion,sTotalLeavesParent.RegionsByCountry, sCountry,1);
+
+        ENDIF;
+    ENDIF;
+    #=========================
+
+ENDIF;
+#=================================
+
+
+#=====UPDATE NEW PRODUCTS=====
+#--Remove leading Zeroes on Material e.g. 000000000000707412=>707412
+#--Check if we start with zeroes - looking at first 8 digits out of possible 18
+nProductExists=0;
+IF(SUBST(vMaterial,1,8)@='00000000');
+	vMaterial=NumberToString(NUMBR(vMaterial));
+ENDIF;
+
+
+#--GWT 2021-06-03 - Deal with Service Materials
+#--These are not in the material master and are less than 6 characters long
+#--Need to find an elegant way of dealing with these rather than hard-coded logic.
+IF(LONG(vMaterial)<6);
+	vMaterial='';
+ENDIF;
+
+#--Ignore Service Materials
+IF(SCAN(vMaterial, sServiceMaterialsToSkip)>0);
+	vMaterial='';
+ENDIF;
+
+#--Shadow Dimension
+#--Cannot proceed if we do not have the Product in the shadow dimension - will be missing attributes we need later
+IF(vMaterial@<>'');
+	IF(DIMIX(sDim.Product.Shadow,vMaterial)=0);
+		nErrorCount=nErrorCount+1;
+		ITEMREJECT('Invalid Product - Does not exist in the Product Dimension: ' | vMaterial);
+	ELSE;
+		nProductExists=1;
+
+		#--Main Dimension
+		IF(DIMIX(sDim.Product,vMaterial)=0);
+			DimensionElementInsert(sDim.Product,'',vMaterial,'N');
+			DimensionElementComponentAdd(sDim.Product,sTotalLeavesParent.Product,vMaterial,1);
+		ENDIF;
+	ENDIF;
+ENDIF;
+#=================================
+
+
+#=====COUNTRY from CUSTOMER=====
+sCountry='ZA';
+IF(DIMIX(sDim.Customer.Shadow,vCustomer)>0);
+	sCountry=ATTRS(sDim.Customer.Shadow,vCustomer,'Country');
+	IF(DIMIX(sDim.Country,sCountry)=0);
+		sCountry='ZA';
+	ENDIF;
+ENDIF;
+#===================
+
+
+#=====COGNOS DIVISION MAPPING KEY====
+sCognosDivisionMappingKey = '';
+sTotalLeavesParent.CognosDivisionMappingKey = '';
+
+#--Expenses - must have a Cost Centre and be an Expense account
+#--KEY=Cost Centre
+IF(vCost_Center @<> '');
+    IF(DIMIX(sDim.CostCentre.Shadow, vCost_Center)>0);
+        sCognosDivisionMappingKey = vCost_Center | sCountry;
+        sTotalLeavesParent.CognosDivisionMappingKey = sTotalLeavesParent.Expense;
+    ENDIF;
+ENDIF;
+
+#--Income Statement and Balance Sheet
+#--KEY=Profit Centre
+IF(vProfit_Center @<> '');
+	IF(ELISANC(sDim.Account.GL.Shadow,'Income Statement',vAccount_Number)=1 % ELISANC(sDim.Account.GL.Shadow,'Balance Sheet',vAccount_Number)=1);
+		IF(DIMIX(sDim.CostCentre.Shadow, vProfit_Center)>0);
+			sCognosDivisionMappingKey = vProfit_Center | sCountry;
+            sTotalLeavesParent.CognosDivisionMappingKey = sTotalLeavesParent.ISandBS;
+		ENDIF;
+	ENDIF;
+ENDIF;
+
+IF(sCognosDivisionMappingKey @<> '');
+	IF(DIMIX(sDim.CognosDivisonMappingKey,sCognosDivisionMappingKey)=0);
+		DimensionElementInsert(sDim.CognosDivisonMappingKey, '', sCognosDivisionMappingKey, 'N');
+		DimensionElementComponentAdd(sDim.CognosDivisonMappingKey, sTotalLeavesParent.CognosDivisionMappingKey,sCognosDivisionMappingKey, 1);
+	ENDIF;
+ENDIF;
+#====================================
+
+
+#====INTERCOMPANY====
+IF(Trim(vTrading_Partner)@<>'');
+	IF(DIMIX(sDim.Intercompany,vTrading_Partner)=0);
+		DimensionElementInsert(sDim.Intercompany,'',vTrading_Partner,'N');
+		DimensionElementComponentAdd(sDim.Intercompany, sTotalLeavesParent.Intercompany, vTrading_Partner, 1);
+	ENDIF;
+ENDIF;
+#=======================
+
+#SECTION Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+nRecordCount=nRecordCount+1;
+
+#=====SKIPS=====
+IF(vCompany_Code@<>sCompanyCode);
+	ItemSkip;
+ENDIF;
+
+IF(vBalance_Transaction_Currency@='');
+	ItemSkip;
+ENDIF;
+
+#--Only Import Leading Ledger
+IF(vLeading_Ledger@<>'0L');
+	Itemskip;
+ENDIF;
+
+sPeriod_Year=SUBST(vPeriod_Year,5,4)|'.'|SUBST(vPeriod_Year,2,2);
+IF(sPeriod_Year@<>sFiscal_Period);
+	ItemReject('File contains data for a different period: ' | vPeriod_Year);
+ENDIF;
+#===============
+
+
+#=====PREPARE PRODUCT CODE=====
+#--Remove leading Zeroes on Material e.g. 000000000000707412=>707412
+#--Check if we start with zeroes - looking at first 8 digits out of possible 18
+IF(SUBST(vMaterial,1,8)@='00000000');
+    vMaterial=NumberToString(NUMBR(vMaterial));
+ENDIF;
+#==============================
+
+
+#=====CORRECT ACCOUNT NUMBER FORMAT=====
+WHILE(LONG(vAccount_Number)<10);
+	vAccount_Number='0'|vAccount_Number;
+END;
+#=============================================
+
+
+#=====DERIVE DIVISION=====
+sDivision='';
+
+#--Defaults for where we may not find values in attributes
+sCountryPS='';
+
+sSalesDivisionPS='';
+sSalesDivision='';
+sMarket='';
+sStatePrivate='';
+
+sLineOfBusiness='';
+sChannel='';
+sDistributionChannel='';
+sStream='';
+sFrontShopCategory='';
+sLocalGlobal='';
+
+nCustomerExists=0;
+nProductExists=0;
+nCostCentreExists=0;
+nDivisionExists=0;
+sDivision_Lookup='';
+
+sCountry=vCountry;
+IF(sCountry@='');
+	sCountry='ZA';
+ENDIF;
+
+
+#--Need Customer and Material where relevant to derive additional attributes to guess Division for Income Statement items.
+IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+
+    #=====COST CENTRE MATCHING=====
+    #--Cost Centre is the quickest way to map to a Division
+    #--Try use this before we look at Customer and Product attributes to see if we can derive a Division
+
+    sCost_Center=vCost_Center;
+    IF(sCost_Center@<>'');
+        #--Use the specified Cost Centre to derive the Division
+        IF(DIMIX(sDim.CostCentre.Shadow, sCost_Center)>0);
+            nCostCentreExists=1;
+            sDivision_Lookup=ATTRS(sDim.CostCentre.Shadow, sCost_Center, 'Division');
+            IF(sDivision_Lookup@<>'');
+                IF(DIMIX(sDim.Division, sDivision_Lookup)>0);
+                    sDivision=sDivision_Lookup;
+                    nDivisionExists=1;
+                ENDIF;
+            ENDIF;
+        ENDIF;
+
+    ELSE;
+
+		#--Use Customer and Product to derive Division
+        #--Cannot proceed if we do not have the Customer in the shadow dimension - will be missing attributes we need later
+        nCustomerExists=0;
+        IF(DIMIX(sDim.Customer.Shadow,vCustomer)>0);
+            nCustomerExists=1;
+        ENDIF;
+
+        nProductExists=0;
+        #--Remove leading Zeroes on Material e.g. 000000000000707412=>707412
+        #--Check if we start with zeroes - looking at first 8 digits out of possible 18
+        IF(DIMIX(sDim.Product.Shadow,vMaterial)>0);
+            nProductExists=1;
+        ENDIF;
+
+
+		#=====CUSTOMER RELATED ATTRIBUTES=====
+        #--We need Country, Market and Channel
+
+        #=====CUSTOMER DOES NOT EXIST=====
+        IF(nCustomerExists=0);
+            IF(vCognos_Division@<>'');
+                IF(DIMIX(sDim.ProfitabilitySegment, vCognos_Division)>0);
+                    sCountryPS='ZA';
+                    sSalesDivisionPS=ATTRS(sDim.ProfitabilitySegment, vCognos_Division, 'Sales Division');
+                    sMarketPS=ATTRS(sDim.ProfitabilitySegment, vCognos_Division, 'Market');
+                ELSE;
+                    ItemReject('Invalid Profitability Segment: ' | vCognos_Division);
+                ENDIF;
+            ELSE;
+            	#--No Profitability Segment
+            ENDIF;
+
+			#--Use PS Country if no country
+			IF(sCountry@='' & sCountryPS@<>'');
+                sCountry=sCountryPS;
+            ELSE;
+                sCountry='ZA';
+            ENDIF;
+
+            #--20210618 - Changes to defaults for no customer per Andrew
+            sChannel='PHARMACY';
+            sStatePrivate=vMarket;
+            IF(sStatePrivate@='ST');
+            	sStatePrivate='State';
+            ELSE;
+            	sStatePrivate='Private';
+            ENDIF;
+    	ENDIF;
+        #=================================
+
+
+        #======CUSTOMER DOES EXIST=====
+		If(nCustomerExists=1);
+
+            #=====DERIVE LINE OF BUSINESS (LOB)=====
+            sLineOfBusiness=AttrS(sDim.Customer.Shadow, vCustomer, 'Line of Business');
+            IF(sLineOfBusiness@<>'');
+                IF(DIMIX(sDim.Customer.Shadow|'-Line of Business', sLineOfBusiness)>0);
+                    sChannel=AttrS(sDim.Customer.Shadow|'-Line of Business', sLineOfBusiness, 'Channel');
+
+                    IF(sChannel@='BNLS Excl FMCG');
+                        #--Market will be BNLS no Channel required
+                        sChannel='PHARMACY';
+                    ENDIF;
+
+                    IF(sChannel@='BNLS FMCG');
+                        sChannel='FMCG';
+                    ENDIF;
+                ENDIF;
+            ENDIF;
+            #===========================================
+
+
+            #=====DERIVE STATE/PRIVATE and MARKET=====
+            sStatePrivate=AttrS(sDim.Customer.Shadow, vCustomer, 'State/Private');
+            IF(sStatePrivate@='PV');
+                sStatePrivate='Private';
+            ELSEIF(sStatePrivate@='ST');
+                sStatePrivate='State';
+            ELSE;
+                sStatePrivate='Private';
+            ENDIF;
+			#=========================================
+
+
+            #=====COUNTRY from DATA then CUSTOMER=====
+            IF(sCountry@='');
+                sCountry=ATTRS(sDim.Customer.Shadow,vCustomer,'Country');
+                IF(DIMIX(sDim.Country,sCountry)=0);
+                    sCountry='ZA';
+                ENDIF;
+            ENDIF;
+            #===================
+
+
+		#--End of Customer Exists
+		ENDIF;
+
+
+        #--Derive Market based on Country  - BNLS, SADC, Export
+        #--20241025-GWT: Removed - new rules per Aslam/Marko - If not ZA then SADC
+        # IF(ElementIsComponent(sDim.Country, sDim.Country, sCountry, 'BNLS')>0);
+        #     #--BNLS
+        #     IF(sStatePrivate@='Private');
+        #         sMarket='BNLS';
+        #     ELSE;
+        #         sMarket='SADC';
+        #     ENDIF;
+        # ELSE;
+        #     #--Not BNLS
+        #     IF(sCountry@='ZA');
+        #         #--ZA
+        #         sMarket=sStatePrivate;
+        #     ELSE;
+        #         #--Not ZA
+        #         IF(sStatePrivate@='Private');
+        #             sMarket='Export';
+        #         ENDIF;
+        #         IF(sStatePrivate@='State');
+        #             sMarket='SADC';
+        #         ENDIF;
+        #     ENDIF;
+        # ENDIF;
+
+        #--20241025-GWT: Removed - new rules per Aslam/Marko - If not ZA then SADC
+        IF(sCountry@='ZA');
+            #--ZA
+            sMarket=sStatePrivate;
+        ELSE;
+            sMarket='SADC';
+        ENDIF;
+
+
+        IF(sMarket@='');
+			sMarket=sMarketPS;
+		ENDIF;
+        #===========================
+
+
+		#=====GET PRODUCT RELATED ATTRIBUTES=====
+        #--We need Sales Division, Stream and Front Shop Category
+        IF(nProductExists=1);
+
+            #=====DERIVE SALES DIVISION=====
+            #--Aspen/Ethicare indicator 001=Aspen, 002=Ethicare, 003=Other
+            sSalesDivision=AttrS(sDim.Product.Shadow, vMaterial, 'Sales Division');
+            IF(DIMIX(sDim.Product.Shadow|'-Sales Division', sSalesDivision)=0);
+                sSalesDivision='Other';
+            ELSE;
+                sSalesDivision=Attrs(sDim.Product.Shadow|'-Sales Division', sSalesDivision, 'Description');
+                IF(sSalesDivision@='');
+                    #--Use Profitability Segment
+                    sSalesDivision='Other';
+                ENDIF;
+            ENDIF;
+            #=================================
+
+
+            #=====DERIVE STREAM=====
+            sStream=AttrS(sDim.Product.Shadow, vMaterial, 'Stream');
+            IF(sStream@='FRONTSHOP');
+                sFrontShopCategory=AttrS(sDim.Product.Shadow, vMaterial, 'Front Shop Category');
+            ENDIF;
+            #=========================
+
+
+            #=====DERIVE LICENSOR/APPLICANT=====
+            sLicensor=AttrS(sDim.Product.Shadow, vMaterial, 'Licensor / Applicant');
+            #===================================
+
+		#--End of Product
+        ENDIF;
+
+
+
+        #=====DERIVE DIVISION=====
+        #--Match to Division Key based on various combination patterns
+        #--Check the most granular combinations first i.e. those with more components.
+
+        #--Did not match using Cost Centre or Profit Centre - Use Customer and Product attributes now
+        IF(nDivisionExists=0);
+
+            sKey='';
+            sPattern='';
+
+            #--Start of Trace Log
+            IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>'')) ;
+                IF(nHeaderRecordTrace=0);
+                    asciioutput(sTraceLog, 'vCustomer', 'vMaterial', 'sStatePrivate', 'sMarket', 'sCountry', 'vCountry', 'sLineOfBusiness', 'sChannel', 'sSalesDivision', 'sStream', 'sFrontShopCategory');
+                    nHeaderRecordTrace=1;
+                ENDIF;
+                asciioutput(sTraceLog, vCustomer, vMaterial, sStatePrivate, sMarket, sCountry, vCountry, sLineOfBusiness, sChannel, sSalesDivision, sStream, sFrontShopCategory);
+            ENDIF;
+
+
+			#--Pattern 1 - Exceptions
+            #--20220413 - Dubai IC - based on Trading Partner being S1080TR - all transactions to go to Division Dubai IC
+            IF(vCustomer@='S1080TR');
+                sDivision='Dubai IC';
+                sPattern='1-Exception-Dubai IC';
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                	asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+            	ENDIF;
+            ENDIF;
+
+
+			#--Pattern 2 - SNA GSK - Licensor/Applicant=GSK and Country Not ZA, Lesotho or Swaziland
+            #---Using Country rollup -> South Africa Lesotho and Swaziland
+            IF(sLicensor@='GSK' & sDivision@='');
+            	#-ZA, LS and SZ are not seen as SADC/Export, everything else is
+            	IF(ELISCOMP(sDim.Country, sCountry, 'South Africa Lesotho and Swaziland')=0);
+                	sDivision='SNA GSK';
+                    sPattern='2';
+            	ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                	asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+            	ENDIF;
+            ENDIF;
+
+            #--20250813-GWT: New Pattern for State Amgen
+            #--Pattern 3 - Sales Division, State/SADC, Cognos Division, Licensor
+            #--Only check for State and SADC - Will not cater for additional options like BNLS, FMCG etc. as the pattern is different
+            IF(vCognos_Division@='PS0115' % vCognos_Division@='PS0120');
+                sKey=sSalesDivision | '^' | sMarket | '^' | vCognos_Division | '^' | sLicensor;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='3';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+            #--Pattern 4 - Sales Division, State/Private, Stream, Front Shop Category, Channel
+            IF(sDivision@='' & sStream@='FRONTSHOP' & sCountry@='ZA');
+                IF(sFrontShopCategory@<>'' & sChannel@<>'');
+                    sKey=sSalesDivision | '^' | sMarket | '^' | sStream | '^' | sFrontShopCategory | '^' | sChannel;
+                    nDivisionIndex=DIMIX(sDim.Division, sKey);
+                    IF(nDivisionIndex>0);
+                        sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                        sPattern='4';
+                    ENDIF;
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 5 - Sales Division, State/Private, Stream, Front Shop Category, Channel
+            IF(sDivision@='' & sStream@='FRONTSHOP' & sCountry@='ZA');
+                IF(sFrontShopCategory@<>'' & sChannel@<>'');
+                    sKey=sSalesDivision | '^' | sStatePrivate | '^' | sStream | '^' | sFrontShopCategory | '^' | sChannel;
+                    nDivisionIndex=DIMIX(sDim.Division, sKey);
+                    IF(nDivisionIndex>0);
+                        sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                        sPattern='5';
+                    ENDIF;
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 6 - Sales Division, State/Private, Stream, Channel e.g. Baobab
+            IF(sDivision@='' & sCountry@='ZA');
+                sKey=sSalesDivision | '^' | sStatePrivate | '^' | sStream | '^' | sChannel;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='6';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 7 - Sales Division, State/Private, Market, Channel
+            IF(sDivision@='');
+                sKey=sSalesDivision | '^' | sStatePrivate | '^' | sMarket | '^' | sChannel;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='7';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 8 - Market, Stream
+            IF(sDivision@='');
+                sKey=sMarket | '^' | sStream;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='8';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 9 - Sales Division, State/Private, Market
+            IF(sDivision@='');
+                sKey=sSalesDivision | '^' | sStatePrivate | '^' | sMarket;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='9';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+
+            #--Pattern 10 - Sales Division, Market, Stream
+            IF(sDivision@='');
+                sKey=sSalesDivision | '^' | sMarket | '^' | sStream;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='10';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 11 - Sales Division, Market
+            #--20241025-GWT: Switched with Pattern 10 to deal with SADC changes
+            IF(sDivision@='');
+                sKey=sSalesDivision | '^' | sMarket;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='11';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 12 - Sales Division, State/Private, Stream
+            IF(sDivision@='');
+                sKey=sSalesDivision | '^' | sStatePrivate | '^' | sStream;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='12';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+            #--Pattern 13 - Sales Division, Stream
+            IF(sDivision@='');
+                sKey=sSalesDivision | '^' | sStream;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='13';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+
+            #--Pattern 14 - State/Private, Stream
+            IF(sDivision@='');
+                sKey=sStatePrivate | '^' | sStream;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+                    sPattern='14';
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+
+
+            #--Pattern 15 - Stream (LITHA, OMAN, etc.)
+            IF(sDivision@='');
+                sKey=sStream;
+                nDivisionIndex=DIMIX(sDim.Division, sKey);
+                IF(nDivisionIndex>0);
+                    sDivision=DIMNM(sDim.Division, nDivisionIndex);
+	                IF(ELLEV(sDim.Division, sDivision)>0);
+	                    sDivision='';
+	                ELSE;
+	                	sPattern='15';
+	                ENDIF;
+                ENDIF;
+
+                IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+                    asciioutput(sTraceLog, sPattern, vCustomer, vMaterial, sKey, sDivision);
+                ENDIF;
+            ENDIF;
+
+        #--End of Division not found on Cost Centre and Profit Centre
+        ENDIF;
+
+	#--End Of Derive Division from Cost Centre
+	ENDIF;
+
+    IF(sDivision@='');
+        sDivision='# Division';
+        IF((pTraceCustomer@=vCustomer % pTraceCustomer@='') & (pTraceProduct@=vMaterial % pTraceProduct@='') & (pTraceCustomer@<>'' % pTraceProduct@<>''));
+        	asciioutput(sTraceLog, 'NO Pattern matched', vCustomer, vMaterial, vAccount_Number, sDivision);
+    	ENDIF;
+    ENDIF;
+
+
+    #--Output Unmatched items or all items if troubleshooting
+    IF(sDivision@='# Division' % pMatchingOnly@='Y');
+        IF(nHeaderRecord=0);
+            nHeaderRecord=1;
+            asciioutput(sFilenameUnmatched, 'nRecordCount', 'sDivision', 'sPattern', 'vCustomer', 'vMaterial', 'vAccount_Number', 'sCountry', 'sSalesDivision', 'sStatePrivate', 'sMarket', 'sStream', 'sFrontShopCategory', 'sChannel', 'sLineOfBusiness', 'vCostCenter', 'ZAR Amount');
+        ENDIF;
+        asciioutput(sFilenameUnmatched, NumberToString(nRecordCount), sDivision, sPattern, vCustomer, vMaterial, vAccount_Number, sCountry, sSalesDivision, sStatePrivate, sMarket, sStream, sFrontShopCategory, sChannel, sLineOfBusiness, sCost_Center, vAmount_in_Company_Code_Currency);
+    ENDIF;
+
+#--End of dealing with Income Statement Accounts
+ENDIF;
+#=========================
+
+
+#=====DERIVE REGION=====
+#--Region is stored as Area in SAP
+IF(nCustomerExists=1 & sCountry@='ZA');
+	#--20211125-GWT-Area to Province Change
+    #sRegion=ATTRS(sDim.Customer.Shadow, vCustomer, 'Area');
+    sRegion=ATTRS(sDim.Customer.Shadow, vCustomer, 'Province Description');
+    IF(sRegion@='');
+        sRegion=sCountry;
+
+        IF(sRegion@='');
+            sRegion='# Country-Region';
+        ELSE;
+            sRegion='# ' | sRegion;
+        ENDIF;
+    ENDIF;
+ELSE;
+	IF(sCountry@<>'');
+		sRegion='# ' | sCountry;
+    ElSE;
+    	sRegion='# Country-Region';
+    ENDIF;
+ENDIF;
+#========================
+
+
+#=====INTERCOMPANY=====
+IF(vTrading_Partner@='');
+	vTrading_Partner='Non-Intercompany';
+ENDIF;
+sIntercompany=vTrading_Partner;
+#=========================
+
+
+#=====WRITE FINANCIAL DATA=====
+#--Derive GL Measure
+IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@='B');
+	sMeasure='Movement BS';
+ELSE;
+	sMeasure='Movement IS';
+ENDIF;
+
+#--TRANSACTION CURRENCY AND # REPORTING CURRENCY
+sValue=vAmount_in_Transaction_Currency;
+nValue_in_Transaction_Currency=NUMBR(sValue);
+
+IF(pMatchingOnly@<>'Y');
+#--Write Data to records if we are not only doing the matching process
+
+    #--GENERAL LEDGER
+    #----Data provided for the Balance Sheet is the Monthly Movement, not As At, LTD or YTD
+    CellIncrementN(nValue_in_Transaction_Currency,sCube.GL, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sReportingCurrency,sMeasure);
+    CellPutN(1,sCube.GL, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sReportingCurrency, 'Populated Flag');
+
+
+    #--BALANCE SHEET
+    #----Data provided for the Balance Sheet is the Monthly Movement, not As At, LTD or YTD
+    IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@='B');
+        CellIncrementN(nValue_in_Transaction_Currency,sCube.BS, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sReportingCurrency,sMeasure);
+        CellPutN(1,sCube.BS, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sReportingCurrency, 'Populated Flag');
+    ENDIF;
+
+    #--INCOME STATEMENT
+    IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+            CellIncrementN(nValue_in_Transaction_Currency,sCube.IncomeStatement, sScenario, sPeriod, sSource, sCompanyCode, sCountry, sDivision, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sReportingCurrency,'Amount');
+    ENDIF;
+
+
+    #--EXPENSE
+    #--Can only write to expenses where a Cost Centre exists and where the Expense account exists, not the whole GL
+    IF(vCost_Center@<>'');
+        IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+            CellIncrementN(nValue_in_Transaction_Currency, sCube.Expense, sScenario, sPeriod, sSource, sCompanyCode, sCountry, vCost_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sReportingCurrency,'Amount');
+        ENDIF;
+    ENDIF;
+
+
+    #--CONVERTED CURRENCIES
+    sValue=vAmount_in_Company_Code_Currency;
+    nValue_in_Company_Code_Currency=NUMBR(sValue);
+    nAmount_in_Global_Currency=NUMBR(vAmount_in_Global_Currency);
+
+    nIndex=1;
+    nIndexMax=ElementComponentCount(sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies');
+    WHILE(nIndex<=nIndexMax);
+
+        sCurrency=ElementComponent(sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies', nIndex);
+        #--Not Expecting any units so always assuming we do currency conversion on Movement BS, Movement IS and Amount in IS and Expense
+        #--Amount in Company Currency is ZAR so converting 1 to 1
+        IF(sCurrency@='ZAR');
+            nExchangeRate=1;
+        ELSE;
+            nExchangeRate=CellGetN(sCube.ExchangeRate, sScenario, sPeriod, sCurrency, 'ZAR', 'Average Rate');
+        ENDIF;
+
+        #--Convert to Reporting Currency from ZAR (Company Code Currency)
+        IF(sCurrency@='EUR');
+            #--Use KSL for EUR as this is accurate per SAP
+            nValue_in_Reporting_Currency=nAmount_in_Global_Currency;
+        ELSE;
+            nValue_in_Reporting_Currency=nValue_in_Company_Code_Currency \ nExchangeRate;
+        ENDIF;
+
+        #--General Ledger
+        CellIncrementN(nValue_in_Reporting_Currency,sCube.GL, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sCurrency, sMeasure);
+        CellPutN(1,sCube.GL, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sCurrency, 'Populated Flag');
+
+        #--Balance Sheet
+        IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@='B');
+            CellIncrementN(nValue_in_Reporting_Currency,sCube.BS, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sCurrency, sMeasure);
+            CellPutN(1,sCube.BS, sScenario, sPeriod, sSource, sCompanyCode, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sCurrency, 'Populated Flag');
+        ENDIF;
+
+        #--Income Statement
+        IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+            IF(DIMIX(sDim.Account.IncomeStatement,vAccount_Number)>0);
+                CellIncrementN(nValue_in_Reporting_Currency,sCube.IncomeStatement, sScenario, sPeriod, sSource, sCompanyCode, sCountry, sDivision, vProfit_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sCurrency, 'Amount');
+            ENDIF;
+        ENDIF;
+
+        #--Expenses
+        #--Can only write to expenses where a Cost Centre exists and where the Expense account exists, not the whole GL
+        IF(vCost_Center@<>'');
+            IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@<>'B');
+                IF(DIMIX(sDim.Account.Expense,vAccount_Number)>0);
+                    CellIncrementN(nValue_in_Reporting_Currency, sCube.Expense, sScenario, sPeriod, sSource, sCompanyCode, sCountry, vCost_Center, sIntercompany, vAccount_Number, vTransaction_Currency, sCurrency,'Amount');
+                ENDIF;
+            ENDIF;
+        ENDIF;
+
+        #--Next Reporting Currency
+        nIndex=nIndex+1;
+    END;
+    #======================
+
+#--End of Matching Only
+ENDIF;
+
+
+#=====DEAL WITH SALES DATA=====
+
+#=====DERIVE SALES MEASURE=====
+#--Only Dealing with IS Accounts
+IF(ATTRS(sDim.Account.GL.Shadow, vAccount_Number, 'TM1 Account Type')@='B');
+    ItemSkip;
+ENDIF;
+
+#--For IS Accounts, see if they relate to Sales Measures
+sSalesMeasure=ATTRS(sDim.Account.IncomeStatement, vAccount_Number, 'Sales-Sales Measure Import');
+IF(sSalesMeasure@='');
+    ItemSkip;
+ENDIF;
+
+IF(DIMIX(sDim.SalesMeasures, sSalesMeasure)=0);
+    ItemReject('Account ' | vAccount_Number | ' mapped to an invalid Sales Measure: ' | sSalesMeasure);
+ENDIF;
+
+#--Lookup the Signage Flag to flip values where required
+nSignageFlag=ATTRN(sDim.Account.IncomeStatement, vAccount_Number, 'Sales-Signage Flag');
+#=============================
+
+
+#=====DEAL WITH MISSING CUSTOMER/PRODUCT=====
+IF(nCustomerExists=0 % vCustomer@='');
+    vCustomer='# Customer';
+ENDIF;
+
+IF(nProductExists=0 % vMaterial@='');
+    vMaterial='# Product';
+ENDIF;
+#============================================
+
+
+#=====DERIVE 3PL IF DISTRIBUTION FEES=====
+#--Uses Attribute on Customer called "Company" - Values are ASP, IHC (IRL), IHP (IHS), UPD
+IF(sSalesMeasure@='Distribution Fees');
+    IF(nCustomerExists=1);
+
+        s3PL=AttrS(sDim.Customer.Shadow, vCustomer, 'Company');
+
+        #--Alternate Names - ASP is also ACW
+        IF(s3PL@='ASP');
+            s3PL='ACW';
+        ENDIF;
+
+        IF(s3PL@='');
+            IF(SUBST(vCustomer, 1,3)@<>'LSP');
+                s3PL='ACW';
+            ENDIF;
+        ENDIF;
+
+        sSalesMeasure=sSalesMeasure | '-' | s3PL;
+        IF(DIMIX(sDim.SalesMeasures, sSalesMeasure)=0);
+            ItemReject('Could not derive the 3PL to allocate distribution fees: Customer=' | vCustomer |'; 3PL=' | s3PL);
+        ENDIF;
+    ELSE;
+        #--Default to ACW if we have Distribution Fees but no Customer
+        sSalesMeasure=sSalesMeasure | '-ACW';
+    ENDIF;
+ENDIF;
+
+IF(sSalesMeasure@='Distribution Destruction Costs');
+    IF(nCustomerExists=1);
+
+        s3PL=AttrS(sDim.Customer.Shadow, vCustomer, 'Company');
+
+        #--Alternate Names - ASP is also ACW
+        IF(s3PL@='ASP');
+            s3PL='ACW';
+        ENDIF;
+
+        sSalesMeasure=sSalesMeasure | '-' | s3PL;
+        IF(DIMIX(sDim.SalesMeasures, sSalesMeasure)=0);
+            ItemReject('Could not derive the 3PL to allocate distribution fees: Customer=' | vCustomer |'; 3PL=' | s3PL);
+        ENDIF;
+    ELSE;
+        #--Default to ACW if we have Distribution Fees but no Customer
+        sSalesMeasure=sSalesMeasure | '-ACW';
+    ENDIF;
+ENDIF;
+
+IF(sSalesMeasure@='Distribution Penalty Fees');
+    IF(nCustomerExists=1);
+
+        s3PL=AttrS(sDim.Customer.Shadow, vCustomer, 'Company');
+
+        #--Alternate Names - ASP is also ACW
+        IF(s3PL@='ASP');
+            s3PL='ACW';
+        ENDIF;
+
+        sSalesMeasure=sSalesMeasure | '-' | s3PL;
+        IF(DIMIX(sDim.SalesMeasures, sSalesMeasure)=0);
+            ItemReject('Could not derive the 3PL to allocate distribution fees: Customer=' | vCustomer |'; 3PL=' | s3PL);
+        ENDIF;
+    ELSE;
+        #--Default to ACW if we have Distribution Fees but no Customer
+        sSalesMeasure=sSalesMeasure | '-ACW';
+    ENDIF;
+ENDIF;
+#=========================================
+
+
+#=====DEAL WITH SIGNAGE=====
+nAmount_in_Transaction_Currency=NUMBR(vAmount_in_Transaction_Currency) * nSignageFlag;
+nAmount_in_Company_Code_Currency=NUMBR(vAmount_in_Company_Code_Currency) * nSignageFlag;
+nAmount_in_Global_Currency=NUMBR(vAmount_in_Global_Currency) * nSignageFlag;
+#===========================
+
+
+#=====DERIVE SALES MEASURE=====
+nQuantity=0;
+sUnitsMeasure=ATTRS(sDim.SalesMeasures, sSalesMeasure,'Units Measure');
+IF(sUnitsMeasure@<>'');
+    nQuantity=NUMBR(vQuantity) * nSignageFlag;
+ENDIF;
+#==============================
+
+
+IF(pMatchingOnly@<>'Y');
+#--Write Data to records if we are not only doing the matching process
+
+    #=====SALES PLANNING - WRITE DATA TO CUBE=====
+    #--Write values for this transaction currency to # Reporting Currency and this transaction currency to ZAR
+    #--No Customer and writing to Country not Region
+    IF(DIMIX(sDim.SalesPlanningMeasures, sSalesMeasure)>0);
+        CellIncrementN(nAmount_in_Transaction_Currency,sCube.SalesPlanning, sScenario, sPeriod, sSource, sDivision, sCountry, vMaterial, vTransaction_Currency, sReportingCurrency, sSalesMeasure);
+        CellIncrementN(nAmount_in_Company_Code_Currency,sCube.SalesPlanning, sScenario, sPeriod, sSource, sDivision, sCountry, vMaterial, vTransaction_Currency, 'ZAR', sSalesMeasure);
+    ENDIF;
+
+    #--Units - Only written when dealing with Sales Revenue
+    IF(sUnitsMeasure@<>'');
+        CellIncrementN(nQuantity,sCube.SalesPlanning, sScenario, sPeriod, sSource, sDivision, sCountry, vMaterial, vTransaction_Currency, sReportingCurrency, sUnitsMeasure);
+        CellIncrementN(nQuantity,sCube.SalesPlanning, sScenario, sPeriod, sSource, sDivision, sCountry, vMaterial, vTransaction_Currency, 'ZAR', sUnitsMeasure);
+    ENDIF;
+    #==============================================
+
+
+    #=====SALES - WRITE DATA TO CUBE=====
+    #--Write values for this transaction currency to # Reporting Currency and this transaction currency to ZAR
+    #--Writing to Region or hash Country for non-ZA and to Customer
+    CellIncrementN(nAmount_in_Transaction_Currency,sCube.Sales, sScenario, sPeriod, sSource, sDivision, sRegion, vCustomer, vMaterial, vTransaction_Currency, sReportingCurrency, sSalesMeasure);
+    CellIncrementN(nAmount_in_Company_Code_Currency,sCube.Sales, sScenario, sPeriod, sSource, sDivision, sRegion, vCustomer, vMaterial, vTransaction_Currency, 'ZAR', sSalesMeasure);
+
+    #--Units - Only written when dealing with Sales Revenue
+    IF(sUnitsMeasure@<>'');
+      CellIncrementN(nQuantity,sCube.Sales, sScenario, sPeriod, sSource, sDivision, sRegion, vCustomer, vMaterial, vTransaction_Currency, sReportingCurrency, sUnitsMeasure);
+      CellIncrementN(nQuantity,sCube.Sales, sScenario, sPeriod, sSource, sDivision, sRegion, vCustomer, vMaterial, vTransaction_Currency, 'ZAR', sUnitsMeasure);
+    ENDIF;
+    #====================================
+
+
+    #=====CONVERTED CURRENCIES=====
+    #--Deal with writing value to GBP and EUR
+    nIndex=1;
+    nIndexMax=ElementComponentCount(sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies');
+    WHILE(nIndex<=nIndexMax);
+
+        sCurrency=ElementComponent(sDim.ReportingCurrency, sDim.ReportingCurrency, 'Converted Currencies', nIndex);
+
+        IF(sCurrency@<>'ZAR');
+
+            IF(sCurrency@='EUR');
+                #--Use KSL for EUR as this is accurate per SAP
+                vAmount_in_Transaction_CurrencyFX=nAmount_in_Global_Currency;
+            ELSE;
+                #--For Other Currencies, triangulate
+                IF(sCurrency@=vTransaction_Currency);
+                    nExchangeRate=1;
+                ELSE;
+                    nExchangeRate=CellGetN(sCube.ExchangeRate, sScenario, sPeriod, vTransaction_Currency, sCurrency, 'Average Rate');
+                ENDIF;
+
+                #--Convert to Reporting Currency from ZAR (Company Code Currency)
+                vAmount_in_Transaction_CurrencyFX=nAmount_in_Transaction_Currency \ nExchangeRate;
+            ENDIF;
+
+            #=====SALES PLANNING - WRITE DATA TO CUBE=====
+            IF(DIMIX(sDim.SalesPlanningMeasures, sSalesMeasure)>0);
+                #--No Customer and writing to Country not Region
+                CellIncrementN(vAmount_in_Transaction_CurrencyFX,sCube.SalesPlanning, sScenario, sPeriod, sSource, sDivision, sCountry, vMaterial, vTransaction_Currency, sCurrency, sSalesMeasure);
+
+                #--Units - Only written when dealing with Sales Revenue
+                IF(sUnitsMeasure@<>'');
+                    CellIncrementN(nQuantity,sCube.SalesPlanning, sScenario, sPeriod, sSource, sDivision, sCountry, vMaterial, vTransaction_Currency, sCurrency, sUnitsMeasure);
+                ENDIF;
+            ENDIF;
+
+
+            #=====SALES - WRITE DATA TO CUBE=====
+            #--Write values for this transaction currency to # Reporting Currency and this transaction currency to ZAR
+            #--Writing to Region or hash Country for non-ZA and to Customer
+            CellIncrementN(vAmount_in_Transaction_CurrencyFX,sCube.Sales, sScenario, sPeriod, sSource, sDivision, sRegion, vCustomer, vMaterial, vTransaction_Currency, sCurrency, sSalesMeasure);
+
+            #--Units - Only written when dealing with Sales Revenue
+            IF(sUnitsMeasure@<>'');
+              CellIncrementN(nQuantity,sCube.Sales, sScenario, sPeriod, sSource, sDivision, sRegion, vCustomer, vMaterial, vTransaction_Currency, sCurrency, sUnitsMeasure);
+            ENDIF;
+        ENDIF;
+
+        nIndex=nIndex+1;
+    END;
+    #--End of Converted Currencies
+    #======================================
+
+#--End of Matching Only
+ENDIF;
+#==========================
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#=====CUBE LOGGING=====
+CELLPUTS('YES','}CubeProperties',sCube.Sales,'LOGGING');
+CELLPUTS('YES','}CubeProperties',sCube.SalesPlanning,'LOGGING');
+CELLPUTS('YES','}CubeProperties',sCube.GL,'LOGGING');
+CELLPUTS('YES','}CubeProperties',sCube.BS,'LOGGING');
+CELLPUTS('YES','}CubeProperties',sCube.Expense,'LOGGING');
+CELLPUTS('YES','}CubeProperties',sCube.IncomeStatement,'LOGGING');
+#========================
+
+
+#=====CUBE LOCK OVERRIDE=====
+CubeLockOverride( 0 );
+#============================
+
+
+#=====CHECK FOR ANY ERROR RECORDS===========
+nErrorCount=PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;
+IF(nErrorCount>0);
+    DataMinorErrorCount=1;
+
+    #--Send an email notification
+    sSubject = sThisProcessName;
+    sBodyText = 'Process Failed, Metadata and Data records were not processed';
+    sBodyFile = '';
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+
+    nReturn_Value=ExecuteProcess('_S-System-Email Send', 'pSubject',sSubject ,' pBodyText', sBodyText , 'pBodyFile', sBodyFile , 'pAttachment', sAttachment,' pProcess', sThisProcessName);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not send email notification!');
+        ProcessQuit();
+    ENDIF;
+    # ProcessError();
+ENDIF;
+#=============================================
+
+
+#=====SEND UNMATCHED REPORT===========
+IF(FileExists(sFilenameUnmatched)=1);
+    #--Send an email notification
+    sSubject = 'TB Import - Unmatched Records' | sPeriod;
+    sBodyText = 'Unmatched records exist against # Division';
+    sBodyFile = '';
+    sAttachment = sFilenameUnmatched;
+
+    nReturn_Value=ExecuteProcess('_S-System-Email Send', 'pSubject',sSubject ,' pBodyText', sBodyText , 'pBodyFile', sBodyFile , 'pAttachment', sAttachment,' pProcess', sThisProcessName);
+    IF(nReturn_Value<>0);
+        LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not send email notification!');
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#=============================================
+
+
+#=====MOVE FILE TO PROCESSED IF NO ERRORS=====
+IF(pMatchingOnly@<>'Y');
+	#--Don't move the file if we are matching only
+
+    IF(nErrorCount=0);
+        sImportProcessedFolder=CellGetS('_S-Assumption','# Company Code','Import Processed Folder','Value');
+        sDestination=sImportProcessedFolder | SUBST(sFilename,SCAN(sFileMask,sFilename), LONG(sFilename));
+        sCMD=EXPAND('CMD /C PING -n 2 localhost & MOVE /Y "%sFilename%" "%sDestination%"');
+        ExecuteCommand(sCMD,0);
+    ENDIF;
+ENDIF;
+#=============================================
+
+
+#=====PROCESS LOGGING=====
+sProcessName='_S-System-Process Log-Finalize';
+sPar1='pProcess';
+sVal1=GetProcessName();
+sPar3='pError';
+nVal3=PrologMinorErrorCount+MetadataMinorErrorCount+DataMinorErrorCount;
+sPar2='pMessage';
+IF(nVal3=0);
+sVal2='Completed';
+ELSE;
+sVal2='Failed';
+ENDIF;
+
+nReturn_Value=ExecuteProcess(sProcessName,sPar1,sVal1,sPar2,sVal2,sPar3,nVal3);
+IF(nReturn_Value<>0);
+	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Could not finalize the _S-Process Log!');
+	# ProcessQuit();
+ENDIF;
+#============================

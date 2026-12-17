@@ -1,0 +1,18 @@
+{
+ "ref": "dim:}ElementAttributes__S-Email-Process",
+ "body": {
+  "Name": "}ElementAttributes__S-Email-Process",
+  "Hierarchies": {
+   "}ElementAttributes__S-Email-Process": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T12:41:46Z",
+  "member_limit": 200000
+ }
+}

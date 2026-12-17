@@ -68,7 +68,9 @@ async def test_cube_dependencies_and_compare(src_inv, tgt_inv, tmp_path):
     from tm1_migration.report.xlsx import write_package_report
     xl = write_package_report(again, tmp_path / "report.xlsx")
     wb = load_workbook(xl)
-    assert {"Items", "By type", "History"} <= set(wb.sheetnames)
+    assert {"Items", "By type", "Findings", "History"} <= set(wb.sheetnames)
+    n_findings = sum(len(i.findings) for i in again.items)
+    assert wb["Findings"].max_row == n_findings + 1  # one row per finding, under a header
     assert wb["Items"].max_row > len(entries) // 2
     store.remove(again, [Ref.rules("Sales").key])
     assert store.load(pkg.id).item(Ref.rules("Sales").key) is None
@@ -112,3 +114,38 @@ async def test_dependencies_off_lists_only_what_was_picked(src_inv):
                                                                                          control=True),
                                            graph.ProcessIndex())
     assert {r.ref.key for r in rows} == {Ref.cube("Sales").key}  # no }CellSecurity_Sales etc. in the fake model
+
+
+def test_compare_dependency_order_matches_the_deploy_tab():
+    from tm1_migration.compare.workflow import Row
+    from tm1_migration.packages.store import Package, PackageItem
+    from tm1_migration.tm1.objects import Ref as R
+    from tm1_migration.ui.compare_page import order_rows
+
+    cube, dim, attr = R.cube("_S-Email"), R.dim("_S-Email-Measures"), R.dim("}ElementAttributes__S-Email-Measures")
+    proc, rules, view = R.process("_S-System-Email Send"), R.rules("_S-Email"), R.view("_S-Email", "Default")
+    links = {dim: (cube, "dimension"), attr: (dim, "control"), proc: (cube, "reads"), rules: (cube, "rules"),
+             view: (cube, "view")}
+    order = [proc, rules, attr, view, dim]  # the order they were found in, scrambled
+    rows = [Row(cube, [{"kind": "selected"}], root=True)] + [
+        Row(r, [{"from": links[r][0].key, "kind": links[r][1]}]) for r in order]
+    got = [(d, r.ref.key, k) for d, r, k in order_rows(rows, "dependency")]
+    pkg = Package(id="p", name="p", items=[PackageItem(ref=cube.key, reason="selected")] + [
+        PackageItem(ref=r.key, reason="dependency", via=[{"from": links[r][0].key, "kind": links[r][1]}])
+        for r in order])
+    want = [(d, it.ref, link) for d, it, link in pkg.dependency_tree()]
+    assert got == want
+    assert got[0] == (0, cube.key, "selected") and got[1][1] == dim.key
+
+
+def test_package_picker_shows_the_object_count(tmp_path):
+    from types import SimpleNamespace
+
+    from tm1_migration.packages.store import PackageItem, PackageStore
+    from tm1_migration.ui.compare_page import _pkg_options
+
+    store = PackageStore(tmp_path)
+    pkg = store.create("Email Send")
+    pkg.items = [PackageItem(ref="cube:_S-Email"), PackageItem(ref="dim:_S-Email-Measures")]
+    store.save(pkg)
+    assert _pkg_options(SimpleNamespace(packages=store)) == {pkg.id: "Email Send (2 objects)"}

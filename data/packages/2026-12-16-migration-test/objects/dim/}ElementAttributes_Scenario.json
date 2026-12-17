@@ -1,0 +1,24 @@
+{
+ "ref": "dim:}ElementAttributes_Scenario",
+ "body": {
+  "Name": "}ElementAttributes_Scenario",
+  "Hierarchies": {
+   "}ElementAttributes_Scenario": {
+    "Attributes": {},
+    "Elements": {
+     "Active Scenario Name": "String",
+     "Created By": "String",
+     "Created On": "String",
+     "Deletion Flag": "String",
+     "Scenario Source": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:25:36Z",
+  "member_limit": 200
+ }
+}

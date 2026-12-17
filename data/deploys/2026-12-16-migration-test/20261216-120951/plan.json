@@ -1,0 +1,6305 @@
+{
+ "package": "Migration Test",
+ "target": "Migration / Migration",
+ "version": "12.6.6",
+ "run_id": "20261216-120951",
+ "source": "Aspen AHC DEV / AHC Commercial",
+ "user": "georg",
+ "started": "2026-12-16T12:05:37Z",
+ "finished": "2026-12-16T12:09:51Z",
+ "cancelled": false,
+ "items": [
+  {
+   "item": "dim:Customer",
+   "label": "Customer",
+   "action": "Add members",
+   "status": "failed",
+   "reason": "TM1 refused the batch, so it was split: 0 of 567 written; 567 refused: # Customer / Customer Type = 'G': StringCellUpdateError; 1000000541 / Customer Type = 'G': StringCellUpdateError; 1000000542 / Customer Type = 'G': StringCellUpdateError; 1000000543 / Customer Type = 'G': StringCellUpdateError; 1000000556 / Customer Type = 'G': StringCellUpdateError; 1000001036 / Customer Type = 'G': StringCellUpdateError; 1000001037 / Customer Type = 'G': StringCellUpdateError; 1000001038 / Customer Type = 'G': StringCellUpdateError; 1000001039 / Customer Type = 'G': StringCellUpdateError; 1000001040 / Customer Type = 'G': StringCellUpdateError …",
+   "findings": [
+    "Over the member limit, counted only: Customer (1,637), Company Code (714)",
+    "Elements not compared (over the member limit): Customer, Company Code",
+    "Members read in full from Source when the plan was built (the package holds only counts, as the dimension is over the member limit)"
+   ],
+   "result": {
+    "status": "Differs",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add members",
+    "findings": [
+     {
+      "level": "info",
+      "text": "Over the member limit, counted only: Customer (1,637), Company Code (714)"
+     },
+     {
+      "level": "info",
+      "text": "Elements not compared (over the member limit): Customer, Company Code"
+     }
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "item": "dim:Customer",
+   "what": "Write 567 attribute value(s) of Customer",
+   "method": "POST",
+   "path": "Cubes('%7DElementAttributes_Customer')/tm1.Update",
+   "body": [
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('# Customer')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000000541')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000000542')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000000543')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000000556')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001036')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001037')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001038')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001039')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001040')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001041')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001042')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001043')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001044')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001045')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001046')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001047')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001048')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001049')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001050')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001051')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001052')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001053')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001054')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001055')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001056')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001057')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001058')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001059')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001060')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001061')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001062')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001063')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001064')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001065')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001066')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001067')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001068')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001069')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001070')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001071')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001072')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001073')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001074')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001075')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001076')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001077')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001078')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001079')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001080')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001081')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001082')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001083')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001084')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001085')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001086')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001087')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001088')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001089')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001090')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001091')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001092')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001093')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001094')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001095')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001096')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001097')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001098')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001099')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001100')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001101')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001102')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001103')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001104')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001105')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001106')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001107')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001108')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001109')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001110')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001111')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001112')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001113')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001114')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001115')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001116')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001117')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001118')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001119')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001120')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001121')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001122')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001123')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001124')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001125')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001126')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001127')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001128')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001129')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001130')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001131')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001182')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001183')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001184')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001185')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001186')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001187')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001188')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001189')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001190')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001191')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001192')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001193')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001194')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001195')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001196')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001197')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001198')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001199')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001200')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001201')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001202')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001203')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001204')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001205')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001206')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001207')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001208')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001209')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001210')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001211')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001212')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001213')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001214')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001215')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001216')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001217')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001218')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001219')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001220')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001221')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001222')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001223')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001225')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001226')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001227')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001228')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001229')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001230')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001231')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001240')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001250')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001254')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001256')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001257')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001258')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001259')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001276')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001279')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001280')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001283')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001284')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001290')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001291')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001330')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001332')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001333')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001340')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001350')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001351')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001370')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001390')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001391')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001400')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001410')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001420')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001430')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001440')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001443')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001444')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001460')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001461')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001462')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000001477')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000003339')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000003410')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000003413')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000003414')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004153')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004157')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004165')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004167')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004193')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004197')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004220')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004225')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004227')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004230')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004306')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004307')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004308')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004309')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004310')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004311')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004312')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004313')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004314')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004315')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004316')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004317')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004318')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004319')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004320')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004321')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004322')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004323')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004324')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004325')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004326')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004327')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004328')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004329')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004364')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000004502')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006173')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006180')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006200')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006220')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006349')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006376')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006377')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006466')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006467')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006587')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006654')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006660')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006694')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006695')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006696')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006760')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('1000006782')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('2024.0568')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('2024.0617')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000028578')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000028635')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000028685')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000028741')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000028916')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000028917')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029160')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029176')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029193')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029222')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029244')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029368')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029386')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029422')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029585')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029614')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029619')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029629')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029780')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029788')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029833')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000029992')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030044')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030317')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030346')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030372')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030376')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030414')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030478')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030484')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030540')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030553')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030556')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030619')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030860')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030882')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030951')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030962')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030966')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000030989')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031058')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031176')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031304')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031329')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031499')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031508')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031523')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031742')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031803')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000031805')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000032081')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000032865')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000036861')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000045939')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000050329')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('3000056774')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('4200001006')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('5000000102')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('5000000103')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('5000000109')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('5000000133')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('5000000380')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('APIL JUL''2')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('AUDIT FEE')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('AUDIT FEES')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('BANK CHARG')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('BONUS ACCR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('CC RECLASS')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('CIT ACCRUA')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('CIT PROV.')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('CONCUR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('CONCUR ACC')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('CREDIT CAR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('DB00079345')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAA081018')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAC160224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAF010112')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAL010223')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAM110218')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAM160986')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAO160224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAS010323')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAS010914')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAS120913')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAS160717')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMAU160521')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMBA020522')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCA220812')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCB010819')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCD160224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCE030613')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCK170423')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCL011222')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMCS160117')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMEB010416')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMEL010422')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMFD020522')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMFH010717')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMFV010923')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMGD101114')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMHG030815')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMHM010716')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMIJ160212')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMIM160224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJA010923')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJB010312')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJC081018')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJD160513')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJD160518')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJF020124')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJF020224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJG020919')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJJ260499')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJO081220')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJR010419')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJS030314')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJV010419')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJV020522')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJV041119')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMJV160214')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMKG160518')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMKG250619')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMKK020124')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMKN240913')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMLC230424')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMLM010422')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMA170423')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMB010923')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMB170723')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMB240624')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMC160224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMC170717')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMME240619')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMG010714')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMG030815')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMI010112')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMM091115')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMM240913')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMN160523')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMP150221')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMP220419')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMR160212')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMR230823')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMMZ230823')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMNA070515')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMNB141214')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMNC260115')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMOB170723')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMPK180312')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMPM160112')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRA080517')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRA171114')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRC050115')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRESIGNED')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRJ160518')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRL220419')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRM030214')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRM060119')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRN151213')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMRR010817')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSE171017')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSH300314')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSK271013')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSL030122')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSM160224')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSS050710')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMSS160212')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMVC040617')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMWE030416')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('EMZS010823')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('HUB ACCRUA')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('INTEREST A')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('INTEREST I')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('JANA''S PAY')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LEGAL FEE')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPALSG001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPALTH001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPALVN001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPAWUA001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPCLCC001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPCLCD001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPCLCP001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPCLCV001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPCLGO001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPCLGO002')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELAT001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELBE001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELBG001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELCH001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELCZ001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELDE001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELDK001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELDK002')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELDK003')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELDK004')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELDK005')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELES001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELFR001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELFR002')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELGB001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELGB002')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELHU001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELIE001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELIT001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELNL001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELPL001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELRO001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELRO002')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELSK001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPELUK001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPHLBJ001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPHLGU001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPHLSP001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPMLBN001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPMLMY001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPPLLG001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPTLNT001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('LSPTLTY001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('MARKET ACC')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('MENA ACCOM')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('MKT ACCRUA')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('MMW001')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('MRKT ACCRU')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('OPEN PO AC')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('OPEX ACCRU')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('PAYROLL EX')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('PHANTOM SH')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('RECLASS CC')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('RECLASS PR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S0000NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S0010NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S0060NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S0065NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S0066NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S0066TR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1041NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1045NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1045TR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050CENFR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050L')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050NDBFR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050PARIT')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050RO')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050SVPZA')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1050TR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1065NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1065TR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1080NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1085NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1087NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1091NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1091TELDE')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093SELBE')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093SELCZ')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093SELDK')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093SELHU')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093SELNL')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093SEWNL')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093TEBDE')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093TEBES')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1093TR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1094NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1094TELUK')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1094TSH00')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1095NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1096NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1096TELES')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1096TSH00')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1100L')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1100NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1200NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1202NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1300NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1300TELFR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1300TSH01')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1301NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1400NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1500NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1600NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1700NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1800NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1800TELCH')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1900NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S1900TR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S2100NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S2110NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S7000NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S7130NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S8141NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S8142NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S9001NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S9004NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S9015NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('S9040NTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBBGRNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBCZENTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBDNKNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBEHQNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBGBRNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBGRCNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBHUNNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBITANTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBNUANTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBPOLNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBROUNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBSVKNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBSVNNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SBUKRNTR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILAT')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILBE')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILBG')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILCZ')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILDK')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILHU')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILIT')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILNL')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILP4')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('SMTRAPILPL')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('STAFF ACCR')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('Customer')/Hierarchies('Customer')/Elements('VIM ACCRUA')",
+        "Dimensions('}ElementAttributes_Customer')/Hierarchies('}ElementAttributes_Customer')/Elements('Customer Type')"
+       ]
+      }
+     ],
+     "Value": "G"
+    }
+   ],
+   "needs": [
+    "dim:Customer#attrs"
+   ],
+   "group": "dim:Customer#values",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": true,
+   "at": "2026-12-16T12:05:37Z",
+   "ms": 254656,
+   "code": 400,
+   "status": "failed",
+   "detail": "TM1 refused the batch, so it was split: 0 of 567 written; 567 refused: # Customer / Customer Type = 'G': StringCellUpdateError; 1000000541 / Customer Type = 'G': StringCellUpdateError; 1000000542 / Customer Type = 'G': StringCellUpdateError; 1000000543 / Customer Type = 'G': StringCellUpdateError; 1000000556 / Customer Type = 'G': StringCellUpdateError; 1000001036 / Customer Type = 'G': StringCellUpdateError; 1000001037 / Customer Type = 'G': StringCellUpdateError; 1000001038 / Customer Type = 'G': StringCellUpdateError; 1000001039 / Customer Type = 'G': StringCellUpdateError; 1000001040 / Customer Type = 'G': StringCellUpdateError …"
+  }
+ ],
+ "dry_run": false,
+ "at": "2026-12-16T12:09:51Z"
+}

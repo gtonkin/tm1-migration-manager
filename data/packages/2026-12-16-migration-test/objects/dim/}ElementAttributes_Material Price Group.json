@@ -1,0 +1,20 @@
+{
+ "ref": "dim:}ElementAttributes_Material Price Group",
+ "body": {
+  "Name": "}ElementAttributes_Material Price Group",
+  "Hierarchies": {
+   "}ElementAttributes_Material Price Group": {
+    "Attributes": {},
+    "Elements": {
+     "Caption": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:41:52Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,51 @@
+SKIPCHECK;
+
+#=====IGNORE ADMIN GROUPS=====
+[]=S:
+IF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,
+'',
+CONTINUE);
+#==============================
+
+
+#=====ACTUALS AND SNAPSHOTS=====
+[]=S:
+  IF(!Scenario @<> 'Rolling Forecast',
+    'READ',
+    CONTINUE);
+#===============================
+
+
+#=====RUSSIA BONUS=====
+#--20261116-CJC-Russia Bonus can only be captured against plants of Company Code 1600
+['Sales Measures':'Sales Measures':'Russia Bonus'] = S:
+  IF(DB('}ElementAttributes_Plant and Company Code', !Plant and Company Code, 'Company Code') @<> '1600',
+    'READ',
+    CONTINUE);
+#======================
+
+
+#=====LOCK/UNLOCK ACCOUNTS=====
+#--Block any measures not flagged for input
+[]=S:
+  IF(DB('}ElementAttributes_Sales Measures', !Sales Measures, 'Allow User Input' ) <> 1,
+    'READ',
+    CONTINUE);
+
+#--Check if Sales Planning is Unlocked
+[]=S:
+  IF(DB('Scenario Locking',
+        !Scenario,
+        !Plant and Company Code,
+        !}Groups,
+        'Sales Revenue Planning') @= 'Unlocked',
+          'WRITE',
+          CONTINUE
+     );
+#==============================
+
+
+#--Set everything else to READ to avoid any writes
+[]=S:'READ';
+
+FEEDERS;

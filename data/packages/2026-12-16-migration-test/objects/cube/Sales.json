@@ -1,0 +1,25 @@
+{
+ "ref": "cube:Sales",
+ "body": {
+  "Name": "Sales",
+  "Dimensions": [
+   "Scenario",
+   "Period",
+   "Sales Source",
+   "Plant and Company Code",
+   "Country",
+   "Customer",
+   "Distribution Channel",
+   "Product",
+   "Material Price Group",
+   "Transaction Currency",
+   "Reporting Currency",
+   "Sales Measures"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+  "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+  "retrieved_at": "2026-12-15T15:00:41Z"
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "ref": "dim:Distribution Channel",
+ "body": {
+  "Name": "Distribution Channel",
+  "Hierarchies": {
+   "Distribution Channel": {
+    "Attributes": {
+     "Description": "Alias",
+     "Caption": "Alias",
+     "Price Distribution Channel": "String"
+    },
+    "Elements": {
+     "Total Distribution Channels": "Consolidated",
+     "BS": "Numeric",
+     "IC": "Numeric",
+     "LSP": "Consolidated",
+     "# LSP": "Numeric",
+     "BS_1": "Numeric",
+     "EXPO": "Numeric",
+     "HOSP": "Numeric",
+     "MW_RETAIL": "Numeric",
+     "MW_TENDER": "Numeric",
+     "PHAR": "Numeric",
+     "TENDER_1": "Numeric",
+     "WHOL": "Numeric",
+     "MW": "Numeric",
+     "TENDER": "Numeric",
+     "Total Tender": "Consolidated",
+     "Total BS": "Consolidated"
+    },
+    "AttributeValues": {
+     "Total Distribution Channels": {
+      "Caption": "Total Distribution Channels",
+      "Description": "Total Distribution Channels"
+     },
+     "BS": {
+      "Caption": "BS-Buy Sell",
+      "Description": "BS-Buy Sell",
+      "Price Distribution Channel": "BS"
+     },
+     "IC": {
+      "Caption": "IC-Inter Company",
+      "Description": "IC-Inter Company",
+      "Price Distribution Channel": "IC"
+     },
+     "LSP": {
+      "Caption": "Sales Channel",
+      "Description": "Sales Channel"
+     },
+     "# LSP": {
+      "Caption": "LS",
+      "Description": "LS"
+     },
+     "BS_1": {
+      "Caption": "BS Retail",
+      "Description": "BS Retail",
+      "Price Distribution Channel": "BS_1"
+     },
+     "EXPO": {
+      "Caption": "EXPO",
+      "Description": "EXPO",
+      "Price Distribution Channel": "EXPO"
+     },
+     "HOSP": {
+      "Caption": "Hospital",
+      "Description": "Hospital",
+      "Price Distribution Channel": "HOSP"
+     },
+     "MW_RETAIL": {
+      "Caption": "MW Retail",
+      "Description": "MW Retail",
+      "Price Distribution Channel": "MW_RETAIL"
+     },
+     "MW_TENDER": {
+      "Caption": "MW Tender",
+      "Description": "MW Tender",
+      "Price Distribution Channel": "MW_TENDER"
+     },
+     "PHAR": {
+      "Caption": "Pharmacy",
+      "Description": "Pharmacy",
+      "Price Distribution Channel": "PHAR"
+     },
+     "TENDER_1": {
+      "Caption": "BS Tender",
+      "Description": "BS Tender",
+      "Price Distribution Channel": "TENDER_1"
+     },
+     "WHOL": {
+      "Caption": "Wholesale",
+      "Description": "Wholesale",
+      "Price Distribution Channel": "WHOL"
+     },
+     "MW": {
+      "Caption": "MW-Multi Market Warehouse",
+      "Description": "MW-Multi Market Warehouse",
+      "Price Distribution Channel": "MW"
+     },
+     "TENDER": {
+      "Caption": "Tender",
+      "Description": "Tender",
+      "Price Distribution Channel": "TENDER"
+     },
+     "Total Tender": {
+      "Caption": "Total Tender",
+      "Description": "Total Tender"
+     },
+     "Total BS": {
+      "Caption": "Total BS",
+      "Description": "Total BS"
+     }
+    },
+    "Edges": {
+     "Total Distribution Channels\tBS": 1,
+     "Total Distribution Channels\tIC": 1,
+     "Total Distribution Channels\tLSP": 1,
+     "Total Distribution Channels\tMW": 1,
+     "Total Distribution Channels\tTENDER": 1,
+     "LSP\t# LSP": 1,
+     "LSP\tBS_1": 1,
+     "LSP\tEXPO": 1,
+     "LSP\tHOSP": 1,
+     "LSP\tMW_RETAIL": 1,
+     "LSP\tMW_TENDER": 1,
+     "LSP\tPHAR": 1,
+     "LSP\tTENDER_1": 1,
+     "LSP\tWHOL": 1,
+     "Total Tender\tTENDER": 1,
+     "Total Tender\tTENDER_1": 1,
+     "Total BS\tBS": 1,
+     "Total BS\tBS_1": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:34:27Z",
+  "member_limit": 200
+ }
+}

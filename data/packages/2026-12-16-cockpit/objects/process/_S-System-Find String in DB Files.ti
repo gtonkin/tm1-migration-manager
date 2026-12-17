@@ -1,0 +1,37 @@
+#SECTION Prolog
+
+#=====VARIABLES=====
+sFolder = GetProcessErrorFileDirectory();
+sFilename = sFolder | 'findstring.txt';
+#===================
+
+
+#=====SEARCH STRING=====
+#--Retrieve from User Preferences cube
+sSearchString=CellGetS('_S-User Preferences', TM1User(), 'Free text search' );
+#=======================
+
+
+#====BUILD COMMAND=====
+#--Write the first line to ensure we always have a file
+sCMD='CMD /C ECHO Results for: ' | sSearchString | ' >"' | sFilename | '" 2>&1 & ';
+
+#--Append the Findstr command
+#-- /I to ignore case
+#-- /P to exclude binary or non-text files
+#-- /S to recurse directories
+#-- /C to search for a phrase i.e. our text string
+sCMD=sCMD | 'FINDSTR /I /P /S /C:"' | sSearchString | '" *.* >>"' | sFilename | '" 2>&1';
+
+#--Execute the command and wait until it completes
+ExecuteCommand( sCMD, 1 );
+#======================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+

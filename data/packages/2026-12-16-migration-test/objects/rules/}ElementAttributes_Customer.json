@@ -1,0 +1,13 @@
+{
+ "ref": "rules:}ElementAttributes_Customer",
+ "body": {
+  "Cube": "}ElementAttributes_Customer",
+  "Rules": "SKIPCHECK;\n#=====DERIVE CUSTOMER TYPE FROM SHADOW DIMENSION=====\n['}ElementAttributes_Customer':'}ElementAttributes_Customer':'Customer Type'] = S:ATTRS( '_S-Customer', !Customer, 'Customer Type' );\n#====================================================\n\n#=====COMPANY CODE DESCRIPTION=====\n['}ElementAttributes_Customer':'}ElementAttributes_Customer':'Caption'] = S: IF( DIMIX( 'Company Code', !Customer ) <> 0, 'Total '|ATTRS( 'Company Code', !Customer, 'Caption' )|' Customers', STET );\n\n#==================================\n\nFEEDERS;"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-10T14:34:41.530Z",
+  "LastDataUpdate": "2026-12-10T14:34:41.530Z",
+  "retrieved_at": "2026-12-16T07:36:39Z"
+ },
+ "text": "SKIPCHECK;\n#=====DERIVE CUSTOMER TYPE FROM SHADOW DIMENSION=====\n['}ElementAttributes_Customer':'}ElementAttributes_Customer':'Customer Type'] = S:ATTRS( '_S-Customer', !Customer, 'Customer Type' );\n#====================================================\n\n#=====COMPANY CODE DESCRIPTION=====\n['}ElementAttributes_Customer':'}ElementAttributes_Customer':'Caption'] = S: IF( DIMIX( 'Company Code', !Customer ) <> 0, 'Total '|ATTRS( 'Company Code', !Customer, 'Caption' )|' Customers', STET );\n\n#==================================\n\nFEEDERS;"
+}

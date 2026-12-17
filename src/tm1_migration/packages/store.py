@@ -45,6 +45,7 @@ class PackageItem(BaseModel):
     source_meta: dict[str, Any] = Field(default_factory=dict)
     target_meta: dict[str, Any] = Field(default_factory=dict)
     status: str = "Not compared"
+    action: str = ""                           # deploy action from the last compare (see compare.engine)
     plus: int = 0
     minus: int = 0
     findings: list[dict[str, str]] = Field(default_factory=list)
@@ -218,6 +219,7 @@ class PackageStore:
             res = e.get("result")
             if res:
                 it.status, it.plus, it.minus = res["status"], res.get("plus", 0), res.get("minus", 0)
+                it.action = res.get("action", "")
                 it.findings = res.get("findings", [])
                 it.compared_at = now_iso()
             if it.reason == "selected" and ref.key not in pkg.roots:
@@ -254,6 +256,7 @@ class PackageStore:
         if not it:
             return
         it.status, it.plus, it.minus = res["status"], res.get("plus", 0), res.get("minus", 0)
+        it.action = res.get("action", "")
         it.findings = res.get("findings", [])
         it.compared_at = now_iso()
         if target_meta is not None:

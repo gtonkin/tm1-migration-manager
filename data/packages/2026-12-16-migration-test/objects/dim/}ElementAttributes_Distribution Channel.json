@@ -1,0 +1,22 @@
+{
+ "ref": "dim:}ElementAttributes_Distribution Channel",
+ "body": {
+  "Name": "}ElementAttributes_Distribution Channel",
+  "Hierarchies": {
+   "}ElementAttributes_Distribution Channel": {
+    "Attributes": {},
+    "Elements": {
+     "Description": "String",
+     "Caption": "String",
+     "Price Distribution Channel": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:41:38Z",
+  "member_limit": 200
+ }
+}

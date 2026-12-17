@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "id": "2026-12-16-com-test",
+ "name": "COM TEST",
+ "description": "",
+ "created": "2026-12-16T06:16:21Z",
+ "updated": "2026-12-16T06:18:49Z",
+ "source": {
+  "conn": "com_dev",
+  "database": "SA Commercial FPC",
+  "version": "11.8.03500.6"
+ },
+ "target": {
+  "conn": "com_prod",
+  "database": "SA Commercial FPC",
+  "version": ""
+ },
+ "options": {
+  "control": true,
+  "dependencies": true,
+  "resolve_lookups": false
+ },
+ "roots": [
+  "process:D-General Ledger-Import Trial Balance"
+ ],
+ "items": [
+  {
+   "ref": "process:D-General Ledger-Import Trial Balance",
+   "added": "2026-12-16T06:16:33Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:8b4e716522cde46e1f7d8993621dbf617d41672131fbc3bdf25639e4df8a4451",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T06:15:12Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T06:15:26Z"
+   },
+   "status": "Same",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T06:16:33Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Country-Region",
+   "added": "2026-12-16T06:18:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "process:E-Cost Allocation Configuration IS-Perform Cost Allocation",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "AttrS in Data line 42"
+    }
+   ],
+   "source_hash": "sha256:ff6ecf8c8c88dd89c343a9a7289d63ee1fa40efe59e82d485bb2fc0de371997d",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T06:15:32Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T06:17:29Z",
+    "member_limit": 200
+   },
+   "status": "Differs",
+   "plus": 1,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T06:18:17Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Intercompany",
+   "added": "2026-12-16T06:18:17Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "process:D-Cost Allocation Configuration Expense-Import Configuration",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "DIMIX in Data line 74"
+    },
+    {
+     "from": "process:D-Cost Allocation Configuration IS-Import Configuration",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "DIMIX in Data line 83"
+    }
+   ],
+   "source_hash": "sha256:e95b1b349471c8a712266203775a93bf7f9fd27ee53eefd38e6c6c3e7a88d6a2",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T06:15:36Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T06:17:30Z",
+    "member_limit": 200
+   },
+   "status": "Differs",
+   "plus": 17,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T06:18:17Z",
+   "note": ""
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-16T06:16:21Z",
+   "event": "created",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-16T06:16:33Z",
+   "event": "added",
+   "detail": "1 item(s), 1 new"
+  },
+  {
+   "at": "2026-12-16T06:18:17Z",
+   "event": "added",
+   "detail": "4 item(s), 4 new"
+  },
+  {
+   "at": "2026-12-16T06:18:49Z",
+   "event": "removed",
+   "detail": "2 item(s)"
+  }
+ ],
+ "ui": {
+  "view": "dependency"
+ }
+}

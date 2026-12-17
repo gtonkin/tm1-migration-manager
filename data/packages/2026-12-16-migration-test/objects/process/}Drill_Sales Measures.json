@@ -1,0 +1,99 @@
+{
+ "ref": "process:}Drill_Sales Measures",
+ "body": {
+  "Name": "}Drill_Sales Measures",
+  "PrologProcedure": "#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#======VARIABLES=====\nsCube.Sales='Sales';\nsThisProcessName=GetProcessName();\n#=====================\n\n\n#=====SALES - CREATE SOURCE ON BASE=====\nsProcess='_S-View-Data Source';\nsView='_S-'|sThisProcessName;\nsSubsetAllN='_S-All N';\n\nsVal1=vScenario;\nsVal2=vPeriod;\nsVal3='Total Sales Sources';\nsVal4=vDivision;\nsVal5='Total Country-Regions';\nsVal6='Total Customers';\nsVal7='Total Products';\nsVal8=vTransactionCurrency;\nsVal9=vReportingCurrency;\nsVal10='Total Sales Revenue';\nnReturn_Value=ExecuteProcess(sProcess, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'C', 'pPar1', sVal1, 'pPar2', sVal2, 'pPar3', sVal3, 'pPar4', sVal4, 'pPar5', sVal5, 'pPar6', sVal6, 'pPar7', sVal7, 'pPar8', sVal8, 'pPar9', sVal9, 'pPar10', sVal10);\nIF(nReturn_Value<>0);\n\tLogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Data Source Create process failed. Please review.');\n\tProcessQuit;\nENDIF;\n\nDataSourceNameForServer = sCube.Sales;\nDataSourceCubeView = sView;\n#=======================================",
+  "MetadataProcedure": "",
+  "DataProcedure": "",
+  "EpilogProcedure": "#****Begin: Generated Statements***\n#****End: Generated Statements****\n\nRETURNVIEWHANDLE(sCube.Sales, sView);",
+  "DataSource": {
+   "Type": "None"
+  },
+  "Parameters": [
+   {
+    "Name": "cubename",
+    "Prompt": "",
+    "Value": "Income Statement",
+    "Type": "String"
+   },
+   {
+    "Name": "vScenario",
+    "Prompt": "",
+    "Value": "Total Scenarios",
+    "Type": "String"
+   },
+   {
+    "Name": "vPeriod",
+    "Prompt": "",
+    "Value": "Fiscal Periods",
+    "Type": "String"
+   },
+   {
+    "Name": "vIncomeStatementSource",
+    "Prompt": "",
+    "Value": "Total Income Statement Sources",
+    "Type": "String"
+   },
+   {
+    "Name": "vCompanyCode",
+    "Prompt": "",
+    "Value": "Total Company Codes",
+    "Type": "String"
+   },
+   {
+    "Name": "vCountry",
+    "Prompt": "",
+    "Value": "Total Countries",
+    "Type": "String"
+   },
+   {
+    "Name": "vDivision",
+    "Prompt": "",
+    "Value": "Total Commercial",
+    "Type": "String"
+   },
+   {
+    "Name": "vProfitCentre",
+    "Prompt": "",
+    "Value": "Total Profit Centres",
+    "Type": "String"
+   },
+   {
+    "Name": "vIntercompany",
+    "Prompt": "",
+    "Value": "Total Intercompany",
+    "Type": "String"
+   },
+   {
+    "Name": "vIncomeStatementAccount",
+    "Prompt": "",
+    "Value": "Total Income Statement Accounts",
+    "Type": "String"
+   },
+   {
+    "Name": "vTransactionCurrency",
+    "Prompt": "",
+    "Value": "Total Transaction Currencies",
+    "Type": "String"
+   },
+   {
+    "Name": "vReportingCurrency",
+    "Prompt": "",
+    "Value": "Total Reporting Currencies",
+    "Type": "String"
+   },
+   {
+    "Name": "vIncomeStatementMeasures",
+    "Prompt": "",
+    "Value": "Amount",
+    "Type": "String"
+   }
+  ],
+  "Variables": [],
+  "HasSecurityAccess": true
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\n#======VARIABLES=====\nsCube.Sales='Sales';\nsThisProcessName=GetProcessName();\n#=====================\n\n\n#=====SALES - CREATE SOURCE ON BASE=====\nsProcess='_S-View-Data Source';\nsView='_S-'|sThisProcessName;\nsSubsetAllN='_S-All N';\n\nsVal1=vScenario;\nsVal2=vPeriod;\nsVal3='Total Sales Sources';\nsVal4=vDivision;\nsVal5='Total Country-Regions';\nsVal6='Total Customers';\nsVal7='Total Products';\nsVal8=vTransactionCurrency;\nsVal9=vReportingCurrency;\nsVal10='Total Sales Revenue';\nnReturn_Value=ExecuteProcess(sProcess, 'pCube', sCube.Sales, 'pName', sView, 'pCreateDestroy', 'C', 'pPar1', sVal1, 'pPar2', sVal2, 'pPar3', sVal3, 'pPar4', sVal4, 'pPar5', sVal5, 'pPar6', sVal6, 'pPar7', sVal7, 'pPar8', sVal8, 'pPar9', sVal9, 'pPar10', sVal10);\nIF(nReturn_Value<>0);\n\tLogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|'Data Source Create process failed. Please review.');\n\tProcessQuit;\nENDIF;\n\nDataSourceNameForServer = sCube.Sales;\nDataSourceCubeView = sView;\n#=======================================\n\n#SECTION Metadata\n\n\n#SECTION Data\n\n\n#SECTION Epilog\n#****Begin: Generated Statements***\n#****End: Generated Statements****\n\nRETURNVIEWHANDLE(sCube.Sales, sView);\n"
+}

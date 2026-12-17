@@ -1,0 +1,12 @@
+{
+ "ref": "subset:Plant and Company Code␟Plant and Company Code␟Default",
+ "body": {
+  "Dimension": "Plant and Company Code",
+  "Hierarchy": "Plant and Company Code",
+  "Name": "Default",
+  "Expression": "{TM1SUBSETALL( [Plant and Company Code] )}"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:00:03Z"
+ }
+}

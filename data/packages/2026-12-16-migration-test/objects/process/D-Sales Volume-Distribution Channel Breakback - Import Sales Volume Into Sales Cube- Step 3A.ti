@@ -1,0 +1,546 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#Region
+#--Process Description: Step 3A of the Distribution Channel (LSP) breakback, run per period by the Step 3 Caller.
+#--  Transfers Sales Volume (Rolling Forecast, all sources) for pPeriod into the Sales Volume source of the Sales cube:
+#--  Units in the company code currency; every Sales Price measure with a Sales Cube Measure attribute x Volume in the
+#--  price currency; Standard Cost x Volume as Cost of Sales in the ZTPB currency; and the Total AGI Cost components,
+#--  converted to EUR with the Planning Rate, x Volume as Cost of Sales at Look Through in EUR. Channels with a Price
+#--  Distribution Channel attribute (BS_1, TENDER_1) are priced from, and posted to, that channel (BS, TENDER), so the
+#--  writes increment. The Sales Volume source of the period is cleared first. The Metadata tab reports records with a
+#--  missing price, cost, currency or company code to the error file; the Data tab still transfers what it can (Units
+#--  always; revenue only with a price currency; cost only with a ZTPB currency).
+#--Process Type: data-view-source
+#--Parameters: pPlant (blank = all plants), pPeriod
+#--Data Source: Sales Volume view of Rolling Forecast, pPeriod, Total Sales Volume Sources, Sales Volume
+#--Change Log:
+#--20240823-CJC: Cost of Sales is skipped when the ZTPB currency is not assigned
+#--20240922-CJC: Revenue is skipped when the price currency is not assigned
+#--20261027-CJC: BS_1 and TENDER_1 are priced from, and posted to, their Price Distribution Channel; writes increment
+#--20261028-CJC: The price currency is read from the Price Distribution Channel
+#EndRegion
+#===============
+
+
+#=====CHILD PROCESSES=====
+#Region
+#--_S-System-Process Log-Initialize, _S-View-Zero, _S-View-Data Source, _S-System-Email Send,
+#--_S-System-Process Log-Finalize
+#EndRegion
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+sTM1User         = TM1User();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',    sThisProcessName,
+                                'pParameters', Expand( '%pPlant%|%pPeriod%' )
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#Region
+#--Constants
+nRollbackOnError          = 0;
+sScenario                 = 'Rolling Forecast';
+sSourceBase               = 'Total Sales Volume Sources';
+sSourceTarget             = 'Sales Volume';
+sMeasureBase              = 'Sales Volume';
+sReportingCurrency        = '# Reporting Currency';
+sGroupCurrency            = 'EUR';
+sPlaceholder              = '# LSP';
+sAttr.PriceChannel        = 'Price Distribution Channel';
+sSubsetAllN               = '_S-All N';
+
+#--Timestamps
+sTimeNow                  = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+MinorErrorLogMax          = -1;
+
+#--Objects
+sCube                     = 'Sales';
+sCube.SalesVolume         = 'Sales Volume';
+sCube.SalesPrice          = 'Sales Price';
+sCube.SalesCost           = 'Sales Cost';
+sCube.ExchangeRate        = 'Exchange Rate';
+sDim.Period               = 'Period';
+sDim.Plant                = 'Plant and Company Code';
+sDim.CompanyCode          = 'Company Code';
+sDim.Channel              = 'Distribution Channel';
+sDim.TransactionCurrency  = 'Transaction Currency';
+sDim.ReportingCurrency    = 'Reporting Currency';
+sDim.SalesPriceMeasures   = 'Sales Price Measures';
+sDim.SalesCostMeasures    = 'Sales Cost Measures';
+sDim.SalesMeasures        = 'Sales Measures';
+sView                     = Expand( '_S-%sThisProcessName%_%sTimeNow%_' | NumberToString( INT( Rand() * 10^9 ) ) );
+
+#--Control
+sProcessQuit              = '';
+nProcessQuit              = 0;
+nErrorCount               = 0;
+nRecordCount              = 0;
+
+#--Read by the Epilog even if the Prolog stops early
+nLogging                  = 0;
+#EndRegion
+#===================
+
+
+#=====VALIDATION=====
+#Region
+IF( DIMIX( sDim.Period, pPeriod ) = 0 );
+    sProcessQuit = Expand( 'Invalid Period: %pPeriod%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriod ) <> 0 );
+    sProcessQuit = Expand( 'Invalid element level on Period: %pPeriod% is a consolidated element' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+#--pPlant is a plant, a '- Plants' subset or _S-All N (set by the Step 3 Caller); blank means all plants
+IF( pPlant @= '' );
+    sPlant = sSubsetAllN;
+ELSE;
+    sPlant = pPlant;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====ZERO OUT THE SALES VOLUME SOURCE=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube',  sCube,
+                                'pPar1',  sScenario,
+                                'pPar2',  pPeriod,
+                                'pPar3',  sSourceTarget,
+                                'pPar4',  sPlant,
+                                'pPar5',  sSubsetAllN,
+                                'pPar6',  sSubsetAllN,
+                                'pPar7',  sSubsetAllN,
+                                'pPar8',  sSubsetAllN,
+                                'pPar9',  sSubsetAllN,
+                                'pPar10', sSubsetAllN,
+                                'pPar11', sSubsetAllN,
+                                'pPar12', sSubsetAllN
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Zero out process failed on %sCube% for %pPeriod%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#==========================================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube',          sCube.SalesVolume,
+                                'pName',          sView,
+                                'pCreateDestroy', 'C',
+                                'pPar1',          sScenario,
+                                'pPar2',          pPeriod,
+                                'pPar3',          sSourceBase,
+                                'pPar4',          sPlant,
+                                'pPar5',          sSubsetAllN,
+                                'pPar6',          sSubsetAllN,
+                                'pPar7',          sSubsetAllN,
+                                'pPar8',          sSubsetAllN,
+                                'pPar9',          sSubsetAllN,
+                                'pPar10',         sMeasureBase
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Could not create view %sView% on %sCube.SalesVolume%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+DataSourceNameForServer = sCube.SalesVolume;
+DataSourceCubeView      = sView;
+#EndRegion
+#====================================
+
+
+#=====CUBE LOGGING=====
+#Region
+#--Turn logging off on Sales (derived from Sales Volume)
+nLogging = CubeGetLogChanges( sCube );
+IF( nLogging <> 0 );
+    CubeSetLogChanges( sCube, 0 );
+ENDIF;
+#EndRegion
+#======================
+
+#SECTION Metadata
+
+#=====REPORT RECORDS THAT CANNOT BE FULLY TRANSFERRED=====
+#Region
+#--Rejects here go to the error file; the Data tab still transfers what it can
+#--'# LSP' must be broken back before the transfer, otherwise its volume is counted twice
+IF( vDistributionChannel @= sPlaceholder );
+    ItemReject( Expand( 'There should not be a value against %vDistributionChannel% in Sales Volume' ) );
+ENDIF;
+
+#--20261027-CJC-Price from, and populate against, the Price Distribution Channel (e.g. BS for BS_1); empty means the
+#--channel itself. It must be an existing leaf.
+sSalesChannel = ATTRS( sDim.Channel, vDistributionChannel, sAttr.PriceChannel );
+IF( sSalesChannel @= '' );
+    sSalesChannel = vDistributionChannel;
+ENDIF;
+IF( DIMIX( sDim.Channel, sSalesChannel ) = 0 );
+    ItemReject( Expand( 'The Distribution Channel %vDistributionChannel% has an invalid Price Distribution Channel: %sSalesChannel%' ) );
+ELSEIF( ELLEV( sDim.Channel, sSalesChannel ) <> 0 );
+    ItemReject( Expand( 'The Distribution Channel %vDistributionChannel% has a consolidated Price Distribution Channel: %sSalesChannel%' ) );
+ENDIF;
+
+#--Company code and its currency
+sCompanyCode = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+IF( sCompanyCode @= '' % DIMIX( sDim.CompanyCode, sCompanyCode ) = 0 );
+    ItemReject( Expand( 'The Plant %vPlant% is assigned to an invalid Company Code: %sCompanyCode%' ) );
+ENDIF;
+sTransactionCurrency = ATTRS( sDim.CompanyCode, sCompanyCode, 'Currency' );
+IF( sTransactionCurrency @= '' % DIMIX( sDim.TransactionCurrency, sTransactionCurrency ) = 0 );
+    ItemReject( Expand( 'The Company Code %sCompanyCode% has an invalid Currency: %sTransactionCurrency%' ) );
+ENDIF;
+
+#--20261027-CJC-Price and its currency, read from the Price Distribution Channel (BS for BS_1, TENDER for TENDER_1)
+sPriceCurrency = CellGetS( sCube.SalesPrice, vScenario, vPeriod, 'Value', vPlant, vCountry, sSalesChannel, vProduct, vMaterialPriceGroup, 'Currency' );
+IF( sPriceCurrency @= '' % DIMIX( sDim.TransactionCurrency, sPriceCurrency ) = 0 );
+    ItemReject( Expand( 'The Product %vProduct% has an invalid Price Currency: %sPriceCurrency% (Distribution Channel %sSalesChannel%)' ) );
+ENDIF;
+IF( CellGetN( sCube.SalesPrice, vScenario, vPeriod, 'Final', vPlant, vCountry, sSalesChannel, vProduct, vMaterialPriceGroup, 'Gross Price' ) = 0 );
+    ItemReject( Expand( 'The Product %vProduct% has no Gross Price (Distribution Channel %sSalesChannel%)' ) );
+ENDIF;
+
+#--Transfer cost and its currency
+sUnitCurrency = CellGetS( sCube.SalesCost, vScenario, vPeriod, 'Value', vPlant, vProduct, 'ZTPB - Currency' );
+IF( sUnitCurrency @= '' % DIMIX( sDim.TransactionCurrency, sUnitCurrency ) = 0 );
+    ItemReject( Expand( 'The Product %vProduct% has an invalid Cost Currency: %sUnitCurrency%' ) );
+ENDIF;
+IF( CellGetN( sCube.SalesCost, vScenario, vPeriod, 'Final', vPlant, vProduct, 'ZTPB' ) = 0 );
+    ItemReject( Expand( 'The Product %vProduct% has no ZTPB cost' ) );
+ENDIF;
+#EndRegion
+#=========================================================
+
+#SECTION Data
+
+#=====SKIP RECORDS THAT CANNOT BE TRANSFERRED=====
+#Region
+#--All were reported in the Metadata tab
+IF( vDistributionChannel @= sPlaceholder );
+    ItemSkip;
+ENDIF;
+
+#--20261027-CJC-Price from the Price Distribution Channel (e.g. BS for BS_1) and post Units, Revenue and Cost of Sales
+#--against it in the Sales cube; empty means the channel itself
+sSalesChannel = ATTRS( sDim.Channel, vDistributionChannel, sAttr.PriceChannel );
+IF( sSalesChannel @= '' );
+    sSalesChannel = vDistributionChannel;
+ENDIF;
+IF( DIMIX( sDim.Channel, sSalesChannel ) = 0 );
+    ItemSkip;
+ENDIF;
+IF( ELLEV( sDim.Channel, sSalesChannel ) <> 0 );
+    ItemSkip;
+ENDIF;
+
+sCompanyCode = ATTRS( sDim.Plant, vPlant, 'Company Code' );
+IF( sCompanyCode @= '' % DIMIX( sDim.CompanyCode, sCompanyCode ) = 0 );
+    ItemSkip;
+ENDIF;
+sTransactionCurrency = ATTRS( sDim.CompanyCode, sCompanyCode, 'Currency' );
+IF( sTransactionCurrency @= '' % DIMIX( sDim.TransactionCurrency, sTransactionCurrency ) = 0 );
+    ItemSkip;
+ENDIF;
+
+nRecordCount = nRecordCount + 1;
+#EndRegion
+#=================================================
+
+
+#=====TRANSFER UNITS=====
+#Region
+#--20261027-CJC-Incremented because BS_1 and BS (or TENDER_1 and TENDER) can land on the same cell
+CellIncrementN( Volume,
+                sCube,
+                sScenario,
+                vPeriod,
+                sSourceTarget,
+                vPlant,
+                vCountry,
+                vCustomer,
+                sSalesChannel,
+                vProduct,
+                vMaterialPriceGroup,
+                sTransactionCurrency,
+                sReportingCurrency,
+                'Units'
+              );
+#EndRegion
+#========================
+
+
+#=====TRANSFER REVENUE AND SVA=====
+#Region
+#--20261028-CJC-The price currency is read from the Price Distribution Channel, the same channel as the price measures
+sPriceCurrency = CellGetS( sCube.SalesPrice, vScenario, vPeriod, 'Value', vPlant, vCountry, sSalesChannel, vProduct, vMaterialPriceGroup, 'Currency' );
+
+#--20240922-CJC-Without a valid price currency the revenue is not transferred
+IF( sPriceCurrency @<> '' & DIMIX( sDim.TransactionCurrency, sPriceCurrency ) > 0 );
+    #--Every Sales Price measure with a Sales Cube Measure attribute is multiplied by the volume
+    nIndexMax = DIMSIZ( sDim.SalesPriceMeasures );
+    nIndex    = 1;
+    WHILE( nIndex <= nIndexMax );
+        sPriceMeasure = ElementName( sDim.SalesPriceMeasures, sDim.SalesPriceMeasures, nIndex );
+        sSalesMeasure = ATTRS( sDim.SalesPriceMeasures, sPriceMeasure, 'Sales Cube Measure' );
+        IF( sSalesMeasure @<> '' );
+            IF( DIMIX( sDim.SalesMeasures, sSalesMeasure ) > 0 );
+                nPrice = CellGetN( sCube.SalesPrice, vScenario, vPeriod, 'Final', vPlant, vCountry, sSalesChannel, vProduct, vMaterialPriceGroup, sPriceMeasure );
+                CellIncrementN( nPrice * Volume,
+                                sCube,
+                                vScenario,
+                                vPeriod,
+                                sSourceTarget,
+                                vPlant,
+                                vCountry,
+                                vCustomer,
+                                sSalesChannel,
+                                vProduct,
+                                vMaterialPriceGroup,
+                                sPriceCurrency,
+                                sReportingCurrency,
+                                sSalesMeasure
+                              );
+            ELSE;
+                ItemReject( Expand( 'The Sales Price Measure %sPriceMeasure% has an invalid Sales Cube Measure attribute: %sSalesMeasure%' ) );
+            ENDIF;
+        ENDIF;
+        nIndex = nIndex + 1;
+    END;
+ENDIF;
+#EndRegion
+#==================================
+
+
+#=====TRANSFER COST OF SALES=====
+#Region
+nSalesCost    = CellGetN( sCube.SalesCost, vScenario, vPeriod, 'Final', vPlant, vProduct, 'Standard Cost' );
+sUnitCurrency = CellGetS( sCube.SalesCost, vScenario, vPeriod, 'Value', vPlant, vProduct, 'ZTPB - Currency' );
+
+#--20240823-CJC-Without a ZTPB currency the cost is not transferred
+IF( sUnitCurrency @<> '' );
+    CellIncrementN( nSalesCost * Volume,
+                    sCube,
+                    vScenario,
+                    vPeriod,
+                    sSourceTarget,
+                    vPlant,
+                    vCountry,
+                    vCustomer,
+                    sSalesChannel,
+                    vProduct,
+                    vMaterialPriceGroup,
+                    sUnitCurrency,
+                    sReportingCurrency,
+                    'Cost of Sales'
+                  );
+ENDIF;
+#EndRegion
+#================================
+
+
+#=====TRANSFER COST OF SALES AT LOOK THROUGH=====
+#Region
+#--Each Total AGI Cost component is converted to EUR (group currency) with the Planning Rate and summed
+sLocalCurrency = ATTRS( sDim.Plant, vPlant, 'Currency' );
+IF( sLocalCurrency @= '' );
+    ItemReject( Expand( 'The Plant %vPlant% does not have a Currency assigned' ) );
+ENDIF;
+
+nValueLT  = 0;
+nIndexMax = ELCOMPN( sDim.SalesCostMeasures, 'Total AGI Cost' );
+nIndex    = 1;
+WHILE( nIndex <= nIndexMax );
+    sLTCost                = ELCOMP( sDim.SalesCostMeasures, 'Total AGI Cost', nIndex );
+    sTransactionCurrencyLT = CellGetS( sCube.SalesCost, vScenario, vPeriod, 'Value', vPlant, vProduct, sLTCost | ' - Currency' );
+    nLTCost                = CellGetN( sCube.SalesCost, vScenario, vPeriod, 'Final', vPlant, vProduct, sLTCost );
+
+    IF( sTransactionCurrencyLT @<> '' );
+        IF( DIMIX( sDim.ReportingCurrency, sGroupCurrency ) > 0 );
+            #--EUR is a reporting currency: direct rate
+            nExchangeRate = CellGetN( sCube.ExchangeRate, vScenario, vPeriod, sTransactionCurrencyLT, sGroupCurrency, 'Planning Rate' );
+        ELSEIF( DIMIX( sDim.ReportingCurrency, sTransactionCurrencyLT ) > 0 );
+            #--The cost currency is a reporting currency: inverse rate
+            nExchangeRate = 1 \ CellGetN( sCube.ExchangeRate, vScenario, vPeriod, sGroupCurrency, sTransactionCurrencyLT, 'Planning Rate' );
+        ELSE;
+            #--Through EUR
+            nExchangeRate = CellGetN( sCube.ExchangeRate, vScenario, vPeriod, sTransactionCurrencyLT, 'EUR', 'Planning Rate' ) * ( 1 \ CellGetN( sCube.ExchangeRate, vScenario, vPeriod, sLocalCurrency, 'EUR', 'Planning Rate' ) );
+        ENDIF;
+        nValueLT = nValueLT + nLTCost * nExchangeRate;
+    ENDIF;
+
+    nIndex = nIndex + 1;
+END;
+
+CellIncrementN( nValueLT * Volume,
+                sCube,
+                vScenario,
+                vPeriod,
+                sSourceTarget,
+                vPlant,
+                vCountry,
+                vCustomer,
+                sSalesChannel,
+                vProduct,
+                vMaterialPriceGroup,
+                sGroupCurrency,
+                sReportingCurrency,
+                'Cost of Sales at Look Through'
+              );
+#EndRegion
+#================================================
+
+#SECTION Epilog
+
+#=====CLEAN UP DATA SOURCE=====
+#Region
+IF( ViewExists( sCube.SalesVolume, sView ) = 1 );
+    nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                    'pCube',          sCube.SalesVolume,
+                                    'pName',          sView,
+                                    'pCreateDestroy', 'D'
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Unable to clean up the data source. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====CUBE LOGGING=====
+#Region
+#--Turn logging back on, only if it was on
+IF( nLogging <> 0 );
+    CubeSetLogChanges( sCube, 1 );
+ENDIF;
+#EndRegion
+#======================
+
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;
+
+#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+IF( nRecordCount = 0 & nProcessQuit = 0 );
+    sProcessQuit = Expand( 'No Sales Volume found for %pPeriod%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    nErrorCount  = nErrorCount + 1;
+    nProcessQuit = 1;
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    IF( sProcessQuit @= '' );
+        sProcessQuit = 'Errors encountered during execution';
+        sBodyText    = 'Errors encountered during execution. See the attached error file';
+    ELSE;
+        sBodyText    = Expand( 'Process Failed - %sProcessQuit%' );
+    ENDIF;
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         sBodyText,
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nProcessQuit <> 0 );
+    sStatus = Expand( 'Failed - %sProcessQuit%' );
+ELSEIF( nErrorCount <> 0 );
+    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';
+ELSE;
+    sStatus = 'Completed: ' | NumberToString( nRecordCount );
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError',   nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+#Region
+IF( nProcessQuit <> 0 );
+    IF( nRollbackOnError = 1 );
+        ProcessError();
+    ELSE;
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================================

@@ -313,6 +313,25 @@ async def cell_value(c: Tm1Client, cube: str, dims: list[str], coords: list[str]
     return cells[0].value if cells else None
 
 
+async def string_cells(c: Tm1Client, cube: str, dims: list[str], *, limit: int = 5000) -> list[str]:
+    """Distinct non-empty string values in a (small, control) cube, such as the drill names in }CubeDrill_."""
+    if not dims:
+        return []
+    esc = lambda s: s.replace("]", "]]")  # noqa: E731
+    sets = [f"{{[{esc(d)}].[{esc(d)}].Members}}" for d in dims]
+    rows = " * ".join(sets[:-1]) if len(sets) > 1 else None
+    mdx = f"SELECT NON EMPTY {sets[-1]} ON 0" + (f", NON EMPTY {rows} ON 1" if rows else "") + \
+        f" FROM [{esc(cube)}]"
+    out: list[str] = []
+    for cell in await c.mdx(mdx):
+        v = cell.value
+        if isinstance(v, str) and v.strip() and v not in out:
+            out.append(v.strip())
+            if len(out) >= limit:
+                break
+    return out
+
+
 def redacted(d: dict[str, Any]) -> dict[str, Any]:
     """A copy safe to show: any key with 'password' in it is masked."""
     out = {}

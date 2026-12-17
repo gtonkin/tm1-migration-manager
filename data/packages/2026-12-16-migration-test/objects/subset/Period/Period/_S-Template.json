@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Period␟Period␟_S-Template",
+ "body": {
+  "Dimension": "Period",
+  "Hierarchy": "Period",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "2024-JUL"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:32:28Z",
+  "member_limit": 200
+ }
+}

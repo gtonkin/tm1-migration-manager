@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Customer␟Customer␟}Drill_Income Statement to Sales",
+ "body": {
+  "Dimension": "Customer",
+  "Hierarchy": "Customer",
+  "Name": "}Drill_Income Statement to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Customers"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:43:38Z",
+  "member_limit": 200
+ }
+}

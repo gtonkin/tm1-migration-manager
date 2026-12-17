@@ -1,0 +1,13 @@
+{
+ "ref": "rules:_S-Process Log",
+ "body": {
+  "Cube": "_S-Process Log",
+  "Rules": "SKIPCHECK;\n\n['Time Start']=S:\nIF(['Time Val Start']=0,\n'',\nCONTINUE);\n\n[{'Time End','Time Elapsed'}]=S:\nIF(['Time Val End']=0,\n'',\nCONTINUE);\n\n['Time Start']=S:TIMST(['Time Val Start'],'\\Y-\\m-\\d \\h:\\i:\\s');\n['Time End']=S:TIMST(['Time Val End'],'\\Y-\\m-\\d \\h:\\i:\\s');\n['Time Elapsed']=S:TIMST(['Time Val Elapsed'],'\\h:\\i:\\s');\n\nFEEDERS;"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T15:03:08.878Z",
+  "LastDataUpdate": "2026-12-15T15:03:08.878Z",
+  "retrieved_at": "2026-12-15T15:20:38Z"
+ },
+ "text": "SKIPCHECK;\n\n['Time Start']=S:\nIF(['Time Val Start']=0,\n'',\nCONTINUE);\n\n[{'Time End','Time Elapsed'}]=S:\nIF(['Time Val End']=0,\n'',\nCONTINUE);\n\n['Time Start']=S:TIMST(['Time Val Start'],'\\Y-\\m-\\d \\h:\\i:\\s');\n['Time End']=S:TIMST(['Time Val End'],'\\Y-\\m-\\d \\h:\\i:\\s');\n['Time Elapsed']=S:TIMST(['Time Val Elapsed'],'\\h:\\i:\\s');\n\nFEEDERS;"
+}

@@ -1,0 +1,37 @@
+{
+ "ref": "dim:Material Price Group",
+ "body": {
+  "Name": "Material Price Group",
+  "Hierarchies": {
+   "Material Price Group": {
+    "Attributes": {
+     "Caption": "Alias"
+    },
+    "Elements": {
+     "Total Material Price Groups": "Consolidated",
+     "Z1": "Numeric",
+     "Z2": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Material Price Groups": {
+      "Caption": "Total Material Price Groups"
+     },
+     "Z1": {
+      "Caption": "Z1-Tender"
+     },
+     "Z2": {
+      "Caption": "Z2-Retail"
+     }
+    },
+    "Edges": {
+     "Total Material Price Groups\tZ1": 1,
+     "Total Material Price Groups\tZ2": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T14:34:45Z",
+  "member_limit": 200
+ }
+}

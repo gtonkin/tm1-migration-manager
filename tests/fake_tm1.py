@@ -86,6 +86,7 @@ class FakeTm1:
     def __init__(self, m: dict[str, Any]) -> None:
         self.m = m
         self.calls: list[str] = []
+        self.writes: list[tuple[str, str, Any]] = []  # (method, path, body) of every write
 
     def transport(self) -> httpx.MockTransport:
         return httpx.MockTransport(self.handle)
@@ -104,6 +105,10 @@ class FakeTm1:
         p = unquote(p) if "(" not in p else p
         q = unquote(q)
         try:
+            if req.method in ("POST", "PATCH", "DELETE") and p != "ExecuteMDX" and not p.startswith("Cellsets("):
+                body = json.loads(req.content) if req.content else None
+                self.writes.append((req.method, p, body))
+                return self.write(req.method, p, body)
             return self.route(req.method, p, q, req)
         except KeyError as exc:
             return httpx.Response(404, json={"error": {"message": f"not found: {exc}"}})
@@ -135,6 +140,11 @@ class FakeTm1:
             return self.ok([{"Name": n} for n in m["chores"]])
         if p == "ExecuteMDX" and method == "POST":
             mdx = json.loads(req.content)["MDX"]
+            if "NON EMPTY" in mdx:  # a whole small cube: every stored string value
+                cube = re.search(r"FROM \[([^\]]+)\]", mdx).group(1)
+                vals = [v for (cn, _), v in m["cells"].items() if cn == cube]
+                return httpx.Response(201, json={"ID": "cs2", "Axes": [{"Tuples": [{"Members": [{"Name": "x"}]}]}],
+                                                 "Cells": [{"Ordinal": i, "Value": v} for i, v in enumerate(vals)]})
             names = re.findall(r"\[([^\]]+)\]", mdx)
             cube = re.search(r"FROM \[([^\]]+)\]", mdx).group(1)
             members = [names[i] for i in range(2, len(names), 3) if names[i] != cube]
@@ -143,6 +153,10 @@ class FakeTm1:
                                              "Cells": [{"Ordinal": 0, "Value": val}]})
         if p.startswith("Cellsets("):
             return httpx.Response(204)
+        mm = re.match(r"Cubes\('(.+?)'\)/Views\('(.+?)'\)$", p)
+        if mm:
+            one = next(v for v in m["views"].get(_key(mm.group(1)), []) if v["Name"] == _key(mm.group(2)))
+            return httpx.Response(200, json=one)
         mm = re.match(r"Cubes\('(.+?)'\)(/Views)?$", p)
         if mm:
             cname = _key(mm.group(1))
@@ -195,6 +209,128 @@ class FakeTm1:
         if mm:
             return httpx.Response(200, json=m["chores"][_key(mm.group(1))])
         return httpx.Response(404, json={"error": {"message": f"no route for {p}"}})
+
+    def write(self, method: str, p: str, b: Any) -> httpx.Response:
+        """Enough of TM1's writes for the deploy tests; the model changes so a re-compare sees the result."""
+        m = self.m
+        exists = httpx.Response(400, json={"error": {"message": "Object already exists"}})
+        done = httpx.Response(201, json={})
+        if p == "Dimensions" and method == "POST":
+            if b["Name"] in m["dims"]:
+                return exists
+            m["dims"][b["Name"]] = {h["Name"]: {"elements": {}, "edges": [], "attrs": {}, "values": {}, "subsets": []}
+                                    for h in b["Hierarchies"]}
+            return done
+        mm = re.match(r"Dimensions\('(.+?)'\)/Hierarchies(?:\('(.+?)'\)(/.*)?)?$", p)
+        if mm:
+            d = m["dims"][_key(mm.group(1))]
+            if mm.group(2) is None:
+                d.setdefault(b["Name"], {"elements": {}, "edges": [], "attrs": {}, "values": {}, "subsets": []})
+                return done
+            h = d[_key(mm.group(2))]
+            sub = mm.group(3) or ""
+            if isinstance(b, list):  # a batch: TM1 applies all or refuses all
+                if sub == "/Elements" and any(x["Name"] in h["elements"] for x in b):
+                    return exists
+                if sub == "/ElementAttributes" and (not h["elements"] or any(x["Name"] == "Broken" for x in b)):
+                    return httpx.Response(400, json={"error": {"message": "batch refused"}})
+                for x in b:
+                    self.write(method, p, x)
+                return done
+            if sub == "/Elements":
+                if b["Name"] in h["elements"]:
+                    return exists
+                h["elements"][b["Name"]] = b["Type"]
+                return done
+            if sub == "/Edges":
+                h["edges"].append([b["ParentName"], b["ComponentName"], b["Weight"]])
+                return done
+            if sub == "/ElementAttributes":
+                if not h["elements"]:
+                    return httpx.Response(400, json={"error": {"message": "Cannot create element attribute for an "
+                                                                          "empty dimension."}})
+                if b["Name"] == "Broken":
+                    return httpx.Response(400, json={"error": {"message": "bad attribute"}})
+                h["attrs"][b["Name"]] = b["Type"]
+                return done
+            if sub == "/Subsets" and method == "POST":
+                if any(x["Name"].lower() == b["Name"].lower() for x in h["subsets"]):
+                    return httpx.Response(400, json={"error": {"message": f'A subset with Name "{b["Name"]}" '
+                                                                          'already exists.'}})
+                h["subsets"].append({"Name": b["Name"], "Expression": b.get("Expression", ""),
+                                     "Elements": [{"Name": re.findall(r"Elements\('(.+?)'\)", e)[0]}
+                                                  for e in b.get("Elements@odata.bind", [])]})
+                return done
+            ms = re.match(r"/Subsets\('(.+?)'\)(/Elements/\$ref)?$", sub)
+            if ms:
+                one = next(x for x in h["subsets"] if x["Name"] == _key(ms.group(1)))
+                if ms.group(2):
+                    one["Elements"] = []
+                    return httpx.Response(204)
+                if "Expression" in b:
+                    one["Expression"] = b["Expression"]
+                if "Elements@odata.bind" in b:
+                    one["Elements"] = [{"Name": re.findall(r"Elements\('(.+?)'\)", e)[0]}
+                                       for e in b["Elements@odata.bind"]]
+                return httpx.Response(204)
+        if p == "Cubes" and method == "POST":
+            if b["Name"] in m["cubes"]:
+                return exists
+            m["cubes"][b["Name"]] = {"dims": [re.findall(r"'(.+)'", d)[0] for d in b["Dimensions@odata.bind"]],
+                                     "rules": ""}
+            return done
+        mm = re.match(r"Cubes\('(.+?)'\)(?:/Views(?:\('(.+?)'\))?|/tm1\.Update)?$", p)
+        if mm:
+            cname = _key(mm.group(1))
+            if p.endswith("tm1.Update"):
+                attr_dim = cname.replace("}ElementAttributes_", "")
+                if any(u["Value"] == "BAD" for u in b):
+                    return httpx.Response(400, json={"error": {"message": "StringCellUpdateError"}})
+                for u in b:
+                    e, a = (re.findall(r"Elements\('(.+?)'\)", t)[0] for t in u["Cells"][0]["Tuple@odata.bind"])
+                    m["dims"][attr_dim][attr_dim]["values"].setdefault(e, {})[a] = u["Value"]
+                return httpx.Response(204)
+            if "/Views" not in p:
+                m["cubes"][cname]["rules"] = b["Rules"].replace("\r\n", "\n")
+                return httpx.Response(204)
+            views = m["views"].setdefault(cname, [])
+            if any("Selected@odata.bind" not in t for t in b.get("Titles") or []):
+                return httpx.Response(400, json={"error": {"message": "Selected element was not specified on "
+                                                                      "Title axis subset."}})
+            if mm.group(2) is None:
+                views.append(b)
+                return done
+            vname = _key(mm.group(2))
+            if method == "DELETE":
+                m["views"][cname] = [v for v in views if v["Name"] != vname]
+                return httpx.Response(204)
+            one = next(v for v in views if v["Name"] == vname)
+            one.update(b)
+            return httpx.Response(204)
+        if p == "Processes" and method == "POST":
+            m["processes"][b["Name"]] = b
+            return done
+        mm = re.match(r"Processes\('(.+?)'\)(/tm1\.Compile)?$", p)
+        if mm:
+            if mm.group(2):
+                return httpx.Response(200, json={"value": []})
+            m["processes"][_key(mm.group(1))].update(b)
+            return httpx.Response(204)
+        if p == "Chores" and method == "POST":
+            m["chores"][b["Name"]] = {**b, "Tasks": [{"Process": {"Name": re.findall(r"'(.+)'", t["Process@odata.bind"])[0]},
+                                                       "Parameters": t["Parameters"]} for t in b["Tasks"]]}
+            return done
+        mm = re.match(r"Chores\('(.+?)'\)(/tm1\.Deactivate)?$", p)
+        if mm:
+            name = _key(mm.group(1))
+            if name not in m["chores"]:
+                return httpx.Response(404, json={"error": {"message": "no chore"}})
+            if mm.group(2):
+                m["chores"][name]["Active"] = False
+            else:
+                del m["chores"][name]
+            return httpx.Response(204)
+        return httpx.Response(404, json={"error": {"message": f"no write route for {method} {p}"}})
 
     @staticmethod
     def ok(rows: list[Any]) -> httpx.Response:

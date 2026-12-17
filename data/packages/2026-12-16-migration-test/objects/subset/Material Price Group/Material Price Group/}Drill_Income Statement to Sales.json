@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Material Price Group␟Material Price Group␟}Drill_Income Statement to Sales",
+ "body": {
+  "Dimension": "Material Price Group",
+  "Hierarchy": "Material Price Group",
+  "Name": "}Drill_Income Statement to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Material Price Groups"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:43:57Z",
+  "member_limit": 200
+ }
+}

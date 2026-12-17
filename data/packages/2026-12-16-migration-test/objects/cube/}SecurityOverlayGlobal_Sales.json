@@ -1,0 +1,17 @@
+{
+ "ref": "cube:}SecurityOverlayGlobal_Sales",
+ "body": {
+  "Name": "}SecurityOverlayGlobal_Sales",
+  "Dimensions": [
+   "Scenario",
+   "Period",
+   "Sales Measures",
+   "}SecurityOverlay"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-12-15T14:47:49.339Z",
+  "LastDataUpdate": "2026-12-15T14:47:49.339Z",
+  "retrieved_at": "2026-12-16T07:39:08Z"
+ }
+}

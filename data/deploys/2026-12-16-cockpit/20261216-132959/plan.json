@@ -1,0 +1,1214 @@
+{
+ "package": "Cockpit",
+ "target": "Migration / Migration",
+ "version": "12.6.6",
+ "run_id": "20261216-132959",
+ "source": "Aspen AHC DEV / AHC Commercial",
+ "user": "georg",
+ "started": "2026-12-16T13:29:53Z",
+ "finished": "2026-12-16T13:29:59Z",
+ "cancelled": false,
+ "items": [
+  {
+   "item": "dim:_S-Cockpit Items",
+   "label": "_S-Cockpit Items",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-Cockpit Measures",
+   "label": "_S-Cockpit Measures",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:_S-User Preferences",
+   "label": "_S-User Preferences",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 33,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:Period Daily",
+   "label": "Period Daily",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Cockpit Items",
+   "label": "}ElementAttributes__S-Cockpit Items",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-Cockpit Measures",
+   "label": "}ElementAttributes__S-Cockpit Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes__S-User Preferences",
+   "label": "}ElementAttributes__S-User Preferences",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 2,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "dim:}ElementAttributes_Period Daily",
+   "label": "}ElementAttributes_Period Daily",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "subset:_S-User Preferences␟_S-User Preferences␟Default",
+   "label": "_S-User Preferences / Default",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 6,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "subset:}Clients␟}Clients␟Default",
+   "label": "}Clients / Default",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 6,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-Cockpit",
+   "label": "_S-Cockpit",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:_S-User Preferences",
+   "label": "_S-User Preferences",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}CubeDrill__S-User Preferences",
+   "label": "}CubeDrill__S-User Preferences",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Needs Dimension }CubeDrillString, which is not on the Target; TM1 makes it itself, so create it there first",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Cockpit Items",
+   "label": "}ElementAttributes__S-Cockpit Items",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-Cockpit Measures",
+   "label": "}ElementAttributes__S-Cockpit Measures",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes__S-User Preferences",
+   "label": "}ElementAttributes__S-User Preferences",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Created by TM1 with the dimension's first attribute",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 7,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}ElementAttributes_Period Daily",
+   "label": "}ElementAttributes_Period Daily",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "cube:}PickList__S-User Preferences",
+   "label": "}PickList__S-User Preferences",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 8,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "view:_S-Cockpit␟Default",
+   "label": "_S-Cockpit / Default",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "view:_S-User Preferences␟Default",
+   "label": "_S-User Preferences / Default",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 25,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:_S-System-File Sizes",
+   "label": "_S-System-File Sizes",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [
+    "v12: ExecuteCommand is not supported on v12 (1 use: Prolog line 12): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+   ],
+   "result": {
+    "status": "New",
+    "plus": 104,
+    "minus": 0,
+    "action": "Add",
+    "findings": [
+     {
+      "level": "warning",
+      "text": "v12: ExecuteCommand is not supported on v12 (1 use: Prolog line 12): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+     }
+    ]
+   }
+  },
+  {
+   "item": "process:_S-System-Find String in DB Files",
+   "label": "_S-System-Find String in DB Files",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [
+    "v12: ExecuteCommand is not supported on v12 (1 use: Prolog line 26): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+   ],
+   "result": {
+    "status": "New",
+    "plus": 48,
+    "minus": 0,
+    "action": "Add",
+    "findings": [
+     {
+      "level": "warning",
+      "text": "v12: ExecuteCommand is not supported on v12 (1 use: Prolog line 26): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+     }
+    ]
+   }
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data",
+   "label": "D-_S-Cockpit-Populate Daily Data",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "label": "D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "action": "Skip",
+   "status": "skip",
+   "reason": "Same on the Target",
+   "findings": [],
+   "result": {
+    "status": "Same",
+    "plus": 0,
+    "minus": 0,
+    "action": "Skip",
+    "findings": []
+   }
+  },
+  {
+   "item": "process:}Drill_Drill To Find String",
+   "label": "}Drill_Drill To Find String",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 64,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "rules:}CubeDrill__S-User Preferences",
+   "label": "}CubeDrill__S-User Preferences",
+   "action": "Add",
+   "status": "skip",
+   "reason": "Needs Cube }CubeDrill__S-User Preferences, which is not on the Target and is not being deployed (Needs Dimension }CubeDrillString, which is not on the Target; TM1 makes it itself, so create it there first)",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 1,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  },
+  {
+   "item": "rules:}PickList__S-User Preferences",
+   "label": "}PickList__S-User Preferences",
+   "action": "Add",
+   "status": "done",
+   "reason": "",
+   "findings": [],
+   "result": {
+    "status": "New",
+    "plus": 3,
+    "minus": 0,
+    "action": "Add",
+    "findings": []
+   }
+  }
+ ],
+ "steps": [
+  {
+   "item": "dim:_S-User Preferences",
+   "what": "Create dimension _S-User Preferences",
+   "method": "POST",
+   "path": "Dimensions",
+   "body": {
+    "Name": "_S-User Preferences",
+    "Hierarchies": [
+     {
+      "Name": "_S-User Preferences"
+     }
+    ]
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:53Z",
+   "ms": 516,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-User Preferences",
+   "what": "Add 25 member(s) to _S-User Preferences:_S-User Preferences: Period (String), Cost Centre (String), Expense Account (String), Product (String), General Ledger Account (String) and 20 more",
+   "method": "POST",
+   "path": "Dimensions('_S-User%20Preferences')/Hierarchies('_S-User%20Preferences')/Elements",
+   "body": [
+    {
+     "Name": "Period",
+     "Type": "String"
+    },
+    {
+     "Name": "Cost Centre",
+     "Type": "String"
+    },
+    {
+     "Name": "Expense Account",
+     "Type": "String"
+    },
+    {
+     "Name": "Product",
+     "Type": "String"
+    },
+    {
+     "Name": "General Ledger Account",
+     "Type": "String"
+    },
+    {
+     "Name": "Company Code",
+     "Type": "String"
+    },
+    {
+     "Name": "Company Code - Search",
+     "Type": "String"
+    },
+    {
+     "Name": "Vendor",
+     "Type": "String"
+    },
+    {
+     "Name": "Customer",
+     "Type": "String"
+    },
+    {
+     "Name": "Plant - Company Code",
+     "Type": "String"
+    },
+    {
+     "Name": "Plant - Plant",
+     "Type": "String"
+    },
+    {
+     "Name": "Groups - Company Code",
+     "Type": "String"
+    },
+    {
+     "Name": "Groups - Plants",
+     "Type": "String"
+    },
+    {
+     "Name": "Free text search",
+     "Type": "String"
+    },
+    {
+     "Name": "Transaction Currency",
+     "Type": "String"
+    },
+    {
+     "Name": "Accrual Account",
+     "Type": "String"
+    },
+    {
+     "Name": "File Size Folder",
+     "Type": "String"
+    },
+    {
+     "Name": "}Dimensions",
+     "Type": "String"
+    },
+    {
+     "Name": "Process - Search",
+     "Type": "String"
+    },
+    {
+     "Name": "Cube - Search",
+     "Type": "String"
+    },
+    {
+     "Name": "_S-Change Control-Requested By",
+     "Type": "String"
+    },
+    {
+     "Name": "_S-Change Control-Object Type",
+     "Type": "String"
+    },
+    {
+     "Name": "_S-Change Control-Object Name",
+     "Type": "String"
+    },
+    {
+     "Name": "_S-Change Control-Changed By",
+     "Type": "String"
+    },
+    {
+     "Name": "_S-Change Control-Notes",
+     "Type": "String"
+    }
+   ],
+   "needs": [],
+   "group": "",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:53Z",
+   "ms": 453,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-User Preferences",
+   "what": "Add 1 attribute(s) to _S-User Preferences: Picklist (String)",
+   "method": "POST",
+   "path": "Dimensions('_S-User%20Preferences')/Hierarchies('_S-User%20Preferences')/ElementAttributes",
+   "body": [
+    {
+     "Name": "Picklist",
+     "Type": "String"
+    }
+   ],
+   "needs": [],
+   "group": "dim:_S-User Preferences#attrs",
+   "ok_if_exists": true,
+   "ok_if_missing": false,
+   "one_by_one": true,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:54Z",
+   "ms": 562,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "dim:_S-User Preferences",
+   "what": "Write 6 attribute value(s) of _S-User Preferences",
+   "method": "POST",
+   "path": "Cubes('%7DElementAttributes__S-User%20Preferences')/tm1.Update",
+   "body": [
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Elements('Company Code')",
+        "Dimensions('}ElementAttributes__S-User Preferences')/Hierarchies('}ElementAttributes__S-User Preferences')/Elements('Picklist')"
+       ]
+      }
+     ],
+     "Value": "Subset:Company Code:_S-User Preferences"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Elements('Plant - Company Code')",
+        "Dimensions('}ElementAttributes__S-User Preferences')/Hierarchies('}ElementAttributes__S-User Preferences')/Elements('Picklist')"
+       ]
+      }
+     ],
+     "Value": "Subset:Plant and Company Code:Total Company Codes"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Elements('Groups - Company Code')",
+        "Dimensions('}ElementAttributes__S-User Preferences')/Hierarchies('}ElementAttributes__S-User Preferences')/Elements('Picklist')"
+       ]
+      }
+     ],
+     "Value": "Subset:}Groups:_S-Company Groups"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Elements('Groups - Plants')",
+        "Dimensions('}ElementAttributes__S-User Preferences')/Hierarchies('}ElementAttributes__S-User Preferences')/Elements('Picklist')"
+       ]
+      }
+     ],
+     "Value": "Subset:}Groups:_S-Plant Groups"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Elements('Transaction Currency')",
+        "Dimensions('}ElementAttributes__S-User Preferences')/Hierarchies('}ElementAttributes__S-User Preferences')/Elements('Picklist')"
+       ]
+      }
+     ],
+     "Value": "Subset:Transaction Currency:_S-All N-Description"
+    },
+    {
+     "Cells": [
+      {
+       "Tuple@odata.bind": [
+        "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Elements('Accrual Account')",
+        "Dimensions('}ElementAttributes__S-User Preferences')/Hierarchies('}ElementAttributes__S-User Preferences')/Elements('Picklist')"
+       ]
+      }
+     ],
+     "Value": "Subset:Accrual Account:_S-All N-Caption"
+    }
+   ],
+   "needs": [
+    "dim:_S-User Preferences#attrs"
+   ],
+   "group": "dim:_S-User Preferences#values",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": true,
+   "at": "2026-12-16T13:29:54Z",
+   "ms": 233,
+   "code": 204,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "subset:_S-User Preferences␟_S-User Preferences␟Default",
+   "what": "Create dynamic subset _S-User Preferences:_S-User Preferences:Default",
+   "method": "POST",
+   "path": "Dimensions('_S-User%20Preferences')/Hierarchies('_S-User%20Preferences')/Subsets",
+   "body": {
+    "Name": "Default",
+    "Expression": "{TM1SUBSETALL( [_S-User Preferences] )}"
+   },
+   "needs": [
+    "dim:_S-User Preferences"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Dimensions('_S-User%20Preferences')/Hierarchies('_S-User%20Preferences')/Subsets('Default')",
+     "body": {
+      "Expression": "{TM1SUBSETALL( [_S-User Preferences] )}"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:55Z",
+   "ms": 469,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "subset:}Clients␟}Clients␟Default",
+   "what": "Create dynamic subset }Clients:}Clients:Default",
+   "method": "POST",
+   "path": "Dimensions('%7DClients')/Hierarchies('%7DClients')/Subsets",
+   "body": {
+    "Name": "Default",
+    "Expression": "{TM1SUBSETALL( [}Clients] )}"
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Dimensions('%7DClients')/Hierarchies('%7DClients')/Subsets('Default')",
+     "body": {
+      "Expression": "{TM1SUBSETALL( [}Clients] )}"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:55Z",
+   "ms": 452,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "cube:_S-User Preferences",
+   "what": "Create cube _S-User Preferences (2 dimensions)",
+   "method": "POST",
+   "path": "Cubes",
+   "body": {
+    "Name": "_S-User Preferences",
+    "Dimensions@odata.bind": [
+     "Dimensions('}Clients')",
+     "Dimensions('_S-User Preferences')"
+    ]
+   },
+   "needs": [
+    "dim:_S-User Preferences"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "the cube already exists on the Target and is never recreated; left as it is",
+   "split": false,
+   "at": "2026-12-16T13:29:56Z",
+   "ms": 437,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "cube:}PickList__S-User Preferences",
+   "what": "Create cube }PickList__S-User Preferences (3 dimensions)",
+   "method": "POST",
+   "path": "Cubes",
+   "body": {
+    "Name": "}PickList__S-User Preferences",
+    "Dimensions@odata.bind": [
+     "Dimensions('}Clients')",
+     "Dimensions('_S-User Preferences')",
+     "Dimensions('}PickList')"
+    ]
+   },
+   "needs": [
+    "dim:_S-User Preferences"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "the cube already exists on the Target and is never recreated; left as it is",
+   "split": false,
+   "at": "2026-12-16T13:29:56Z",
+   "ms": 422,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "view:_S-User Preferences␟Default",
+   "what": "Create Native view _S-User Preferences:Default",
+   "method": "POST",
+   "path": "Cubes('_S-User%20Preferences')/Views",
+   "body": {
+    "@odata.type": "#ibm.tm1.api.v1.NativeView",
+    "Name": "Default",
+    "Columns": [
+     {
+      "Subset@odata.bind": "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Subsets('Default')"
+     }
+    ],
+    "Rows": [
+     {
+      "Subset@odata.bind": "Dimensions('}Clients')/Hierarchies('}Clients')/Subsets('Default')"
+     }
+    ],
+    "Titles": [],
+    "SuppressEmptyColumns": false,
+    "SuppressEmptyRows": false,
+    "FormatString": "0.00"
+   },
+   "needs": [
+    "cube:_S-User Preferences",
+    "subset:_S-User Preferences␟_S-User Preferences␟Default",
+    "subset:}Clients␟}Clients␟Default"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Cubes('_S-User%20Preferences')/Views('Default')",
+     "body": {
+      "Name": "Default",
+      "Columns": [
+       {
+        "Subset@odata.bind": "Dimensions('_S-User Preferences')/Hierarchies('_S-User Preferences')/Subsets('Default')"
+       }
+      ],
+      "Rows": [
+       {
+        "Subset@odata.bind": "Dimensions('}Clients')/Hierarchies('}Clients')/Subsets('Default')"
+       }
+      ],
+      "Titles": [],
+      "SuppressEmptyColumns": false,
+      "SuppressEmptyRows": false,
+      "FormatString": "0.00"
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:56Z",
+   "ms": 437,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-File Sizes",
+   "what": "Create process _S-System-File Sizes",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "_S-System-File Sizes",
+    "PrologProcedure": "\r\nnRecordCount = 0;\r\nsSourceFile = 'files.csv';\r\nsFileSizeFolder = CellGetS( '_S-User Preferences', TM1User(), 'File Size Folder' );\r\n\r\nDimensionDeleteAllElements( '_S-File Size Files' );\r\n\r\nIF(FileExists( sSourceFile ) = 1);\r\n    ASCIIDelete( sSourceFile );\r\nENDIF;\r\n\r\nExecuteCommand( 'cmd /c powershell .\\GetFileSizes.ps1 -folderPath ''' | sFileSizeFolder | '''', 1 );\r\n\r\n#=====CUBE LOGGING=====\r\n#--Turn Logging off\r\nCELLPUTS('NO','}CubeProperties', '_S-File Size', 'LOGGING');\r\n#========================",
+    "MetadataProcedure": "sPreviousParent = '';\r\n\r\n#=====UNPACK AND BUILD PATH=====\r\nnDelimiter = SCAN('\\', vFolder);\r\nWHILE( nDelimiter > 0 );\r\n\r\n     sComponent=SUBST(vFolder, 1, nDelimiter);\r\n     sParent = sPreviousParent | sComponent;\r\n\r\n     # IF( vFolder @<> '.\\');\r\n             DimensionElementInsert( '_S-File Size Files', '', sParent, 'C' );\r\n\r\n             IF(sPreviousParent @<> '');\r\n                 DimensionElementComponentAdd( '_S-File Size Files', sPreviousParent, sParent, 1 );\r\n             ENDIF;\r\n     # ENDIF;\r\n\r\n     vFolder=DELET( vFolder, 1, nDelimiter );\r\n\r\n     nDelimiter = SCAN('\\', vFolder);\r\n     sPreviousParent = sParent;\r\nEND;\r\n\r\n#--Add Leaf level files and link to folder\r\nDimensionElementInsert( '_S-File Size Files', '', sParent | vFile, 'N' );\r\nDimensionElementComponentAdd( '_S-File Size Files', sParent, sParent | vFile, 1 );\r\n\r\nnRecordCount = nRecordCount + 1;\r\n#==========================",
+    "DataProcedure": "\r\n#=====UPDATE CUBE=====\r\n#--Write File Size to leaf element\r\nCellPutN( Numbr(vSize), '_S-File Size', vFolder | vFile, 'Size' );\r\n#=====================",
+    "EpilogProcedure": "\r\n#=====CUBE LOGGING=====\r\n#--Turn Logging off\r\nCELLPUTS('YES','}CubeProperties', '_S-File Size', 'LOGGING');\r\n#========================",
+    "DataSource": {
+     "Type": "ASCII",
+     "asciiDecimalSeparator": ".",
+     "asciiDelimiterChar": ",",
+     "asciiDelimiterType": "Character",
+     "asciiHeaderRecords": 1,
+     "asciiQuoteCharacter": "\"",
+     "asciiThousandSeparator": ",",
+     "dataSourceNameForClient": ".\\files.csv",
+     "dataSourceNameForServer": ".\\files.csv"
+    },
+    "Parameters": [],
+    "Variables": [
+     {
+      "Name": "vFolder",
+      "Type": "String",
+      "Position": 1,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vFile",
+      "Type": "String",
+      "Position": 2,
+      "StartByte": 0,
+      "EndByte": 0
+     },
+     {
+      "Name": "vSize",
+      "Type": "String",
+      "Position": 3,
+      "StartByte": 0,
+      "EndByte": 0
+     }
+    ],
+    "HasSecurityAccess": false
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('_S-System-File%20Sizes')",
+     "body": {
+      "Name": "_S-System-File Sizes",
+      "PrologProcedure": "\r\nnRecordCount = 0;\r\nsSourceFile = 'files.csv';\r\nsFileSizeFolder = CellGetS( '_S-User Preferences', TM1User(), 'File Size Folder' );\r\n\r\nDimensionDeleteAllElements( '_S-File Size Files' );\r\n\r\nIF(FileExists( sSourceFile ) = 1);\r\n    ASCIIDelete( sSourceFile );\r\nENDIF;\r\n\r\nExecuteCommand( 'cmd /c powershell .\\GetFileSizes.ps1 -folderPath ''' | sFileSizeFolder | '''', 1 );\r\n\r\n#=====CUBE LOGGING=====\r\n#--Turn Logging off\r\nCELLPUTS('NO','}CubeProperties', '_S-File Size', 'LOGGING');\r\n#========================",
+      "MetadataProcedure": "sPreviousParent = '';\r\n\r\n#=====UNPACK AND BUILD PATH=====\r\nnDelimiter = SCAN('\\', vFolder);\r\nWHILE( nDelimiter > 0 );\r\n\r\n     sComponent=SUBST(vFolder, 1, nDelimiter);\r\n     sParent = sPreviousParent | sComponent;\r\n\r\n     # IF( vFolder @<> '.\\');\r\n             DimensionElementInsert( '_S-File Size Files', '', sParent, 'C' );\r\n\r\n             IF(sPreviousParent @<> '');\r\n                 DimensionElementComponentAdd( '_S-File Size Files', sPreviousParent, sParent, 1 );\r\n             ENDIF;\r\n     # ENDIF;\r\n\r\n     vFolder=DELET( vFolder, 1, nDelimiter );\r\n\r\n     nDelimiter = SCAN('\\', vFolder);\r\n     sPreviousParent = sParent;\r\nEND;\r\n\r\n#--Add Leaf level files and link to folder\r\nDimensionElementInsert( '_S-File Size Files', '', sParent | vFile, 'N' );\r\nDimensionElementComponentAdd( '_S-File Size Files', sParent, sParent | vFile, 1 );\r\n\r\nnRecordCount = nRecordCount + 1;\r\n#==========================",
+      "DataProcedure": "\r\n#=====UPDATE CUBE=====\r\n#--Write File Size to leaf element\r\nCellPutN( Numbr(vSize), '_S-File Size', vFolder | vFile, 'Size' );\r\n#=====================",
+      "EpilogProcedure": "\r\n#=====CUBE LOGGING=====\r\n#--Turn Logging off\r\nCELLPUTS('YES','}CubeProperties', '_S-File Size', 'LOGGING');\r\n#========================",
+      "DataSource": {
+       "Type": "ASCII",
+       "asciiDecimalSeparator": ".",
+       "asciiDelimiterChar": ",",
+       "asciiDelimiterType": "Character",
+       "asciiHeaderRecords": 1,
+       "asciiQuoteCharacter": "\"",
+       "asciiThousandSeparator": ",",
+       "dataSourceNameForClient": ".\\files.csv",
+       "dataSourceNameForServer": ".\\files.csv"
+      },
+      "Parameters": [],
+      "Variables": [
+       {
+        "Name": "vFolder",
+        "Type": "String",
+        "Position": 1,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vFile",
+        "Type": "String",
+        "Position": 2,
+        "StartByte": 0,
+        "EndByte": 0
+       },
+       {
+        "Name": "vSize",
+        "Type": "String",
+        "Position": 3,
+        "StartByte": 0,
+        "EndByte": 0
+       }
+      ],
+      "HasSecurityAccess": false
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:57Z",
+   "ms": 389,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-File Sizes",
+   "what": "Compile process _S-System-File Sizes (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('_S-System-File%20Sizes')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:57Z",
+   "ms": 250,
+   "code": 201,
+   "status": "done",
+   "detail": "1 compile message(s): Syntax error on or before: \n( 'cmd /c powershell\n equal sign not found"
+  },
+  {
+   "item": "process:_S-System-Find String in DB Files",
+   "what": "Create process _S-System-Find String in DB Files",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "_S-System-Find String in DB Files",
+    "PrologProcedure": "\r\n#=====VARIABLES=====\r\nsFolder = GetProcessErrorFileDirectory();\r\nsFilename = sFolder | 'findstring.txt';\r\n#===================\r\n\r\n\r\n#=====SEARCH STRING=====\r\n#--Retrieve from User Preferences cube\r\nsSearchString=CellGetS('_S-User Preferences', TM1User(), 'Free text search' );\r\n#=======================\r\n\r\n\r\n#====BUILD COMMAND=====\r\n#--Write the first line to ensure we always have a file\r\nsCMD='CMD /C ECHO Results for: ' | sSearchString | ' >\"' | sFilename | '\" 2>&1 & ';\r\n\r\n#--Append the Findstr command\r\n#-- /I to ignore case\r\n#-- /P to exclude binary or non-text files\r\n#-- /S to recurse directories\r\n#-- /C to search for a phrase i.e. our text string\r\nsCMD=sCMD | 'FINDSTR /I /P /S /C:\"' | sSearchString | '\" *.* >>\"' | sFilename | '\" 2>&1';\r\n\r\n#--Execute the command and wait until it completes\r\nExecuteCommand( sCMD, 1 );\r\n#======================",
+    "MetadataProcedure": "",
+    "DataProcedure": "",
+    "EpilogProcedure": "",
+    "DataSource": {
+     "Type": "None"
+    },
+    "Parameters": [],
+    "Variables": [],
+    "HasSecurityAccess": false
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('_S-System-Find%20String%20in%20DB%20Files')",
+     "body": {
+      "Name": "_S-System-Find String in DB Files",
+      "PrologProcedure": "\r\n#=====VARIABLES=====\r\nsFolder = GetProcessErrorFileDirectory();\r\nsFilename = sFolder | 'findstring.txt';\r\n#===================\r\n\r\n\r\n#=====SEARCH STRING=====\r\n#--Retrieve from User Preferences cube\r\nsSearchString=CellGetS('_S-User Preferences', TM1User(), 'Free text search' );\r\n#=======================\r\n\r\n\r\n#====BUILD COMMAND=====\r\n#--Write the first line to ensure we always have a file\r\nsCMD='CMD /C ECHO Results for: ' | sSearchString | ' >\"' | sFilename | '\" 2>&1 & ';\r\n\r\n#--Append the Findstr command\r\n#-- /I to ignore case\r\n#-- /P to exclude binary or non-text files\r\n#-- /S to recurse directories\r\n#-- /C to search for a phrase i.e. our text string\r\nsCMD=sCMD | 'FINDSTR /I /P /S /C:\"' | sSearchString | '\" *.* >>\"' | sFilename | '\" 2>&1';\r\n\r\n#--Execute the command and wait until it completes\r\nExecuteCommand( sCMD, 1 );\r\n#======================",
+      "MetadataProcedure": "",
+      "DataProcedure": "",
+      "EpilogProcedure": "",
+      "DataSource": {
+       "Type": "None"
+      },
+      "Parameters": [],
+      "Variables": [],
+      "HasSecurityAccess": false
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:57Z",
+   "ms": 547,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:_S-System-Find String in DB Files",
+   "what": "Compile process _S-System-Find String in DB Files (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('_S-System-Find%20String%20in%20DB%20Files')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:58Z",
+   "ms": 218,
+   "code": 201,
+   "status": "done",
+   "detail": "1 compile message(s): Syntax error on or before: \n( sCMD, 1 );\n equal sign not found"
+  },
+  {
+   "item": "process:}Drill_Drill To Find String",
+   "what": "Create process }Drill_Drill To Find String",
+   "method": "POST",
+   "path": "Processes",
+   "body": {
+    "Name": "}Drill_Drill To Find String",
+    "PrologProcedure": "\r\n#=====VARIABLES=====\r\n#--Set the filename and write to the Logs folder\r\nsFolder = GetProcessErrorFileDirectory();\r\nsFilename = sFolder | 'findstring.txt';\r\n#===================\r\n\r\n\r\n#=====RUN THE SEARCH=====\r\n#--Run the child process to execute the search and build the file\r\nExecuteProcess( '_S-System-Find String in DB Files');\r\n#========================\r\n\r\n\r\n#=====SET DATA SOURCE=====\r\n#--Configure the data source and use a colon as a separator to keep object/file name in column A and other details in subsequent columns\r\nDataSourceType = 'CHARACTERDELIMITED';\r\nDatasourceASCIIDelimiter=':';\r\nDatasourceNameForServer=sFilename;\r\n#=========================",
+    "MetadataProcedure": "",
+    "DataProcedure": "",
+    "EpilogProcedure": "\r\n#=====OPEN THE FILE IN THE VIEWER=====\r\n#--Trigger the viewer in PAW\r\nReturnCSVTableHandle();\r\n#=====================================",
+    "DataSource": {
+     "Type": "None"
+    },
+    "Parameters": [
+     {
+      "Name": "cubename",
+      "Prompt": "",
+      "Value": "_S-User Preferences",
+      "Type": "String"
+     },
+     {
+      "Name": "}Clients",
+      "Prompt": "",
+      "Value": "Admin",
+      "Type": "String"
+     },
+     {
+      "Name": "_S-User Preferences",
+      "Prompt": "",
+      "Value": "Period",
+      "Type": "String"
+     }
+    ],
+    "Variables": [],
+    "HasSecurityAccess": false
+   },
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [
+    {
+     "method": "PATCH",
+     "path": "Processes('%7DDrill_Drill%20To%20Find%20String')",
+     "body": {
+      "Name": "}Drill_Drill To Find String",
+      "PrologProcedure": "\r\n#=====VARIABLES=====\r\n#--Set the filename and write to the Logs folder\r\nsFolder = GetProcessErrorFileDirectory();\r\nsFilename = sFolder | 'findstring.txt';\r\n#===================\r\n\r\n\r\n#=====RUN THE SEARCH=====\r\n#--Run the child process to execute the search and build the file\r\nExecuteProcess( '_S-System-Find String in DB Files');\r\n#========================\r\n\r\n\r\n#=====SET DATA SOURCE=====\r\n#--Configure the data source and use a colon as a separator to keep object/file name in column A and other details in subsequent columns\r\nDataSourceType = 'CHARACTERDELIMITED';\r\nDatasourceASCIIDelimiter=':';\r\nDatasourceNameForServer=sFilename;\r\n#=========================",
+      "MetadataProcedure": "",
+      "DataProcedure": "",
+      "EpilogProcedure": "\r\n#=====OPEN THE FILE IN THE VIEWER=====\r\n#--Trigger the viewer in PAW\r\nReturnCSVTableHandle();\r\n#=====================================",
+      "DataSource": {
+       "Type": "None"
+      },
+      "Parameters": [
+       {
+        "Name": "cubename",
+        "Prompt": "",
+        "Value": "_S-User Preferences",
+        "Type": "String"
+       },
+       {
+        "Name": "}Clients",
+        "Prompt": "",
+        "Value": "Admin",
+        "Type": "String"
+       },
+       {
+        "Name": "_S-User Preferences",
+        "Prompt": "",
+        "Value": "Period",
+        "Type": "String"
+       }
+      ],
+      "Variables": [],
+      "HasSecurityAccess": false
+     }
+    }
+   ],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:58Z",
+   "ms": 578,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "process:}Drill_Drill To Find String",
+   "what": "Compile process }Drill_Drill To Find String (errors are listed, not fatal)",
+   "method": "POST",
+   "path": "Processes('%7DDrill_Drill%20To%20Find%20String')/tm1.Compile",
+   "body": null,
+   "needs": [],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:59Z",
+   "ms": 233,
+   "code": 201,
+   "status": "done",
+   "detail": ""
+  },
+  {
+   "item": "rules:}PickList__S-User Preferences",
+   "what": "Add rules of }PickList__S-User Preferences",
+   "method": "PATCH",
+   "path": "Cubes('%7DPickList__S-User%20Preferences')",
+   "body": {
+    "Rules": "['Cost Centre','Value'] = S:'Subset:Cost Centre:_S-All N-Description';\r\n['Period','Value'] = S:'Subset:Period:_S-All N';\r\n['Expense Account','Value'] = S:STET;"
+   },
+   "needs": [
+    "cube:}PickList__S-User Preferences"
+   ],
+   "group": "",
+   "ok_if_exists": false,
+   "ok_if_missing": false,
+   "one_by_one": false,
+   "on_exists": [],
+   "exists_note": "",
+   "split": false,
+   "at": "2026-12-16T13:29:59Z",
+   "ms": 453,
+   "code": 200,
+   "status": "done",
+   "detail": ""
+  }
+ ],
+ "dry_run": false,
+ "at": "2026-12-16T13:29:59Z"
+}

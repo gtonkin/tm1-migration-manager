@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Reporting Currency␟Reporting Currency␟}Drill_Sales Volume to Sales",
+ "body": {
+  "Dimension": "Reporting Currency",
+  "Hierarchy": "Reporting Currency",
+  "Name": "}Drill_Sales Volume to Sales",
+  "Expression": null,
+  "Elements": [
+   "# Reporting Currency"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:14Z",
+  "member_limit": 200
+ }
+}

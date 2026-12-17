@@ -1,0 +1,43 @@
+#SECTION Prolog
+
+#=====VARIABLES=====
+sCube='_S-Process Log';
+sDim.LogNo='_S-Process Log Number';
+#====================
+
+#===CUBE LOGGING===
+CellPutS('NO', '}CubeProperties', sCube, 'LOGGING');
+#====================
+
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+#--Update Log 01--Assuming we are writing to line 1 to complete logging
+sLog='01';
+CELLPUTS('Completed',sCube,pProcess,sLog,'Status');
+CELLPUTN(NOW,sCube,pProcess,sLog,'Time Val End');
+CELLPUTN(pError,sCube,pProcess,sLog,'Error');
+CELLPUTS(pMessage,sCube,pProcess,sLog,'Message');
+
+
+#===CUBE LOGGING===
+CellPutS('YES', '}CubeProperties', sCube, 'LOGGING');
+#====================

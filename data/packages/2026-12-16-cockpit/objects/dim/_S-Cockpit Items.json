@@ -1,0 +1,242 @@
+{
+ "ref": "dim:_S-Cockpit Items",
+ "body": {
+  "Name": "_S-Cockpit Items",
+  "Hierarchies": {
+   "_S-Cockpit Items": {
+    "Attributes": {
+     "Description": "Alias"
+    },
+    "Elements": {
+     "Total Cockpit Items": "Consolidated",
+     "Data Items": "Consolidated",
+     "D-General Ledger-Import Trial Balance-Caller": "Numeric",
+     "Inventory": "Consolidated",
+     "D-Inventory-Populate Actuals-Caller": "Numeric",
+     "D-Inventory-Populate Planned Inventory-Caller": "Numeric",
+     "D-Inventory-Populate Sales Forecast-Caller": "Numeric",
+     "D-Inventory-Populate Stock Expiry-Caller": "Numeric",
+     "D-Inventory-Populate Version Inventory-Caller": "Numeric",
+     "D-Standard Cost-Import Standard Cost": "Numeric",
+     "Master Data Items": "Consolidated",
+     "Cost Centres": "Consolidated",
+     "Cost Centre - Invalid Attributes": "Numeric",
+     "MD-_S-Cost Centre-Import Cost Centre Groups-Caller": "Numeric",
+     "MD-_S-Cost Centre-Import Cost Centres-Caller": "Numeric",
+     "Customer": "Consolidated",
+     "Customer - Invalid Attributes": "Numeric",
+     "MD-_S-Customer-Import Customers-Caller": "Numeric",
+     "Exchange Rate": "Consolidated",
+     "D-Exchange Rate-Import Exchange Rate-Caller": "Numeric",
+     "General Ledger Account": "Consolidated",
+     "BS Accounts not in FSV": "Numeric",
+     "Expenses not in FSV": "Numeric",
+     "General Ledger Account - Invalid Attributes": "Numeric",
+     "IS Accounts not in FSV": "Numeric",
+     "MD-_S-General Ledger Account-Import Cost Element Groups-Caller": "Numeric",
+     "MD-_S-General Ledger Account-Import GL Accounts-Caller": "Numeric",
+     "Material Master": "Consolidated",
+     "Material - Invalid Attributes": "Numeric",
+     "Profit Centres": "Consolidated",
+     "MD-_S-Profit Centre-Import Profit Centre Groups-Caller": "Numeric",
+     "MD-_S-Profit Centre-Import Profit Centres-Caller": "Numeric",
+     "Profit Centre - Invalid Attributes": "Numeric",
+     "Vendor": "Consolidated",
+     "MD-_S-Vendor-Import Vendors-Caller": "Numeric",
+     "Vendor - Invalid Attributes": "Numeric",
+     "Resource Management": "Consolidated",
+     "Disk Usage": "Consolidated",
+     "Disk Usage S": "Numeric",
+     "RAM Usage": "Numeric",
+     "MD-_S-Material-Import Materials-Caller": "Numeric",
+     "D-Standard Cost-Import Standard Cost-Caller": "Numeric",
+     "MD-_S-General Ledger Account-Import IFRS FSV-Caller": "Numeric",
+     "MD-Period-Update Current Period": "Numeric",
+     "Test": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Cockpit Items": {
+      "Description": "Total Cockpit Items"
+     },
+     "Data Items": {
+      "Description": "Data Items"
+     },
+     "D-General Ledger-Import Trial Balance-Caller": {
+      "Description": "Import Trial Balance"
+     },
+     "Inventory": {
+      "Description": "Inventory"
+     },
+     "D-Inventory-Populate Actuals-Caller": {
+      "Description": "Actuals"
+     },
+     "D-Inventory-Populate Planned Inventory-Caller": {
+      "Description": "Planned Inventory"
+     },
+     "D-Inventory-Populate Sales Forecast-Caller": {
+      "Description": "Sales Forecast"
+     },
+     "D-Inventory-Populate Stock Expiry-Caller": {
+      "Description": "Stock Expiry"
+     },
+     "D-Inventory-Populate Version Inventory-Caller": {
+      "Description": "Inventory Version"
+     },
+     "D-Standard Cost-Import Standard Cost": {
+      "Description": "Standard Cost"
+     },
+     "Master Data Items": {
+      "Description": "Master Data Items"
+     },
+     "Cost Centres": {
+      "Description": "Cost Centres"
+     },
+     "Cost Centre - Invalid Attributes": {
+      "Description": "Cost Centre - Invalid Attributes"
+     },
+     "MD-_S-Cost Centre-Import Cost Centre Groups-Caller": {
+      "Description": "Import Cost Centre Groups"
+     },
+     "MD-_S-Cost Centre-Import Cost Centres-Caller": {
+      "Description": "Import Cost Centres"
+     },
+     "Customer": {
+      "Description": "Customer"
+     },
+     "Customer - Invalid Attributes": {
+      "Description": "Customer - Invalid Attributes"
+     },
+     "MD-_S-Customer-Import Customers-Caller": {
+      "Description": "Import Customers"
+     },
+     "Exchange Rate": {
+      "Description": "Exchange Rate"
+     },
+     "D-Exchange Rate-Import Exchange Rate-Caller": {
+      "Description": "Import Exchange Rate"
+     },
+     "General Ledger Account": {
+      "Description": "General Ledger Account"
+     },
+     "BS Accounts not in FSV": {
+      "Description": "BS Accounts not in FSV"
+     },
+     "Expenses not in FSV": {
+      "Description": "Expenses not in FSV"
+     },
+     "General Ledger Account - Invalid Attributes": {
+      "Description": "General Ledger Account - Invalid Attributes"
+     },
+     "IS Accounts not in FSV": {
+      "Description": "IS Accounts not in FSV"
+     },
+     "MD-_S-General Ledger Account-Import Cost Element Groups-Caller": {
+      "Description": "Import Cost Element Groups"
+     },
+     "MD-_S-General Ledger Account-Import GL Accounts-Caller": {
+      "Description": "Import GL Accounts"
+     },
+     "Material Master": {
+      "Description": "Material Master"
+     },
+     "Material - Invalid Attributes": {
+      "Description": "Material - Invalid Attributes"
+     },
+     "Profit Centres": {
+      "Description": "Profit Centres"
+     },
+     "MD-_S-Profit Centre-Import Profit Centre Groups-Caller": {
+      "Description": "Import Profit Centre Groups"
+     },
+     "MD-_S-Profit Centre-Import Profit Centres-Caller": {
+      "Description": "Import Profit Centres"
+     },
+     "Profit Centre - Invalid Attributes": {
+      "Description": "Profit Centre - Invalid Attributes"
+     },
+     "Vendor": {
+      "Description": "Vendor"
+     },
+     "MD-_S-Vendor-Import Vendors-Caller": {
+      "Description": "Import Vendors"
+     },
+     "Vendor - Invalid Attributes": {
+      "Description": "Vendor - Invalid Attributes"
+     },
+     "Resource Management": {
+      "Description": "Resource Management"
+     },
+     "Disk Usage": {
+      "Description": "Disk Usage"
+     },
+     "Disk Usage S": {
+      "Description": "Disk Usage S"
+     },
+     "RAM Usage": {
+      "Description": "RAM Usage"
+     },
+     "MD-_S-Material-Import Materials-Caller": {
+      "Description": "MD-_S-Material-Import Materials-Caller"
+     },
+     "D-Standard Cost-Import Standard Cost-Caller": {
+      "Description": "D-Standard Cost-Import Standard Cost-Caller"
+     },
+     "MD-_S-General Ledger Account-Import IFRS FSV-Caller": {
+      "Description": "MD-_S-General Ledger Account-Import IFRS FSV-Caller"
+     },
+     "MD-Period-Update Current Period": {
+      "Description": "MD-Period-Update Current Period"
+     },
+     "Test": {
+      "Description": "Test"
+     }
+    },
+    "Edges": {
+     "Total Cockpit Items\tData Items": 1,
+     "Total Cockpit Items\tMaster Data Items": 1,
+     "Total Cockpit Items\tResource Management": 1,
+     "Data Items\tD-General Ledger-Import Trial Balance-Caller": 1,
+     "Data Items\tInventory": 1,
+     "Inventory\tD-Inventory-Populate Actuals-Caller": 1,
+     "Inventory\tD-Inventory-Populate Planned Inventory-Caller": 1,
+     "Inventory\tD-Inventory-Populate Sales Forecast-Caller": 1,
+     "Inventory\tD-Inventory-Populate Stock Expiry-Caller": 1,
+     "Inventory\tD-Inventory-Populate Version Inventory-Caller": 1,
+     "Inventory\tD-Standard Cost-Import Standard Cost": 1,
+     "Master Data Items\tCost Centres": 1,
+     "Master Data Items\tCustomer": 1,
+     "Master Data Items\tExchange Rate": 1,
+     "Master Data Items\tGeneral Ledger Account": 1,
+     "Master Data Items\tMaterial Master": 1,
+     "Master Data Items\tProfit Centres": 1,
+     "Master Data Items\tVendor": 1,
+     "Cost Centres\tCost Centre - Invalid Attributes": 1,
+     "Cost Centres\tMD-_S-Cost Centre-Import Cost Centre Groups-Caller": 1,
+     "Cost Centres\tMD-_S-Cost Centre-Import Cost Centres-Caller": 1,
+     "Customer\tCustomer - Invalid Attributes": 1,
+     "Customer\tMD-_S-Customer-Import Customers-Caller": 1,
+     "Exchange Rate\tD-Exchange Rate-Import Exchange Rate-Caller": 1,
+     "General Ledger Account\tBS Accounts not in FSV": 1,
+     "General Ledger Account\tExpenses not in FSV": 1,
+     "General Ledger Account\tGeneral Ledger Account - Invalid Attributes": 1,
+     "General Ledger Account\tIS Accounts not in FSV": 1,
+     "General Ledger Account\tMD-_S-General Ledger Account-Import Cost Element Groups-Caller": 1,
+     "General Ledger Account\tMD-_S-General Ledger Account-Import GL Accounts-Caller": 1,
+     "Material Master\tMaterial - Invalid Attributes": 1,
+     "Profit Centres\tMD-_S-Profit Centre-Import Profit Centre Groups-Caller": 1,
+     "Profit Centres\tMD-_S-Profit Centre-Import Profit Centres-Caller": 1,
+     "Profit Centres\tProfit Centre - Invalid Attributes": 1,
+     "Vendor\tMD-_S-Vendor-Import Vendors-Caller": 1,
+     "Vendor\tVendor - Invalid Attributes": 1,
+     "Resource Management\tDisk Usage": 0,
+     "Resource Management\tRAM Usage": 1,
+     "Disk Usage\tDisk Usage S": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:13:22Z",
+  "member_limit": 200000
+ }
+}

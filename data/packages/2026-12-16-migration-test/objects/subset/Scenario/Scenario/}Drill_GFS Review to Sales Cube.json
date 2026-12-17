@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Scenario␟Scenario␟}Drill_GFS Review to Sales Cube",
+ "body": {
+  "Dimension": "Scenario",
+  "Hierarchy": "Scenario",
+  "Name": "}Drill_GFS Review to Sales Cube",
+  "Expression": null,
+  "Elements": [
+   "Rolling Forecast"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:26Z",
+  "member_limit": 200
+ }
+}

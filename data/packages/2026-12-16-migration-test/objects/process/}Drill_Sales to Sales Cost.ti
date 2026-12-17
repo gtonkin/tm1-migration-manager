@@ -1,0 +1,84 @@
+#SECTION Prolog
+
+#--NOTES
+#--Retaining Context from source view for Scenario, Period, Plant and Company Code, Country, Product
+
+
+#=====VARIABLES=====
+sCube='Sales Cost';
+sView=GetProcessName();
+sSubset=sView;
+#====================
+
+
+#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====
+
+IF(ViewExists( sCube, sView ) = 0);
+    ViewCreate( sCube, sView );
+ENDIF;
+
+#--Scenario
+#----Inherited from source cube view
+
+#--Period
+#----Inherited from source cube view
+
+
+#--Source
+sDim='Sales Cost Source';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+sSourceMDX = '{[Sales Cost Source].[Sales Cost Source].[Final], [Sales Cost Source].[Sales Cost Source].[Base],
+[Sales Cost Source].[Sales Cost Source].[Override],[Sales Cost Source].[Sales Cost Source].[Value]}';
+SubsetMDXSet( sDim, sSubset, sSourceMDX );
+SubsetMDXSet( sDim, sSubset, '' );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Plant and Company Code
+#----Inherited from source cube view
+
+
+#--Product
+#----Inherited from source cube view
+
+
+#--Sales Cost Measures
+sDim='Sales Cost Measures';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+sMeasureMDX = '{Descendants([Sales Cost Measures].[Sales Cost Measures].[Standard Cost])}';
+SubsetMDXSet( sDim, sSubset, sMeasureMDX );
+SubsetMDXSet( sDim, sSubset, '' );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Period' );
+ViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );
+
+ViewRowDimensionSet( sCube, sView, 'Product', 1 );
+ViewColumnDimensionSet( sCube, sView, 'Sales Cost Source', 1 );
+ViewColumnDimensionSet( sCube, sView, 'Sales Cost Measures', 2 );
+
+ViewSuppressZeroesSet( sCube, sView, 1 );
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+ReturnViewHandle( sCube, sView );

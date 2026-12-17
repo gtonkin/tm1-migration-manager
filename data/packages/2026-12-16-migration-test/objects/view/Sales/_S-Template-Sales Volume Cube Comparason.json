@@ -1,0 +1,12 @@
+{
+ "ref": "view:Sales␟_S-Template-Sales Volume Cube Comparason",
+ "body": {
+  "Cube": "Sales",
+  "Name": "_S-Template-Sales Volume Cube Comparason",
+  "Type": "MDX",
+  "MDX": "WITH\n   MEMBER [Sales Measures].[Sales Measures].[Sales Volume Units] AS [Sales Volume].(\n      [Sales Volume Source].[Sales Volume Source].[Total Sales Volume Sources],\n      [Sales Volume Measures].[Sales Volume Measures].[Sales Volume]),\n   FORMAT_STRING = '#,##0;(#,##0))'\n   MEMBER [Sales Measures].[Sales Measures].[Variance] AS\n   IIF(\n      ([Sales Measures].[Sales Measures].[Sales Volume Units] - [Sales Measures].[Sales Measures].[Total Units])^2^0.5 > 0.25 ,\n      [Sales Measures].[Sales Measures].[Total Units] - [Sales Measures].[Sales Measures].[Sales Volume Units] ,\n      0) ,\n   FORMAT_STRING = '#,##0.00;(#,##0.00)'\n\n\nSELECT\n   {\n      EXCEPT(\n         [Distribution Channel].[Distribution Channel].MEMBERS ,\n         {\n            [Distribution Channel].[Distribution Channel].[# LSP]\n         })\n   }*{\n      [Sales Measures].[Sales Measures].[Total Units],\n      [Sales Measures].[Sales Measures].[Sales Volume Units],\n      [Sales Measures].[Sales Measures].[Variance]\n   } ON 0, NON EMPTY\n   {\n      EXCEPT(\n         DRILLDOWNMEMBER(\n            {\n               [Product].[Product].[Total Products]\n            } ,\n            {\n               [Product].[Product].[Total Products]\n            } , RECURSIVE) ,\n         {\n            [Product].[Product].[# Product]\n         })\n   } ON 1\nFROM\n   [Sales]\nWHERE (\n   [Scenario].[Scenario].[Total Scenarios^Rolling Forecast],\n   [Period].[Period].[2025.FY^2024-JUL],\n   [Sales Source].[Sales Source].[Sales Volume],\n   [Plant and Company Code].[Plant and Company Code].[1300^ELFR],\n   [Country].[Country].[Total Countries^FR],\n   [Customer].[Customer].[Total Customers],\n   [Transaction Currency].[Transaction Currency].[Total Transaction Currencies],\n   [Reporting Currency].[Reporting Currency].[# Reporting Currency],\n   [Material Price Group].[Material Price Group].[Z2])"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

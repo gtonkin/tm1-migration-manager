@@ -1,0 +1,49 @@
+SKIPCHECK;
+
+#--ADMIN GROUPS DO NOT NEED ANY ADDITIONAL PRIVILEGES
+['DataAdmin']=S:'ADMIN';
+
+[]=S:
+IF(DB('}ElementAttributes_}Groups',!}Groups,'Admin Groups')=1,
+STET,
+CONTINUE);
+
+#--CUSTODIAN ALWAYS HAS WRITE ACCESS
+['Custodian']=S:'WRITE';
+
+
+#--Sales Hedge Adjustment
+['Sales Source':'Sales Source':'Sales Hedge Adjustment'] = S:
+  IF( DB('}ElementAttributes_}Groups', !}Groups, 'Sales Hedge Adjustment') = 1,
+      'WRITE',
+       CONTINUE
+    );
+
+['Sales Source':'Sales Source':'Sales Hedge Adjustment'] = S:
+  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = -1,
+      'READ',
+       ''
+    );
+
+['Sales Source':'Sales Source':'Total Sales Sources Incl Hedge'] = S:
+  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = 1,
+      'READ',
+       CONTINUE
+
+    );
+
+['Sales Source':'Sales Source':'Total Sales Sources Incl Hedge'] = S:
+  IF( DB('}ElementAttributes_}Groups',!}Groups,'Sales Hedge Adjustment') = -1,
+      'READ',
+       ''
+    );
+
+#--READ-ONLY
+['Read-Only']=S:'READ';
+
+
+#--All Other Sources have WRITE Access
+[] = S:IF( ELLEV( 'Sales Source', !Sales Source ) = 0,
+           'WRITE',
+           'READ'
+         );

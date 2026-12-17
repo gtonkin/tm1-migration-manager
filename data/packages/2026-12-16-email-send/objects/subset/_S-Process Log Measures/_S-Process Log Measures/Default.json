@@ -1,0 +1,26 @@
+{
+ "ref": "subset:_S-Process Log Measures␟_S-Process Log Measures␟Default",
+ "body": {
+  "Dimension": "_S-Process Log Measures",
+  "Hierarchy": "_S-Process Log Measures",
+  "Name": "Default",
+  "Expression": null,
+  "Elements": [
+   "User",
+   "Status",
+   "Message",
+   "Error",
+   "Parameters",
+   "Time End",
+   "Time Start",
+   "Time Elapsed",
+   "Time Val Elapsed",
+   "Time Val End",
+   "Time Val Start"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:39Z",
+  "member_limit": 200000
+ }
+}

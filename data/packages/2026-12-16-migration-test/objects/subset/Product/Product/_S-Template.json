@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Product␟Product␟_S-Template",
+ "body": {
+  "Dimension": "Product",
+  "Hierarchy": "Product",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "# Product"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:32:51Z",
+  "member_limit": 200
+ }
+}

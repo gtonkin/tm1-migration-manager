@@ -1,0 +1,532 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#--Process Description: Transfers planned Sales Value Adjustments to the Accrual cube
+#--The data source also reads the Sales Hedge Adjustment source, which sits outside Total Sales Sources
+#--Process Type: data-view-source
+#--Parameters: pCompanyCode, pPeriodTargetStart, pPeriodTargetEnd
+#--Data Source: Sales view, Rolling Forecast, Total Sales Sources and Sales Hedge Adjustment, # Reporting Currency
+#--Change Log:
+#--20261106-CJC: Hedge Adjustment
+#===============
+
+
+#=====CHILD PROCESSES=====
+#--_S-System-Process Log-Initialize, _S-View-Data Source, _S-View-Zero, MD-Rebuild Cube Dimensions from Shadow Dimension, _S-System-Email Send, _S-System-Process Log-Finalize
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+sTM1User         = TM1User();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',    sThisProcessName,
+                                'pParameters', Expand( '%pCompanyCode%|%pPeriodTargetStart%|%pPeriodTargetEnd%' )
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#--Constants
+nRollbackOnError                 = 0;
+sScenario                        = 'Rolling Forecast';
+sReportingCurrency               = '# Reporting Currency';
+sSourceSalesTotal                = 'Total Sales Sources';
+sSourceSalesCube                 = 'Sales Cube';
+sSourceHedge                     = 'Sales Hedge Adjustment';
+sInterCompany                    = 'Non-Intercompany';
+sAccountTotal                    = 'Total Accrual Accounts';
+sMeasure.Accrual                 = 'Add:Current Accruals (P&L)';
+sMeasure.PayOffNet               = 'Pay-offs (Net Customers)';
+sMeasure.PayOffGross             = 'Pay-offs (Gross Customers)';
+sMeasure.HedgeZeroOut            = sMeasure.Accrual | ';' | sMeasure.PayOffNet | ';' | sMeasure.PayOffGross | ';';
+
+#--Timestamps
+sTimeNow                         = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+MinorErrorLogMax                 = -1;
+
+#--Cubes
+sCube.Sales                      = 'Sales';
+sCube.Accrual                    = 'Accrual';
+sCube.CustomerAssumption         = 'Customer Assumption';
+
+#--Dimensions
+sDim.CompanyCode                 = 'Company Code';
+sDim.Period                      = 'Period';
+sDim.ScenarioPeriod              = '_S-Scenario-Period';
+sDim.SalesMeasures               = 'Sales Measures';
+sDim.AccrualAccount              = 'Accrual Account';
+sDim.AccrualMeasures             = 'Accrual Measures';
+sDim.GeneralLedgerAccount.Shadow = '_S-General Ledger Account';
+
+#--Temporary objects
+sView                            = Expand( '_S-%sThisProcessName%_%sTimeNow%_' ) | NumberToString( INT( Rand() * 10^9 ) );
+sSubset                          = sView;
+sSubsetAllN                      = '_S-All N';
+
+#--Target source, set per record in the Data tab
+sSourceAccrual                   = sSourceSalesCube;
+
+#--Control
+sProcessQuit                     = '';
+nProcessQuit                     = 0;
+nErrorCount                      = 0;
+nRecordCount                     = 0;
+
+#--Read by the Epilog even if the Prolog stops early
+nLogging                         = 0;
+sNoRecordsNote                   = '';
+#===================
+
+
+#=====DETERMINE USER=====
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#========================
+
+
+#=====VALIDATION=====
+#Region Company Code
+IF( pCompanyCode @<> '' );
+    IF( DIMIX( sDim.CompanyCode, pCompanyCode ) = 0 );
+        sProcessQuit = Expand( 'Invalid Company Code: %pCompanyCode%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+ENDIF;
+#EndRegion
+
+#Region Period
+IF( DIMIX( sDim.Period, pPeriodTargetStart ) = 0 );
+    sProcessQuit = Expand( 'Invalid Start Period: %pPeriodTargetStart%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetStart ) <> 0 );
+    sProcessQuit = Expand( 'Invalid Start Period: %pPeriodTargetStart% is a consolidated element' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( DIMIX( sDim.Period, pPeriodTargetEnd ) = 0 );
+    sProcessQuit = Expand( 'Invalid End Period: %pPeriodTargetEnd%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetEnd ) <> 0 );
+    sProcessQuit = Expand( 'Invalid End Period: %pPeriodTargetEnd% is a consolidated element' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+sFiscalPeriodTargetStart = ATTRS( sDim.Period, pPeriodTargetStart, 'Fiscal Period' );
+sFiscalPeriodTargetEnd   = ATTRS( sDim.Period, pPeriodTargetEnd,   'Fiscal Period' );
+nFiscalYearStart         = StringToNumber( SUBST( sFiscalPeriodTargetStart, 1, 4 ) );
+nFiscalYearEnd           = StringToNumber( SUBST( sFiscalPeriodTargetEnd,   1, 4 ) );
+nFiscalMonthStart        = StringToNumber( SUBST( sFiscalPeriodTargetStart, 6, 2 ) );
+nFiscalMonthEnd          = StringToNumber( SUBST( sFiscalPeriodTargetEnd,   6, 2 ) );
+
+IF( nFiscalYearEnd < nFiscalYearStart % ( nFiscalYearEnd = nFiscalYearStart & nFiscalMonthEnd < nFiscalMonthStart ) );
+    sProcessQuit = Expand( 'The Target Period End %pPeriodTargetEnd% is before the Target Period Start %pPeriodTargetStart%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====CREATE THE PERIOD SUBSET FOR BASE VALUES=====
+#Region
+IF( SubsetExists( sDim.Period, sSubset ) = 0 );
+    SubsetCreate( sDim.Period, sSubset, 0 );
+ELSE;
+    SubsetDeleteAllElements( sDim.Period, sSubset );
+ENDIF;
+#EndRegion
+#==================================================
+
+
+#=====DEFINE BASE PERIODS SUBSET=====
+#Region
+nPeriodEnd   = DayNo( ATTRS( sDim.Period, pPeriodTargetEnd, 'Month' ) | '-01' );
+sPeriod      = pPeriodTargetStart;
+nPeriodMonth = DayNo( ATTRS( sDim.Period, sPeriod, 'Month' ) | '-01' );
+
+WHILE( nPeriodMonth <= nPeriodEnd );
+    IF( ElementIsComponent( sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, sScenario | '-Actual Periods' ) <> 0 );
+        sProcessQuit = Expand( 'Period %sPeriod% is part of the Actual Periods in Scenario %sScenario%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+        ProcessBreak;
+    ENDIF;
+
+    SubsetElementInsert( sDim.Period, sSubset, sPeriod, 1 );
+
+    sPeriod      = DimensionElementPrincipalName( sDim.Period, ATTRS( sDim.Period, sPeriod, 'Next Period' ) );
+    nPeriodMonth = DayNo( ATTRS( sDim.Period, sPeriod, 'Month' ) | '-01' );
+END;
+#EndRegion
+#====================================
+
+
+#=====CREATE DATA SOURCE ON BASE=====
+#Region
+IF( pCompanyCode @= '' );
+    sDataSourcePlants = '{Descendants([Plant and Company Code].[Plant and Company Code].[Total Company Codes], 1)}';
+ELSE;
+    sDataSourcePlants = pCompanyCode;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube',          sCube.Sales,
+                                'pName',          sView,
+                                'pCreateDestroy', 'C',
+                                'pPar1',          sScenario,
+                                'pPar2',          sSubset,
+                                'pPar3',          sSourceSalesTotal | ';' | sSourceHedge | ';',
+                                'pPar4',          sDataSourcePlants,
+                                'pPar5',          'Total Countries',
+                                'pPar6',          sSubsetAllN,
+                                'pPar7',          'Total Distribution Channels',
+                                'pPar8',          sSubsetAllN,
+                                'pPar9',          'Total Material Price Groups',
+                                'pPar10',         sSubsetAllN,
+                                'pPar11',         sReportingCurrency,
+                                'pPar12',         sSubsetAllN
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Could not create view %sCube.Sales% - %sView%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView      = sView;
+#EndRegion
+#====================================
+
+
+#=====ACCRUAL - VIEW ZERO OUT TARGET AREA=====
+#Region
+IF( pCompanyCode @= '' );
+    sZeroOutCompanyCodes = sSubsetAllN;
+ELSE;
+    sZeroOutCompanyCodes = pCompanyCode;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube', sCube.Accrual,
+                                'pPar1', sScenario,
+                                'pPar2', sSubset,
+                                'pPar3', sSourceSalesCube,
+                                'pPar4', sZeroOutCompanyCodes,
+                                'pPar5', sSubsetAllN,
+                                'pPar6', sSubsetAllN,
+                                'pPar7', sSubsetAllN,
+                                'pPar8', sReportingCurrency,
+                                'pPar9', sSubsetAllN
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Zero out process failed on %sCube.Accrual% %sSourceSalesCube%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube', sCube.Accrual,
+                                'pPar1', sScenario,
+                                'pPar2', sSubset,
+                                'pPar3', sSourceHedge,
+                                'pPar4', sZeroOutCompanyCodes,
+                                'pPar5', sSubsetAllN,
+                                'pPar6', sSubsetAllN,
+                                'pPar7', sSubsetAllN,
+                                'pPar8', sReportingCurrency,
+                                'pPar9', sMeasure.HedgeZeroOut
+                              );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( 'Zero out process failed on %sCube.Accrual% %sSourceHedge%. Error %nReturn_Value%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====CUBE LOGGING=====
+nLogging = CubeGetLogChanges( sCube.Accrual );
+IF( nLogging <> 0 );
+    CubeSetLogChanges( sCube.Accrual, 0 );
+ENDIF;
+#======================
+
+#SECTION Metadata
+
+#=====VALIDATE COMPANY CODES=====
+IF( DIMIX( sDim.CompanyCode, vPlant ) = 0 );
+    ItemReject( Expand( '%sThisProcessName%: The Company Code rollup %vPlant% from the Plant and Company Code dimension does not exist in the Company Code dimension' ) );
+ENDIF;
+#================================
+
+
+#=====ACCRUAL ACCOUNT=====
+sAccount = ATTRS( sDim.SalesMeasures, vMeasure, 'Accrual Account' );
+
+IF( sAccount @= '' );
+    ItemSkip;
+ENDIF;
+
+IF( DimensionElementExists( sDim.AccrualAccount, sAccount ) = 0 );
+    IF( DimensionElementExists( sDim.GeneralLedgerAccount.Shadow, sAccount ) = 0 );
+        ItemReject( Expand( '%sThisProcessName%: The Sales Measure %vMeasure% is linked to an invalid Accrual Account: %sAccount%' ) );
+    ENDIF;
+
+    DimensionElementInsert( sDim.AccrualAccount, '', sAccount, 'N' );
+    DimensionElementComponentAdd( sDim.AccrualAccount, sAccountTotal, sAccount, 1 );
+ENDIF;
+#=========================
+
+#SECTION Data
+
+#=====VALIDATE COMPANY CODES=====
+IF( DIMIX( sDim.CompanyCode, vPlant ) = 0 );
+    ItemSkip;
+ENDIF;
+#================================
+
+
+#=====DERIVE ACCRUAL ACCOUNT=====
+sAccount = ATTRS( sDim.SalesMeasures, vMeasure, 'Accrual Account' );
+
+IF( sAccount @= '' % DimensionElementExists( sDim.AccrualAccount, sAccount ) = 0 );
+    ItemSkip;
+ENDIF;
+#================================
+
+
+#=====DERIVE TARGET SOURCE=====
+#--Hedge Adjustment lands on the Sales Hedge Adjustment source, everything else on Sales Cube
+IF( vSource @= sSourceHedge );
+    sSourceAccrual = sSourceHedge;
+ELSE;
+    sSourceAccrual = sSourceSalesCube;
+ENDIF;
+#==============================
+
+
+#=====DERIVE CUSTOMER TYPE (GROSS OR NET)=====
+sCustomerType = CellGetS( sCube.CustomerAssumption, sScenario, vPeriod, vPlant, vCustomer, 'Customer Type' );
+
+IF( sCustomerType @= '' );
+    #--CJC-20240930-Default to Gross for now
+    sCustomerType = 'Gross';
+ENDIF;
+#=============================================
+
+nRecordCount = nRecordCount + 1;
+
+
+#=====WRITE TO ACCRUAL=====
+nSignageFlag = ATTRN( sDim.AccrualMeasures, sMeasure.Accrual, 'Signage Flag' );
+
+CellIncrementN( vValue * nSignageFlag,
+                sCube.Accrual,
+                vScenario,
+                vPeriod,
+                sSourceAccrual,
+                vPlant,
+                sInterCompany,
+                sAccount,
+                vTransactionCurrency,
+                vReportingCurrency,
+                sMeasure.Accrual
+              );
+
+#--Contra the value into the Pay-offs measure for the Customer Type
+IF( sCustomerType @= 'Net' );
+    sMeasureContra = sMeasure.PayOffNet;
+ELSE;
+    sMeasureContra = sMeasure.PayOffGross;
+ENDIF;
+
+nSignageFlag = ATTRN( sDim.AccrualMeasures, sMeasureContra, 'Signage Flag' );
+
+CellIncrementN( vValue * nSignageFlag,
+                sCube.Accrual,
+                vScenario,
+                vPeriod,
+                sSourceAccrual,
+                vPlant,
+                sInterCompany,
+                sAccount,
+                vTransactionCurrency,
+                vReportingCurrency,
+                sMeasureContra
+              );
+#==========================
+
+#SECTION Epilog
+#=====CLEAN UP DATA SOURCE=====
+#Region
+IF( ViewExists( sCube.Sales, sView ) = 1 );
+    nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                    'pCube',          sCube.Sales,
+                                    'pName',          sView,
+                                    'pCreateDestroy', 'D'
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Unable to clean up data source %sView%. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+
+IF( SubsetExists( sDim.Period, sSubset ) = 1 );
+    SubsetDestroy( sDim.Period, sSubset );
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====REBUILD ACCRUAL ACCOUNTS=====
+#Region
+IF( sProcessQuit @= '' );
+    nReturn_Value = ExecuteProcess( 'MD-Rebuild Cube Dimensions from Shadow Dimension',
+                                    'pRebuildCustomer',               'N',
+                                    'pRebuildEndCustomer',            'N',
+                                    'pRebuildVendor',                 'N',
+                                    'pRebuildProduct',                'N',
+                                    'pRebuildExpenseAccount',         'N',
+                                    'pRebuildIncomeStatementAccount', 'N',
+                                    'pRebuildBalanceSheetAccount',    'N',
+                                    'pRebuildGeneralLedgerAccount',   'N',
+                                    'pRebuildAccrualAccount',         'Y',
+                                    'pRebuildCostCentres',            'N',
+                                    'pRebuildProfitCentres',          'N'
+                                  );
+    IF( nReturn_Value <> 0 );
+        sProcessQuit = Expand( 'Unable to rebuild Accrual Accounts. Error %nReturn_Value%' );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==================================
+
+
+#=====CUBE LOGGING=====
+IF( nLogging <> 0 );
+    CubeSetLogChanges( sCube.Accrual, 1 );
+ENDIF;
+#======================
+
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+IF( nRecordCount = 0 & nProcessQuit = 0 );
+    sNoRecordsNote = ' - No data records were processed';
+    LogOutput( 'INFO', Expand( '%sThisProcessName%: No data records were processed (Company Code %pCompanyCode%)' ) );
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',       sEmailTo,
+                                    'pProcess',  sThisProcessName,
+                                    'pSubject',  Expand( '%sThisProcessName% - No data records' ),
+                                    'pBodyText', Expand( 'Completed with no data records to transfer (Company Code %pCompanyCode%)' ),
+                                    'pBodyFile', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the no-records email. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    IF( sProcessQuit @= '' );
+        sProcessQuit = 'Errors encountered during execution';
+    ENDIF;
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nProcessQuit <> 0 );
+    sStatus = Expand( 'Failed - %sProcessQuit%' );
+ELSEIF( nErrorCount <> 0 );
+    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';
+ELSE;
+    sStatus = 'Completed: ' | NumberToString( nRecordCount ) | sNoRecordsNote;
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError',   nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+    IF( nRollbackOnError = 1 );
+        ProcessError();
+    ELSE;
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#=========================================

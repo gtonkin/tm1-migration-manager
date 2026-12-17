@@ -1,0 +1,12 @@
+{
+ "ref": "view:_S-Email␟Default",
+ "body": {
+  "Cube": "_S-Email",
+  "Name": "Default",
+  "Type": "MDX",
+  "MDX": "SELECT {[_S-Email-Measures].[_S-Email-Measures].[Email To Address],[_S-Email-Measures].[_S-Email-Measures].[Recipient Name],[_S-Email-Measures].[_S-Email-Measures].[Last Email Sent],[_S-Email-Measures].[_S-Email-Measures].[Recipient Active]} ON 0, {TM1FILTERBYLEVEL( {TM1SUBSETALL( [_S-Email-Process] )}, 0)}*{[_S-Email-Recipient].[_S-Email-Recipient].[01], [_S-Email-Recipient].[_S-Email-Recipient].[02], [_S-Email-Recipient].[_S-Email-Recipient].[03], [_S-Email-Recipient].[_S-Email-Recipient].[04]} ON 1 FROM [_S-Email]"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:26:48Z"
+ }
+}

@@ -26,6 +26,19 @@ from .config import Connection
 from .secrets import get_api_key
 
 log = logging.getLogger("tm1_migration.session")
+xlog = logging.getLogger("tm1_migration.http")  # the execution log: one line per call (no bodies, no secrets)
+
+
+def _short(url: str) -> str:
+    """Host-less path for the execution log; the query string is kept only for TM1 calls (never OAuth codes)."""
+    from .errors import short_url
+
+    u = short_url(url)
+    return u.split("?")[0] + " ?…" if ("oauth" in u.lower() or "code=" in u) and "?" in u else u
+
+
+def _size(body) -> int:
+    return len(body) if isinstance(body, list) else 0
 FAILED_LOGIN_HOLD_S = 30  # after a failed sign-in, other requests fail at once instead of each trying again
 _interactive_lock: asyncio.Lock | None = None
 
@@ -103,7 +116,14 @@ class PawSession:
 
     async def login(self) -> dict[str, Any] | None:
         async with self._lock:
-            return await self._login_locked()
+            xlog.info("%s signing in (%s)", self.conn.id, "OAuth" if self.conn.is_oauth else "basic")
+            try:
+                user = await self._login_locked()
+            except Exception as exc:
+                xlog.warning("%s sign-in failed: %s", self.conn.id, f"{type(exc).__name__}: {exc}"[:300])
+                raise
+            xlog.info("%s signed in as %s", self.conn.id, (self.user or {}).get("name") or "?")
+            return user
 
     async def _login_locked(self, *, interactive: bool = True) -> dict[str, Any] | None:
         key = self._key_provider(self.conn.id)
@@ -326,14 +346,31 @@ class PawSession:
         relogged = False
         start = time.perf_counter()
         gen = self.login_count
-        r = await self._send_retrying(method, url, params, json, content, headers, timeout)
-        if _session_expired(r):
-            await self._relogin(gen)
-            relogged = True
-            start = time.perf_counter()
-            r = await self._send(method, url, params, json, content, headers, timeout)
+        try:
+            r = await self._send_retrying(method, url, params, json, content, headers, timeout)
+            if _session_expired(r):
+                xlog.info("%s session expired; signing in again", self.conn.id)
+                await self._relogin(gen)
+                relogged = True
+                start = time.perf_counter()
+                r = await self._send(method, url, params, json, content, headers, timeout)
+        except Exception as exc:
+            xlog.warning("%s %s %s -> %s after %.0f ms", self.conn.id, method, _short(url), type(exc).__name__,
+                         (time.perf_counter() - start) * 1000)
+            raise
         elapsed = (time.perf_counter() - start) * 1000
         self.last_activity = time.time()
+        if xlog.isEnabledFor(logging.DEBUG) or r.status_code >= 400:
+            size = len(r.content) if r.content is not None else 0
+            sent = f", sent {_size(json)} items" if isinstance(json, list) else ""
+            line = (f"{self.conn.id} {method} {_short(url)} -> {r.status_code} in {elapsed:.0f} ms, "
+                    f"{size:,} bytes{sent}" + (" (after signing in again)" if relogged else ""))
+            if r.status_code == 404 and method == "GET":  # "not on this server": an answer, not an error
+                xlog.info("%s (not found)", line)
+            elif r.status_code >= 400:
+                xlog.warning("%s: %s", line, r.text[:500].replace("\n", " "))
+            else:
+                xlog.debug("%s", line)
         return CallResult(method, str(r.request.url), r.status_code, elapsed, r, relogged,
                           dict(r.request.headers))
 

@@ -1,0 +1,218 @@
+#SECTION Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====NOTES=====
+#Region
+#--Process Description: Builds the memory usage file with _S-System-File Management-Memory Usage and writes today's RAM
+#--  usage (total less free, over total, from the first data row) to the _S-Cockpit cube, item RAM Usage, measure
+#--  Resource Usage. Child of D-_S-Cockpit-Populate Daily Data (chore).
+#--Process Type: data-import-file
+#--Parameters: None
+#--Data Source: ..\Temp\MemoryUsage.txt, written in the Prolog
+#--Change Log:
+#EndRegion
+#===============
+
+
+#=====CHILD PROCESSES=====
+#Region
+#--_S-System-Process Log-Initialize, _S-System-File Management-Memory Usage, _S-System-Email Send,
+#--_S-System-Process Log-Finalize
+#EndRegion
+#=========================
+
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+sTM1User         = TM1User();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',    sThisProcessName,
+                                'pParameters', ''
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not initialise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====VARIABLES=====
+#Region
+#--Constants
+nRollbackOnError     = 0;
+sItemRAMUsage        = 'RAM Usage';
+sMeasureResource     = 'Resource Usage';
+
+#--Timestamps
+MinorErrorLogMax     = -1;
+sDateToday           = TODAY( 1 );
+
+#--Objects
+sCube                = '_S-Cockpit';
+sDim.PeriodDaily     = 'Period Daily';
+sFilename            = '..\Temp\MemoryUsage.txt';
+
+#--Control
+sProcessQuit         = '';
+nProcessQuit         = 0;
+nErrorCount          = 0;
+nRecordCount         = 0;
+#EndRegion
+#===================
+
+
+#=====VALIDATION=====
+#Region
+#--Today must already be in Period Daily (the parent adds it)
+IF( DIMIX( sDim.PeriodDaily, sDateToday ) = 0 );
+    sProcessQuit = Expand( 'Today (%sDateToday%) is not in %sDim.PeriodDaily%. Run D-_S-Cockpit-Populate Daily Data' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+#EndRegion
+#====================
+
+
+#=====MEMORY USAGE FILE=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-System-File Management-Memory Usage' );
+IF( nReturn_Value <> 0 );
+    sProcessQuit = Expand( '_S-System-File Management-Memory Usage failed. Error %nReturn_Value%' );
+ELSEIF( FileExists( sFilename ) = 0 );
+    sProcessQuit = Expand( 'Memory usage file %sFilename% not found' );
+ENDIF;
+IF( sProcessQuit @<> '' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    ProcessBreak;
+ENDIF;
+
+DatasourceNameForServer = sFilename;
+#EndRegion
+#===========================
+
+#SECTION Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SECTION Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+nRecordCount = nRecordCount + 1;
+
+#=====RAM USAGE=====
+#Region
+#--The first data row holds the totals
+IF( nRecordCount = 1 );
+    CellPutN( ( NUMBR( vTotal ) - NUMBR( vFree ) ) \ NUMBR( vTotal ), sCube, sDateToday, sItemRAMUsage, sMeasureResource );
+ENDIF;
+#EndRegion
+#===================
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+    nProcessQuit = 1;
+ELSE;
+    nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit + PrologMinorErrorCount + MetaDataMinorErrorCount + DataMinorErrorCount;
+
+#--Email the user who ran the process; a chore run goes to the process's mailing list in _S-Email
+IF( SCAN( '@', sTM1User ) > 0 );
+    sEmailTo = sTM1User;
+ELSE;
+    sEmailTo = '';
+ENDIF;
+#EndRegion
+#=============================================
+
+
+#=====CHECK IF RECORDS WERE PROCESSED=====
+#Region
+IF( nRecordCount = 0 & nProcessQuit = 0 );
+    sProcessQuit = Expand( 'No data records in %sFilename%' );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|%sProcessQuit%' ) );
+    nErrorCount  = nErrorCount + 1;
+    nProcessQuit = 1;
+ENDIF;
+#EndRegion
+#=========================================
+
+
+#=====EMAIL - CHECK IF PROCESS ERRORS WERE ENCOUNTERED=====
+#Region
+IF( nErrorCount <> 0 );
+    IF( sProcessQuit @= '' );
+        sProcessQuit = 'Errors encountered during execution';
+    ENDIF;
+
+    sAttachment = GetProcessErrorFileDirectory | GetProcessErrorFilename;
+    IF( FileExists( sAttachment ) = 0 & FileExists( sAttachment | '$' ) = 0 );
+        sAttachment = '';
+    ENDIF;
+
+    nReturn_Value = ExecuteProcess( '_S-System-Email Send',
+                                    'pTo',               sEmailTo,
+                                    'pProcess',          sThisProcessName,
+                                    'pSubject',          sThisProcessName,
+                                    'pBodyText',         Expand( 'Process Failed - %sProcessQuit%' ),
+                                    'pBodyFile',         '',
+                                    'pAttachment',       sAttachment,
+                                    'pAttachmentDelete', ''
+                                  );
+    IF( nReturn_Value <> 0 );
+        LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not send the email notification. Error %nReturn_Value%' ) );
+    ENDIF;
+ENDIF;
+#EndRegion
+#==========================================================
+
+
+#=====PROCESS LOG=====
+#Region
+IF( nProcessQuit <> 0 );
+    sStatus = Expand( 'Failed - %sProcessQuit%' );
+ELSEIF( nErrorCount <> 0 );
+    sStatus = 'Completed with Errors: ' | NumberToString( nRecordCount ) | ' records, ' | NumberToString( nErrorCount ) | ' errors';
+ELSE;
+    sStatus = 'Completed: ' | NumberToString( nRecordCount );
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError',   nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+    LogOutput( 'ERROR', Expand( '|%sThisProcessName%|%sTM1User%|Could not finalise the Process Log' ) );
+    ProcessQuit();
+ENDIF;
+#EndRegion
+#=====================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+#Region
+IF( nProcessQuit <> 0 );
+    IF( nRollbackOnError = 1 );
+        ProcessError();
+    ELSE;
+        ProcessQuit();
+    ENDIF;
+ENDIF;
+#EndRegion
+#=========================================

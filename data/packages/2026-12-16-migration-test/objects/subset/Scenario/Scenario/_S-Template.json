@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Scenario␟Scenario␟_S-Template",
+ "body": {
+  "Dimension": "Scenario",
+  "Hierarchy": "Scenario",
+  "Name": "_S-Template",
+  "Expression": null,
+  "Elements": [
+   "Rolling Forecast"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:33:43Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Sales Measures␟Sales Measures␟}Drill_Sales Volume to Sales",
+ "body": {
+  "Dimension": "Sales Measures",
+  "Hierarchy": "Sales Measures",
+  "Name": "}Drill_Sales Volume to Sales",
+  "Expression": null,
+  "Elements": [
+   "Units"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:19Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Customer",
+ "body": {
+  "Name": "Customer",
+  "Hierarchies": {
+   "Customer": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:15Z",
+  "member_limit": 200
+ }
+}

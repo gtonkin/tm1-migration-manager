@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Scenario␟Scenario␟}Drill_Inventory to Sales Volume",
+ "body": {
+  "Dimension": "Scenario",
+  "Hierarchy": "Scenario",
+  "Name": "}Drill_Inventory to Sales Volume",
+  "Expression": null,
+  "Elements": [
+   "Rolling Forecast"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:26Z",
+  "member_limit": 200
+ }
+}

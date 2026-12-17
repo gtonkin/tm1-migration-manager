@@ -1,0 +1,26 @@
+{
+ "ref": "dim:_S-Email-Measures",
+ "body": {
+  "Name": "_S-Email-Measures",
+  "Hierarchies": {
+   "_S-Email-Measures": {
+    "Attributes": {},
+    "Elements": {
+     "Email From Address": "String",
+     "Email To Address": "String",
+     "Last Email Sent": "String",
+     "Mail Program": "String",
+     "Recipient Active": "Numeric",
+     "Recipient Name": "String",
+     "SMTP Server": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T12:41:44Z",
+  "member_limit": 200000
+ }
+}

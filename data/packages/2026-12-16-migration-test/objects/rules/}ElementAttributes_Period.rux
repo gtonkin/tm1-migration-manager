@@ -1,0 +1,82 @@
+SKIPCHECK;
+
+#--Update the Fiscal Year for Fiscal and Calendar Periods.
+['Fiscal Year']=S:
+IF(ELISANC('Period','Fiscal Periods',!Period)=1,
+  SUBST(
+    IF(DB('}ElementAttributes_Period',!Period,'Fiscal Period')@<>'',
+      DB('}ElementAttributes_Period',!Period,'Fiscal Period'),
+      IF(SUBST(!Period,1,1)@='#',
+        SUBST(!Period, 3, 4),
+        !Period))
+      ,1,4)|'.FY',
+CONTINUE);
+
+['Fiscal Year']=S:
+IF(ELISANC('Period','Calendar Years',!Period)=1,
+  STR(NUMBR(SUBST(!Period,1,4))+1,4,0)|'.FY',
+CONTINUE);
+
+
+['Fiscal Year']=S:
+IF(ELISANC('Period','Fiscal Period HQ',!Period)=1,
+  SUBST(!Period,1,4)|'.FY',
+CONTINUE);
+
+['Fiscal Year']=S:'';
+
+['Fiscal Year Start']=S:
+IF(DB('}ElementAttributes_Period',!Period,'Fiscal Year')@<>'',
+  SUBST(DB('}ElementAttributes_Period',!Period,'Fiscal Year'),1,4)|'.01',
+  '');
+
+
+#=====YTD AND YTG=====
+#--Set YTD alias
+['YTD']=S:
+IF(ELLEV('Period',!Period)=0,
+  DB('}ElementAttributes_Period',
+     DB('}ElementAttributes_Period',!Period,'Fiscal Period') | ' YTD',
+     'Alternate Name'),
+CONTINUE);
+
+['YTD']=S:
+IF(SCAN('YT',!Period)<>0 % DB('}ElementAttributes_Period',!Period,'Non-Cumulative Period')@='',
+  '',
+CONTINUE);
+
+['YTD']=S:
+IF(ELISANC('Period','Calendar Years',!Period)=1,
+  DB('}ElementAttributes_Period',
+     DB('}ElementAttributes_Period',
+        DB('}ElementAttributes_Period',!Period,'Non-Cumulative Period'),
+        'Month') | ' YTD CAL',
+     'Alternate Name'),
+  DB('}ElementAttributes_Period',
+     DB('}ElementAttributes_Period',
+        DB('}ElementAttributes_Period',!Period,'Non-Cumulative Period'),
+        'Fiscal Period') | ' YTD',
+     'Alternate Name'));
+
+#--Set YTG alias
+['YTG']=S:
+IF(ELLEV('Period',!Period)=0 & DB('}ElementAttributes_Period',!Period,'Fiscal Period')@<>'',
+  DB('}ElementAttributes_Period',!Period,'Fiscal Period') | ' YTG',
+  '');
+#=====================
+
+#--Derive Prior Year only for elements that start with a year no. e.g. 2022...
+['Prior Year']=S:
+IF(SUBST(!Period,1,1)@='2',
+	STR(NUMBR(SUBST(!Period,1,4))-1, 4, 0) | SUBST(!Period, 5, LONG(!Period)),
+    '');
+
+
+#--Period Type - Actual, Forecast and Budget
+['Period Type']=S:DB('Scenario Calendar', !Period, 'Period Type');
+
+#--Non-Cumulative Period
+['}ElementAttributes_Period':'Non-Cumulative Period'] = S: IF( SCAN( 'YTD', !Period ) <> 0, ATTRS( 'Period', SUBST( !Period, 1, 7 ), 'Month' ), CONTINUE );
+
+
+FEEDERS;

@@ -1,0 +1,12 @@
+{
+ "ref": "subset:_S-User Preferences␟_S-User Preferences␟Default",
+ "body": {
+  "Dimension": "_S-User Preferences",
+  "Hierarchy": "_S-User Preferences",
+  "Name": "Default",
+  "Expression": "{TM1SUBSETALL( [_S-User Preferences] )}"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T15:28:41Z"
+ }
+}

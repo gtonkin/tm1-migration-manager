@@ -1,0 +1,354 @@
+#SECTION Prolog
+
+#=====NOTES=====
+#--Process Description: Zero data in a cube based on a view
+#--When passing multiple elements, the last should also have a semi-colon at the end
+
+#=====CHILD PROCESSES=====
+# None
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====PROCESS LOG=====
+#Region
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+sThisProcessName = GetProcessName();
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess', sThisProcessName,
+                                'pParameters', Expand('%pCube%; %pPar1%; %pPar2%; %pPar3%; %pPar4%; %pPar5%; %pPar6%; %pPar7%; %pPar8%; %pPar9%; %pPar10%; %pPar11%; %pPar12%; %pPar13%; %pPar14%; %pPar15%; %pPar16%; %pCreateZeroLog%; %pCubeLoggingOFF%; %pLockFile%')
+        						);
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName%: Could not initialise Process Log. Error %nReturn_Value%' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#========================
+
+
+#=====VARIABLES=====
+#--Cubes\Views\Subsets--
+sView = '_S-' | sThisProcessName | '_' | NumberToString( RoundP( NOW * 1000000000, 0 ) );
+sSubset = sView;
+
+#--Control--
+nValidView = 1;
+nCountAll = 0;
+nCountDimensions = 0;
+MinorErrorLogMax = -1;
+sProcessQuit = '';
+nProcessQuit = 0;
+nErrorCount = 0;
+#====================
+
+
+#=====VALIDATION=====
+#--No Cube specified
+IF( pCube @= '' );
+    sProcessQuit = Expand( 'pCube parameter not specified. Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+ENDIF;
+
+#--Cube specified is invalid
+IF( CubeExists( pCube ) = 0 );
+    sProcessQuit = Expand( 'Cube "%pCube%" does not exist. Please review.' );
+    LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#====================
+
+
+#=====INITIALIZATION=====
+#--Set IndexMax to number of dimensions in the cube
+nIndexMax = CubeDimensionCountGet( pCube );
+
+#--Dimensions--
+sDim1  = TABDIM( pCube, 1 );
+sDim2  = TABDIM( pCube, 2 );
+sDim3  = TABDIM( pCube, 3 );
+sDim4  = TABDIM( pCube, 4 );
+sDim5  = TABDIM( pCube, 5 );
+sDim6  = TABDIM( pCube, 6 );
+sDim7  = TABDIM( pCube, 7 );
+sDim8  = TABDIM( pCube, 8 );
+sDim9  = TABDIM( pCube, 9 );
+sDim10 = TABDIM( pCube, 10 );
+sDim11 = TABDIM( pCube, 11 );
+sDim12 = TABDIM( pCube, 12 );
+sDim13 = TABDIM( pCube, 13 );
+sDim14 = TABDIM( pCube, 14 );
+sDim15 = TABDIM( pCube, 15 );
+sDim16 = TABDIM( pCube, 16 );
+sDim17 = TABDIM( pCube, 17 );
+sDim18 = TABDIM( pCube, 18 );
+
+#--Create Zero Log variables
+sLogsFolder = CellGetS( '_S-Assumption', '# Company Code', 'Logs Folder', 'Value' );
+sZeroLog = sLogsFolder | 'View_Zero.log';
+#====================
+
+
+#=====VIEW/SUBSET UPDATES=====
+#--View--
+IF( ViewExists( pCube, sView ) = 1 );
+	ViewDestroy( pCube, sView );
+ENDIF;
+
+#--Always create as a temporary object
+ViewCreate( pCube, sView, 1 );
+
+#--Dimensions--
+nIndex=1;
+WHILE( nIndex <= nIndexMax );
+	sIndex = NumberToString( nIndex );
+	sDim = EXPAND( '%sDim' | sIndex | '%' );
+	sPar = EXPAND( '%pPar' | sIndex | '%' );
+
+	IF(sDim@<>'');
+        #--Output the details of each dimension and parameter to the output log
+        LogOutput( 'INFO', Expand( 'View-Zero Out: %pCube% - Dim %sIndex% - %sDim%: %sPar%' ) );
+
+        #--Zero Log
+        IF( pCreateZeroLog @= 'Y' );
+          ASCIIOutput( sZeroLog, 'Start', sDim, sPar );
+        ENDIF;
+
+		#--MDX--
+		IF(SCAN('[',sPar)>0);
+			IF( SubsetExists( sDim, sSubset ) = 1 );
+				SubsetDestroy( sDim, sSubset );
+			ENDIF;
+			SubsetCreate( sDim, sSubset, 1 );
+			SubsetMDXSet( sDim, sSubset, sPar );
+			SubsetMDXSet( sDim, sSubset, '' );
+			ViewSubsetAssign( pCube, sView, sDim, sSubset );
+
+            #--Zero Log
+            IF( pCreateZeroLog @= 'Y' );
+              ASCIIOutput( sZeroLog, 'MDX', sDim, sPar );
+            ENDIF;
+
+
+		#--Element Exists and is C-Level
+		ELSEIF(DimensionElementExists( sDim, sPar ) = 1);
+                #--Element-C-Level - Create an MDX based set to drill to leaf level
+        		IF(ELLEV( sDim, sPar ) > 0 );
+     				IF( SubsetExists( sDim, sSubset ) = 1 );
+    					SubsetDestroy( sDim, sSubset );
+    				ENDIF;
+    				SubsetCreate( sDim, sSubset, 1 );
+    	   			sMDX = 'TM1FilterByLevel(TM1DrillDownMember({[' | sDim | '].[' | sPar | ']},All,Recursive),0)';
+    				SubsetMDXSet( sDim, sSubset, sMDX );
+    		        SubsetMDXSet( sDim, sSubset, '' );
+        			ViewSubsetAssign( pCube, sView, sDim, sSubset );
+
+                    #--Zero Log
+                    IF( pCreateZeroLog @= 'Y' );
+                        ASCIIOutput( sZeroLog, 'C: Member', sDim, sPar );
+                    ENDIF;
+        		ENDIF;
+
+            	#--Element-N-Level - Assign the element
+                IF( ELLEV( sDim, sPar ) = 0 );
+                    IF( SubsetExists( sDim, sSubset ) = 1 );
+                        SubsetDestroy( sDim, sSubset );
+                    ENDIF;
+    				SubsetCreate( sDim, sSubset, 1 );
+                    SubsetElementInsert( sDim, sSubset, sPar, 1 );
+    				ViewSubsetAssign( pCube, sView, sDim, sSubset );
+
+                    #--Zero Log
+                    IF( pCreateZeroLog @= 'Y' );
+                      ASCIIOutput( sZeroLog, 'N: Member', sDim, sPar );
+                    ENDIF;
+    			ENDIF;
+
+		#--Multiple Elements--
+        #--Expected string should contain a trailing semi-colon e.g. Input;Rule-Derived;SAP;
+		ELSEIF( SCAN( ';', sPar ) > 0 );
+			IF( SubsetExists( sDim, sSubset ) = 1 );
+				SubsetDestroy( sDim, sSubset );
+			ENDIF;
+			SubsetCreate( sDim, sSubset, 1 );
+
+            #--If the parameter does not end in the expected semi-colon then add it to avoid the last item being skipped
+            sParLastChar=Subst(sPar, Long(sPar), 1);
+            IF(sParLastChar @<> ';');
+                sPar=sPar | ';';
+            ENDIF;
+
+			WHILE( SCAN( ';', sPar ) > 0 );
+				sElement = SUBST( sPar, 1, SCAN( ';', sPar ) - 1 );
+				sPar= SUBST( sPar, SCAN( ';', sPar ) + 1, LONG( sPar ) );
+				IF( DIMIX( sDim, sElement ) > 0 );
+        			SubsetElementInsert( sDim, sSubset, sElement, 1 );
+
+                    #--Zero Log
+                    IF( pCreateZeroLog @= 'Y' );
+                      ASCIIOutput( sZeroLog, 'Element List', sDim, sSubset, sElement );
+                    ENDIF;
+				ENDIF;
+			END;
+			ViewSubsetAssign( pCube, sView, sDim, sSubset );
+
+		#--Subset--
+		ELSEIF( SubsetExists( sDim, sPar ) = 1 );
+			ViewSubsetAssign( pCube, sView, sDim, sPar );
+
+                #--Zero Log
+                IF( pCreateZeroLog @= 'Y' );
+                  ASCIIOutput( sZeroLog, 'Subset', sDim, sPar );
+                ENDIF;
+
+		#--Blank: Use ALL subset--
+		ELSEIF( sPar @= '' );
+            #--Count how many times we use the ALL set so that we can check later that we do not wipe the cube
+			nCountAll = nCountAll + 1;
+
+            #--Zero Log
+            IF( pCreateZeroLog @= 'Y' );
+              ASCIIOutput( sZeroLog, 'Blank', sDim, '<blank / not specified>');
+            ENDIF;
+        ENDIF;
+	ELSE;
+		nValidView = 0;
+		nIndex = 999;
+	ENDIF;
+
+#--Next dimension
+nIndex = nIndex + 1;
+
+END;
+
+IF( nCountAll = nIndexMax );
+    sProcessQuit = Expand( 'Count of ALL subsets is the same as dimensions-would clear the cube "%pCube%"!' );
+	LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#==========================
+
+
+#=====ERROR HANDLING=====
+IF( nValidView = 0 );
+    sProcessQuit = Expand( 'Could not create a valid view on cube "%pCube%"!' );
+	LogOutput( 'ERROR', sProcessQuit );
+    ItemReject( sProcessQuit );
+ENDIF;
+#===========================
+
+
+#=====CUBE LOGGING=====
+#
+#--Logging needs to be enabled or disabled in the parent
+#
+# nCubeLogging=CubeGetLogChanges( pCube );
+# IF(pCubeLoggingOFF=1);
+#     CELLPUTS( 'NO', '}CubeProperties', pCube, 'LOGGING');
+# ELSE;
+#     CELLPUTS( 'YES', '}CubeProperties', pCube, 'LOGGING');
+# ENDIF;
+#========================
+
+
+#=====VIEW ZERO OUT=====
+CubeLockOverride( 1 );
+
+ViewZeroOut( pCube, sView );
+#========================
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#=====CLEAN UP=========
+#--View--
+IF( ViewExists( pCube, sView ) = 1 );
+  ViewDestroy( pCube, sView );
+ENDIF;
+
+#--Dimensions--
+nIndex = 1;
+WHILE( nIndex <= nIndexMax );
+  sIndex = NumberToString( nIndex );
+  sDim = Expand( '%sDim' | sIndex | '%');
+  sPar = Expand( '%pPar' | sIndex | '%');
+  IF( sDim @<> '' );
+      IF( SubsetExists(  sDim, sSubset ) = 1 );
+          SubsetDestroy( sDim, sSubset );
+      ENDIF;
+  ENDIF;
+
+  nIndex = nIndex + 1;
+END;
+#=======================
+
+
+#=====CUBE LOGGING=====
+#
+#--Parent drives logging
+#
+# IF(nCubeLogging = 1);
+#     CELLPUTS( 'YES', '}CubeProperties', pCube, 'LOGGING' );
+# ELSE;
+#     CELLPUTS( 'NO', '}CubeProperties', pCube, 'LOGGING' );
+# ENDIF;
+#========================
+
+
+#=====DEAL WITH ANY PROCESS QUIT MESSAGES=====
+#Region
+IF( sProcessQuit @<> '' );
+  nProcessQuit = 1;
+ELSE;
+  nProcessQuit = 0;
+ENDIF;
+
+nErrorCount = nErrorCount + nProcessQuit;
+#EndRegion
+#==============================================
+
+
+#=====PROCESS LOG=====
+#Region
+nTotalErrorCount = nErrorCount + PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+
+IF( nTotalErrorCount = 0 );
+    sStatus = 'Completed';
+ELSE;
+    sStatus = 'Failed - ' | sProcessQuit;
+ENDIF;
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sStatus,
+                                'pError', nTotalErrorCount
+                               );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName%: Could not finalise Process Log.' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#============================
+
+
+#=====FINALIZE EXECUTION AND ROLLBACK=====
+IF( nProcessQuit <> 0 );
+  #--ProcessQuit to update Process log and leave other changes in place
+  ProcessQuit;
+ENDIF;
+#==========================================
+
+IF( pLockFile @<> '');
+    IF( FileExists( pLockFile ) = 1);
+        ASCIIDelete( pLockFile );
+    ENDIF;
+ENDIF;

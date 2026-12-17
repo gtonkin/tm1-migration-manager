@@ -1,0 +1,13 @@
+{
+ "ref": "rules:}CubeDrill__S-User Preferences",
+ "body": {
+  "Cube": "}CubeDrill__S-User Preferences",
+  "Rules": "['_S-User Preferences':'_S-User Preferences':'Free text search']=S:'Drill To Find String';"
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+  "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+  "retrieved_at": "2026-12-16T07:26:53Z"
+ },
+ "text": "['_S-User Preferences':'_S-User Preferences':'Free text search']=S:'Drill To Find String';"
+}

@@ -72,6 +72,7 @@ class Tm1Client:
     def __init__(self, session: PawSession, base_url: str) -> None:
         self.s = session
         self.base = base_url.rstrip("/")
+        self.last_status = 0  # HTTP status of the last send() (for the deploy audit log)
 
     # ------------------------------------------------------------------ plumbing
     def url(self, path: str) -> str:
@@ -113,6 +114,21 @@ class Tm1Client:
         if res.status >= 400:
             raise Tm1Error(res.status, url, res.response.text, sent=sent)
         return res.response.json() if res.response.content else None
+
+    async def send(self, method: str, path: str, body: Any = None, *, timeout: float | None = None) -> Any:
+        """A write (POST, PATCH, DELETE) for the deploy step only. The caller checks the connection's Allow
+        deploy switch first (deploy.writer); this bypasses the session's read-only guard."""
+        url = self.url(path)
+        method = method.upper()
+        sent = None if method == "DELETE" else ({} if body is None else body)
+        res = await self.s.request(method, url, json=sent, allow_write=True, timeout=timeout)
+        self.last_status = res.status
+        if res.status >= 400:
+            raise Tm1Error(res.status, url, res.response.text, sent=sent)
+        try:
+            return res.response.json() if res.response.content else None
+        except ValueError:
+            return None
 
     # ------------------------------------------------------------------ server
     async def product_version(self) -> str:
@@ -191,12 +207,17 @@ class Tm1Client:
         sub = "Subset($select=Name,Expression;$expand=Hierarchy($select=Name;$expand=Dimension($select=Name)))"
         full = (f"Cubes('{k(cube)}')/Views?$expand=tm1.NativeView/Rows/{sub},"
                 f"tm1.NativeView/Columns/{sub},tm1.NativeView/Titles/{sub}")
-        try:
-            return await self.get_list(full)
-        except Tm1Error as exc:
-            if exc.status != 400:
-                raise
-            return await self.get_list(f"Cubes('{k(cube)}')/Views?$select=Name")
+        # with each title's selected element (as TM1py's view service reads it): TM1 refuses a native view
+        # whose title subset has none ("Selected element was not specified on Title axis subset")
+        for path in (full + ",tm1.NativeView/Titles/Selected($select=Name)", full,
+                     f"Cubes('{k(cube)}')/Views?$select=Name"):
+            try:
+                return await self.get_list(path)
+            except Tm1Error as exc:
+                if exc.status != 400:
+                    raise
+                last = exc
+        raise last
 
     async def subsets(self, dim: str, hier: str) -> list[dict[str, Any]]:
         """Public subsets of a hierarchy, with the MDX expression of dynamic ones."""

@@ -1,0 +1,1009 @@
+{
+ "ref": "dim:Sales Measures",
+ "body": {
+  "Name": "Sales Measures",
+  "Hierarchies": {
+   "Sales Measures": {
+    "Attributes": {
+     "# Year Input": "Numeric",
+     "Accrual Account": "String",
+     "Allow User Input": "Numeric",
+     "Currency Conversion": "Numeric",
+     "Exclude From Snapshot": "Numeric",
+     "Format": "String",
+     "GFS Account": "String",
+     "Income Statement Account": "String",
+     "Input Category": "String",
+     "Signage Flag": "Numeric",
+     "Units Measure": "String",
+     "Accounts Receivable Measure": "String",
+     "Income Statement Account Additional": "String",
+     "Balance Sheet Account": "String",
+     "Europe Caption": "Alias",
+     "Accounts Payable Measure": "String"
+    },
+    "Elements": {
+     "Gross Margin": "Consolidated",
+     "Sales Revenue": "Numeric",
+     "Total Cost of Sales": "Consolidated",
+     "Cost of Sales": "Numeric",
+     "Gross Margin at Look Through": "Consolidated",
+     "Net Sales Revenue": "Consolidated",
+     "Gross Margin %": "Consolidated",
+     "Other Income": "Numeric",
+     "Cost of Sales @ Std Cost - Adjustment (S&M only)": "Numeric",
+     "Cost of Sales Adj - IFRS 15 - In": "Numeric",
+     "COGS - Adjustments": "Numeric",
+     "Gross Margin at Look Through %": "Consolidated",
+     "Total Units": "Consolidated",
+     "Units": "Numeric",
+     "LSP Fees": "Numeric",
+     "VAT": "Numeric",
+     "Price": "Numeric",
+     "Standard Cost": "Numeric",
+     "Statutory Revenue excluding Royalty": "Consolidated",
+     "Stat Gross Margin": "Consolidated",
+     "Comments": "String",
+     "Comment FC1": "String",
+     "Comment FC2": "String",
+     "Comment FC3": "String",
+     "Comment Budget": "String",
+     "_S-System Rollups": "Consolidated",
+     "Total Sales Revenue": "Consolidated",
+     "Sales Value Adjustments": "Consolidated",
+     "Commission": "Numeric",
+     "Rebate": "Numeric",
+     "Promo": "Numeric",
+     "Sales Force Commission": "Numeric",
+     "Free of Cost & Tax": "Numeric",
+     "Logistics and Distribution": "Numeric",
+     "Cash Discount": "Numeric",
+     "Cost Of Goods Sold - Other Cost Accrual": "Numeric",
+     "Unit Returns": "Numeric",
+     "Unit Adjustments": "Numeric",
+     "Logistics": "Numeric",
+     "Returns": "Numeric",
+     "Bad Debts": "Numeric",
+     "Sales Adjustments": "Numeric",
+     "Suspense Sales": "Numeric",
+     "Export Sales Revenue": "Numeric",
+     "Revenue By Cust/Manu": "Numeric",
+     "Gross Sales (Internal)": "Numeric",
+     "Discount On Sales - Rebates": "Numeric",
+     "Accrual Measures": "Consolidated",
+     "Freight Recoveries Received": "Numeric",
+     "Freight Recoveries Paid": "Numeric",
+     "Comment Freight Recovery": "String",
+     "COGS - Adjustments Intercompany": "Numeric",
+     "Rebate (Wholesaler Discount)": "Numeric",
+     "Rebate (Mandatory Discount)": "Numeric",
+     "Rebate (Buy/Sell Dist Fee)": "Numeric",
+     "Rebate (Off-Invoice Rebates)": "Numeric",
+     "Rebate (On-Invoice Discount)": "Numeric",
+     "Invoice Sales Revenue": "Consolidated",
+     "Cognos Ledger Account": "Consolidated",
+     "Group Accounts": "Consolidated",
+     "IS1000/IS1010": "Consolidated",
+     "IS1300": "Consolidated",
+     "IS1870": "Consolidated",
+     "IS2062": "Consolidated",
+     "IS1145": "Consolidated",
+     "IS1140": "Consolidated",
+     "IS1150": "Consolidated",
+     "IS1125": "Consolidated",
+     "IS1120": "Consolidated",
+     "IS2000": "Consolidated",
+     "IS1000": "Consolidated",
+     "IS1040": "Consolidated",
+     "IS1010": "Consolidated",
+     "IS1559": "Consolidated",
+     "IS1310": "Consolidated",
+     "_S-Cognos Division Feeder": "Consolidated",
+     "COGS - Infacare Costs": "Numeric",
+     "GFS Group Accounts": "Consolidated",
+     "Total Cost of Sales at Look Through": "Consolidated",
+     "Cost of Sales at Look Through": "Numeric",
+     "Russia Bonus": "Numeric",
+     "IS1302": "Consolidated",
+     "Total Sales by Income Statement Account": "Consolidated",
+     "0061000000": "Consolidated",
+     "0061300000": "Consolidated",
+     "0061000023": "Consolidated",
+     "0061300008": "Consolidated",
+     "0061300094": "Consolidated",
+     "0072062003": "Consolidated",
+     "0061145000": "Consolidated",
+     "0061140000": "Consolidated",
+     "0061150002": "Consolidated",
+     "0061150003": "Consolidated",
+     "0061145006": "Consolidated",
+     "0061150024": "Consolidated",
+     "0061150025": "Consolidated",
+     "0061300007": "Consolidated",
+     "0061150000": "Consolidated",
+     "0061120001": "Consolidated",
+     "0061150007": "Consolidated",
+     "0061000032": "Consolidated",
+     "0061000025": "Consolidated",
+     "0061000092": "Consolidated",
+     "0061040003": "Consolidated",
+     "0061010000": "Consolidated",
+     "0061598013": "Consolidated",
+     "0061300004": "Consolidated"
+    },
+    "AttributeValues": {
+     "Gross Margin": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Gross Margin"
+     },
+     "Sales Revenue": {
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": -1,
+      "Units Measure": "Units",
+      "Accounts Receivable Measure": "Gross Sales Revenue",
+      "Income Statement Account Additional": "0061010003",
+      "Europe Caption": "Sales Revenue"
+     },
+     "Total Cost of Sales": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "Total Cost of Sales"
+     },
+     "Cost of Sales": {
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061300000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Income Statement Account Additional": "0061310000",
+      "Europe Caption": "Cost of Sales"
+     },
+     "Gross Margin at Look Through": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Gross Margin at Look Through"
+     },
+     "Net Sales Revenue": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Net Sales Revenue"
+     },
+     "Gross Margin %": {
+      "Format": "#.00%",
+      "Europe Caption": "Gross Margin %"
+     },
+     "Other Income": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000023",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": -1,
+      "Europe Caption": "Other Income"
+     },
+     "Cost of Sales @ Std Cost - Adjustment (S&M only)": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "Cost of Sales @ Std Cost - Adjustment (S&M only)"
+     },
+     "Cost of Sales Adj - IFRS 15 - In": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061300008",
+      "Signage Flag": 1,
+      "Europe Caption": "Cost of Sales Adj - IFRS 15 - In"
+     },
+     "COGS - Adjustments": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061300094",
+      "Signage Flag": 1,
+      "Europe Caption": "COGS - Adjustments"
+     },
+     "Gross Margin at Look Through %": {
+      "Format": "#.00%",
+      "Europe Caption": "Gross Margin at Look Through %"
+     },
+     "Total Units": {
+      "Format": "#,##0;(#,##0)",
+      "Signage Flag": 1,
+      "Europe Caption": "Total Units"
+     },
+     "Units": {
+      "Allow User Input": 1,
+      "Format": "#,##0;(#,##0)",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Europe Caption": "Units"
+     },
+     "LSP Fees": {
+      "Accrual Account": "0050103110",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0072062003",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "LSP Fees"
+     },
+     "VAT": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Accounts Receivable Measure": "VAT",
+      "Europe Caption": "VAT"
+     },
+     "Price": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Price"
+     },
+     "Standard Cost": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Standard Cost"
+     },
+     "Statutory Revenue excluding Royalty": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "Statutory Revenue excluding Royalty"
+     },
+     "Stat Gross Margin": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Stat Gross Margin"
+     },
+     "Comments": {
+      "Allow User Input": 1,
+      "Input Category": "Sales Revenue Planning",
+      "Europe Caption": "Comments"
+     },
+     "Comment FC1": {
+      "Allow User Input": 1,
+      "Input Category": "Sales Revenue Planning",
+      "Europe Caption": "Comment FC1"
+     },
+     "Comment FC2": {
+      "Allow User Input": 1,
+      "Input Category": "Sales Revenue Planning",
+      "Europe Caption": "Comment FC2"
+     },
+     "Comment FC3": {
+      "Allow User Input": 1,
+      "Input Category": "Sales Revenue Planning",
+      "Europe Caption": "Comment FC3"
+     },
+     "Comment Budget": {
+      "Allow User Input": 1,
+      "Input Category": "Sales Revenue Planning",
+      "Europe Caption": "Comment Budget"
+     },
+     "_S-System Rollups": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "_S-System Rollups"
+     },
+     "Total Sales Revenue": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "GFS Account": "IS1000",
+      "Signage Flag": -1,
+      "Europe Caption": "Total Sales Revenue"
+     },
+     "Sales Value Adjustments": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "Sales Value Adjustments"
+     },
+     "Commission": {
+      "Accrual Account": "0050102360",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061145000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Commission"
+     },
+     "Rebate": {
+      "Accrual Account": "0050102370",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061140000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Rebate"
+     },
+     "Promo": {
+      "Accrual Account": "0050102460",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061150002",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Promo"
+     },
+     "Sales Force Commission": {
+      "Accrual Account": "0050102540",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061150003",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Sales Force Commission"
+     },
+     "Free of Cost & Tax": {
+      "Accrual Account": "0050102470",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061145006",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Free of Cost & Tax"
+     },
+     "Logistics and Distribution": {
+      "Accrual Account": "0050102380",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061150024",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Logistics and Distribution"
+     },
+     "Cash Discount": {
+      "Accrual Account": "0050103650",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061150025",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Cash Discount"
+     },
+     "Cost Of Goods Sold - Other Cost Accrual": {
+      "Accrual Account": "0050102520",
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061300007",
+      "Signage Flag": 1,
+      "Europe Caption": "Cost Of Goods Sold - Other Cost Accrual"
+     },
+     "Unit Returns": {
+      "Format": "#,##0;(#,##0)",
+      "Europe Caption": "Unit Returns"
+     },
+     "Unit Adjustments": {
+      "Format": "#,##0;(#,##0)",
+      "Input Category": "Sales Volume Planning",
+      "Signage Flag": 1,
+      "Europe Caption": "Unit Adjustments"
+     },
+     "Logistics": {
+      "Accrual Account": "0050102380",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061150000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Logistics"
+     },
+     "Returns": {
+      "Accrual Account": "0050102530",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061120001",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Units Measure": "Unit Returns",
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Returns"
+     },
+     "Bad Debts": {
+      "Accrual Account": "0050102480",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061150007",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Bad Debts"
+     },
+     "Sales Adjustments": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000032",
+      "Signage Flag": -1,
+      "Units Measure": "Unit Adjustments",
+      "Europe Caption": "Sales Adjustments"
+     },
+     "Suspense Sales": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000025",
+      "Signage Flag": -1,
+      "Europe Caption": "Suspense Sales"
+     },
+     "Export Sales Revenue": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000092",
+      "Signage Flag": -1,
+      "Europe Caption": "Export Sales Revenue"
+     },
+     "Revenue By Cust/Manu": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061040003",
+      "Signage Flag": -1,
+      "Europe Caption": "Revenue By Cust/Manu"
+     },
+     "Gross Sales (Internal)": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061010000",
+      "Signage Flag": -1,
+      "Units Measure": "Units",
+      "Europe Caption": "Gross Sales (Internal)"
+     },
+     "Discount On Sales - Rebates": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Discount On Sales - Rebates"
+     },
+     "Accrual Measures": {
+      "Europe Caption": "Accrual Measures"
+     },
+     "Freight Recoveries Received": {
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061598013",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": -1,
+      "Balance Sheet Account": "0020100550",
+      "Europe Caption": "Freight Recoveries Received"
+     },
+     "Freight Recoveries Paid": {
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061598013",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Balance Sheet Account": "0050000520",
+      "Europe Caption": "Freight Recoveries Paid",
+      "Accounts Payable Measure": "Freight Recoveries Paid"
+     },
+     "Comment Freight Recovery": {
+      "Allow User Input": 1,
+      "Input Category": "Sales Revenue Planning",
+      "Europe Caption": "Comment Freight Recovery"
+     },
+     "COGS - Adjustments Intercompany": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061310004",
+      "Signage Flag": 1,
+      "Europe Caption": "COGS - Adjustments Intercompany"
+     },
+     "Rebate (Wholesaler Discount)": {
+      "Accrual Account": "0050102370",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Rebate (Wholesaler Discount)"
+     },
+     "Rebate (Mandatory Discount)": {
+      "Accrual Account": "0050102370",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Rebate (Mandatory Discount)"
+     },
+     "Rebate (Buy/Sell Dist Fee)": {
+      "Accrual Account": "0050102370",
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Rebate (Buy/Sell Dist Fee)"
+     },
+     "Rebate (Off-Invoice Rebates)": {
+      "Accrual Account": "0050102370",
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061140000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Rebate (Off-Invoice Rebates)"
+     },
+     "Rebate (On-Invoice Discount)": {
+      "Accrual Account": "0050102370",
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061000000",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": 1,
+      "Accounts Receivable Measure": "Sales Accruals",
+      "Europe Caption": "Rebate (On-Invoice Discount)"
+     },
+     "Invoice Sales Revenue": {
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Invoice Sales Revenue"
+     },
+     "Cognos Ledger Account": {
+      "Europe Caption": "Cognos Ledger Account"
+     },
+     "Group Accounts": {
+      "Europe Caption": "Group Accounts"
+     },
+     "IS1000/IS1010": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "IS1000/IS1010"
+     },
+     "IS1300": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1300"
+     },
+     "IS1870": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "IS1870"
+     },
+     "IS2062": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS2062"
+     },
+     "IS1145": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1145"
+     },
+     "IS1140": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1140"
+     },
+     "IS1150": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1150"
+     },
+     "IS1125": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1125"
+     },
+     "IS1120": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1120"
+     },
+     "IS2000": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS2000"
+     },
+     "IS1000": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "IS1000"
+     },
+     "IS1040": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "IS1040"
+     },
+     "IS1010": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "IS1010"
+     },
+     "IS1559": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1559"
+     },
+     "IS1310": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": -1,
+      "Europe Caption": "IS1310"
+     },
+     "_S-Cognos Division Feeder": {
+      "Europe Caption": "_S-Cognos Division Feeder"
+     },
+     "COGS - Infacare Costs": {
+      "Accrual Account": "0050102521",
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061300098",
+      "Signage Flag": 1,
+      "Europe Caption": "COGS - Infacare Costs"
+     },
+     "GFS Group Accounts": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "GFS Group Accounts"
+     },
+     "Total Cost of Sales at Look Through": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Total Cost of Sales at Look Through"
+     },
+     "Cost of Sales at Look Through": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Europe Caption": "Cost of Sales at Look Through"
+     },
+     "Russia Bonus": {
+      "Allow User Input": 1,
+      "Currency Conversion": 1,
+      "Format": "#,##0.00;(#,##0.00)",
+      "Income Statement Account": "0061300004",
+      "Input Category": "Sales Revenue Planning",
+      "Signage Flag": -1,
+      "Europe Caption": "Russia Bonus"
+     },
+     "IS1302": {
+      "Format": "#,##0.00;(#,##0.00)",
+      "Signage Flag": 1,
+      "Europe Caption": "IS1302"
+     },
+     "Total Sales by Income Statement Account": {
+      "Europe Caption": "Total Sales by Income Statement Account"
+     },
+     "0061000000": {
+      "Income Statement Account": "0061000000",
+      "Income Statement Account Additional": "0061010003",
+      "Europe Caption": "0061000000"
+     },
+     "0061300000": {
+      "Income Statement Account": "0061300000",
+      "Income Statement Account Additional": "0061310000",
+      "Europe Caption": "0061300000"
+     },
+     "0061000023": {
+      "Income Statement Account": "0061000023",
+      "Europe Caption": "0061000023"
+     },
+     "0061300008": {
+      "Income Statement Account": "0061300008",
+      "Europe Caption": "0061300008"
+     },
+     "0061300094": {
+      "Income Statement Account": "0061300094",
+      "Europe Caption": "0061300094"
+     },
+     "0072062003": {
+      "Income Statement Account": "0072062003",
+      "Europe Caption": "0072062003"
+     },
+     "0061145000": {
+      "Income Statement Account": "0061145000",
+      "Europe Caption": "0061145000"
+     },
+     "0061140000": {
+      "Income Statement Account": "0061140000",
+      "Europe Caption": "0061140000"
+     },
+     "0061150002": {
+      "Income Statement Account": "0061150002",
+      "Europe Caption": "0061150002"
+     },
+     "0061150003": {
+      "Income Statement Account": "0061150003",
+      "Europe Caption": "0061150003"
+     },
+     "0061145006": {
+      "Income Statement Account": "0061145006",
+      "Europe Caption": "0061145006"
+     },
+     "0061150024": {
+      "Income Statement Account": "0061150024",
+      "Europe Caption": "0061150024"
+     },
+     "0061150025": {
+      "Income Statement Account": "0061150025",
+      "Europe Caption": "0061150025"
+     },
+     "0061300007": {
+      "Income Statement Account": "0061300007",
+      "Europe Caption": "0061300007"
+     },
+     "0061150000": {
+      "Income Statement Account": "0061150000",
+      "Europe Caption": "0061150000"
+     },
+     "0061120001": {
+      "Income Statement Account": "0061120001",
+      "Europe Caption": "0061120001"
+     },
+     "0061150007": {
+      "Income Statement Account": "0061150007",
+      "Europe Caption": "0061150007"
+     },
+     "0061000032": {
+      "Income Statement Account": "0061000032",
+      "Europe Caption": "0061000032"
+     },
+     "0061000025": {
+      "Income Statement Account": "0061000025",
+      "Europe Caption": "0061000025"
+     },
+     "0061000092": {
+      "Income Statement Account": "0061000092",
+      "Europe Caption": "0061000092"
+     },
+     "0061040003": {
+      "Income Statement Account": "0061040003",
+      "Europe Caption": "0061040003"
+     },
+     "0061010000": {
+      "Income Statement Account": "0061010000",
+      "Europe Caption": "0061010000"
+     },
+     "0061598013": {
+      "Income Statement Account": "0061598013",
+      "Europe Caption": "0061598013"
+     },
+     "0061300004": {
+      "Income Statement Account": "0061300004",
+      "Europe Caption": "0061300004"
+     }
+    },
+    "Edges": {
+     "Gross Margin\tNet Sales Revenue": 1,
+     "Gross Margin\tTotal Cost of Sales": -1,
+     "Total Cost of Sales\tCost of Sales": 1,
+     "Total Cost of Sales\tCost of Sales @ Std Cost - Adjustment (S&M only)": 1,
+     "Total Cost of Sales\tCost of Sales Adj - IFRS 15 - In": 1,
+     "Total Cost of Sales\tCOGS - Adjustments": 1,
+     "Total Cost of Sales\tCOGS - Adjustments Intercompany": 1,
+     "Total Cost of Sales\tCost Of Goods Sold - Other Cost Accrual": 1,
+     "Total Cost of Sales\tCOGS - Infacare Costs": 1,
+     "Total Cost of Sales\tRussia Bonus": -1,
+     "Gross Margin at Look Through\tNet Sales Revenue": 1,
+     "Gross Margin at Look Through\tTotal Cost of Sales at Look Through": -1,
+     "Net Sales Revenue\tTotal Sales Revenue": 1,
+     "Net Sales Revenue\tSales Value Adjustments": -1,
+     "Gross Margin %\tNet Sales Revenue": 1,
+     "Gross Margin %\tTotal Cost of Sales": 1,
+     "Gross Margin at Look Through %\tNet Sales Revenue": 1,
+     "Gross Margin at Look Through %\tTotal Cost of Sales at Look Through": 1,
+     "Total Units\tUnits": 1,
+     "Total Units\tUnit Adjustments": 1,
+     "Total Units\tUnit Returns": 1,
+     "Statutory Revenue excluding Royalty\tTotal Sales Revenue": 1,
+     "Statutory Revenue excluding Royalty\tSales Value Adjustments": -1,
+     "Statutory Revenue excluding Royalty\tTotal Cost of Sales": -1,
+     "Stat Gross Margin\tStatutory Revenue excluding Royalty": 1,
+     "_S-System Rollups\t_S-Cognos Division Feeder": 1,
+     "Total Sales Revenue\tSales Revenue": 1,
+     "Total Sales Revenue\tGross Sales (Internal)": 1,
+     "Total Sales Revenue\tSales Adjustments": 1,
+     "Total Sales Revenue\tSuspense Sales": 1,
+     "Total Sales Revenue\tExport Sales Revenue": 1,
+     "Total Sales Revenue\tRevenue By Cust/Manu": 1,
+     "Sales Value Adjustments\tDiscount On Sales - Rebates": 1,
+     "Sales Value Adjustments\tCommission": 1,
+     "Sales Value Adjustments\tRebate": 1,
+     "Sales Value Adjustments\tRebate (On-Invoice Discount)": 1,
+     "Sales Value Adjustments\tRebate (Wholesaler Discount)": 1,
+     "Sales Value Adjustments\tRebate (Mandatory Discount)": 1,
+     "Sales Value Adjustments\tRebate (Buy/Sell Dist Fee)": 1,
+     "Sales Value Adjustments\tRebate (Off-Invoice Rebates)": 1,
+     "Sales Value Adjustments\tPromo": 1,
+     "Sales Value Adjustments\tReturns": 1,
+     "Sales Value Adjustments\tSales Force Commission": 1,
+     "Sales Value Adjustments\tFree of Cost & Tax": 1,
+     "Sales Value Adjustments\tLogistics": 1,
+     "Sales Value Adjustments\tBad Debts": 1,
+     "Sales Value Adjustments\tLogistics and Distribution": 1,
+     "Sales Value Adjustments\tCash Discount": 1,
+     "Accrual Measures\tLSP Fees": 1,
+     "Accrual Measures\tSales Value Adjustments": 1,
+     "Invoice Sales Revenue\tTotal Sales Revenue": 1,
+     "Invoice Sales Revenue\tRebate": -1,
+     "Invoice Sales Revenue\tRebate (On-Invoice Discount)": -1,
+     "Invoice Sales Revenue\tRebate (Wholesaler Discount)": -1,
+     "Invoice Sales Revenue\tRebate (Mandatory Discount)": -1,
+     "Invoice Sales Revenue\tRebate (Buy/Sell Dist Fee)": -1,
+     "Invoice Sales Revenue\tRebate (Off-Invoice Rebates)": -1,
+     "Group Accounts\tIS1000/IS1010": 1,
+     "Group Accounts\tIS1300": 1,
+     "Group Accounts\tIS1870": 1,
+     "Group Accounts\tIS2062": 1,
+     "Group Accounts\tIS1145": 1,
+     "Group Accounts\tIS1140": 1,
+     "Group Accounts\tIS1150": 1,
+     "Group Accounts\tIS1125": 1,
+     "Group Accounts\tIS1120": 1,
+     "Group Accounts\tIS2000": 1,
+     "Group Accounts\tIS1000": 1,
+     "Group Accounts\tIS1040": 1,
+     "Group Accounts\tIS1010": 1,
+     "Group Accounts\tIS1559": 1,
+     "Group Accounts\tIS1310": 1,
+     "Group Accounts\tIS1302": 1,
+     "IS1000/IS1010\tSales Revenue": 1,
+     "IS1300\tCost of Sales": 1,
+     "IS1300\tCost of Sales Adj - IFRS 15 - In": 1,
+     "IS1300\tCOGS - Adjustments": 1,
+     "IS1300\tCost Of Goods Sold - Other Cost Accrual": 1,
+     "IS1300\tCOGS - Infacare Costs": 1,
+     "IS1870\tOther Income": 1,
+     "IS2062\tLSP Fees": 1,
+     "IS1145\tCommission": 1,
+     "IS1145\tLogistics and Distribution": 1,
+     "IS1140\tRebate": 1,
+     "IS1140\tRebate (Off-Invoice Rebates)": 1,
+     "IS1150\tPromo": 1,
+     "IS1150\tSales Force Commission": 1,
+     "IS1150\tFree of Cost & Tax": 1,
+     "IS1150\tLogistics": 1,
+     "IS1125\tCash Discount": 1,
+     "IS1120\tReturns": 1,
+     "IS2000\tBad Debts": 1,
+     "IS1000\tSales Adjustments": 1,
+     "IS1000\tSuspense Sales": 1,
+     "IS1000\tExport Sales Revenue": 1,
+     "IS1000\tDiscount On Sales - Rebates": 1,
+     "IS1000\tRebate (Wholesaler Discount)": 1,
+     "IS1000\tRebate (Mandatory Discount)": 1,
+     "IS1000\tRebate (Buy/Sell Dist Fee)": 1,
+     "IS1000\tRebate (On-Invoice Discount)": 1,
+     "IS1040\tRevenue By Cust/Manu": 1,
+     "IS1010\tGross Sales (Internal)": 1,
+     "IS1559\tFreight Recoveries Received": 1,
+     "IS1559\tFreight Recoveries Paid": 1,
+     "IS1310\tCOGS - Adjustments Intercompany": 1,
+     "_S-Cognos Division Feeder\tIS1000/IS1010": 1,
+     "_S-Cognos Division Feeder\tIS1000": 2,
+     "_S-Cognos Division Feeder\tIS1150": 3,
+     "_S-Cognos Division Feeder\tIS1145": 4,
+     "_S-Cognos Division Feeder\tIS1140": 5,
+     "_S-Cognos Division Feeder\tIS1120": 6,
+     "_S-Cognos Division Feeder\tIS1010": 7,
+     "_S-Cognos Division Feeder\tIS1040": 8,
+     "_S-Cognos Division Feeder\tIS1125": 9,
+     "_S-Cognos Division Feeder\tIS1302": 1,
+     "GFS Group Accounts\tIS1000/IS1010": 1,
+     "GFS Group Accounts\tIS1145": -1,
+     "GFS Group Accounts\tIS1140": -1,
+     "GFS Group Accounts\tIS1150": -1,
+     "GFS Group Accounts\tIS1125": -1,
+     "GFS Group Accounts\tIS1120": -1,
+     "GFS Group Accounts\tIS1000": 1,
+     "GFS Group Accounts\tIS1040": -1,
+     "GFS Group Accounts\tIS1010": 1,
+     "GFS Group Accounts\tIS1302": -1,
+     "Total Cost of Sales at Look Through\tCost of Sales at Look Through": 1,
+     "Total Cost of Sales at Look Through\tCost of Sales @ Std Cost - Adjustment (S&M only)": 1,
+     "Total Cost of Sales at Look Through\tCost of Sales Adj - IFRS 15 - In": 1,
+     "Total Cost of Sales at Look Through\tCOGS - Adjustments": 1,
+     "Total Cost of Sales at Look Through\tCOGS - Adjustments Intercompany": 1,
+     "Total Cost of Sales at Look Through\tCost Of Goods Sold - Other Cost Accrual": 1,
+     "Total Cost of Sales at Look Through\tCOGS - Infacare Costs": 1,
+     "Total Cost of Sales at Look Through\tRussia Bonus": -1,
+     "IS1302\tRussia Bonus": 1,
+     "Total Sales by Income Statement Account\t0061000000": 1,
+     "Total Sales by Income Statement Account\t0061300000": 1,
+     "Total Sales by Income Statement Account\t0061000023": 1,
+     "Total Sales by Income Statement Account\t0061300008": 1,
+     "Total Sales by Income Statement Account\t0061300094": 1,
+     "Total Sales by Income Statement Account\t0072062003": 1,
+     "Total Sales by Income Statement Account\t0061145000": 1,
+     "Total Sales by Income Statement Account\t0061140000": 1,
+     "Total Sales by Income Statement Account\t0061150002": 1,
+     "Total Sales by Income Statement Account\t0061150003": 1,
+     "Total Sales by Income Statement Account\t0061145006": 1,
+     "Total Sales by Income Statement Account\t0061150024": 1,
+     "Total Sales by Income Statement Account\t0061150025": 1,
+     "Total Sales by Income Statement Account\t0061300007": 1,
+     "Total Sales by Income Statement Account\t0061150000": 1,
+     "Total Sales by Income Statement Account\t0061120001": 1,
+     "Total Sales by Income Statement Account\t0061150007": 1,
+     "Total Sales by Income Statement Account\t0061000032": 1,
+     "Total Sales by Income Statement Account\t0061000025": 1,
+     "Total Sales by Income Statement Account\t0061000092": 1,
+     "Total Sales by Income Statement Account\t0061040003": 1,
+     "Total Sales by Income Statement Account\t0061010000": 1,
+     "Total Sales by Income Statement Account\t0061598013": 1,
+     "Total Sales by Income Statement Account\t0061300004": 1,
+     "0061000000\tSales Revenue": -1,
+     "0061000000\tDiscount On Sales - Rebates": 1,
+     "0061000000\tRebate (On-Invoice Discount)": 1,
+     "0061000000\tRebate (Wholesaler Discount)": 1,
+     "0061000000\tRebate (Mandatory Discount)": 1,
+     "0061000000\tRebate (Buy/Sell Dist Fee)": 1,
+     "0061300000\tCost of Sales": 1,
+     "0061000023\tOther Income": -1,
+     "0061300008\tCost of Sales Adj - IFRS 15 - In": 1,
+     "0061300094\tCOGS - Adjustments": 1,
+     "0072062003\tLSP Fees": 1,
+     "0061145000\tCommission": 1,
+     "0061140000\tRebate": 1,
+     "0061140000\tRebate (Off-Invoice Rebates)": 1,
+     "0061150002\tPromo": 1,
+     "0061150003\tSales Force Commission": 1,
+     "0061145006\tFree of Cost & Tax": 1,
+     "0061150024\tLogistics and Distribution": 1,
+     "0061150025\tCash Discount": 1,
+     "0061300007\tCost Of Goods Sold - Other Cost Accrual": 1,
+     "0061150000\tLogistics": 1,
+     "0061120001\tReturns": 1,
+     "0061150007\tBad Debts": 1,
+     "0061000032\tSales Adjustments": -1,
+     "0061000025\tSuspense Sales": -1,
+     "0061000092\tExport Sales Revenue": -1,
+     "0061040003\tRevenue By Cust/Manu": -1,
+     "0061010000\tGross Sales (Internal)": -1,
+     "0061598013\tFreight Recoveries Paid": 1,
+     "0061300004\tRussia Bonus": -1
+    }
+   },
+   "Cognos Ledger Account": {
+    "Attributes": {
+     "# Year Input": "Numeric",
+     "Accrual Account": "String",
+     "Allow User Input": "Numeric",
+     "Currency Conversion": "Numeric",
+     "Exclude From Snapshot": "Numeric",
+     "Format": "String",
+     "GFS Account": "String",
+     "Income Statement Account": "String",
+     "Input Category": "String",
+     "Signage Flag": "Numeric",
+     "Units Measure": "String",
+     "Accounts Receivable Measure": "String",
+     "Income Statement Account Additional": "String",
+     "Balance Sheet Account": "String",
+     "Europe Caption": "Alias",
+     "Accounts Payable Measure": "String"
+    },
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T12:24:23Z",
+  "member_limit": 200000
+ }
+}

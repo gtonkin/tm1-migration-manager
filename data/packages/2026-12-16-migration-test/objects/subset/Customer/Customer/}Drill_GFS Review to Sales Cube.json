@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Customer␟Customer␟}Drill_GFS Review to Sales Cube",
+ "body": {
+  "Dimension": "Customer",
+  "Hierarchy": "Customer",
+  "Name": "}Drill_GFS Review to Sales Cube",
+  "Expression": null,
+  "Elements": [
+   "Non-Intercompany"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:43:38Z",
+  "member_limit": 200
+ }
+}

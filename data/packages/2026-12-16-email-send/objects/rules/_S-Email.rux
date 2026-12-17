@@ -1,0 +1,12 @@
+SKIPCHECK;
+
+#=====STRING RULES=====
+['# Configuration','01',{'Mail Program','SMTP Server', 'Email From Address'}]=S:STET;
+['# Configuration']=S:'';
+[{'Mail Program', 'SMTP Server', 'Email From Address'}]=S:'';
+
+
+#=====NUMERIC RULES=====
+['# Configuration']=N:0;
+
+FEEDERS;

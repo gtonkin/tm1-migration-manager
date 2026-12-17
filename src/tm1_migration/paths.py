@@ -15,3 +15,5 @@ REPORTS_DIR = PROJECT_ROOT / "reports"
 # Health Check and PAW Workbench live beside this project; their connections.yaml can be imported.
 SIBLING_CONFIGS = [PROJECT_ROOT.parent / "TM1 Health Check" / "connections.yaml",
                    PROJECT_ROOT.parent / "paw-workbench" / "connections.yaml"]
+DEPLOYS_DIR = DATA_DIR / "deploys"  # one folder per deploy run: plan, log, backup of what changed on the Target
+EXEC_LOG = DATA_DIR / "logs" / "execution.log"  # the execution log (Settings page: view and download)

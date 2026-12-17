@@ -1,0 +1,16 @@
+{
+ "ref": "dim:Product",
+ "body": {
+  "Name": "Product",
+  "Hierarchies": {
+   "Product": {
+    "Attributes": {},
+    "Truncated": 1869
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T10:07:42Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,521 @@
+{
+ "ref": "dim:Intercompany",
+ "body": {
+  "Name": "Intercompany",
+  "Hierarchies": {
+   "Intercompany": {
+    "Attributes": {
+     "Date Updated": "String",
+     "Date Created": "String",
+     "Alternate Name": "Alias",
+     "Description": "Alias"
+    },
+    "Elements": {
+     "Total Intercompany": "Consolidated",
+     "Non-Intercompany": "Numeric",
+     "S0000": "Numeric",
+     "S0010": "Numeric",
+     "S0090": "Numeric",
+     "S1050": "Numeric",
+     "S1065": "Numeric",
+     "S1075": "Numeric",
+     "S1080": "Numeric",
+     "S1095": "Numeric",
+     "S2110": "Numeric",
+     "S2140": "Numeric",
+     "S2200": "Numeric",
+     "S2530": "Numeric",
+     "S3000": "Numeric",
+     "S6210": "Numeric",
+     "S6220": "Numeric",
+     "S7120": "Numeric",
+     "S2000": "Numeric",
+     "S2105": "Numeric",
+     "S2190": "Numeric",
+     "S2185": "Numeric",
+     "S0060": "Numeric",
+     "S0085": "Numeric",
+     "S1201": "Numeric",
+     "S7000": "Numeric",
+     "S1110": "Numeric",
+     "S1206": "Numeric",
+     "S7130": "Numeric",
+     "S2010": "Numeric",
+     "S2170": "Numeric",
+     "S2020": "Numeric",
+     "S1200": "Numeric",
+     "S1020": "Numeric",
+     "S2101": "Numeric",
+     "S2120": "Numeric",
+     "S2150": "Numeric",
+     "S2510": "Numeric",
+     "S2124": "Numeric",
+     "S2511": "Numeric",
+     "S1050AZNBE": "Numeric",
+     "S1050AZNGB": "Numeric",
+     "S1050BADDE": "Numeric",
+     "S1050BILIT": "Numeric",
+     "S1050CENBE": "Numeric",
+     "S1050CENFR": "Numeric",
+     "S1050CORIT": "Numeric",
+     "S1050FAMFR": "Numeric",
+     "S1050HEUDE": "Numeric",
+     "S1050NDBFR": "Numeric",
+     "S1050OSDZA": "Numeric",
+     "S1050PARIT": "Numeric",
+     "S1050RKASE": "Numeric",
+     "S1050RMOFR": "Numeric",
+     "S1050RPMSE": "Numeric",
+     "S1050SVPZA": "Numeric",
+     "S1050TR": "Numeric",
+     "S1093IEWDE": "Numeric",
+     "S1093TEWDE": "Numeric",
+     "S2110TR": "Numeric",
+     "S2140TR": "Numeric",
+     "S2200TR": "Numeric",
+     "SMTREBLVB0": "Numeric",
+     "SMTRELIE": "Numeric",
+     "S1105": "Numeric",
+     "S1100": "Numeric",
+     "S2295": "Numeric",
+     "S0068": "Numeric",
+     "S1203NTR": "Numeric",
+     "S1093": "Numeric",
+     "S1014": "Numeric",
+     "S2100": "Numeric",
+     "S0066": "Numeric",
+     "S1301": "Numeric",
+     "S2030": "Numeric",
+     "S1043": "Numeric"
+    },
+    "AttributeValues": {
+     "Total Intercompany": {
+      "Alternate Name": "Total Intercompany",
+      "Description": "Total Intercompany"
+     },
+     "Non-Intercompany": {
+      "Alternate Name": "Unspecified Trading Partner",
+      "Description": "Non-Intercompany"
+     },
+     "S0000": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S0000",
+      "Description": "S0000-ASPEN PHARMACARE HOLDINGS LTD"
+     },
+     "S0010": {
+      "Alternate Name": "S0010",
+      "Description": "S0010-FINE CHEMICALS CORPORATION (PT"
+     },
+     "S0090": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/10/06 02:47",
+      "Alternate Name": "S0090",
+      "Description": "S0090-ASPEN FINANCE ZA"
+     },
+     "S1050": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/07 08:00",
+      "Alternate Name": "S1050",
+      "Description": "S1050-ASPEN GLOBAL INC."
+     },
+     "S1065": {
+      "Alternate Name": "S1065",
+      "Description": "S1065-ASPEN MEDICAL PRODUCTS MALAYSI"
+     },
+     "S1075": {
+      "Alternate Name": "S1075",
+      "Description": "S1075-ASPEN PHARMACARE NIGERIA LIMIT"
+     },
+     "S1080": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S1080",
+      "Description": "S1080-ASPEN HEALTHCARE FZ-LLC"
+     },
+     "S1095": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S1095",
+      "Description": "S1095-ASPEN PHARMA TRADING LTD"
+     },
+     "S2110": {
+      "Date Updated": "2021/08/18 02:47",
+      "Date Created": "2021/04/07 08:00",
+      "Alternate Name": "S2110",
+      "Description": "S2110-PORT ELIZABETH"
+     },
+     "S2140": {
+      "Date Updated": "2021/09/01 02:47",
+      "Date Created": "2021/04/07 08:00",
+      "Alternate Name": "S2140",
+      "Description": "S2140-EAST LONDON"
+     },
+     "S2200": {
+      "Date Updated": "2021/08/18 02:47",
+      "Date Created": "2021/04/07 08:00",
+      "Alternate Name": "S2200",
+      "Description": "S2200-PE OUTSOURCE INTERNATIONAL"
+     },
+     "S2530": {
+      "Alternate Name": "S2530",
+      "Description": "S2530-FORMULE NATURELLE (PTY) LTD"
+     },
+     "S3000": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2022/06/02 02:47",
+      "Alternate Name": "S3000",
+      "Description": "S3000-BRIMPHARM SA (PTY) LTD"
+     },
+     "S6210": {
+      "Alternate Name": "S6210",
+      "Description": "S6210-BETA HEALTHCARE INTERNATIONAL"
+     },
+     "S6220": {
+      "Alternate Name": "S6220",
+      "Description": "S6220-BETA HEALTHCARE (UGANDA) LTD"
+     },
+     "S7120": {
+      "Alternate Name": "S7120",
+      "Description": "S7120-SOLARA S.A. DE C.V."
+     },
+     "S2000": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/08/19 02:48",
+      "Alternate Name": "S2000",
+      "Description": "S2000-ASPEN PORT ELIZABETH (PTY) LTD"
+     },
+     "S2105": {
+      "Alternate Name": "S2105",
+      "Description": "S2105"
+     },
+     "S2190": {
+      "Alternate Name": "S2190",
+      "Description": "S2190"
+     },
+     "S2185": {
+      "Alternate Name": "S2185",
+      "Description": "S2185"
+     },
+     "S0060": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S0060",
+      "Description": "S0060-ASPEN PHARMACARE AUSTRALIA (PT"
+     },
+     "S0085": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S0085",
+      "Description": "S0085-ASPEN USA INC."
+     },
+     "S1201": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S1201",
+      "Description": "S1201-ASPEN API INC."
+     },
+     "S7000": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2021/04/23 13:35",
+      "Alternate Name": "S7000",
+      "Description": "S7000-ASPEN PHARMA - INDÃšSTRIA FARMA"
+     },
+     "S1110": {
+      "Alternate Name": "S1110",
+      "Description": "S1110"
+     },
+     "S1206": {
+      "Alternate Name": "S1206",
+      "Description": "S1206"
+     },
+     "S7130": {
+      "Alternate Name": "S7130",
+      "Description": "S7130"
+     },
+     "S2010": {
+      "Alternate Name": "S2010",
+      "Description": "S2010"
+     },
+     "S2170": {
+      "Alternate Name": "S2170",
+      "Description": "S2170"
+     },
+     "S2020": {
+      "Alternate Name": "S2020",
+      "Description": "S2020"
+     },
+     "S1200": {
+      "Alternate Name": "S1200",
+      "Description": "S1200"
+     },
+     "S1020": {
+      "Alternate Name": "S1020",
+      "Description": "S1020"
+     },
+     "S2101": {
+      "Alternate Name": "S2101",
+      "Description": "S2101"
+     },
+     "S2120": {
+      "Alternate Name": "S2120",
+      "Description": "S2120"
+     },
+     "S2150": {
+      "Alternate Name": "S2150",
+      "Description": "S2150"
+     },
+     "S2510": {
+      "Alternate Name": "S2510",
+      "Description": "S2510"
+     },
+     "S2124": {
+      "Alternate Name": "S2124",
+      "Description": "S2124"
+     },
+     "S2511": {
+      "Alternate Name": "S2511",
+      "Description": "S2511"
+     },
+     "S1050AZNBE": {
+      "Alternate Name": "S1050AZNBE",
+      "Description": "S1050AZNBE"
+     },
+     "S1050AZNGB": {
+      "Alternate Name": "S1050AZNGB",
+      "Description": "S1050AZNGB"
+     },
+     "S1050BADDE": {
+      "Alternate Name": "S1050BADDE",
+      "Description": "S1050BADDE"
+     },
+     "S1050BILIT": {
+      "Alternate Name": "S1050BILIT",
+      "Description": "S1050BILIT"
+     },
+     "S1050CENBE": {
+      "Alternate Name": "S1050CENBE",
+      "Description": "S1050CENBE"
+     },
+     "S1050CENFR": {
+      "Alternate Name": "S1050CENFR",
+      "Description": "S1050CENFR"
+     },
+     "S1050CORIT": {
+      "Alternate Name": "S1050CORIT",
+      "Description": "S1050CORIT"
+     },
+     "S1050FAMFR": {
+      "Alternate Name": "S1050FAMFR",
+      "Description": "S1050FAMFR"
+     },
+     "S1050HEUDE": {
+      "Alternate Name": "S1050HEUDE",
+      "Description": "S1050HEUDE"
+     },
+     "S1050NDBFR": {
+      "Alternate Name": "S1050NDBFR",
+      "Description": "S1050NDBFR"
+     },
+     "S1050OSDZA": {
+      "Alternate Name": "S1050OSDZA",
+      "Description": "S1050OSDZA"
+     },
+     "S1050PARIT": {
+      "Alternate Name": "S1050PARIT",
+      "Description": "S1050PARIT"
+     },
+     "S1050RKASE": {
+      "Alternate Name": "S1050RKASE",
+      "Description": "S1050RKASE"
+     },
+     "S1050RMOFR": {
+      "Alternate Name": "S1050RMOFR",
+      "Description": "S1050RMOFR"
+     },
+     "S1050RPMSE": {
+      "Alternate Name": "S1050RPMSE",
+      "Description": "S1050RPMSE"
+     },
+     "S1050SVPZA": {
+      "Alternate Name": "S1050SVPZA",
+      "Description": "S1050SVPZA"
+     },
+     "S1050TR": {
+      "Alternate Name": "S1050TR",
+      "Description": "S1050TR"
+     },
+     "S1093IEWDE": {
+      "Alternate Name": "S1093IEWDE",
+      "Description": "S1093IEWDE"
+     },
+     "S1093TEWDE": {
+      "Alternate Name": "S1093TEWDE",
+      "Description": "S1093TEWDE"
+     },
+     "S2110TR": {
+      "Alternate Name": "S2110TR",
+      "Description": "S2110TR"
+     },
+     "S2140TR": {
+      "Alternate Name": "S2140TR",
+      "Description": "S2140TR"
+     },
+     "S2200TR": {
+      "Alternate Name": "S2200TR",
+      "Description": "S2200TR"
+     },
+     "SMTREBLVB0": {
+      "Alternate Name": "SMTREBLVB0",
+      "Description": "SMTREBLVB0"
+     },
+     "SMTRELIE": {
+      "Alternate Name": "SMTRELIE",
+      "Description": "SMTRELIE"
+     },
+     "S1105": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2022/05/06 02:47",
+      "Alternate Name": "S1105",
+      "Description": "S1105-Alphamed Formulations Pvt Ltd"
+     },
+     "S1100": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2024/07/16 00:47",
+      "Alternate Name": "S1100",
+      "Description": "S1100-ASPEN BAD OLDESLOE GMBH"
+     },
+     "S2295": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2025/06/27 00:47",
+      "Alternate Name": "S2295",
+      "Description": "S2295-Aspen Treasury SA (Pty) Limite"
+     },
+     "S0068": {
+      "Alternate Name": "S0068",
+      "Description": "S0068"
+     },
+     "S1203NTR": {
+      "Alternate Name": "S1203NTR",
+      "Description": "S1203NTR-BIOCHEM SIOUX CITY INC"
+     },
+     "S1093": {
+      "Alternate Name": "S1093",
+      "Description": "S1093"
+     },
+     "S1014": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2025/12/18 00:47",
+      "Alternate Name": "S1014",
+      "Description": "S1014-ASPEN TESS"
+     },
+     "S2100": {
+      "Alternate Name": "S2100",
+      "Description": "S2100"
+     },
+     "S0066": {
+      "Alternate Name": "S0066",
+      "Description": "S0066"
+     },
+     "S1301": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2026/03/03 00:47",
+      "Alternate Name": "S1301",
+      "Description": "S1301-ASPEN NOTRE DAME DE BONDEVILLE"
+     },
+     "S2030": {
+      "Date Updated": "2026/10/12 00:47",
+      "Date Created": "2026/05/26 00:47",
+      "Alternate Name": "S2030",
+      "Description": "S2030-ASPEN EAST LONDON FACTORY"
+     },
+     "S1043": {
+      "Alternate Name": "S1043",
+      "Description": "S1043"
+     }
+    },
+    "Edges": {
+     "Total Intercompany\tS1014": 1,
+     "Total Intercompany\tS1203NTR": 1,
+     "Total Intercompany\tS1050AZNBE": 1,
+     "Total Intercompany\tS1050AZNGB": 1,
+     "Total Intercompany\tS1050BADDE": 1,
+     "Total Intercompany\tS1050BILIT": 1,
+     "Total Intercompany\tS1050CENBE": 1,
+     "Total Intercompany\tS1050CENFR": 1,
+     "Total Intercompany\tS1050CORIT": 1,
+     "Total Intercompany\tS1050FAMFR": 1,
+     "Total Intercompany\tS1050HEUDE": 1,
+     "Total Intercompany\tS1050NDBFR": 1,
+     "Total Intercompany\tS1050OSDZA": 1,
+     "Total Intercompany\tS1050PARIT": 1,
+     "Total Intercompany\tS1050RKASE": 1,
+     "Total Intercompany\tS1050RMOFR": 1,
+     "Total Intercompany\tS1050RPMSE": 1,
+     "Total Intercompany\tS1050SVPZA": 1,
+     "Total Intercompany\tS1050TR": 1,
+     "Total Intercompany\tS1093IEWDE": 1,
+     "Total Intercompany\tS1093TEWDE": 1,
+     "Total Intercompany\tS2110TR": 1,
+     "Total Intercompany\tS2140TR": 1,
+     "Total Intercompany\tS2200TR": 1,
+     "Total Intercompany\tSMTREBLVB0": 1,
+     "Total Intercompany\tSMTRELIE": 1,
+     "Total Intercompany\tNon-Intercompany": 1,
+     "Total Intercompany\tS0000": 1,
+     "Total Intercompany\tS0010": 1,
+     "Total Intercompany\tS0090": 1,
+     "Total Intercompany\tS1050": 1,
+     "Total Intercompany\tS1065": 1,
+     "Total Intercompany\tS1075": 1,
+     "Total Intercompany\tS1080": 1,
+     "Total Intercompany\tS1095": 1,
+     "Total Intercompany\tS2110": 1,
+     "Total Intercompany\tS2140": 1,
+     "Total Intercompany\tS2200": 1,
+     "Total Intercompany\tS2530": 1,
+     "Total Intercompany\tS3000": 1,
+     "Total Intercompany\tS6210": 1,
+     "Total Intercompany\tS6220": 1,
+     "Total Intercompany\tS7120": 1,
+     "Total Intercompany\tS2000": 1,
+     "Total Intercompany\tS2105": 1,
+     "Total Intercompany\tS2190": 1,
+     "Total Intercompany\tS2185": 1,
+     "Total Intercompany\tS0060": 1,
+     "Total Intercompany\tS0085": 1,
+     "Total Intercompany\tS1201": 1,
+     "Total Intercompany\tS7000": 1,
+     "Total Intercompany\tS1110": 1,
+     "Total Intercompany\tS1206": 1,
+     "Total Intercompany\tS7130": 1,
+     "Total Intercompany\tS2010": 1,
+     "Total Intercompany\tS2170": 1,
+     "Total Intercompany\tS2020": 1,
+     "Total Intercompany\tS1200": 1,
+     "Total Intercompany\tS1020": 1,
+     "Total Intercompany\tS2101": 1,
+     "Total Intercompany\tS2120": 1,
+     "Total Intercompany\tS2150": 1,
+     "Total Intercompany\tS2510": 1,
+     "Total Intercompany\tS2124": 1,
+     "Total Intercompany\tS2511": 1,
+     "Total Intercompany\tS1105": 1,
+     "Total Intercompany\tS1100": 1,
+     "Total Intercompany\tS2295": 1,
+     "Total Intercompany\tS0068": 1,
+     "Total Intercompany\tS1093": 1,
+     "Total Intercompany\tS2100": 1,
+     "Total Intercompany\tS0066": 1,
+     "Total Intercompany\tS1301": 1,
+     "Total Intercompany\tS2030": 1,
+     "Total Intercompany\tS1043": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T06:15:36Z",
+  "member_limit": 200
+ }
+}

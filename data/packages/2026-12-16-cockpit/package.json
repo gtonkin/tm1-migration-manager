@@ -1,0 +1,865 @@
+{
+ "schema": 1,
+ "id": "2026-12-16-cockpit",
+ "name": "Cockpit",
+ "description": "",
+ "created": "2026-12-16T13:13:41Z",
+ "updated": "2026-12-16T13:30:57Z",
+ "source": {
+  "conn": "aspen-ahc-dev",
+  "database": "AHC Commercial",
+  "version": "11.8.03500.6"
+ },
+ "target": {
+  "conn": "migration-test",
+  "database": "Migration",
+  "version": ""
+ },
+ "options": {
+  "control": true,
+  "dependencies": true,
+  "resolve_lookups": true,
+  "insert_members": true,
+  "attr_values": true
+ },
+ "roots": [
+  "cube:_S-Cockpit",
+  "cube:_S-User Preferences"
+ ],
+ "items": [
+  {
+   "ref": "cube:_S-Cockpit",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a27b212add0fdeb415772259225b31bff109d52381e95d4e23b56823867a6923",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-16T03:00:24.587Z",
+    "LastDataUpdate": "2026-12-16T03:00:24.587Z",
+    "retrieved_at": "2026-12-16T13:13:21Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:15:42.558Z",
+    "LastDataUpdate": "2026-12-16T13:15:42.532Z",
+    "retrieved_at": "2026-12-16T13:30:11Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:11Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:_S-Cockpit Items",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:f78684cfd1cd744505285c3490cf7374eefe74c075c7bb17bf40f06ad5aa4853",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:13:22Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:13Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:14Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:_S-Cockpit Measures",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ef107f753462628591b2cd2d7796ec8bf89cbc0b7d16d6508b4e851c657bae73",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:13:22Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:16Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:17Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:Period Daily",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ca9edb329b92e61f84f9ff14325c65832ff76879f5e59d65e7a906980c541c36",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:13:22Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:19Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:20Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes__S-Cockpit Items",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Cockpit Items",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:f56ebe68549a920196d6fc6c9a4a30927e2d670e8a72364b96118bba54408115",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:13:24Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:22Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:23Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes__S-Cockpit Measures",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Cockpit Measures",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:7880d3c75b429550c465e5acb7f1aa3a8d27b527983513675b39c295d915f247",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:13:25Z",
+    "member_limit": 200000
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 1,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:25Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes_Period Daily",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Period Daily",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:72978bb0fa776e81351522fd73fa9b0ef556a0a0100d5b131fa35a98bdfdcb33",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:13:25Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:31Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:32Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes__S-Cockpit Items",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Cockpit Items",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:b66496acdd9e24aaab7ca6ea0b32416e2875045da13b06424711bfeea61f240a",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:35:06Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:15:39.067Z",
+    "LastDataUpdate": "2026-12-16T13:15:39.067Z",
+    "retrieved_at": "2026-12-16T13:30:34Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:34Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes__S-Cockpit Measures",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-Cockpit Measures",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:6acf8971a9eccebe31f106a99881d7f9ad24a49ec8816c5a33a2adc93102062b",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:35:07Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 7,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:35Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes_Period Daily",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:Period Daily",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:ec3ae278c9a4037526e20ff774b04c0c6fbb2364e7b43c4d7c2420ebe6ad681e",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-12-16T03:00:24.587Z",
+    "LastDataUpdate": "2026-12-16T03:00:24.587Z",
+    "retrieved_at": "2026-12-16T07:37:03Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:15:42.268Z",
+    "LastDataUpdate": "2026-12-16T13:15:42.268Z",
+    "retrieved_at": "2026-12-16T13:30:36Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:36Z",
+   "note": ""
+  },
+  {
+   "ref": "view:_S-Cockpit␟Default",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:a685826fdd5087d56da8969e9f57b50ac039a61eb81b008cecf8c773a8dcf145",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:26:46Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:38Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:38Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-_S-Cockpit-Populate Daily Data",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CellPutN in Prolog line 132"
+    },
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetN in Prolog line 221"
+    }
+   ],
+   "source_hash": "sha256:f25eb45f639bf66c1856394380ea630599fe40bfba46eac9c3b1f6329b522d90",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:03:14Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:39Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:39Z",
+   "note": ""
+  },
+  {
+   "ref": "process:D-_S-Cockpit-Populate Daily Data-Memory Usage",
+   "added": "2026-12-16T13:13:53Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-Cockpit",
+     "kind": "writes",
+     "confidence": "exact",
+     "detail": "CellPutN in Data line 10"
+    }
+   ],
+   "source_hash": "sha256:3de7f2651b2891bdd2f163a126db167621742276ddc3c67363e990a16683a1d3",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:03:14Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:40Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:40Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:_S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "selected",
+   "via": [
+    {
+     "from": "",
+     "kind": "selected",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:c67f6e79c85d94e341e418952cd41b03353add7379f532d28610c36176239ebb",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-12-10T13:06:06.910Z",
+    "retrieved_at": "2026-12-16T13:25:59Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:29:55.211Z",
+    "LastDataUpdate": "2026-12-16T13:29:55.182Z",
+    "retrieved_at": "2026-12-16T13:30:42Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:43Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:_S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-User Preferences",
+     "kind": "dimension",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:adb12a06a9c10d53a55160ccc7ef5f6636e0bad570b0cba18a4cab5e1978cd84",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:25:59Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:46Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:47Z",
+   "note": ""
+  },
+  {
+   "ref": "dim:}ElementAttributes__S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-User Preferences",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:aaab58d3b2aaf89d6a23da9ab1b682186123f0fe33d7ec00f793b41e2b73faec",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:26:00Z",
+    "member_limit": 200000
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:49Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:49Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:_S-User Preferences␟_S-User Preferences␟Default",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:_S-User Preferences␟Default",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:d5c37a8797daccbf31117649df764110a970bfe0cad1d7cfc82640694499d513",
+   "source_meta": {
+    "retrieved_at": "2026-12-15T15:28:41Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:50Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:50Z",
+   "note": ""
+  },
+  {
+   "ref": "subset:}Clients␟}Clients␟Default",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "view:_S-User Preferences␟Default",
+     "kind": "subset",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:48a080cc4cb0c3bc09d080bbcba53d324e1f86ec19ddbc35e63dd9af0c7e0b75",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:44:32Z",
+    "member_limit": 200
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:51Z",
+    "member_limit": 200000
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:51Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}CubeDrill__S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-User Preferences",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:16d46779afad5a64f014121ddcb205e6822e3c5ca2cbdc988a3cdf1a8833a902",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:26:53Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 8,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:51Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}ElementAttributes__S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "dim:_S-User Preferences",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:052b9a2202560ee16c654d8c4e7c4d471f1d4565f07171fdeeec333f5c568163",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:36:17Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:29:54.021Z",
+    "LastDataUpdate": "2026-12-16T13:29:54.021Z",
+    "retrieved_at": "2026-12-16T13:30:53Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:53Z",
+   "note": ""
+  },
+  {
+   "ref": "cube:}PickList__S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-User Preferences",
+     "kind": "control",
+     "confidence": "exact",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:687d1891f98b3c9101d35562f536f1a6ad0842df303c3c282c707264a7509e69",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:38:48Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:29:55.638Z",
+    "LastDataUpdate": "2026-12-16T13:29:58.749Z",
+    "retrieved_at": "2026-12-16T13:30:54Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:54Z",
+   "note": ""
+  },
+  {
+   "ref": "view:_S-User Preferences␟Default",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-User Preferences",
+     "kind": "view",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:0579db17fe86a8f9e61613eff244e2250c6aa004f0e0c3546ed63a1000bb4c5b",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T07:26:52Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:55Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:55Z",
+   "note": ""
+  },
+  {
+   "ref": "process:_S-System-File Sizes",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-User Preferences",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetS in Prolog line 4"
+    }
+   ],
+   "source_hash": "sha256:b2f8eabb8af9bf4c6c6316cd2e49fdfcc1420a02816f2959afd791781741d990",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:03:14Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:56Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: ExecuteCommand is not supported on v12 (1 use: Prolog line 12): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+    }
+   ],
+   "compared_at": "2026-12-16T13:30:56Z",
+   "note": ""
+  },
+  {
+   "ref": "process:_S-System-Find String in DB Files",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:_S-User Preferences",
+     "kind": "reads",
+     "confidence": "exact",
+     "detail": "CellGetS in Prolog line 10"
+    }
+   ],
+   "source_hash": "sha256:288e7a2cd62fadcd65e867ff33424c19815d51ca0cb3f4548fe81e29652ae4fe",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:03:14Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:57Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [
+    {
+     "level": "warning",
+     "text": "v12: ExecuteCommand is not supported on v12 (1 use: Prolog line 26): no operating system access on v12; use ExecuteHttpRequest or a scheduled job outside TM1"
+    }
+   ],
+   "compared_at": "2026-12-16T13:30:57Z",
+   "note": ""
+  },
+  {
+   "ref": "process:}Drill_Drill To Find String",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill__S-User Preferences",
+     "kind": "drill",
+     "confidence": "exact",
+     "detail": "drill assignment (rules)"
+    }
+   ],
+   "source_hash": "sha256:bd7060a4c572a9a70caff9e0bb7f58df929165e976ad100884adccbaacd46d30",
+   "source_meta": {
+    "retrieved_at": "2026-12-16T13:03:14Z"
+   },
+   "target_meta": {
+    "retrieved_at": "2026-12-16T13:30:57Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:57Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}CubeDrill__S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}CubeDrill__S-User Preferences",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:30c16b66c0abd4d8e3914ec6b839043492cc401ab88c7f551a6cbdedbaab78eb",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:26:53Z"
+   },
+   "target_meta": {},
+   "status": "New",
+   "action": "Add",
+   "plus": 1,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:57Z",
+   "note": ""
+  },
+  {
+   "ref": "rules:}PickList__S-User Preferences",
+   "added": "2026-12-16T13:29:05Z",
+   "reason": "dependency",
+   "via": [
+    {
+     "from": "cube:}PickList__S-User Preferences",
+     "kind": "rules",
+     "confidence": "structure",
+     "detail": ""
+    }
+   ],
+   "source_hash": "sha256:42e1e405ff797506ae1059579fe4eb0c0322eb40a4b794bc0d815eff75e95363",
+   "source_meta": {
+    "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+    "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+    "retrieved_at": "2026-12-16T07:38:48Z"
+   },
+   "target_meta": {
+    "LastSchemaUpdate": "2026-12-16T13:29:55.638Z",
+    "LastDataUpdate": "2026-12-16T13:29:58.749Z",
+    "retrieved_at": "2026-12-16T13:30:54Z"
+   },
+   "status": "Same",
+   "action": "Skip",
+   "plus": 0,
+   "minus": 0,
+   "findings": [],
+   "compared_at": "2026-12-16T13:30:57Z",
+   "note": ""
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-16T13:13:41Z",
+   "event": "created",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-16T13:13:53Z",
+   "event": "added",
+   "detail": "13 item(s), 13 new"
+  },
+  {
+   "at": "2026-12-16T13:14:51Z",
+   "event": "added",
+   "detail": "13 item(s), 0 new"
+  },
+  {
+   "at": "2026-12-16T13:15:48Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 7 done, 6 skip; 0 call(s) failed; log in 20261216-131545"
+  },
+  {
+   "at": "2026-12-16T13:16:21Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  },
+  {
+   "at": "2026-12-16T13:29:05Z",
+   "event": "added",
+   "detail": "14 item(s), 14 new"
+  },
+  {
+   "at": "2026-12-16T13:30:00Z",
+   "event": "deployed",
+   "detail": "to Migration / Migration: 10 done, 17 skip; 0 call(s) failed; log in 20261216-132959"
+  },
+  {
+   "at": "2026-12-16T13:30:57Z",
+   "event": "compared",
+   "detail": "with migration-test / Migration"
+  }
+ ],
+ "ui": {
+  "view": "dependency"
+ }
+}

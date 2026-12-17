@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import contextlib
+
 
 from contextlib import contextmanager
+from pathlib import Path
 from typing import Any
 
 from nicegui import ui
@@ -14,7 +17,7 @@ from ..core.state import get_state
 NAV = [
     ("/", "Connections", "settings_ethernet"),
     ("/compare", "Compare", "compare_arrows"),
-    ("/packages", "Packages", "inventory_2"),
+    ("/packages", "Deploy", "rocket_launch"),
     ("/settings", "Settings", "tune"),
 ]
 
@@ -26,6 +29,17 @@ STATUS_STYLE_JS = (
     "params => ({New: {background: '#dcfce7'}, Differs: {background: '#fef3c7'}, Blocker: {background: '#fecaca'}, "
     "Same: {color: '#6b7280'}, Skipped: {color: '#6b7280', fontStyle: 'italic'}, Unresolved: {background: '#fee2e2'}, Error: {background: '#fecaca'}})"
     "[params.value] || null")
+
+
+ICON_PNG = Path(__file__).resolve().parents[1] / "assets" / "tm1mm.png"
+
+ACTION_STYLE_JS = (
+    "params => ({Add: {color: '#15803d', fontWeight: 600}, Overwrite: {color: '#b45309'}, "
+    "Replace: {color: '#b91c1c', fontWeight: 600}, 'Add members': {color: '#15803d'}, Skip: {color: '#6b7280'}, "
+    "Blocked: {background: '#fecaca', color: '#7f1d1d', fontWeight: 600}, "
+    "'Not on v12': {background: '#fef3c7', color: '#92400e', fontWeight: 600}})[params.value] || null")
+# a warning sign in front of actions a known v11-to-v12 issue stops
+ACTION_FORMAT_JS = "params => params.value === 'Not on v12' ? '\u26A0 Not on v12' : (params.value || '')"
 
 
 def pick(d: dict[str, Any], *keys: str, default: Any = "") -> Any:
@@ -48,6 +62,7 @@ def frame(title: str):
     st = get_state()
     ui.page_title(f"{title} · TM1 Migration Manager")
     with ui.header().classes("items-center gap-4 px-4 py-2 bg-slate-800"):
+        ui.image(ICON_PNG).classes("w-7 h-7")
         ui.label("TM1 Migration Manager").classes("text-lg font-semibold")
         with ui.row().classes("gap-1"):
             for path, label, icon in NAV:
@@ -82,3 +97,17 @@ async def pick_save_file(default_name: str, file_types: tuple[str, ...]) -> str 
     if not res:
         return None
     return str(res[0]) if isinstance(res, (list, tuple)) else str(res)
+
+
+@contextlib.asynccontextmanager
+async def busy(*buttons: Any):
+    """While a long action runs: a spinner on its buttons, and they cannot be clicked again."""
+    for b in buttons:
+        b.props("loading")
+        b.disable()
+    try:
+        yield
+    finally:
+        for b in buttons:
+            b.props(remove="loading")
+            b.enable()

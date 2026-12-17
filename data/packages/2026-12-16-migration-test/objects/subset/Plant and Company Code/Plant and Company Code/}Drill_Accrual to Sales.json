@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Plant and Company Code␟Plant and Company Code␟}Drill_Accrual to Sales",
+ "body": {
+  "Dimension": "Plant and Company Code",
+  "Hierarchy": "Plant and Company Code",
+  "Name": "}Drill_Accrual to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Company Codes"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:02Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "ref": "cube:}ElementAttributes_Scenario",
+ "body": {
+  "Name": "}ElementAttributes_Scenario",
+  "Dimensions": [
+   "Scenario",
+   "}ElementAttributes_Scenario"
+  ]
+ },
+ "meta": {
+  "LastSchemaUpdate": "2026-11-22T04:20:40.950Z",
+  "LastDataUpdate": "2026-11-22T04:20:40.950Z",
+  "retrieved_at": "2026-12-16T07:37:25Z"
+ }
+}

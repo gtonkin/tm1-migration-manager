@@ -1,0 +1,35 @@
+{
+ "ref": "dim:}ElementAttributes_Sales Measures",
+ "body": {
+  "Name": "}ElementAttributes_Sales Measures",
+  "Hierarchies": {
+   "}ElementAttributes_Sales Measures": {
+    "Attributes": {},
+    "Elements": {
+     "# Year Input": "Numeric",
+     "Accrual Account": "String",
+     "Allow User Input": "Numeric",
+     "Currency Conversion": "Numeric",
+     "Exclude From Snapshot": "Numeric",
+     "Format": "String",
+     "GFS Account": "String",
+     "Income Statement Account": "String",
+     "Input Category": "String",
+     "Signage Flag": "Numeric",
+     "Units Measure": "String",
+     "Accounts Receivable Measure": "String",
+     "Income Statement Account Additional": "String",
+     "Balance Sheet Account": "String",
+     "Europe Caption": "String",
+     "Accounts Payable Measure": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:42:04Z",
+  "member_limit": 200
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "ref": "dim:}ElementAttributes_Plant and Company Code",
+ "body": {
+  "Name": "}ElementAttributes_Plant and Company Code",
+  "Hierarchies": {
+   "}ElementAttributes_Plant and Company Code": {
+    "Attributes": {},
+    "Elements": {
+     "Description": "String",
+     "Caption": "String",
+     "Currency": "String",
+     "Cognos Code": "String",
+     "Company Code": "String",
+     "SAP Customer": "String",
+     "Country Code": "String",
+     "Date Created": "String",
+     "Date Updated": "String",
+     "Sales - Freight Recovery Cost Company": "String",
+     "Caption Without Code": "String"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:41:58Z",
+  "member_limit": 200
+ }
+}

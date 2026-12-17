@@ -1,0 +1,18 @@
+{
+ "ref": "subset:Material Price Group␟Material Price Group␟}Drill_Accrual to Sales",
+ "body": {
+  "Dimension": "Material Price Group",
+  "Hierarchy": "Material Price Group",
+  "Name": "}Drill_Accrual to Sales",
+  "Expression": null,
+  "Elements": [
+   "Total Material Price Groups",
+   "Z1",
+   "Z2"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:43:56Z",
+  "member_limit": 200
+ }
+}

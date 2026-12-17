@@ -1,0 +1,20 @@
+{
+ "ref": "dim:}ElementAttributes_}Processes",
+ "body": {
+  "Name": "}ElementAttributes_}Processes",
+  "Hierarchies": {
+   "}ElementAttributes_}Processes": {
+    "Attributes": {},
+    "Elements": {
+     "Daily Process": "Numeric"
+    },
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T13:03:37Z",
+  "member_limit": 200000
+ }
+}

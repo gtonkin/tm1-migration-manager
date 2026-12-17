@@ -1,0 +1,34 @@
+#SECTION Prolog
+
+#=====CUBE LOGGING=====
+CELLPUTS('NO','}CubeProperties','_S-Audit Log','LOGGING');
+#========================
+
+CubeClearData( '_S-Audit Log' );
+
+nLine = 1;
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+sLine=NumberToStringEx( nLine, '0000', '', '' );
+IF(DIMIX('_S-Audit Log Number', sLine) = 0);
+    DimensionElementInsertDirect( '_S-Audit Log Number', '', sLine, 'N' );
+ENDIF;
+
+CellPutS( vDateTime,   '_S-Audit Log', sLine, 'DateTime' );
+CellPutS( vProcess,    '_S-Audit Log', sLine, 'Process' );
+CellPutS( vUser,       '_S-Audit Log', sLine, 'User' );
+CellPutS( vParameters, '_S-Audit Log', sLine, 'Parameters' );
+
+nLine=nLine+1;
+
+#SECTION Epilog
+
+DimensionUpdateDirect( '_S-Audit Log Number' );
+
+#=====CUBE LOGGING=====
+CELLPUTS('YES','}CubeProperties','_S-Audit Log','LOGGING');
+#========================

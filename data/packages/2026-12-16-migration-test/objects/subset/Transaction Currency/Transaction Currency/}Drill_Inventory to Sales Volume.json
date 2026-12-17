@@ -1,0 +1,16 @@
+{
+ "ref": "subset:Transaction Currency␟Transaction Currency␟}Drill_Inventory to Sales Volume",
+ "body": {
+  "Dimension": "Transaction Currency",
+  "Hierarchy": "Transaction Currency",
+  "Name": "}Drill_Inventory to Sales Volume",
+  "Expression": null,
+  "Elements": [
+   "Total Transaction Currencies"
+  ]
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T07:44:31Z",
+  "member_limit": 200
+ }
+}

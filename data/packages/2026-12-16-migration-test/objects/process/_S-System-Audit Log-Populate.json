@@ -1,0 +1,57 @@
+{
+ "ref": "process:_S-System-Audit Log-Populate",
+ "body": {
+  "Name": "_S-System-Audit Log-Populate",
+  "PrologProcedure": "\n#=====CUBE LOGGING=====\nCELLPUTS('NO','}CubeProperties','_S-Audit Log','LOGGING');\n#========================\n\nCubeClearData( '_S-Audit Log' );\n\nnLine = 1;",
+  "MetadataProcedure": "",
+  "DataProcedure": "\nsLine=NumberToStringEx( nLine, '0000', '', '' );\nIF(DIMIX('_S-Audit Log Number', sLine) = 0);\n    DimensionElementInsertDirect( '_S-Audit Log Number', '', sLine, 'N' );\nENDIF;\n\nCellPutS( vDateTime,   '_S-Audit Log', sLine, 'DateTime' );\nCellPutS( vProcess,    '_S-Audit Log', sLine, 'Process' );\nCellPutS( vUser,       '_S-Audit Log', sLine, 'User' );\nCellPutS( vParameters, '_S-Audit Log', sLine, 'Parameters' );\n\nnLine=nLine+1;",
+  "EpilogProcedure": "\nDimensionUpdateDirect( '_S-Audit Log Number' );\n\n#=====CUBE LOGGING=====\nCELLPUTS('YES','}CubeProperties','_S-Audit Log','LOGGING');\n#========================",
+  "DataSource": {
+   "Type": "ASCII",
+   "asciiDecimalSeparator": ".",
+   "asciiDelimiterChar": ",",
+   "asciiDelimiterType": "Character",
+   "asciiHeaderRecords": 0,
+   "asciiQuoteCharacter": "\"",
+   "asciiThousandSeparator": ",",
+   "dataSourceNameForClient": "..\\Logs\\Audit.txt",
+   "dataSourceNameForServer": "..\\Logs\\Audit.txt"
+  },
+  "Parameters": [],
+  "Variables": [
+   {
+    "Name": "vDateTime",
+    "Type": "String",
+    "Position": 1,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vProcess",
+    "Type": "String",
+    "Position": 2,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vUser",
+    "Type": "String",
+    "Position": 3,
+    "StartByte": 0,
+    "EndByte": 0
+   },
+   {
+    "Name": "vParameters",
+    "Type": "String",
+    "Position": 4,
+    "StartByte": 0,
+    "EndByte": 0
+   }
+  ],
+  "HasSecurityAccess": false
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T12:59:50Z"
+ },
+ "text": "#SECTION Prolog\n\n#=====CUBE LOGGING=====\nCELLPUTS('NO','}CubeProperties','_S-Audit Log','LOGGING');\n#========================\n\nCubeClearData( '_S-Audit Log' );\n\nnLine = 1;\n\n#SECTION Metadata\n\n\n#SECTION Data\n\nsLine=NumberToStringEx( nLine, '0000', '', '' );\nIF(DIMIX('_S-Audit Log Number', sLine) = 0);\n    DimensionElementInsertDirect( '_S-Audit Log Number', '', sLine, 'N' );\nENDIF;\n\nCellPutS( vDateTime,   '_S-Audit Log', sLine, 'DateTime' );\nCellPutS( vProcess,    '_S-Audit Log', sLine, 'Process' );\nCellPutS( vUser,       '_S-Audit Log', sLine, 'User' );\nCellPutS( vParameters, '_S-Audit Log', sLine, 'Parameters' );\n\nnLine=nLine+1;\n\n#SECTION Epilog\n\nDimensionUpdateDirect( '_S-Audit Log Number' );\n\n#=====CUBE LOGGING=====\nCELLPUTS('YES','}CubeProperties','_S-Audit Log','LOGGING');\n#========================\n"
+}

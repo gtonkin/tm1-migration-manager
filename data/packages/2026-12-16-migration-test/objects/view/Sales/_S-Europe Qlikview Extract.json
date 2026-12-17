@@ -1,0 +1,12 @@
+{
+ "ref": "view:Sales␟_S-Europe Qlikview Extract",
+ "body": {
+  "Cube": "Sales",
+  "Name": "_S-Europe Qlikview Extract",
+  "Type": "MDX",
+  "MDX": "SELECT {INTERSECT(TM1DRILLDOWNMEMBER(FILTER(TM1SUBSETALL([Scenario]) , [Scenario Configuration].([Scenario].[Scenario].CURRENTMEMBER,[Scenario Configuration Measures].[Scenario Configuration Measures].[Include in Default]) = \"Yes\") , ALL , RECURSIVE) , {[Scenario].[Scenario].[Total Scenarios^Rolling Forecast]})}*{[Reporting Currency].[Reporting Currency].[# Reporting Currency]} DIMENSION PROPERTIES [Reporting Currency].[Reporting Currency].[Caption] ON 0, NON EMPTY {[Country].[Country].[CH]}*{TM1SubsetToSet([Plant and Company Code].[Plant and Company Code],\"_S-All N\",\"public\")}*{TM1SubsetToSet([Product].[Product],\"_S-All N\",\"public\")}*{[Period].[Period].[2027.FY^2026-JUL],[Period].[Period].[2027.FY^2026-AUG],[Period].[Period].[2027.FY^2026-SEP],[Period].[Period].[2027.FY^2026-OCT],[Period].[Period].[2027.FY^2026-NOV],[Period].[Period].[2027.FY^2026-DEC],[Period].[Period].[2027.FY^2027-JAN],[Period].[Period].[2027.FY^2027-FEB],[Period].[Period].[2027.FY^2027-MAR],[Period].[Period].[2027.FY^2027-APR],[Period].[Period].[2027.FY^2027-MAY],[Period].[Period].[2027.FY^2027-JUN]}*{TM1SubsetToSet([Customer].[Customer],\"_S-All N\",\"public\")}*{TM1SubsetToSet([Transaction Currency].[Transaction Currency],\"_S-All N\",\"public\")}*{EXCEPT(TM1SubsetToSet([Sales Measures].[Sales Measures] , \"_S-All N\" , \"public\") , {[Sales Measures].[Sales Measures].[Gross Margin^Total Cost of Sales^Cost of Sales]} , ALL)}*{TM1SubsetToSet([Distribution Channel].[Distribution Channel],\"_S-All N-Description\",\"public\")} DIMENSION PROPERTIES [Country].[Country].[Caption] ON 1 FROM [Sales] WHERE ([Sales Source].[Sales Source].[Sales Volume], [Material Price Group].[Material Price Group].[Total Material Price Groups]) DIMENSION PROPERTIES [Material Price Group].[Material Price Group].[Caption]"
+ },
+ "meta": {
+  "retrieved_at": "2026-12-15T13:27:56Z"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "ref": "dim:Customer",
+ "body": {
+  "Name": "Customer",
+  "Hierarchies": {
+   "Customer": {
+    "Attributes": {},
+    "Truncated": 955
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T10:07:27Z",
+  "member_limit": 200
+ }
+}

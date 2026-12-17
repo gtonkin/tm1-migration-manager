@@ -1,0 +1,300 @@
+#SECTION Prolog
+#=====COMMENTS=====
+#--This process takes the Sales cube as a base, looks up the relevant End Customers for each LSP item, determines if there is an Override Ratio
+#--against it in Sales End Customer cube, calculates the broken back Sales Revenue, Cost of Goods sold and Sales Volume and then
+#--inserts it into the Sales End Customer cube
+#==================
+
+#=====PROCESS LOG=====
+ #Region
+  sThisProcessName = GetProcessName();
+NumericGlobalVariable( 'PrologMinorErrorCount' );
+NumericGlobalVariable( 'MetaDataMinorErrorCount' );
+NumericGlobalVariable( 'DataMinorErrorCount' );
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Initialize',
+                                'pProcess',sThisProcessName,
+                                'pParameters',pPeriodTargetStart|'|'|pPeriodTargetEnd
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Could not initialize the _S-Process Log!') );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#========================
+
+
+#======VARIABLES=====
+sCube.SalesEndCustomer = 'Sales End Customer';
+sCube.Sales = 'Sales';
+sCube.Assumption = '_S-Assumption';
+
+sDim.Period = 'Period';
+sPeriodRollup='_S-Period-'|sThisProcessName;
+sDim.EndCustomer = 'End Customer';
+
+sRatioBreakbackPeriod = CellGetS( '_S-Assumption', '# Company Code', 'Historic End Customer Base Period', 'Value' );
+
+
+nErrorCount = 0;
+nRecordCount = 0;
+#====================
+
+
+#=====VALIDATION=====
+#--Period
+#Region
+
+IF( DIMIX( sDim.Period, pPeriodTargetStart ) = 0 );
+	LogOutput( 'ERROR', Expand(' %sThisProcessName% Invalid Base Start Period: %pPeriodBaseStart%' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetStart) <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Invalid Element Level on Base Start Period: %pPeriodBaseStart% - is a consolidated element' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( DIMIX( sDim.Period,pPeriodTargetEnd ) = 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Invalid Base End Period: %pPeriodBaseEnd% ' ) );
+	ProcessQuit;
+ENDIF;
+
+IF( ELLEV( sDim.Period, pPeriodTargetEnd ) <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Invalid Element Level on Base End Period: %pPeriodBaseEnd% - is a consolidated element' ) );
+	ProcessQuit;
+ENDIF;
+
+#EndRegion
+#=====================
+
+
+#=====CREATE THE PERIOD ROLLUP FOR BASE VALUES=====
+#Region
+IF( DimIX( sDim.Period, sPeriodRollup ) = 0 );
+#--Rollup needs to be created
+	nReturn_Value = ExecuteProcess( '_S-Hierarchy-Element Insert',
+                                    'pDim', sDim.Period,
+                                    'pHier', sDim.Period,
+                                    'pMember', sPeriodRollup,
+                                    'pType', 'C',
+                                    'pParent', ''
+                                  );
+	IF( nReturn_Value <> 0 );
+		LogOutput( 'ERROR', Expand('%sThisProcessName% Failed to add Period Rollup to Period dimension.' ) );
+		ProcessQuit;
+	ENDIF;
+ELSE;
+#--Rollup exists, remove children
+	nIndexMax = ElementComponentCount( sDim.Period, 'Period', sPeriodRollup );
+	nIndex = 1;
+	WHILE( nIndex <= nIndexMax );
+    	sElement = ElementComponent( sDim.Period, 'Period', sPeriodRollup, 1 );
+        IF( sElement @<> '' );
+        	HierarchyElementComponentDelete( sDim.Period, 'Period', sPeriodRollup, sElement );
+        ENDIF;
+
+    	nIndex = nIndex + 1;
+    END;
+ ENDIF;
+ #EndRegion
+#==================================================
+
+
+#=====DEFINE BASE PERIODS ROLLUP=====
+#Region
+sPeriodBaseEndMonth = ATTRS( sDim.Period, pPeriodTargetEnd, 'Month' );
+nPeriodBaseEnd = DayNo( sPeriodBaseEndMonth|'-01' );
+
+sPeriod = pPeriodTargetStart;
+sPeriodMonth = ATTRS( sDim.Period, sPeriod, 'Month' );
+nPeriodMonth = DayNo( sPeriodMonth|'-01' );
+
+WHILE( nPeriodMonth <= nPeriodBaseEnd );
+    #--TEMPORARELY COMMENTED OUT
+	#--Validate that the Period is a Planning Period
+	# IF( ElementIsComponent( sDim.ScenarioPeriod, sDim.ScenarioPeriod, sPeriod, sScenarioTarget|'-Actual Periods' ) = 0 );
+ #    	LogOutput('ERROR','|'|sThisProcessName|'|'|TM1User|'|'|' Period: '|sPeriod|' is not part of the Actual Periods in Scenario ' | sScenarioTarget);
+ #        ProcessQuit;
+ #    ENDIF;
+
+ 	#--Add Period to our Period Rollup
+	HierarchyElementComponentAddDirect( sDim.Period, 'Period', sPeriodRollup, sPeriod, 1 );
+
+    #--Get Next Month
+    sPeriod = ATTRS( sDim.Period, sPeriod, 'Next Period' );
+    sPeriod = DimensionElementPrincipalName( sDim.Period, sPeriod );
+    sPeriodMonth = ATTRS( sDim.Period, sPeriod, 'Month' );
+    nPeriodMonth = DayNo( sPeriodMonth|'-01' );
+END;
+#EndRegion
+#=================================
+
+
+#=====SALES END CUSTOMER - VIEW ZERO OUT TARGET AREA=====
+#Region
+#--Zero out the the area of the previous target period
+sPreviousPeriodBase = CellGetS( sCube.Assumption, '# Company Code', 'Historic End Customer Base Period', 'Value' );
+
+nReturn_Value = ExecuteProcess( '_S-View-Zero',
+                                'pCube',sCube.SalesEndCustomer,
+                                'pPar1','Rolling Forecast',
+                                'pPar2','[Period].[Period].['|sPeriodRollup|'].CHILDREN',
+                                'pPar3','End Customer Ratio',
+                                'pPar4','_S-All N',
+                                'pPar5','[Distribution Channel].[Distribution Channel].[LSP].CHILDREN',
+                                'pPar6','_S-All N',
+                                'pPar7','_S-All N',
+                                'pPar8','_S-All N',
+                                'pPar9','_S-All N',
+                                'pPar10','Units'
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Zero out process failed. Please review.' ) );
+	ProcessQuit;
+ENDIF;
+#EndRegion
+#========================================================
+
+
+#=====SALES - CREATE SOURCE ON BASE SCENARIO AND PERIODS=====
+#Region
+sView='_S-'|sThisProcessName;
+
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube', sCube.Sales,
+                                'pName', sView,
+                                'pCreateDestroy', 'C',
+                                'pPar1', 'Rolling Forecast',
+                                'pPar2', '[Period].[Period].['|sPeriodRollup|'].CHILDREN',
+                                'pPar3', 'Total Sales Sources',
+                                'pPar4', '_S-All N',
+                                'pPar5', 'Total Countries',
+                                'pPar6', 'Total Customers',
+                                'pPar7', '[Distribution Channel].[Distribution Channel].[LSP].CHILDREN',
+                                'pPar8', '_S-All N',
+                                'pPar9', '_S-All N',
+                                'pPar10', '_S-All N',
+                                'pPar11', 'Units',
+                                'pTemporaryObjects', 0
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand('%sThisProcessName% Data Source Create process failed. Please review.' ) );
+	ProcessQuit;
+ENDIF;
+
+DataSourceNameForServer = sCube.Sales;
+DataSourceCubeView = sView;
+#EndRegion
+#=========================================================================
+
+#=====CUBE LOGGING=====
+CELLPUTS( 'NO', '}CubeProperties', sCube.Sales, 'LOGGING' );
+#========================
+
+#SECTION Metadata
+
+
+#SECTION Data
+nRecordCount = nRecordCount + 1;
+
+ASCIIOutput( 'model_upload/cebug.txt', vPeriod,vPlant,vCountry,vProduct,vTransactionCurrency,vReportingCurrency,NumberToString( vVolume ) );
+
+#=====DERIVE END CUSTOMERS=====
+nTotalEndCustomers = ELCOMPN( sDim.EndCustomer,'Total End Customers' );
+nCurrentEndCustomer = 1;
+
+WHILE( nCurrentEndCustomer <= nTotalEndCustomers );
+    sCurrentEndCustomer = ELCOMP( sDim.EndCustomer, 'Total End Customers', nCurrentEndCustomer );
+    #--Check if there is a ratio against it in Sales End Customer
+
+    nRatio = CellGetN( sCube.SalesEndCustomer,
+                       'Rolling Forecast',
+                       sRatioBreakbackPeriod,
+                       'End Customer Ratio',
+                       vPlant,
+                       vDistributionChannel,
+                       sCurrentEndCustomer,
+                       vProduct,
+                       vTransactionCurrency,
+                       vReportingCurrency,
+                       'Override Ratio'
+                   );
+    IF(nRatio <> 0);
+        CellPutN( nRatio * vVolume,
+                  sCube.SalesEndCustomer,
+                  'Rolling Forecast',
+                  vPeriod,
+                  'End Customer Ratio',
+                  vPlant,
+                  vDistributionChannel,
+                  sCurrentEndCustomer,
+                  vProduct,
+                  vTransactionCurrency,
+                  vReportingCurrency,
+                  'Units'
+                );
+    ENDIF;
+nCurrentEndCustomer = nCurrentEndCustomer + 1;
+END;
+#==============================
+
+#SECTION Epilog
+
+#=====CUBE LOGGING=====
+CELLPUTS('YES','}CubeProperties',sCube.Sales,'LOGGING');
+#=====================
+
+#=====CLEAN UP DATA SOURCE=====
+#Region
+nReturn_Value = ExecuteProcess( '_S-View-Data Source',
+                                'pCube', sCube.Sales,
+                                'pName', sView,
+                                'pCreateDestroy', 'D'
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand( '%sThisProcessName% Unable to Clean up Data Source.' ) );
+	ProcessQuit();
+ENDIF;
+#EndRegion
+#==============================
+
+
+#=====REMOVE PERIOD ROLLUP=====
+#Region
+IF( DimIX( sDim.Period, sPeriodRollup ) > 0 );
+	nReturn_Value = ExecuteProcess('_S-Hierarchy-Element Delete',
+                                   'pDim', sDim.Period,
+                                   'pHier', sDim.Period,
+                                   'pMember', sPeriodRollup
+                                  );
+	IF( nReturn_Value <> 0 );
+		LogOutput('ERROR', Expand('%sThisProcessName% Failed to delete Period Rollup from Period dimension.' ) );
+		ProcessQuit;
+	EndIf;
+EndIf;
+#EndRegion
+#==============================
+
+
+#=====PROCESS LOG=====
+#Region
+nErrorCount = nErrorCount + PrologMinorErrorCount + MetadataMinorErrorCount + DataMinorErrorCount;
+
+IF(nErrorCount = 0 );
+	sMessage = 'Completed: '|NumberToString( nRecordCount );
+ELSE;
+	sMessage = 'Failed';
+ENDIF;
+
+nReturn_Value = ExecuteProcess( '_S-System-Process Log-Finalize',
+                                'pProcess', sThisProcessName,
+                                'pMessage', sMessage,
+                                'pError', nErrorCount
+                              );
+IF( nReturn_Value <> 0 );
+	LogOutput( 'ERROR', Expand(' %sThisProcessName% Could not finalize the _S-Process Log!' ) );
+	ProcessQuit();
+ ENDIF;
+#EndRegion
+#======================

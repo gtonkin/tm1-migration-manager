@@ -100,8 +100,11 @@ class Options:
     lookups: dict[tuple[str, tuple[str, ...]], str] = field(default_factory=dict)
 
 
-CONTROL_FOR_CUBE = ("}CellSecurity_", "}PickList_", "}CubeAttributes_", "}Drill_")  # + the cube name
-CONTROL_FOR_DIM = ("}ElementAttributes_", "}ElementSecurity_")  # + the dimension name
+# Control objects that belong to one cube or dimension: the prefix + its name.
+CONTROL_FOR_CUBE = ("}CellSecurity_", "}PickList_", "}CubeDrill_", "}SecurityOverlayGlobal_")
+CONTROL_FOR_DIM = ("}ElementAttributes_", "}ElementSecurity_")  # each is a cube; }ElementAttributes_ is a dim too
+DRILL_PROCESS = "}Drill_"  # + the drill name held in }CubeDrill_<cube> (cells or rules)
+_RULE_STRING = re.compile(r"S\s*:\s*'((?:[^']|'')+)'", re.I)
 
 
 class ProcessIndex:
@@ -186,11 +189,9 @@ async def _root(inv, root: Ref, opts: Options, res: DepResult, resolve: Resolver
         # Include dependencies off: only what was picked (and, with Control objects on, its control objects)
         if opts.control and root.type in ("cube", "dim"):
             if root.type == "cube":
-                for pat in CONTROL_FOR_CUBE:
-                    for hit, _ in resolve("cube", pat + root.name):
-                        res.add(Ref.cube(hit), Via(root.key, "control"))
+                await _cube_control(inv, root.name, res, resolve)
             else:
-                _dim_control(root.name, res, resolve)
+                await _dim_control(inv, root.name, res, resolve)
         return
     if root.type == "cube":
         await _cube(inv, root, opts, res, resolve, index)
@@ -248,21 +249,70 @@ async def _cube(inv, root: Ref, opts: Options, res: DepResult, resolve: Resolver
                 res.add(Ref.process(pname), Via(root.key, r.action, conf,
                                                 f"{r.function} in {r.tab}" + (f" line {r.line}" if r.line else "")))
     if opts.control:
-        for pat in CONTROL_FOR_CUBE:
-            name = pat + root.name
-            for hit, _ in resolve("cube", name):
-                res.add(Ref.cube(hit), Via(root.key, "control"))
+        await _cube_control(inv, root.name, res, resolve)
         for d in dims:
-            _dim_control(d, res, resolve)
+            if d.lower() != "sandboxes":
+                await _dim_control(inv, d, res, resolve)
 
 
-def _dim_control(d: str, res: DepResult, resolve: Resolver) -> None:
+def _control_cube(inv, name: str, owner: Ref, res: DepResult, resolve: Resolver, kind: str = "control") -> list[str]:
+    """Add a control cube (and its rules, when it has any) found for owner. Returns the real names found."""
+    found = []
+    for hit, _ in resolve("cube", name):
+        res.add(Ref.cube(hit), Via(owner.key, kind))
+        if inv.exists(Ref.rules(hit)):
+            res.add(Ref.rules(hit), Via(Ref.cube(hit).key, "rules", "structure"))
+        found.append(hit)
+    return found
+
+
+async def _cube_control(inv, cube: str, res: DepResult, resolve: Resolver) -> None:
+    owner = Ref.cube(cube)
+    for pat in CONTROL_FOR_CUBE:
+        for hit in _control_cube(inv, pat + cube, owner, res, resolve):
+            if pat == "}SecurityOverlayGlobal_":
+                for d, _ in resolve("dim", "}SecurityOverlay"):
+                    res.add(Ref.dim(d), Via(Ref.cube(hit).key, "dimension", "structure"))
+            if pat == "}CubeDrill_":
+                await _drill_processes(inv, hit, res, resolve)
+
+
+async def _drill_processes(inv, drill_cube: str, res: DepResult, resolve: Resolver) -> None:
+    """The }Drill_ processes a }CubeDrill_ cube points at: drill names from its rules and its cells."""
+    owner = Ref.cube(drill_cube)
+    names: list[tuple[str, str]] = []
+    rules = await inv.get(Ref.rules(drill_cube)) if inv.exists(Ref.rules(drill_cube)) else None
+    for m in _RULE_STRING.finditer((rules or {}).get("text") or ""):
+        names.append((m.group(1).replace("''", "'"), "rules"))
+    cube = await inv.get(owner)
+    if cube and not inv.offline:
+        try:
+            for v in await inv.drill_names(drill_cube, cube["body"]["Dimensions"]):
+                names.append((v, "cell"))
+        except Exception as exc:  # the rules and the name pattern below still apply
+            log.warning("drill names in %s could not be read", drill_cube, exc_info=True)
+            res.warnings.append(f"Drill assignments in {drill_cube} could not be read: {describe_error(exc)}")
+    seen = set()
+    for n, where in names:
+        for hit, _ in resolve("process", n if n.startswith(DRILL_PROCESS) else DRILL_PROCESS + n):
+            if hit not in seen:
+                seen.add(hit)
+                res.add(Ref.process(hit), Via(owner.key, "drill", "exact", f"drill assignment ({where})"))
+    target = drill_cube[len("}CubeDrill_"):]
+    for hit, conf in resolve("process", f"{DRILL_PROCESS}{target}*"):
+        if hit not in seen:
+            res.add(Ref.process(hit), Via(owner.key, "drill", conf, "name matches the cube"))
+
+
+async def _dim_control(inv, d: str, res: DepResult, resolve: Resolver) -> None:
+    owner = Ref.dim(d)
     for pat in CONTROL_FOR_DIM:
         name = pat + d
-        for hit, _ in resolve("cube", name):
-            res.add(Ref.cube(hit), Via(Ref.dim(d).key, "control"))
+        _control_cube(inv, name, owner, res, resolve)
         for hit, _ in resolve("dim", name):
-            res.add(Ref.dim(hit), Via(Ref.dim(d).key, "control"))
+            res.add(Ref.dim(hit), Via(owner.key, "control"))
+    # picklists on the attribute cube: }PickList_}ElementAttributes_<dim>
+    _control_cube(inv, "}PickList_}ElementAttributes_" + d, owner, res, resolve)
 
 
 async def _rules_refs(inv, rref: Ref, res: DepResult, resolve: Resolver) -> None:
@@ -294,7 +344,7 @@ async def _dim(inv, root: Ref, opts: Options, res: DepResult, resolve: Resolver)
                 continue
             res.add(s, Via(root.key, "subset", "structure"))
     if opts.control:
-        _dim_control(root.name, res, resolve)
+        await _dim_control(inv, root.name, res, resolve)
 
 
 async def _process(inv, root: Ref, opts: Options, res: DepResult, resolve: Resolver, index) -> None:

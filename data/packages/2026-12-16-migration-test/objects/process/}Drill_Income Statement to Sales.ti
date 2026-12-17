@@ -1,0 +1,177 @@
+#SECTION Prolog
+
+#--NOTES
+#--Retaining Context from source view for Scenario, Period, Country, Transaction Currency, Reporting Currency
+#--Need to convert Plant and Company to Company
+#--Product to PC - Leaf Product to Profit Center, C: Level if PC then same PC, Total or other C level Total Profit Centers
+
+
+#=====VARIABLES=====
+sCube='Sales';
+sView=GetProcessName();
+sSubset=sView;
+#====================
+
+IF(ViewExists( sCube, sView ) = 1);
+    ViewDestroy( sCube, sView );
+ENDIF;
+
+ViewCreate( sCube, sView );
+ViewSuppressZeroesSet( sCube, sView, 1 );
+
+
+#=====ASSIGN SETS AND MEMBERS TO NON-SHARED DIMENSIONS=====
+
+#--Scenario
+#----Inherited from source cube view
+
+#--Period
+#----Inherited from source cube view
+
+
+#--Source
+sDim='Sales Source';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+#--20261109-CJC-A drill from the Hedge Adjustment or the total that includes it opens the matching Sales source
+sSource = 'Total Sales Sources';
+IF( pIncomeStatementSource @= 'Sales Hedge Adjustment' );
+    sSource = 'Sales Hedge Adjustment';
+ELSEIF( pIncomeStatementSource @= 'Total Income Statement Sources Incl Hedge' );
+    sSource = 'Total Sales Sources Incl Hedge';
+ENDIF;
+
+SubsetElementInsert( sDim, sSubset, sSource, 1 );
+
+
+#--Plant and Company Code
+sDim='Plant and Company Code';
+sCompanyCode = pCompanyCode;
+IF(DIMIX( 'Company Code', sCompanyCode ) = 0);
+    sCompanyCode = 'Total Company Codes';
+ENDIF;
+ViewSubsetAssign( sCube, sView, sDim, 'Default');
+
+
+#--Country
+#----Inherited from source cube view
+
+
+#--Customer
+sDim='Customer';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+SubsetElementInsert( sDim, sSubset, 'Total Customers', 1 );
+
+
+#--Distribution Channel
+sDim='Distribution Channel';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+SubsetElementInsert( sDim, sSubset, 'Total Distribution Channels', 1 );
+
+#--Product
+sDim='Product';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+SubsetElementInsert( sDim, sSubset, 'Total Products', 1 );
+
+#--Material price Group
+sDim='Material Price Group';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+SubsetElementInsert( sDim, sSubset, 'Total Material Price Groups', 1 );
+
+
+#--Transaction Currency
+#----Inherited from source cube view
+
+
+#--Reporting Currency
+#----Inherited from source cube view
+
+
+#--Sales Measures
+sDim='Sales Measures';
+IF( SubsetExists(  sDim, sSubset ) = 0 );
+    SubsetCreate( sDim, sSubset );
+ELSE;
+    SubsetDeleteAllElements( sDim, sSubset );
+ENDIF;
+
+sSalesMeasure = '';
+sMeasure = '';
+sIncomeStatementAccount = '';
+nIndex = 1;
+nIndexMax = 0;
+nIndexMax = DIMSIZ( 'Sales Measures' );
+
+WHILE(nIndex <= nIndexMax);
+    sSalesMeasure = ElementName( 'Sales Measures', 'Sales Measures', nIndex );
+    IF(pIncomeStatementAccount @= ATTRS( 'Sales Measures', sSalesMeasure, 'Income Statement Account' ));
+        sMeasure = sSalesMeasure;
+    ENDIF;
+    nIndex = nIndex + 1;
+END;
+
+SubsetElementInsert( sDim, sSubset, sMeasure, 1 );
+ViewSubsetAssign( sCube, sView, sDim, sSubset);
+
+
+#--Set up the desired layout with everything on Titles except from Account on rows and Measures on columns
+ViewTitleDimensionSet( sCube, sView, 'Scenario' );
+ViewTitleDimensionSet( sCube, sView, 'Period' );
+ViewTitleDimensionSet( sCube, sView, 'Sales Source' );
+
+ViewTitleDimensionSet( sCube, sView, 'Plant and Company Code' );
+nIndex=SubsetElementGetIndex( 'Plant and Company Code', 'Default', sCompanyCode, 1 );
+ViewTitleElementSet( sCube, sView, 'Plant and Company Code', nIndex );
+
+
+ViewTitleDimensionSet( sCube, sView, 'Country' );
+ViewTitleDimensionSet( sCube, sView, 'Customer' );
+ViewTitleDimensionSet( sCube, sView, 'Distribution Channel' );
+
+ViewTitleDimensionSet( sCube, sView, 'Material Price Group' );
+ViewTitleDimensionSet( sCube, sView, 'Transaction Currency' );
+ViewTitleDimensionSet( sCube, sView, 'Reporting Currency' );
+
+ViewRowDimensionSet( sCube, sView, 'Product', 1);
+ViewColumnDimensionSet( sCube, sView, 'Sales Measures', 1 );
+
+ViewSuppressZeroesSet( sCube, sView, 1 );
+
+#SECTION Metadata
+
+
+#SECTION Data
+
+
+#SECTION Epilog
+
+ReturnViewHandle( sCube, sView );

@@ -1,0 +1,18 @@
+{
+ "ref": "dim:Country",
+ "body": {
+  "Name": "Country",
+  "Hierarchies": {
+   "Country": {
+    "Attributes": {},
+    "Elements": {},
+    "AttributeValues": {},
+    "Edges": {}
+   }
+  }
+ },
+ "meta": {
+  "retrieved_at": "2026-12-16T08:48:14Z",
+  "member_limit": 200
+ }
+}
