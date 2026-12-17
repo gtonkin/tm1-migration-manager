@@ -12,3 +12,4 @@ reports/
 *.log
 *.tgz
 config/*.local.*
+connections.yaml
